@@ -1,3 +1,4 @@
+import { challengeHeadlines } from './presentation/challenge-headlines';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { createRound, roundReducer, type RoundEvent, type RoundState } from './game/round';
 import { InputHints } from './components/InputHints';
@@ -386,11 +387,13 @@ export default function App() {
           <div className="left-column">
             <ScriptedSheet state={state} completed={successfulSheet} />
             <section className="command-panel" aria-label="Current prompt" data-prompt-id={state.prompt.id} data-input-kind={state.prompt.kind} data-family={state.prompt.family} data-variant-id={state.prompt.variantId}>
+              <div className="command-content">
               {state.themedRun && <div className="themed-run" role="status" aria-label="Themed run" data-run-id={state.themedRun.theme.id} data-run-step={state.themedRun.index + 1} data-run-size={state.themedRun.entryIds.length} data-flawless={state.themedRun.flawless} data-run-base={state.themedRun.basePoints}>
                 <span>{state.themedRun.theme.label}</span>
                 <strong>{state.themedRun.index + 1} / {state.themedRun.entryIds.length}</strong>
                 <small>{state.lastRunAward > 0 ? `FLAWLESS · +${state.lastRunAward.toLocaleString('en-US')} BONUS` : state.themedRun.flawless ? `KEEP IT CLEAN · +${state.themedRun.basePoints.toLocaleString('en-US')} RUN BONUS` : 'BONUS LOST · KEEP YOUR PROMPT POINTS'}</small>
               </div>}
+              <p className="challenge-headline">{challengeHeadlines[state.prompt.id] ?? state.prompt.title}</p>
               <h2>{state.prompt.title}</h2>
               <InputHints prompt={state.prompt} acceptedKeys={state.acceptedKeys} heldCodes={state.heldCodes} blockedCodes={state.blockedCodes} completed={successfulSheet} />
               <p className="input-instruction">{successfulSheet ? 'COMPLETE · watch the highlighted cells.' : state.prompt.instruction}</p>
@@ -398,6 +401,7 @@ export default function App() {
                 <div style={{ transform: `scaleX(${promptTimeFraction})` }} />
               </div>
               <div className="deadline-label"><span>EXECUTION WINDOW</span><span>{(state.promptRemainingMs / 1000).toFixed(1)}s</span></div>
+              </div>
             </section>
           </div>
           <div className="right-column">
