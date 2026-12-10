@@ -1,0 +1,87 @@
+{
+  "selectedBy": "user",
+  "sourcePage": "https://pixabay.com/music/drum-n-bass-old-school-90s-rave-punk-classic-10-472181/",
+  "trackId": "472181",
+  "file": "pixabay-472181.mp3",
+  "bytes": 7669484,
+  "sha256": "f7765e17c4a02476e15e28aa6653d0f5244243c1fef040b05e6f3c28beefbf94",
+  "metadata": {
+    "@context": "https://schema.org",
+    "@type": [
+      "MusicRecording",
+      "AudioObject"
+    ],
+    "acquireLicensePage": "https://pixabay.com/music/drum-n-bass-old-school-90s-rave-punk-classic-10-472181/",
+    "additionalProperty": [
+      {
+        "@type": "PropertyValue",
+        "name": "Mood",
+        "value": "Restless"
+      },
+      {
+        "@type": "PropertyValue",
+        "name": "Movement",
+        "value": "Heavy & Ponderous, Very Fast"
+      }
+    ],
+    "author": {
+      "@type": "Person",
+      "description": "🥈 Support For Creator $5 🥈\r\n🥈 MUSIC BACKGROUND - https://delon6666.itch.io/\r\n🔹 https://www.patreon.com/cw/delon_boomkin\r\n🥈 SFX PACK https://payhip.com/b/13zvd 🥈 \r\n❤️ Thank You For The PAYPAL , Love ❤️\r\n\r\n🎵 Royalty Free Industrial Breakbeat Music Collection\r\n\r\nHigh quality instrumental background music made for:\r\n✔️ YouTube \r\n✔️ Travel Videos\r\n✔️ Daily Life Content\r\n✔️ Shorts, Reels & TikTok\r\n\r\n✅ 100% Instrumental\r\n✅ No Vocals\r\n✅ Clean & Professional Sound",
+      "image": "https://cdn.pixabay.com/user/2026/01/23/17-40-21-901_96x96.jpeg",
+      "interactionStatistic": {
+        "@type": "InteractionCounter",
+        "interactionType": "https://schema.org/FollowAction",
+        "userInteractionCount": 10
+      },
+      "name": "Industrial-Breakbeat",
+      "url": "https://pixabay.com/users/industrial-breakbeat-54336158/"
+    },
+    "commentCount": 0,
+    "contentUrl": "https://cdn.pixabay.com/download/audio/2026/01/23/audio_993f450f0f.mp3?filename=industrial-breakbeat-old-school-90s-rave-punk-classic-10-472181.mp3",
+    "datePublished": "2026-01-26T11:14:49.733Z",
+    "description": "Sfx, Sound, Soundeffects, Effects, Voice, Movie, Cinema",
+    "duration": "PT5M20S",
+    "encodingFormat": "audio/mpeg",
+    "genre": [
+      "Drum N Bass",
+      "Rock",
+      "Post Rock",
+      "Punk"
+    ],
+    "interactionStatistic": [
+      {
+        "@type": "InteractionCounter",
+        "interactionType": "https://schema.org/ViewAction",
+        "userInteractionCount": 23
+      },
+      {
+        "@type": "InteractionCounter",
+        "interactionType": "https://schema.org/DownloadAction",
+        "userInteractionCount": 4
+      },
+      {
+        "@type": "InteractionCounter",
+        "interactionType": "https://schema.org/LikeAction",
+        "userInteractionCount": 0
+      },
+      {
+        "@type": "InteractionCounter",
+        "interactionType": "https://schema.org/BookmarkAction",
+        "userInteractionCount": 0
+      }
+    ],
+    "isAccessibleForFree": true,
+    "isFamilyFriendly": true,
+    "keywords": "Sfx, Sound, Soundeffects, Effects, Voice, Movie, Cinema, Film, Youtube, Video, Music, Game, Gaming, Anime, Cartoon, Funny, Horror, Edm, Musicbackground, Vlog, Prodigy, Rave, Techno, Breakbeat, Dj",
+    "license": "https://pixabay.com/service/license-summary/",
+    "name": "OLD-SCHOOL 90s (Rave Punk Classic) 10",
+    "thumbnailUrl": "https://cdn.pixabay.com/audio/2026/01/23/18-02-24-196_200x200.png",
+    "uploadDate": "2026-01-26T11:14:49.733Z"
+  },
+  "usage": "Embedded music in ExcelReloaded game; no standalone download UI.",
+  "downloadBytes": 10224384,
+  "downloadSha256": "2fc3756cb5eb6383229df2c08e67a18e2d93013f5438059fec7b6560139b857f",
+  "derivation": "Re-encoded as192kbpsMP3 to reduce static download size; source/license metadata retained.",
+  "durationSeconds": 319.536,
+  "licenseSnapshot": "pixabay-license-summary-current.txt"
+}

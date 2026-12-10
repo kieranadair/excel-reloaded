@@ -1,5 +1,10 @@
 /// <reference types="vite/client" />
 
+import library from './music-library.json';
+
+export type MusicTrack = { url: string; volume: number; id?: string; title?: string };
+export const musicTracks: MusicTrack[] = library.map(track => ({ ...track, url: `${import.meta.env.BASE_URL}audio/${track.file}`, volume: 0.35 }));
+
 export type SoundCue = 'accepted' | 'complete' | 'miss' | 'streak' | 'run';
 
 export type Tone = {
@@ -15,12 +20,14 @@ export type SoundAsset =
   | { url: string; volume: number };
 
 export type ArcadeAudioAssets = {
-  music: { url: string; volume: number };
+  music: MusicTrack;
+  playlist?: readonly MusicTrack[];
   sounds: Record<SoundCue, SoundAsset>;
 };
 
 export const arcadeAudioAssets: ArcadeAudioAssets = {
-  music: { url: `${import.meta.env.BASE_URL}audio/acid-breaks-471277.mp3`, volume: 0.35 },
+  music: musicTracks[0],
+  playlist: musicTracks,
   sounds: {
     accepted: { volume: 0.045, tones: [{ frequency: 740, endFrequency: 960, offset: 0, duration: 0.045, wave: 'sine' }] },
     complete: { volume: 0.11, tones: [

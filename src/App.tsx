@@ -200,6 +200,7 @@ export function ScriptedSheet({ state, completed }: { state: RoundState; complet
 
 export default function App() {
   const [state, setState] = useState(() => createRound());
+  const [musicTitle, setMusicTitle] = useState('Acid Breaks');
   const [preferences, setPreferences] = useState(loadPreferences);
   const { reducedEffects, musicEnabled, soundsEnabled } = preferences;
   const audioRef = useRef<ReturnType<typeof createArcadeAudio> | null>(null);
@@ -342,7 +343,7 @@ export default function App() {
 
   useEffect(() => {
     savePreferences(preferences);
-    audioRef.current?.setPlayback({ musicEnabled, soundsEnabled, running: state.phase === 'playing' || state.phase === 'success' });
+    audioRef.current?.setPlayback({ musicEnabled, soundsEnabled, running: state.phase === 'playing' || state.phase === 'success', ending: state.phase === 'results' });
   }, [preferences, musicEnabled, soundsEnabled, state.phase]);
 
   const togglePreference = (key: keyof typeof preferences) => {
@@ -352,8 +353,8 @@ export default function App() {
   };
 
   const startRound = () => {
-    audioRef.current?.unlock();
-    audioRef.current?.restartMusic();
+    const track = audioRef.current?.startRound();
+    if (track) setMusicTitle(track.title ?? 'Music');
     lastTimeRef.current = performance.now();
     setErrorVisible(false);
     setCelebration(null);
@@ -378,7 +379,7 @@ export default function App() {
         <nav className="header-controls" aria-label="Game controls">
           <button onClick={() => { setBackground(value => advanceBackground(value)); (document.activeElement as HTMLElement | null)?.blur(); }} aria-label="Change background scene" title={selectedSceneLabel}>Scene: {selectedSceneLabel}</button>
           <button onClick={() => togglePreference('reducedEffects')} aria-pressed={reducedEffects}>FX: {reducedEffects ? 'REDUCED' : 'FULL'}</button>
-          <button onClick={() => togglePreference('musicEnabled')} aria-pressed={musicEnabled}>Music: {musicEnabled ? 'ON' : 'OFF'}</button>
+          <button onClick={() => togglePreference('musicEnabled')} title={`Track: ${musicTitle}`} aria-pressed={musicEnabled}>Music: {musicEnabled ? 'ON' : 'OFF'}</button>
           <button onClick={() => togglePreference('soundsEnabled')} aria-pressed={soundsEnabled}>Sounds: {soundsEnabled ? 'ON' : 'OFF'}</button>
           <button onClick={pause} disabled={!activeRound}>Pause <span className="keyboard-hint" aria-hidden="true">ESC</span></button>
         </nav>

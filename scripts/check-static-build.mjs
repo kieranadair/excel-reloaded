@@ -57,6 +57,21 @@ for (const file of runtimeFiles) {
     }
   }
 }
+const catalogPath = resolve(directory, 'audio/music-library.json');
+if (existsSync(catalogPath)) {
+  const catalog = JSON.parse(readFileSync(catalogPath, 'utf8'));
+  assert.equal(catalog.failures.length, 0, 'Music library has unresolved downloads');
+  assert.equal(catalog.downloaded.length, catalog.requestedUniqueTracks);
+  assert.equal(new Set(catalog.downloaded.map(track => track.id)).size, catalog.downloaded.length);
+  for (const track of catalog.downloaded) {
+    verifyReference(`./audio/${track.file}`, resolve(directory, 'index.html'));
+    verifyReference(`./audio/${track.sourceRecord}`, resolve(directory, 'index.html'));
+    assert.equal(statSync(resolve(directory, 'audio', track.file)).size, track.bytes, 'Music size differs from source record');
+    audio += 1;
+  }
+  verifyReference('./audio/acid-breaks-471277.mp3', resolve(directory, 'index.html'));
+  audio += 1;
+}
 assert.ok(existsSync(resolve(directory, 'index.html')), 'Missing game entry');
 assert.ok(existsSync(resolve(directory, 'layout-lab.html')), 'Missing preserved layout study');
 assert.ok(workers > 0, 'Background worker reference was not audited');

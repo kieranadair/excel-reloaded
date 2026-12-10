@@ -148,3 +148,20 @@ Do not overwrite them. Original Jesus On Es archive/MOD files remain excluded
 reference material, with no recorded reuse license and no runtime inclusion.
 Music-library expansion is ticket 22, scheduled after ticket 19; do not add
 tracks until that follow-up is requested.
+
+MUSIC LIBRARY UPDATE — TICKET22
+
+The library now has14tracks: existing AcidBreaks plus13unique user-selected
+Pixabay recordings. src/presentation/music-library.json is the compact track
+configuration; public/audio/music-library.json and individual .source.json
+files preserve verified source URLs, author/license metadata, original and
+derived hashes/bytes. New tracks are192kbpsMP3 to keep static hosting lighter.
+Only one Audio element is used, preloadnone; the full library is not fetched
+on load. Start/Replay chooses randomly without immediate repeat. Pause stops
+immediately and Resume continues the same track/position. Results fade music
+to zero over1second, thenpause. A new round cancels any previousfade and picks
+anothertrack. Music/Sounds preferences remain independent; track selection
+is session-only, not persisted. Hover Music to see the current track title.
+
+The offline static checker audits library filenames and sizes as well as
+references. Browser playback, fade feel and volume balance remain user checks.

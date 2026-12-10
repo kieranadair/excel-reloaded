@@ -7,10 +7,21 @@
     "license": "https://pixabay.com/service/license-summary/",
     "licenseSnapshot": "pixabay-license-summary.html",
     "selectedBy": "user",
-    "usage": "Embedded background music within the game; not offered as a standalone download."
+    "usage": "Embedded background music within the game; not offered as a standalone download.",
+    "libraryManifest": "music-library.json",
+    "trackCount": 14,
+    "playback": "Random no-immediate-repeat track onStart/Replay; pause/resume retains position; results fade1second; one Audio element/preloadnone.",
+    "newTrackEncoding": "13selectedtracks re-encoded192kbpsMP3; originaldownloadhashes and creator/license metadata preserved in individual source records.",
+    "libraryLicenseSnapshot": "pixabay-license-summary-current.txt"
   },
   "sounds": {
-    "cues": ["accepted", "complete", "miss", "streak", "run"],
+    "cues": [
+      "accepted",
+      "complete",
+      "miss",
+      "streak",
+      "run"
+    ],
     "source": "src/presentation/audio-assets.ts",
     "rendering": "Original procedural oscillator tones, rendered live through Web Audio. No third-party recordings or melodies used.",
     "license": "CC0-1.0",

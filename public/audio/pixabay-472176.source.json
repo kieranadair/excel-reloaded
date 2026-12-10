@@ -1,0 +1,86 @@
+{
+  "selectedBy": "user",
+  "sourcePage": "https://pixabay.com/music/rock-old-school-90s-rave-punk-classic-6-472176/",
+  "trackId": "472176",
+  "file": "pixabay-472176.mp3",
+  "bytes": 7371692,
+  "sha256": "2a8ea363cab6ac77a93b9445e673a8220b982e3672c8822caa9752870ca2888b",
+  "metadata": {
+    "@context": "https://schema.org",
+    "@type": [
+      "MusicRecording",
+      "AudioObject"
+    ],
+    "acquireLicensePage": "https://pixabay.com/music/rock-old-school-90s-rave-punk-classic-6-472176/",
+    "additionalProperty": [
+      {
+        "@type": "PropertyValue",
+        "name": "Mood",
+        "value": "Restless"
+      },
+      {
+        "@type": "PropertyValue",
+        "name": "Movement",
+        "value": "Chasing"
+      }
+    ],
+    "author": {
+      "@type": "Person",
+      "description": "🥈 Support For Creator $5 🥈\r\n🥈 MUSIC BACKGROUND - https://delon6666.itch.io/\r\n🔹 https://www.patreon.com/cw/delon_boomkin\r\n🥈 SFX PACK https://payhip.com/b/13zvd 🥈 \r\n❤️ Thank You For The PAYPAL , Love ❤️\r\n\r\n🎵 Royalty Free Industrial Breakbeat Music Collection\r\n\r\nHigh quality instrumental background music made for:\r\n✔️ YouTube \r\n✔️ Travel Videos\r\n✔️ Daily Life Content\r\n✔️ Shorts, Reels & TikTok\r\n\r\n✅ 100% Instrumental\r\n✅ No Vocals\r\n✅ Clean & Professional Sound",
+      "image": "https://cdn.pixabay.com/user/2026/01/23/17-40-21-901_96x96.jpeg",
+      "interactionStatistic": {
+        "@type": "InteractionCounter",
+        "interactionType": "https://schema.org/FollowAction",
+        "userInteractionCount": 10
+      },
+      "name": "Industrial-Breakbeat",
+      "url": "https://pixabay.com/users/industrial-breakbeat-54336158/"
+    },
+    "commentCount": 0,
+    "contentUrl": "https://cdn.pixabay.com/download/audio/2026/01/23/audio_e5852a95d6.mp3?filename=industrial-breakbeat-old-school-90s-rave-punk-classic-6-472176.mp3",
+    "datePublished": "2026-01-26T11:13:42.584Z",
+    "description": "Sfx, Sound, Soundeffects, Effects, Voice, Movie, Cinema",
+    "duration": "PT5M7S",
+    "encodingFormat": "audio/mpeg",
+    "genre": [
+      "Rock",
+      "Post Rock",
+      "Punk"
+    ],
+    "interactionStatistic": [
+      {
+        "@type": "InteractionCounter",
+        "interactionType": "https://schema.org/ViewAction",
+        "userInteractionCount": 20
+      },
+      {
+        "@type": "InteractionCounter",
+        "interactionType": "https://schema.org/DownloadAction",
+        "userInteractionCount": 3
+      },
+      {
+        "@type": "InteractionCounter",
+        "interactionType": "https://schema.org/LikeAction",
+        "userInteractionCount": 0
+      },
+      {
+        "@type": "InteractionCounter",
+        "interactionType": "https://schema.org/BookmarkAction",
+        "userInteractionCount": 0
+      }
+    ],
+    "isAccessibleForFree": true,
+    "isFamilyFriendly": true,
+    "keywords": "Sfx, Sound, Soundeffects, Effects, Voice, Movie, Cinema, Film, Youtube, Video, Music, Game, Gaming, Anime, Cartoon, Funny, Horror, Edm, Musicbackground, Vlog, Prodigy, Rave, Techno, Breakbeat, Dj",
+    "license": "https://pixabay.com/service/license-summary/",
+    "name": "OLD-SCHOOL 90s (Rave Punk Classic) 6",
+    "thumbnailUrl": "https://cdn.pixabay.com/audio/2026/01/23/18-00-48-818_200x200.png",
+    "uploadDate": "2026-01-26T11:13:42.584Z"
+  },
+  "usage": "Embedded music in ExcelReloaded game; no standalone download UI.",
+  "downloadBytes": 9827328,
+  "downloadSha256": "17a8de716f7931e596e3fd1ebb9213232863d84182aad0d2d3e6fe541b188467",
+  "derivation": "Re-encoded as192kbpsMP3 to reduce static download size; source/license metadata retained.",
+  "durationSeconds": 307.128,
+  "licenseSnapshot": "pixabay-license-summary-current.txt"
+}

@@ -1,0 +1,87 @@
+{
+  "selectedBy": "user",
+  "sourcePage": "https://pixabay.com/music/hard-rock-industrial-breakbeat-10-472341/",
+  "trackId": "472341",
+  "file": "pixabay-472341.mp3",
+  "bytes": 6331436,
+  "sha256": "412091f0208b8c19c307c50d54e7a4ca54ac5080be762eeaa2b328b90268c52e",
+  "metadata": {
+    "@context": "https://schema.org",
+    "@type": [
+      "MusicRecording",
+      "AudioObject"
+    ],
+    "acquireLicensePage": "https://pixabay.com/music/hard-rock-industrial-breakbeat-10-472341/",
+    "additionalProperty": [
+      {
+        "@type": "PropertyValue",
+        "name": "Mood",
+        "value": "Restless, Energetic, Epic"
+      },
+      {
+        "@type": "PropertyValue",
+        "name": "Movement",
+        "value": "Heavy & Ponderous, Medium Fast"
+      }
+    ],
+    "author": {
+      "@type": "Person",
+      "description": "🥈 Support For Creator $5 🥈\r\n🥈 MUSIC BACKGROUND - https://delon6666.itch.io/\r\n🔹 https://www.patreon.com/cw/delon_boomkin\r\n🥈 SFX PACK https://payhip.com/b/13zvd 🥈 \r\n❤️ Thank You For The PAYPAL , Love ❤️\r\n\r\n🎵 Royalty Free Industrial Breakbeat Music Collection\r\n\r\nHigh quality instrumental background music made for:\r\n✔️ YouTube \r\n✔️ Travel Videos\r\n✔️ Daily Life Content\r\n✔️ Shorts, Reels & TikTok\r\n\r\n✅ 100% Instrumental\r\n✅ No Vocals\r\n✅ Clean & Professional Sound",
+      "image": "https://cdn.pixabay.com/user/2026/01/23/17-40-21-901_96x96.jpeg",
+      "interactionStatistic": {
+        "@type": "InteractionCounter",
+        "interactionType": "https://schema.org/FollowAction",
+        "userInteractionCount": 10
+      },
+      "name": "Industrial-Breakbeat",
+      "url": "https://pixabay.com/users/industrial-breakbeat-54336158/"
+    },
+    "commentCount": 0,
+    "contentUrl": "https://cdn.pixabay.com/download/audio/2026/01/24/audio_82ac473061.mp3?filename=industrial-breakbeat-industrial-breakbeat-10-472341.mp3",
+    "datePublished": "2026-01-26T19:19:48.878Z",
+    "description": "This energetic industrial breakbeat music track features driving beats, electronic synths, and classic DJ scratch samples, making it ideal for action videos, gaming montages, workouts, and fast-paced YouTube content.",
+    "duration": "PT4M24S",
+    "encodingFormat": "audio/mpeg",
+    "genre": [
+      "Hard Rock",
+      "Rock",
+      "Action"
+    ],
+    "headline": "Industrial breakbeat 10 energetic breakbeat music",
+    "interactionStatistic": [
+      {
+        "@type": "InteractionCounter",
+        "interactionType": "https://schema.org/ViewAction",
+        "userInteractionCount": 236
+      },
+      {
+        "@type": "InteractionCounter",
+        "interactionType": "https://schema.org/DownloadAction",
+        "userInteractionCount": 22
+      },
+      {
+        "@type": "InteractionCounter",
+        "interactionType": "https://schema.org/LikeAction",
+        "userInteractionCount": 0
+      },
+      {
+        "@type": "InteractionCounter",
+        "interactionType": "https://schema.org/BookmarkAction",
+        "userInteractionCount": 0
+      }
+    ],
+    "isAccessibleForFree": true,
+    "isFamilyFriendly": true,
+    "keywords": "Sfx, Sound, Soundeffects, Effects, Voice, Movie, Cinema, Film, Youtube, Video, Music, Game, Gaming, Anime, Cartoon, Funny, Horror, Edm, Musicbackground, Vlog, Prodigy, Rave, Techno, Breakbeat, Dj",
+    "license": "https://pixabay.com/service/license-summary/",
+    "name": "Industrial Breakbeat 10",
+    "thumbnailUrl": "https://cdn.pixabay.com/audio/2026/01/24/00-36-46-971_200x200.png",
+    "uploadDate": "2026-01-26T19:19:48.878Z"
+  },
+  "usage": "Embedded music in ExcelReloaded game; no standalone download UI.",
+  "downloadBytes": 8440320,
+  "downloadSha256": "eebcda31a9517874474f5e57c1171621003f7a8afe17e9ee5d45aeae0e5c40e6",
+  "derivation": "Re-encoded as192kbpsMP3 to reduce static download size; source/license metadata retained.",
+  "durationSeconds": 263.784,
+  "licenseSnapshot": "pixabay-license-summary-current.txt"
+}
