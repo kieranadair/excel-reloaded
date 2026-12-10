@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { createRound, roundReducer, type RoundEvent, type RoundState } from './game/round';
 import { ArcadeAvatar } from './components/ArcadeAvatar';
 import { ArcadeBackdrop } from './components/ArcadeBackdrop';
+import { backgroundPresets, nextBackground, type BackgroundPresetId, type BackgroundReaction } from './presentation/backgrounds';
 import { AnimatedScore } from './components/AnimatedScore';
 import { createArcadeAudio } from './presentation/audio';
 import { loadPreferences, savePreferences } from './presentation/preferences';
@@ -198,6 +199,8 @@ export default function App() {
   const { reducedEffects, musicEnabled, soundsEnabled } = preferences;
   const audioRef = useRef<ReturnType<typeof createArcadeAudio> | null>(null);
   const [avatarFeedback, setAvatarFeedback] = useState<{ action: 'idle' | 'input' | 'success' | 'miss' | 'milestone'; id: number }>({ action: 'idle', id: 0 });
+  const [backgroundId, setBackgroundId] = useState<BackgroundPresetId>('liquid');
+  const [backgroundReaction, setBackgroundReaction] = useState<BackgroundReaction | null>(null);
   const [errorVisible, setErrorVisible] = useState(false);
   const [celebration, setCelebration] = useState<{ text: string; completion: number; kind: 'streak' | 'run' } | null>(null);
   const stateRef = useRef(state);
@@ -212,6 +215,8 @@ export default function App() {
     if (nextState.completions > previous.completions) {
       const milestone = nextState.milestones.find(item => item.kind === 'run') ?? nextState.milestones[0];
       action = milestone ? 'milestone' : 'success';
+      setBackgroundReaction(value => ({ id: (value?.id ?? 0) + 1, kind: milestone?.kind ?? 'complete' }));
+      if (milestone) setBackgroundId(nextBackground);
       audioRef.current?.play(milestone?.kind ?? 'complete');
     } else if (nextState.errors > previous.errors || nextState.timeouts > previous.timeouts) {
       action = 'miss';
@@ -350,10 +355,11 @@ export default function App() {
 
   return (
     <div className={`game-shell${reducedEffects ? ' reduced-effects' : ''}${state.phase === 'paused' || state.phase === 'countdown' ? ' presentation-paused' : ''}`}>
-      <ArcadeBackdrop />
+      <ArcadeBackdrop presetId={backgroundId} reaction={backgroundReaction} reducedEffects={reducedEffects} paused={state.phase !== 'playing' && state.phase !== 'success'} />
       <header className="site-header">
         <div className="brand" aria-label="Cell Rush">CELL<span>RUSH</span><small>EXCEL AT FULL THROTTLE</small></div>
         <nav className="header-controls" aria-label="Game controls">
+          <button onClick={() => { setBackgroundId(nextBackground); (document.activeElement as HTMLElement | null)?.blur(); }} aria-label="Change background scene">Scene: {backgroundPresets.find(preset => preset.id === backgroundId)?.label}</button>
           <button onClick={() => togglePreference('reducedEffects')} aria-pressed={reducedEffects}>FX: {reducedEffects ? 'REDUCED' : 'FULL'}</button>
           <button onClick={() => togglePreference('musicEnabled')} aria-pressed={musicEnabled}>Music: {musicEnabled ? 'ON' : 'OFF'}</button>
           <button onClick={() => togglePreference('soundsEnabled')} aria-pressed={soundsEnabled}>Sounds: {soundsEnabled ? 'ON' : 'OFF'}</button>

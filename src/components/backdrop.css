@@ -1,0 +1,5 @@
+.rave-backdrop { background: radial-gradient(ellipse at 20% 80%, #254455, #15122f 40%, #080b19 80%); }
+.rave-backdrop canvas { display: block; width: 100%; height: 100%; opacity: .65; }
+.rave-backdrop::after { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 40%, #080b19db 15%, #080b1999 50%, #080b1933 100%); }
+.reduced-effects .rave-backdrop canvas { opacity: .35; }
+@media (prefers-reduced-motion: reduce) { .rave-backdrop canvas { opacity: .25; } }

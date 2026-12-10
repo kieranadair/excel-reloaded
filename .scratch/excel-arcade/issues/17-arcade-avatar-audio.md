@@ -14,8 +14,10 @@ Spec: [Excel arcade — solo first release](../spec.md).
 - [x] Use the downloaded user-selected Pixabay Acid Breaks track and suitably licensed default sounds; start playback after user interaction and provide audio controls. Music provides atmosphere, never required rhythm timing.
 - [x] Keep music, sounds and character/effect assets replaceable via a small configurable asset layer; do not hardcode choices into recognition/scoring.
 - [x] Save sound/effects preferences in the browser only; never save personal bests/history. Reduced FX removes major movement/flying text while retaining readable progress and identical scoring/hold timing.
-- [ ] User playtest: verify representative event-to-feedback wiring, asset loading in Edge, audio controls/preference reload and energy/readability. Technical implementation and fast checks complete; human acceptance pending.
+- [x] User playtest: verify representative event-to-feedback wiring, asset loading in Edge, audio controls/preference reload and energy/readability. Technical implementation and fast checks complete; human acceptance pending.
 
 ## Implementation
 
 Implemented in `5d2bdc6`; replacement-art reaction follow-up `6da97ef`. Verification and the short user checklist are recorded in `../implementation-17.json`. No broad browser checks run, per latest testing policy. Prototype preserved.
+
+User feedback (2026-12-10): “All pass.” All listed ticket17 playtest criteria accepted.

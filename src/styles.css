@@ -18,10 +18,6 @@ button:focus-visible { outline: 3px solid white; outline-offset: 4px; }
 button:disabled { opacity: .35; cursor: default; }
 .game-shell { min-height: 100vh; isolation: isolate; }
 .arcade-backdrop { position: fixed; inset: 0; pointer-events: none; z-index: -1; background: radial-gradient(ellipse at 70% 45%, #232140, #0b1022 65%, #080b19); overflow: hidden; }
-.arcade-backdrop svg { height: 100%; width: 100%; }
-.wireframes { opacity: .18; stroke-width: 1; }
-.edge-fragments { opacity: .6; filter: drop-shadow(0 0 9px #49ffe577); }
-.background-specks { opacity: .4; }
 .site-header { min-height: 70px; display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 14px max(24px, 4vw); border-bottom: 1px solid #45455c; background: #090c1ae8; }
 .brand { font: 900 italic 28px/.9 Arial, sans-serif; letter-spacing: -1.8px; text-shadow: 2px 2px #114445; }
 .brand > span { color: var(--acid); }

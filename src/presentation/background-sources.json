@@ -1,0 +1,7 @@
+{
+  "implementation": "Original procedural Canvas 2D patterns, no third-party code or images incorporated; no added dependencies",
+  "presets": ["liquid sinusoidal contours", "red-white wireframe fans", "acid-yellow shaded tiles", "neon raster bands"],
+  "inspiration": "User-provided demoscene stills and the previously researched liquid-distortion visual direction. Motion is an independent interpretation, not copied footage.",
+  "referenceLicenses": "Liquid Shape Distortions MIT source was considered but not incorporated. HYPERPOP AGPL theme code was not incorporated. Existing research and notices are preserved.",
+  "replacement": "Register a renderer and label in backgroundPresets in backgrounds.ts. Receives only presentation seconds and pulse; never game correctness, timing or score ownership."
+}
