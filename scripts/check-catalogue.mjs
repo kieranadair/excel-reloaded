@@ -18,7 +18,7 @@ try {
   await page.goto(origin);
   await page.getByRole('button', { name: 'Start Round', exact: true }).click();
   mkdirSync('test-results/catalogue', { recursive: true });
-  for (let index = 0; index < 29; index += 1) {
+  for (let index = 0; index < 34; index += 1) {
     const id = await page.locator('[data-prompt-id]').getAttribute('data-prompt-id');
     assert.equal(seen.includes(id), false, 'Every catalogue entry occurs once before the bag refills.');
     seen.push(id);
@@ -63,7 +63,7 @@ try {
   assert.match(await page.locator('.round-ticker').textContent(), /0 ERRORS \/ 0 TIMEOUTS/);
   assert.deepEqual(errors, []);
   writeFileSync('test-results/catalogue/observed.json', JSON.stringify({ entries: seen, browserErrors: errors }, null, 2));
-  console.log('Catalogue browser check passed: all 29 entries, Accounting confirmation, authored sheet cues and responsive layout.');
+  console.log('Catalogue browser check passed: all 34 entries, Accounting confirmation, authored sheet cues and responsive layout.');
 } finally {
   await browser.close();
 }

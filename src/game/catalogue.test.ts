@@ -42,7 +42,7 @@ const physicalCode = (code: string) => ({ Control: 'ControlLeft', Shift: 'ShiftR
 it('covers the agreed 23 shortcut families with distinct sampling identities', () => {
   const shortcuts = GAME_PROMPTS.filter(prompt => prompt.kind !== 'formula');
   expect(shortcuts.length).toBe(28);
-  expect(new Set(GAME_PROMPTS.map(prompt => prompt.id)).size).toBe(29);
+  expect(new Set(GAME_PROMPTS.map(prompt => prompt.id)).size).toBe(34);
   expect([...new Set(shortcuts.map(prompt => prompt.family))].sort()).toEqual([
     'accounting-format', 'autofilter', 'autofit', 'autosum', 'bold', 'currency-format',
     'delete-structure', 'fill-down', 'fill-right', 'freeze-panes', 'gridlines', 'group-details',

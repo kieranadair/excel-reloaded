@@ -11,7 +11,8 @@ Serve the build locally: npm run preview -- --port 3000
 Check the served build: npm run test:browser
 Check responsive layout and milestone callouts: npm run test:layouts
 Check ordered ribbon input and width illustration: npm run test:ribbon
-Check formula typing, reference selection and result: npm run test:formula
+Check AVERAGE typing, reference selection and result: npm run test:formula
+Check all six formula workflows: npm run test:formulas
 Check all finance catalogue paths and sheet cues: npm run test:catalogue
 Check the Paste Special popup and confirmation: npm run test:paste
 
@@ -44,9 +45,10 @@ The original Jesus On E's upload and extracted MOD music files remain local
 reference material and are excluded from Git. No reuse license is recorded.
 Their inventory and visual-direction notes remain in the tracked references.
 
-Tickets 11 through 14 implement 28 shortcuts across the 23 agreed finance
-families, plus keyboard-built AVERAGE, with an avatar placeholder. The
-remaining typed functions, soundtrack and advanced visual presets follow.
+Tickets 11 through 15 implement 28 shortcuts across the 23 agreed finance
+families and six typed functions: AVERAGE, MIN, MAX, SUMIF, COUNTIF, XLOOKUP.
+The avatar remains a placeholder; escalation, soundtrack and advanced
+visual presets follow. The pool has 34 equally weighted entries.
 Catalogue entries own scenario variants, selected after entry sampling so
 examples do not change frequency. The lowest available difficulty is used
 until the escalation rules are added in ticket 16.
@@ -73,3 +75,12 @@ Paste Special teaching path: Alt, E, S opens the visible popup; V selects
 Values, F selects Formulas, T selects Formats; Enter confirms. Option
 selection is illustrated in the popup before the sheet changes. This
 user-selected path supersedes the initial Ctrl+Alt+V teaching route.
+
+Formula content lives in src/game/formula-content.ts. Each authored input
+step supplies its formula text and highlighted reference selection.
+AVERAGE/MIN/MAX and COUNTIF allow 30 seconds; SUMIF/XLOOKUP allow 45.
+XLOOKUP locks its lookup/return arrays for a copy-down task, keeping its
+lookup cell relative. Simple aggregates have no F4 step. No formula parser
+or evaluator is used. Multi-argument scenarios stage each new argument
+from the formula cell; exact native Excel paths remain subject to the
+focused release checks rather than broad certification claims.

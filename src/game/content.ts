@@ -1,4 +1,6 @@
 import { FINANCE_PROMPTS } from './finance-content';
+import { FORMULA_PROMPTS } from './formula-content';
+export { FORMULA_PROMPTS } from './formula-content';
 import type { GamePrompt } from './types';
 
 const margins = [
@@ -96,46 +98,6 @@ export const RIBBON_PROMPTS: GamePrompt[] = [{
     { afterStep: 4, label: 'COLUMN B · WIDTH FITTED' },
   ],
   callout: 'ROOM TO GROW!',
-}];
-
-const averagePrefix = '=AVERAGE(';
-const averageCharacters = [...averagePrefix].map(character => ({
-  code: character === '=' ? 'Equal' : character === '(' ? 'Digit9' : `Key${character}`,
-  label: character,
-  character,
-}));
-
-export const FORMULA_PROMPTS: GamePrompt[] = [{
-  kind: 'formula', id: 'average-margin', title: 'AVERAGE MARGIN',
-  instruction: 'Start in B6. Type the formula, select the margins with ↑ then Ctrl + Shift + ↑, close it and press Enter.',
-  keys: [
-    ...averageCharacters,
-    { code: 'ArrowUp', label: '↑' },
-    { code: 'select-margins', label: 'Ctrl + Shift + ↑', chord: ['Control', 'Shift', 'ArrowUp'] },
-    { code: 'Digit0', label: ')', character: ')' },
-    { code: 'Enter', label: 'Enter' },
-  ],
-  basePoints: 60_000, deadlineMs: 30_000,
-  sheet: {
-    heading: 'FORECAST / AVERAGE MARGIN', formula: 'B6 · ready for your formula',
-    successMessage: 'Average entered in B6 · take in the result.',
-    selection: [4],
-    rows: [
-      { label: 'Q1 margin', before: '20%', after: '20%' },
-      { label: 'Q2 margin', before: '25%', after: '25%' },
-      { label: 'Q3 margin', before: '30%', after: '30%' },
-      { label: 'Q4 margin', before: '25%', after: '25%' },
-      { label: 'Average margin', before: '—', after: '25%' },
-    ],
-    frames: [
-      ...averageCharacters.map((_, index) => ({ afterStep: index + 1, formula: averagePrefix.slice(0, index + 1), selection: [4] })),
-      { afterStep: 10, formula: '=AVERAGE(B5', selection: [3] },
-      { afterStep: 11, formula: '=AVERAGE(B2:B5', selection: [0, 1, 2, 3] },
-      { afterStep: 12, formula: '=AVERAGE(B2:B5)', selection: [0, 1, 2, 3] },
-      { afterStep: 13, formula: '=AVERAGE(B2:B5)', selection: [4] },
-    ],
-  },
-  callout: 'MODEL MASTER!',
 }];
 
 export const GAME_PROMPTS: GamePrompt[] = [...CHORD_PROMPTS, ...RIBBON_PROMPTS, ...FINANCE_PROMPTS, ...FORMULA_PROMPTS];
