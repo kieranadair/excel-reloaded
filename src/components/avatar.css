@@ -1,5 +1,8 @@
 .expressive-avatar {
   --avatar-energy: 0;
+  --avatar-max-width: 260px;
+  --avatar-design-width: 119;
+  --avatar-design-height: 162;
   --avatar-accent: #ddff59;
   isolation: isolate;
   overflow: visible;
@@ -33,7 +36,7 @@
 .expressive-avatar .avatar-actor[data-action="miss"] .avatar-head { animation: fighter-flinch .38s ease-out both; }
 .expressive-avatar .avatar-actor[data-action="milestone"] .avatar-figure { animation: fighter-limit-break .9s cubic-bezier(.2,.7,.25,1) both; }
 .expressive-avatar .avatar-actor[data-action="milestone"] .avatar-arm-left { animation: fighter-fist .9s ease-out both; }
-.expressive-avatar .score-flare { --points-rise: max(60px, calc(100cqh - min(100cqw, 260px) * 162 / 119 - 6px)); top: 0; left: 50%; white-space: nowrap; font: 900 italic clamp(30px, 2.6vw, 50px)/1 Arial, sans-serif; letter-spacing: -1px; color: #f0ff7a; -webkit-text-stroke: 1px #101729; text-shadow: 3px 3px #ed39b8, -2px -2px #34efd0, 0 0 18px #dfff4877; transform: translateX(-50%); animation: fighter-points 1s ease-out both; }
+.expressive-avatar .score-flare { --points-rise: max(60px, calc(100cqh - min(100cqw, var(--avatar-max-width)) * var(--avatar-design-height) / var(--avatar-design-width) - 6px)); top: 0; left: 50%; white-space: nowrap; font: 900 italic clamp(30px, 2.6vw, 50px)/1 Arial, sans-serif; letter-spacing: -1px; color: #f0ff7a; -webkit-text-stroke: 1px #101729; text-shadow: 3px 3px #ed39b8, -2px -2px #34efd0, 0 0 18px #dfff4877; transform: translateX(-50%); animation: fighter-points 1s ease-out both; }
 .expressive-avatar .avatar-burst { position: absolute; top: 20px; left: 0; width: 100%; color: var(--avatar-accent); text-align: center; font-size: 95px; z-index: -1; animation: fighter-burst .9s ease-out both; }
 .expressive-avatar .avatar-caption { color: var(--avatar-accent); }
 .expressive-avatar[data-paused="true"] *, .expressive-avatar[data-paused="true"] *::before, .expressive-avatar[data-paused="true"] *::after { animation-play-state: paused !important; }
