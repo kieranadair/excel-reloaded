@@ -4,7 +4,8 @@
   "status": "implemented; user playtest pending",
   "codeCommits": [
     "1ca6b7f",
-    "22fd967"
+    "22fd967",
+    "dbd66aaec52cbf8f7cd9d0fea028f08d1dffcc5a"
   ],
   "changes": [
     "Large colour/shape-distinct together/then separators and readable legend",
@@ -26,13 +27,14 @@
     "afterReview": "9 relevant formula/deletion tests passed; typecheck and production build passed",
     "diffWhitespace": "passed",
     "review": "Spec and standards reviews clear after lookup-cell cue and readability fixes; both reviewers rechecked.",
-    "browserAutomation": "Not run per user preference; user owns visual/native input feel."
+    "browserAutomation": "Not run per user preference; user owns visual/native input feel.",
+    "presentationRevision": "Build/typecheck and whitespace passed; both focused review rechecks clear. No repeated engine suite/browser checks for presentation-only change."
   },
   "userChecks": {
-    "status": "Formula presentation needs refinement per user; temporary five-option lab published, awaiting preference. Other criteria not newly certified.",
+    "status": "User chose option2 Boxed name; selected style integrated/published. Integrated revision playtest not yet reported; do not infer all-pass.",
     "passCriteria": [
       "Chords show large pink + signs; ordered steps show large cyan arrows. Both remain easy to distinguish at your normal window size and with Reduced FX.",
-      "Try MIN or AVERAGE and XLOOKUP: =FUNCTION appears in one box, letters fill as typed, then arguments light up automatically and the full formula appears above the sheet. Enter confirms; typing arguments is unnecessary.",
+      "Formula name including = is boxed, letters fill progressively; arguments are outside the box at the same size and colour after last function letter. Enter confirms.",
       "For XLOOKUP, source arrays and the separate lookup cell highlight after the last function letter; the result changes only after Enter.",
       "Delete row: Shift+Space selects the entire row, then Ctrl+Minus deletes. Delete column: Ctrl+Space selects the column, then Ctrl+Minus deletes; keeping Ctrl held should work.",
       "A wrong letter/key shows X without losing accepted progress. Pause/resume preserves progress and does not award a prepared but unconfirmed formula."
@@ -41,10 +43,10 @@
   "nextTicket": "20 after ticket21 playtest feedback",
   "deployment": {
     "status": "succeeded",
-    "versionNumber": 14,
-    "versionId": "appgprj_6b19ee91adc88191b16ee6b2317f64e2~appgver_0eb826f507408191a5a98840a97213d1",
-    "deploymentId": "appgdep_6b1a9b6c05048191948ab51b09e86e1d",
-    "hostingSourceCommit": "80f12d1bc6eaec348aed15cc6800ec1a38fa6098",
+    "versionNumber": 16,
+    "versionId": "appgprj_6b19ee91adc88191b16ee6b2317f64e2~appgver_dbe85059b94c8191ab84640fcf015a92",
+    "deploymentId": "appgdep_6b1aa0906eac819183c0f1af09228780",
+    "hostingSourceCommit": "397e2788d079ea22c489e8bbdc59e098ab5d188c",
     "url": "https://excel-reloaded-arcade-preview.kieran-adair324288.chatgpt.site"
   },
   "experiment": "design/formula-entry-lab.json"

@@ -1,17 +1,17 @@
 {
   "project_id": "appgprj_6b19ee91adc88191b16ee6b2317f64e2",
-  "version_id": "appgprj_6b19ee91adc88191b16ee6b2317f64e2~appgver_4f1a810b40b88191a7edee76a4549cbf",
-  "deployment_id": "appgdep_6b1a9f5d75f08191ba7531b63d55b84e",
+  "version_id": "appgprj_6b19ee91adc88191b16ee6b2317f64e2~appgver_dbe85059b94c8191ab84640fcf015a92",
+  "deployment_id": "appgdep_6b1aa0906eac819183c0f1af09228780",
   "url": "https://excel-reloaded-arcade-preview.kieran-adair324288.chatgpt.site",
   "audience": "public",
   "status": "succeeded",
   "published_at": "2026-12-10",
   "hosting_checkout": "/workspace/sites/excel-reloaded-preview",
-  "hosting_source_commit": "d95dfc5fbf623d3b784cc93b1c6953fe809cbd43",
+  "hosting_source_commit": "397e2788d079ea22c489e8bbdc59e098ab5d188c",
   "github_repository": "https://github.com/kieranadair/excel-reloaded",
-  "game_source_commit": "22fd967d7922865fd93d3d5611dcad8bbba44e09",
-  "note": "Temporary formula-entry-lab.html added as separate route; main game source/assets unchanged from version14. Formula input format awaiting user selection; ticket21 not accepted yet.",
-  "version_number": 15,
+  "game_source_commit": "dbd66aaec52cbf8f7cd9d0fea028f08d1dffcc5a",
+  "note": "User selected option2 Boxed name; integrated into game. Only function name boxed, arguments outside same font size, colour after final letter. Tester preserved. Await integrated feedback; next20whenasked.",
+  "version_number": 16,
   "chosenLayout": "split",
   "formulaEntryExperimentUrl": "https://excel-reloaded-arcade-preview.kieran-adair324288.chatgpt.site/formula-entry-lab.html"
 }

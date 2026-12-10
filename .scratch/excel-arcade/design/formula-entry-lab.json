@@ -1,6 +1,6 @@
 {
   "date": "2026-12-10",
-  "status": "temporary experiment; awaiting user preference",
+  "status": "Option2 selected by user and integrated into game",
   "path": "public/formula-entry-lab.html",
   "urlPath": "/formula-entry-lab.html",
   "options": [
@@ -30,5 +30,13 @@
     "deploymentId": "appgdep_6b1a9f5d75f08191ba7531b63d55b84e",
     "url": "https://excel-reloaded-arcade-preview.kieran-adair324288.chatgpt.site/formula-entry-lab.html",
     "hostingCommit": "d95dfc5fbf623d3b784cc93b1c6953fe809cbd43"
+  },
+  "selection": {
+    "option": 2,
+    "name": "Boxed name",
+    "quote": "Boxed name is the clear winner.",
+    "arguments": "Unboxed, same font size, dim until last function letter then coloured",
+    "gameCommit": "dbd66aaec52cbf8f7cd9d0fea028f08d1dffcc5a",
+    "gameVersion": 16
   }
 }

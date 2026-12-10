@@ -173,3 +173,7 @@ User requested a new implementation slice before final layout refinement:21 → 
 - Existing input recovery/scoring/pause rules, accepted presentation and portable static architecture remain. Ticket21 owns focused checks and any documented allowance tuning; ticket20 refines the resulting layout.
 
 Ticket21 implementation tuning: formula allowance15s for all six abbreviated inputs (formerly30/45s), base60000 retained; combined select/delete uses existing ordered tier25000points/10s. User playtest pending.
+
+## Selected formula presentation — 2026-12-10
+
+User selected option2, Boxed name, from the five-format temporary tester. Only =FUNCTION is in a keycap, with per-letter accepted highlights. Prepared arguments sit outside the box at the same font size, dim before the last function letter and coloured afterward. Enter remains a separate keycap after the sequence arrow. Integrated in public version16; tester preserved. Recognition and formula workflow unchanged.
