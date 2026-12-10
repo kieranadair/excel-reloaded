@@ -1,0 +1,39 @@
+CELLRUSH
+
+Requires Node.js 22.12 or newer and npm.
+
+Install exact locked dependencies: npm ci
+Run local development: npm run dev -- --port 3000
+Check types: npm run typecheck
+Run gameplay checks: npm test
+Build portable static output: npm run build
+Serve the build locally: npm run preview -- --port 3000
+Check the served build: npm run test:browser
+
+The default build uses relative asset URLs and works at a domain root or
+subdirectory. To choose a deployment prefix explicitly:
+npm run build -- --base=/cellrush/
+
+Publish the contents of dist to an ordinary static web host. No application
+server, database, private key, or Cloud connection is needed by the game.
+
+The browser flow check targets http://127.0.0.1:3000 by default. Set APP_URL
+for another address. Set CHROMIUM_EXECUTABLE to an installed Chromium path,
+or install Playwright Chromium with npx playwright install chromium.
+
+Production code lives in src. The independent game module consumes keyboard
+events and elapsed milliseconds; React renders its state. Prompts own their
+input and illustrative sheet content. The sheet does not execute Excel.
+
+Existing design evidence remains in .scratch/excel-arcade, including the
+original prototype, screenshots, approved spec and tickets, research and
+asset provenance. Do not replace those references with the production app.
+Do not add Markdown files to application source; use self-explanatory code.
+
+The original Jesus On E's upload and extracted MOD music files remain local
+reference material and are excluded from Git. No reuse license is recorded.
+Their inventory and visual-direction notes remain in the tracked references.
+
+This slice implements ticket 11 only. It deliberately contains chords and
+an avatar placeholder. Ribbon paths, formulas, full content, soundtrack and
+advanced visual presets are subsequent approved tickets.

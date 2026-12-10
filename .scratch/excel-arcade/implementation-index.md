@@ -1,0 +1,19 @@
+# Excel arcade implementation tickets
+
+Approved nine-slice breakdown, published 2026-12-09. Each linked file is a separate implementation ticket with acceptance criteria and explicit blockers. Existing decision tickets 01–10 are preserved; implementation numbering continues at 11 to avoid collisions.
+
+[Build-ready spec](spec.md) · [Approved architecture](architecture.md) · [Prototype](prototype/play.html) · [Latest screenshot](prototype/screenshots/08-arcade-reference-pass.png)
+
+| Ticket | Blocked by |
+| --- | --- |
+| [11: Play a complete round with chords](issues/11-play-complete-chord-round.md) | None |
+| [12: Play ribbon-sequence challenges](issues/12-play-ribbon-sequences.md) | 11 |
+| [13: Build formulas through keyboard input](issues/13-build-keyboard-formulas.md) | 11 |
+| [14: Expand the finance shortcut catalogue](issues/14-expand-finance-shortcuts.md) | 12, 13 |
+| [15: Complete the six-formula catalogue](issues/15-complete-formula-catalogue.md) | 13 |
+| [16: Add escalating difficulty and themed runs](issues/16-difficulty-and-themed-runs.md) | 14, 15 |
+| [17: Deliver the arcade character celebrations and audio](issues/17-arcade-avatar-audio.md) | 11 |
+| [18: Deliver interchangeable rave backgrounds](issues/18-interchangeable-rave-backgrounds.md) | 11 |
+| [19: Finish focused compatibility checks and gameplay tuning](issues/19-targeted-checks-and-tuning.md) | 14, 15, 16, 17, 18 |
+
+**Ticket 11 is implemented and ready for human play review.** Next unblocked slices are 12, 13, 17 and 18. After it completes, ribbon, formula, avatar/audio and background slices become available; follow the declared blockers. This index is navigation, not a combined ticket or implementation completion report.

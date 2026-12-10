@@ -1,0 +1,202 @@
+import { describe, expect, it } from 'vitest';
+import { createRound, roundReducer } from './round';
+import { CHORD_PROMPTS } from './content';
+import type { RoundState } from './types';
+
+function startRound(durationMs = 90_000): RoundState {
+  return roundReducer(createRound({ durationMs, prompts: [CHORD_PROMPTS[0]], random: () => 0 }), { type: 'start' });
+}
+
+function press(state: RoundState, ...codes: string[]): RoundState {
+  return codes.reduce((next, code) => roundReducer(next, { type: 'keyDown', code }), state);
+}
+
+function releaseAll(state: RoundState): RoundState {
+  return state.heldCodes.reduce((next, code) => roundReducer(next, { type: 'keyUp', code }), state);
+}
+
+function tick(state: RoundState, elapsedMs: number): RoundState {
+  return roundReducer(state, { type: 'tick', elapsedMs });
+}
+
+describe('chord round gameplay', () => {
+  it('accepts a reverse-order chord and awards a speed-sensitive completion', () => {
+    const state = press(tick(startRound(), 1_000), 'Digit5', 'ShiftRight', 'ControlLeft');
+    expect(state.phase).toBe('success');
+    expect(state.score).toBe(18_000);
+    expect(state.completions).toBe(1);
+    expect(state.streak).toBe(1);
+    expect(state.acceptedKeys).toEqual(['Digit5', 'Shift', 'Control']);
+  });
+  it('rejects wrong keys, retains progress, and requires the extra key to be released', () => {
+    let state = press(startRound(), 'ControlLeft', 'KeyX', 'ShiftLeft', 'Digit5');
+    expect(state.phase).toBe('playing');
+    expect(state.errors).toBe(1);
+    expect(state.acceptedKeys).toEqual(['Control', 'Shift', 'Digit5']);
+    state = roundReducer(state, { type: 'keyUp', code: 'KeyX' });
+    expect(state.phase).toBe('success');
+    expect(state.streak).toBe(0);
+    expect(state.multiplier).toBe(1);
+    expect(state.score).toBe(20_000);
+  });
+  it('ignores repeats and requires release of held modifiers between prompts', () => {
+    let state = press(startRound(), 'ControlLeft', 'ShiftLeft', 'Digit5');
+    state = tick(state, 1_100);
+    state = roundReducer(state, { type: 'keyUp', code: 'Digit5' });
+    state = press(state, 'Digit5');
+    expect(state.phase).toBe('playing');
+    expect(state.completions).toBe(1);
+    state = roundReducer(state, { type: 'keyDown', code: 'ControlLeft', repeat: true });
+    expect(state.completions).toBe(1);
+    state = releaseAll(state);
+    state = press(state, 'ControlRight', 'ShiftRight', 'Digit5');
+    expect(state.completions).toBe(2);
+  });
+
+  it('holds success for 1.1 seconds while round time runs, then gives a full deadline', () => {
+    let state = press(tick(startRound(), 1_000), 'ControlLeft', 'ShiftLeft', 'Digit5');
+    state = tick(state, 1_099);
+    expect(state.phase).toBe('success');
+    expect(state.roundRemainingMs).toBe(87_901);
+    expect(state.promptRemainingMs).toBe(4_000);
+    state = press(state, 'KeyX');
+    expect(state.errors).toBe(0);
+    state = tick(state, 1);
+    expect(state.phase).toBe('playing');
+    expect(state.promptRemainingMs).toBe(5_000);
+  });
+
+  it('times out at the prompt deadline and cannot award unfinished input at round zero', () => {
+    let state = press(startRound(), 'ControlLeft', 'ShiftLeft');
+    state = tick(state, 5_000);
+    expect(state.timeouts).toBe(1);
+    expect(state.score).toBe(0);
+    expect(state.acceptedKeys).toEqual([]);
+    expect(state.promptRemainingMs).toBe(5_000);
+    state = press(tick(startRound(500), 500), 'ControlLeft', 'ShiftLeft', 'Digit5');
+    expect(state.phase).toBe('results');
+    expect(state.score).toBe(0);
+    expect(state.completions).toBe(0);
+  });
+
+  it('freezes both timers while paused and resumes progress after an explicit countdown', () => {
+    let state = press(tick(startRound(), 700), 'ControlLeft');
+    state = roundReducer(state, { type: 'pause' });
+    state = tick(state, 10_000);
+    expect(state.roundRemainingMs).toBe(89_300);
+    expect(state.promptRemainingMs).toBe(4_300);
+    expect(state.acceptedKeys).toEqual(['Control']);
+    expect(state.heldCodes).toEqual([]);
+    state = roundReducer(state, { type: 'resume' });
+    state = press(state, 'ControlLeft', 'ShiftLeft', 'Digit5');
+    state = tick(state, 2_999);
+    expect(state.phase).toBe('countdown');
+    expect(state.roundRemainingMs).toBe(89_300);
+    state = tick(state, 1);
+    expect(state.phase).toBe('playing');
+    expect(state.completions).toBe(0);
+    state = press(releaseAll(state), 'ControlLeft', 'ShiftLeft', 'Digit5');
+    expect(state.score).toBe(18_600);
+  });
+
+  it('preserves the remaining success hold through pause and countdown', () => {
+    let state = tick(press(startRound(), 'ControlLeft', 'ShiftLeft', 'Digit5'), 400);
+    state = roundReducer(state, { type: 'pause' });
+    state = tick(state, 5_000);
+    state = roundReducer(state, { type: 'resume' });
+    state = tick(state, 3_000);
+    expect(state.phase).toBe('success');
+    expect(state.successRemainingMs).toBe(700);
+    expect(state.roundRemainingMs).toBe(89_600);
+    state = tick(state, 700);
+    expect(state.phase).toBe('playing');
+    expect(state.roundRemainingMs).toBe(88_900);
+    expect(state.promptRemainingMs).toBe(5_000);
+  });
+
+  it('awards a threshold completion with the new multiplier and resets it on a mistake', () => {
+    let state = startRound();
+    for (let completion = 1; completion <= 5; completion += 1) {
+      state = press(releaseAll(state), 'ControlLeft', 'ShiftLeft', 'Digit5');
+      if (completion < 5) state = tick(state, 1_100);
+    }
+    expect(state.score).toBe(120_000);
+    expect(state.lastAward).toBe(40_000);
+    expect(state.multiplier).toBe(2);
+    expect(state.bestStreak).toBe(5);
+    state = tick(releaseAll(state), 1_100);
+    state = press(state, 'KeyX');
+    state = roundReducer(state, { type: 'keyUp', code: 'KeyX' });
+    state = press(state, 'ControlLeft', 'ShiftLeft', 'Digit5');
+    expect(state.streak).toBe(0);
+    expect(state.lastAward).toBe(20_000);
+    state = tick(releaseAll(state), 1_100);
+    state = press(state, 'ControlLeft', 'ShiftLeft', 'Digit5');
+    expect(state.streak).toBe(1);
+    expect(state.bestStreak).toBe(5);
+  });
+
+  it('samples each entry once per shuffled bag without repeating across bags', () => {
+    let state = roundReducer(createRound({ random: () => 0 }), { type: 'start' });
+    const seen: string[] = [];
+    for (let index = 0; index < 12; index += 1) {
+      seen.push(state.prompt.id);
+      state = tick(state, 5_000);
+    }
+    for (let index = 0; index < seen.length; index += 3) {
+      expect(new Set(seen.slice(index, index + 3)).size).toBe(3);
+    }
+    expect(seen.every((id, index) => index === 0 || id !== seen[index - 1])).toBe(true);
+  });
+
+  it('replays with a clean in-memory summary', () => {
+    let state = press(startRound(500), 'ControlLeft', 'ShiftLeft', 'Digit5');
+    state = tick(state, 500);
+    expect(state.score).toBe(20_000);
+    expect(state.phase).toBe('results');
+    state = roundReducer(state, { type: 'start' });
+    expect(state.phase).toBe('playing');
+    expect(state.score).toBe(0);
+    expect(state.completions).toBe(0);
+    expect(state.roundRemainingMs).toBe(500);
+  });
+
+  it('rejects a final key arriving exactly at the old prompt deadline', () => {
+    let state = press(startRound(), 'ControlLeft', 'ShiftLeft');
+    state = tick(state, 5_000);
+    state = press(state, 'Digit5');
+    expect(state.completions).toBe(0);
+    expect(state.timeouts).toBe(1);
+    expect(state.score).toBe(0);
+    expect(state.acceptedKeys).toEqual(['Digit5']);
+  });
+
+  it('blocks keys pressed during success from completing the following prompt', () => {
+    let state = press(startRound(), 'ControlLeft', 'ShiftLeft', 'Digit5');
+    state = releaseAll(state);
+    state = press(state, 'ControlRight', 'ShiftRight', 'Digit5');
+    state = tick(state, 1_100);
+    state = roundReducer(state, { type: 'keyDown', code: 'Digit5', repeat: true });
+    expect(state.completions).toBe(1);
+    expect(state.acceptedKeys).toEqual([]);
+    state = roundReducer(state, { type: 'keyUp', code: 'Digit5' });
+    state = press(state, 'Digit5');
+    expect(state.completions).toBe(1);
+    state = press(releaseAll(state), 'Digit5', 'ShiftLeft', 'ControlLeft');
+    expect(state.completions).toBe(2);
+  });
+
+  it('processes long elapsed intervals across prompt deadlines and stops at round end', () => {
+    let state = tick(startRound(), 17_000);
+    expect(state.timeouts).toBe(3);
+    expect(state.roundRemainingMs).toBe(73_000);
+    expect(state.promptRemainingMs).toBe(3_000);
+    state = tick(state, 100_000);
+    expect(state.phase).toBe('results');
+    expect(state.roundRemainingMs).toBe(0);
+    expect(state.timeouts).toBe(17);
+    expect(state.score).toBe(0);
+    expect(tick(state, 5_000)).toEqual(state);
+  });
+
+});

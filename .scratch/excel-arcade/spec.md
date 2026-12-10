@@ -1,0 +1,151 @@
+# Excel arcade — solo first release
+
+Status: ready-for-agent
+Last consolidated: 2026-12-09
+
+## Problem Statement
+
+Finance professionals and Excel power users benefit from fluent keyboard workflows, but conventional shortcut lists do little to build muscle memory. They want fast, exciting repetition that feels like an over-the-top arcade game, with the required keys visible and immediate visual feedback.
+
+## Solution
+
+Build a browser-based, Windows-keyboard solo score attack. Players complete chords, ribbon sequences and short formula workflows against a 90-second clock. Recognised input lights up the displayed keys, drives an animated avatar and scripted spreadsheet illustrations, and earns large speed-sensitive scores. Arcade callouts, colourful reactive backgrounds and energetic music reward clean streaks and themed runs. The spreadsheet is a visual illusion; it does not execute Excel.
+
+## User Stories
+
+1. As a finance power user, I want finance-relevant Excel actions, so that practice applies to my daily work.
+2. As a player, I want a single Start action, so that I can get into a round quickly.
+3. As a player, I want a 90-second round, so that each attempt is focused and replayable.
+4. As a player, I want the command and required keys always visible, so that I practise execution without guessing.
+5. As a player, I want each accepted key or character to light up, so that I can follow my progress in one place.
+6. As a player, I want chords to accept either constituent press order, so that natural keyboard movements work.
+7. As a player, I want ordered prompts to teach a clear, efficient Excel path, so that I learn useful habits.
+8. As a player, I want formula characters in the same area as shortcuts, so that my eyes do not need to move to a separate input area.
+9. As a player, I want keyboard reference selection illustrated in the formula and sheet, so that the sequence is understandable.
+10. As a player, I want F4 only where anchoring is useful, so that practice reflects sensible modelling workflows.
+11. As a player, I want visible sheet changes as I enter keys, so that the action has a clear effect.
+12. As a player, I want time to see the successful sheet change, so that completion feels satisfying.
+13. As a player, I want a lively avatar and huge screen-wide celebrations, so that success feels like a video game.
+14. As a player, I want quickly climbing scores and speed bonuses, so that faster execution feels rewarding.
+15. As a player, I want streak multipliers, so that consecutive clean completions matter.
+16. As a player, I want occasional related-prompt runs and special rewards, so that rounds have memorable peaks.
+17. As a player, I want a giant X on mistakes while keeping correct progress, so that I can recover immediately.
+18. As a player, I want longer allowances for longer tasks, so that formulas remain practical.
+19. As a player, I want harder scenarios later in a round without shrinking the same task's timer, so that difficulty comes from the challenge.
+20. As a player, I want varied prompt order without immediate repeats, so that replay is interesting.
+21. As a player, I want focus loss to pause play, so that interruptions do not consume time.
+22. As a player, I want an explicit countdown when resuming, so that I can reposition my hands.
+23. As a player, I want points only for completed prompts before time expires, so that the result is clear.
+24. As a player, I want an end-of-round summary and Replay action, so that I can immediately try again.
+25. As a player, I want optional music and sound with remembered preferences, so that I control the experience.
+26. As a player, I want reduced effects without changing scoring, so that I can reduce visual motion.
+27. As a player, I want a compact readable play area in a full or half-width window, so that I can see the action without excessive eye movement.
+28. As a content author, I want to add shortcuts and formulas as configured challenges, so that the curriculum can grow without rewriting the round loop.
+29. As a maintainer, I want interchangeable visual and audio assets, so that the presentation can evolve independently of gameplay.
+30. As a collaborator, I want brief targeted keyboard test pages with structured output, so that I can verify Windows behaviour efficiently.
+
+## Implementation Decisions
+
+### Runtime and boundaries
+
+- First release is a browser client for Windows keyboards. Edge is the development baseline; Chrome receives focused compatibility checks. Mac, touch/mobile gameplay and online competition are deferred.
+- Reimplement the production game using the prototype's validated behaviours and composition as references. The self-contained prototype remains an experiment, not a production architecture.
+- Separate reusable input recognition and round progression from content definitions and presentation. Catalogue entries define identity, task/context, displayed input steps, difficulty variants, starting visual fixture, milestone cues, preset final appearance, deadline and point tier. Fixtures do not add sampling weight.
+- New challenges using existing input patterns should be content additions. Genuinely new interactions may add reusable recognition steps. Do not implement a workbook model, formula parser/evaluator, dependency engine or general spreadsheet editing.
+- Sheet cues are authored changes triggered by input milestones: selection/range highlights, formula text, formats, widths, trace arrows, row/column states and preset results. The expected keys determine correctness. The visual layer never determines whether Excel has been executed successfully.
+- Score and current/final round summary remain in memory. Reload discards them. Persist sound/effects preferences only. No saved personal bests, result history, accounts, backend or database.
+
+### Portability and repository delivery
+
+- User explicitly requires the finished game to be portable and publicly playable on a website, with project storage moving to GitHub. Cloud preview URLs are development conveniences, not runtime dependencies.
+- Deliver a conventional repository with reproducible dependency installation, a committed lockfile, documented local development/test/build commands and a static production build. Bundle game assets or address them through configurable deploy-safe URLs; no workspace attachment paths, absolute machine paths or hardcoded Cloud origins in the shipped game.
+- Support deployment at a domain root or configured subdirectory without broken asset URLs. The first release needs only ordinary static web hosting and no private credentials, custom application server or database. GitHub is source/version storage; hosting provider can be selected later.
+- Preserve the playable prototype, screenshots, decisions and asset provenance as versioned reference material when moving to GitHub. Do not rely on conversation memory or a running preview server to preserve the design.
+- Approved implementation stack: TypeScript with Vite for portable builds; React for interface components; CSS/SVG for HUD and scripted sheet cues; Canvas/WebGL for background/character effects where appropriate. Keep keyboard/round logic framework-independent and visuals/audio replaceable. User approved this stack before ticket publication. It is not implemented yet.
+- The initial build slice must establish the portable build; the final verification slice should smoke-check the built static output, including deployment-base asset paths. No repository creation, push or deployment has happened as part of this planning update.
+
+### Launch content and workflow fidelity
+
+- Target the researched 23 finance shortcut families: Number, Percentage, Currency, Bold, Outline Border, Fill Down, Fill Right, Paste Special values/formats/formulas, Jump to Data Edge, Select to Data Edge, Entire Row/Column Selection, AutoFit Columns, Accounting Format, Freeze Panes, Gridlines, Group/Ungroup, Trace Precedents/Dependents, AutoFilter, Insert Rows/Columns, Delete Rows/Columns, F4 Reference Cycling, AutoSum and Worksheet Navigation.
+- Include six typed formula functions: AVERAGE, MIN, MAX, SUMIF, COUNTIF, XLOOKUP. AutoSum covers SUM; omit duplicate INDEX/MATCH and additional functions for now.
+- Families describe coverage, not randomisation weight. Give each independently taught command an explicit catalogue identity; direction, fixture and difficulty variants remain inside that entry. Clarify entry identities when authoring content rather than weighting by the number of examples.
+- Reuse existing primary-source research and the successful Windows Edge input trial broadly. Select the best practical workflow for each scenario, rather than merely any valid path. Use short targeted checks for new or uncertain cases; do not require a new exhaustive certification project.
+- Exact language/layout/version support must describe the workflows and keyboards actually checked. Do not imply Linux scripted input proves native Windows behaviour. Never silently replace a real shortcut with an invented game-specific equivalent.
+- Formula paths combine typed syntax and keyboard reference/range-selection actions; addresses are not manually typed in place of those actions. Characters, including punctuation, appear as individually highlighted input hints. Accept either case for function letters. Enter completes the displayed workflow.
+- For anchoring steps, show and illustrate Excel's absolute/mixed/relative reference cycle in the relevant context; F4 is not an unconditional lock toggle.
+- Mirror useful reference anchoring only in relevant scenarios. Do not force F4 in ordinary AVERAGE/MIN/MAX tasks. A representative path types =AVERAGE(, selects B5 from B6 with Up, expands to B2:B5 with Ctrl+Shift+Up, then types ) and presses Enter. More complex patterns are authored from researched workflows, with corresponding scripted cues.
+
+### Input and recovery
+
+- Chords recognise the required keys held together regardless of constituent press order. Ordered prompts accept the displayed action sequence; a step can itself be a chord.
+- Ignore auto-repeat as fresh progress. Handle modifier release/carry-over so a held key cannot accidentally score repeatedly or complete a new prompt without its required fresh input.
+- Reject wrong input, flash a brief giant X, reset the clean streak and retain accepted progress. Continue accepting input during error feedback. Correcting a mistake means continuing the displayed path, not editing a general-purpose formula buffer.
+- Prompt timeout resets the streak and advances. There is no Skip action.
+- Focus loss pauses round and prompt timers, preserves logical progress and clears held-key tracking. Resume explicitly with a three-second countdown before time/input resumes. Manual pause uses the same behaviour.
+
+### Round, sampling and balance
+
+- One active prompt within a 90-second solo round. Music and animation frames never define input timing.
+- Randomise catalogue entries using a shuffled bag with equal weight per entry; select fixtures afterward. Avoid immediate repeats across bags. Keep any debug seed in memory only.
+- Increase scenario complexity around 30 and 60 seconds of round time. Where no harder variant exists, retain available content. Do not shorten the same scenario's deadline or hide input hints.
+- Starting bases and allowances: quick chord 10,000 points / 5 seconds; ribbon or multi-step 25,000 / 10 seconds; formula 60,000 / 30 seconds. Longer content may override. All are configurable starting balance values.
+- Completion award is the rounded result of base × (1 + remaining prompt-time fraction) × clean-streak multiplier. Clamp the fraction to 0–1. Pauses/countdowns do not consume prompt time.
+- Multipliers: 1x initially, 2x at five clean completions, 3x at ten, 4x at twenty. The threshold completion uses its new multiplier. A recovered prompt earns at the reset multiplier and does not count as clean; the next clean prompt begins a new streak.
+- Themed runs group two or three compatible distinct entries by reordering the unused bag, without inserting duplicates. Start with a 25% chance at eligible boundaries and at least five ordinary prompts between runs. If compatible entries are unavailable, continue normal play.
+- A flawless themed run adds its combined base points as an unmultiplied bonus plus special flair. Mistake or timeout forfeits that run bonus, retaining already-awarded points. No bonus for an unfinished run at round end.
+- After completion, hold the successful sheet for 1.1 seconds; ignore input, continue the round clock, and start the next prompt's full allowance after the hold. Full/reduced FX share this duration. Preserve the hold phase across pause/resume.
+- At round zero, end input immediately. An unfinished prompt earns zero; earned points remain. Award a completion only if input occurs before the deadline, independent of visual animation timing. Show current-round total, completed prompts, errors/timeouts, best streak, clean runs and Replay. Do not save the result.
+
+### Presentation and replaceable assets
+
+- Preserve latest prototype composition: sheet top-left, command and keys below; score/streak/timer top-right, avatar below. Keep the overall arena compact and tall, with a responsive 24–44px gap between desktop sides. Narrow windows can stack without horizontal overflow.
+- Keep growing formula text above the sheet as well as character hints in the shared input area. Changed cells get a delayed glow/sparkle during the success hold. Separate avatar effects vertically from input hints; major callouts intentionally blast across the viewport.
+- Art direction draws on Jet Set Radio, Tetris Effect, DDR and Wipeout: chunky outlined typography, angular HUD accents, saturated lime/cyan/magenta/amber, floating geometry, layered particles and exaggerated score/action feedback. Reactions intensify with streaks and special achievements.
+- Additional user references: Liquid Shape Distortions for liquid WebGL motion/distortion and HYPERPOP's vaporwave article for chromatic text separation, holographic borders, gradients and restrained scanlines. Liquid Shape Distortions is an MIT-licensed adaptation candidate with notices retained. HYPERPOP repository is AGPL-3.0-or-later; use its visual techniques as inspiration for independently authored effects unless deliberately adopting that license. Keep these effects behind clear gameplay information; pulses follow completion/streak events. Background presets remain replaceable and reduced-FX compatible. Neither reference has yet been integrated or game-performance-tested.
+- User also identifies Jesus On E's via Exotica as a rave/demoscene feel reference, describing its raver visuals and ProTracker connection. Preserve that influence alongside the other references. Potential treatments include palette cycling, plasma-like colour, looping tunnels and kaleidoscopic geometry, chosen during visual implementation. These are design interpretations, not verified descriptions of the linked demo: its article was blocked by browser verification. No reuse rights or demo assets are assumed.
+- Four user-provided demo stills now provide directly inspected visual guidance: electric-blue curved trails/overlapping forms with red-white highlights; red-white angular wireframe fans on black; repeated small shaded polygons on acid yellow; and stacked neon raster bands/columns. Prioritise bold limited palettes, pixel edges, repeated geometry and distinct replaceable scenes alongside the liquid effect option. Trail motion, rotating fans, phased polygon fields and wobbling bands are candidate adaptations inferred from stills, not observed animation. Keep them behind readable foreground panels; achievements may intensify/switch presets.
+- Prefer suitable royalty-free existing graphics/effects and procedural code over creating every asset from scratch. Research and adapt assets to the established look. Keep avatar, background/effect presets and audio replaceable through asset identifiers/configuration rather than embedding their selection in recognition/scoring logic. Retain source/license records for adopted assets and code.
+- Use one initial music track: the user-selected Pixabay “БИТВА ( Acid Breaks ) - ВЛАДИСЛАВ ЗАВОРИН,” track 471277. It has been downloaded, identified as an MP3 of approximately 4:24, and retained with source metadata and license summary. Music is game accompaniment, not a timing mechanic. Use default suitably licensed sounds initially for input/success/error/milestone feedback. Preserve easy replacement and later addition of tracks and sounds.
+- Start audio after user interaction, provide sound controls, and preserve preferences. Reduced FX removes major motion/flying text and reduces background intensity while retaining readable progress and score feedback. Presentation choices do not alter scoring.
+
+## Testing Decisions
+
+- Use the public gameplay boundary—keyboard events plus elapsed time—as the primary testing seam, observing progress, phase and awards. These expectations were confirmed through the planning exchange; no new testing infrastructure or Excel execution requirement is introduced. Test externally observable keyboard recognition and round behaviour at that boundary. Cover successful chords/sequences, per-character progress, preserved progress after mistakes, repeat/modifier handling, deadlines, no partial points, pause/countdown, success hold and themed-run awards. Use controlled time where it makes timing checks cheap and reliable.
+- The sheet is illustrative. Review whether its scripted cues make the action clear and plausible; do not test formula evaluation or spreadsheet execution. User explicitly rejected recreating Excel or requiring calculated-sheet verification.
+- Trust the existing research and initial Windows Edge keyboard results as baseline evidence. Existing input logger/export and three-family prototype are prior art; there is no production test suite to extend yet. Previous Chromium automation established basic mechanics and responsive rendering, within its stated scope.
+- Agent handles inexpensive repeatable recognition/timer checks and representative browser wiring, Start/Resume/Replay stability, layout, preferences and asset loading. Avoid exhaustive visual snapshots or tests that mirror implementation.
+- For native Windows/browser questions that are faster for the user, provide short focused hosted mini-tests with a downloadable structured export. Include test ID/version, expected path, observed key events, pass/fail and browser-side-effect observations, with relevant browser/layout context. User performs the small batch and returns output, following the initial keyboard-test workflow. Do not repeat the whole matrix when existing evidence covers it.
+- Focus follow-up checks on new/uncertain paths, overlapping modifiers, repeated sequence letters, rapid input and focus interruption; check representative Edge/Chrome behaviour. Resolve observed failures directly and keep evidence limitations visible, without making broad unsupported certification claims.
+- Playtest feel, readability, scoring balance and the selected assets. These checks are not replaced by passing synthetic input tests.
+
+## Out of Scope
+
+- A functioning Excel clone, workbook execution, arbitrary formula evaluation or general sheet editing.
+- Accounts, online services, saved personal bests/history, databases, leaderboards or live multiplayer.
+- Mac-specific shortcuts and mobile/touch gameplay.
+- Beat-matched timing, hidden-key recall modes, Skip control and partial-prompt scoring.
+- Broad formula expansion beyond the approved six functions.
+- Custom creation of every asset, a multi-track music system for launch, or an exhaustive revalidation campaign duplicating the existing evidence.
+- Publishing/deploying the finished product as part of this specification step.
+
+## Further Notes
+
+Build in playable stages: (1) production vertical slice containing a chord, ribbon path and formula with complete round loop; (2) catalogue, complexity and scoring/themed-run expansion; (3) full arcade presentation with replaceable sourced/procedural assets, single track, default sounds and preferences; (4) focused Windows/browser mini-tests and gameplay tuning. Run targeted content checks alongside expansion, rather than postponing feedback until the end.
+
+The later competition roadmap starts with a separate architecture effort for durable scores and leaderboards, followed by multiplayer. Keep gameplay independent of storage/services now without building speculative online infrastructure.
+
+Additional user-supplied feel references are the oldskoolrave Reddit thread (1oziuaa) and YouTube video 0MjNsNW8DvM, preserved in the visual-reference notes. Access was blocked during review, so their specific audiovisual content has not been inspected. Revisit them as inspiration during asset/presentation work; they do not replace the selected soundtrack or change gameplay timing.
+
+Decision provenance: the local decision map and resolved scoring/simulation/readiness tickets, finance shortcut research, initial Windows Edge structured export, playable prototype and latest reference-pass screenshot. Later user corrections take precedence over older drafts, particularly scripted sheet behaviour, conditional F4, current composition, no saved scores and lightweight verification.
+
+Next planning step is to split this spec into playable implementation tickets with dependencies. The prototype and downloaded assets are preserved; this spec does not claim production implementation is complete.
+
+
+Supporting sources:
+
+- [Decision map](map.md) and [latest-state checkpoint](CHECKPOINT.md).
+- [Approved scoring rules](issues/05-score-and-round-rules.md), [scripted sheet and engine boundaries](issues/06-sheet-and-game-boundaries.md), and [spec readiness](issues/07-spec-readiness.md).
+- [Finance content catalogue](launch-catalogue-draft.md), [practitioner research](research/finance-practitioner-followup.md), and [Windows Edge first-pass evidence](research/windows-edge-first-pass.md). Historical draft sections are superseded by the decisions consolidated above.
+- [Playable prototype](prototype/play.html) and [latest visual capture](prototype/screenshots/08-arcade-reference-pass.png).
+- [Trippy visual references and reuse notes](research/trippy-visual-references.md).
+- [Downloaded audio and provenance](assets/README.md).

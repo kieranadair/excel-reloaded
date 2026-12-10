@@ -1,0 +1,18 @@
+# 19: Finish focused compatibility checks and gameplay tuning
+
+**What to build:** A player can use the built static game reliably in supported Windows browsers, and the final experience has received focused keyboard checks and gameplay tuning.
+
+**Blocked by:** 14: Expand the finance shortcut catalogue, 15: Complete the six-formula catalogue, 16: Add escalating difficulty and themed runs, 17: Deliver the arcade character celebrations and audio, 18: Deliver interchangeable rave backgrounds.
+
+**Status:** ready-for-agent
+
+Spec: [Excel arcade — solo first release](../spec.md).
+
+- [ ] Reuse existing research, first Windows Edge structured results and preceding slice checks broadly; identify remaining gaps rather than rerun an exhaustive full-catalogue campaign.
+- [ ] Agent performs inexpensive controlled-input/time checks, representative browser flows, Start/Resume/Replay stability, resize/layout and built-output asset checks.
+- [ ] Where native Windows verification is faster for the user, provide a short hosted mini-test with structured export containing test ID/version, expected input, observed events, verdict/side-effect notes and relevant browser/layout context.
+- [ ] Cover representative Edge/Chrome behaviour and newly uncertain paths, repeated letters/modifiers, rapid input and focus recovery only as warranted. Record actual supported scope and resolve observed failures without invented shortcut substitutions.
+- [ ] Smoke-test production static output at root and a configured subdirectory; confirm no Cloud-only origins, workspace paths, missing assets, private credentials or custom server/database requirement.
+- [ ] Ensure documentation explains GitHub handoff/build commands and preserves prototype/screenshots/decision/asset provenance. Actual remote repository setup and public deployment remain destination-dependent actions, not assumed complete.
+- [ ] Playtest readability, input feel, score escalation, themed runs and asset energy; tune configurable values if evidence warrants and document changes. Review sheet clarity, never spreadsheet calculation fidelity.
+- [ ] Confirm all scope exclusions remain: no durable scores/history, accounts, multiplayer, Excel engine, hidden hints or rhythm gating. Summarise checks and material remaining limits without unsupported Windows certification claims.
