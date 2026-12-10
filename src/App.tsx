@@ -146,7 +146,10 @@ function ScriptedSheet({ state, completed }: { state: RoundState; completed: boo
         <PromptDialog state={state} />
         {appearance.grouped && <div className="sheet-group-marker" style={{ top: `${((Math.min(...selection) + 1) / (rows.length + 1)) * 100}%`, height: `${((Math.max(...selection) - Math.min(...selection) + 1) / (rows.length + 1)) * 100}%` }} aria-label="Detail rows grouped"><span>−</span></div>}
         <table className={`${appearance.gridlines === false ? ' sheet-no-gridlines' : ''}${appearance.frozen ? ' sheet-frozen' : ''}`} data-column-fitted={sheet.columnWidth ? completed : undefined}>
-          {sheet.columnWidth && <colgroup><col style={{ width: `${100 - (completed ? sheet.columnWidth.after : sheet.columnWidth.before)}%` }} /><col style={{ width: `${completed ? sheet.columnWidth.after : sheet.columnWidth.before}%` }} /></colgroup>}
+          {sheet.columnWidth ? <colgroup><col style={{ width: `${100 - (completed ? sheet.columnWidth.after : sheet.columnWidth.before)}%` }} /><col style={{ width: `${completed ? sheet.columnWidth.after : sheet.columnWidth.before}%` }} /></colgroup> : <colgroup>
+            <col style={{ width: columnCount >= 3 ? '34%' : columnCount === 2 ? '42%' : '54%' }} />
+            {Array.from({ length: columnCount }, (_, column) => <col key={column} />)}
+          </colgroup>}
           <thead><tr><th scope="col">A / METRIC{appearance.filter && <span className="sheet-filter" aria-label="Filter available">▾</span>}</th>{columnHeadings.map((heading, column) => <th scope="col" key={column} className={sheet.columnWidth || (appearance.selectionMode === 'columns' && selectedColumns.includes(column)) ? 'selected-column' : ''}>{heading}{appearance.filter && <span className="sheet-filter" aria-label="Filter available">▾</span>}</th>)}</tr></thead>
           <tbody>
             {rows.map((row, index) => {
@@ -374,7 +377,7 @@ export default function App() {
       <header className="site-header">
         <div className="brand" aria-label="Cell Rush">CELL<span>RUSH</span><small>EXCEL AT FULL THROTTLE</small></div>
         <nav className="header-controls" aria-label="Game controls">
-          <button onClick={() => { setBackground(value => advanceBackground(value)); (document.activeElement as HTMLElement | null)?.blur(); }} aria-label="Change background scene">Scene: {backgroundPresets.find(preset => preset.id === background.presetId)?.label}</button>
+          <button onClick={() => { setBackground(value => advanceBackground(value)); (document.activeElement as HTMLElement | null)?.blur(); }} aria-label="Change background scene" title={backgroundPresets.find(preset => preset.id === background.presetId)?.label}>Scene: {backgroundPresets.find(preset => preset.id === background.presetId)?.label}</button>
           <button onClick={() => togglePreference('reducedEffects')} aria-pressed={reducedEffects}>FX: {reducedEffects ? 'REDUCED' : 'FULL'}</button>
           <button onClick={() => togglePreference('musicEnabled')} aria-pressed={musicEnabled}>Music: {musicEnabled ? 'ON' : 'OFF'}</button>
           <button onClick={() => togglePreference('soundsEnabled')} aria-pressed={soundsEnabled}>Sounds: {soundsEnabled ? 'ON' : 'OFF'}</button>
