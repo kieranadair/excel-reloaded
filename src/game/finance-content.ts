@@ -79,22 +79,31 @@ const fillRightSheet: Sheet = {
 };
 const fillRight = chordPrompt('fill-right', 'fill-right', 'FILL RIGHT', 'B4:D4 is selected; B4 contains the formula. Fill it right into C4 and D4.', ['Control', 'KeyR'], fillRightSheet);
 
-function pastePrompt(option: 'values' | 'formats' | 'formulas', optionCode: string): GamePrompt {
-  const rows: SheetRow[] = option === 'formats' ? [
-    { label: 'Copied format', before: '$1,250.00', after: '$1,250.00' },
-    { label: 'Destination', before: '830', after: '$830.00' },
-  ] : [
-    { label: 'Copied source', before: '1,250', after: '1,250' },
-    { label: 'Destination', before: '—', after: '1,250' },
-  ];
-  const source = option === 'values' ? 'Copied B2 contains =1000+250; destination B3 selected'
-    : option === 'formats' ? 'Copied B2 is Currency; destination B3 has numeric value 830'
-      : 'Copied B2 formula =C2*D2; destination B3 selected';
-  const final = option === 'values' ? 'B3 is now the constant 1250'
-    : option === 'formats' ? 'B3 keeps value830 · Currency format copied'
-      : 'B3 now contains =C3*D3 · preset result1250';
+const pasteOptions = {
+  values: {
+    code: 'KeyV',
+    rows: [{ label: 'Copied source', before: '1,250', after: '1,250' }, { label: 'Destination', before: '—', after: '1,250' }],
+    source: 'Copied B2 contains =1000+250; destination B3 selected',
+    final: 'B3 is now the constant 1250',
+  },
+  formats: {
+    code: 'KeyT',
+    rows: [{ label: 'Copied format', before: '$1,250.00', after: '$1,250.00' }, { label: 'Destination', before: '830', after: '$830.00' }],
+    source: 'Copied B2 is Currency; destination B3 has numeric value 830',
+    final: 'B3 keeps value830 · Currency format copied',
+  },
+  formulas: {
+    code: 'KeyF',
+    rows: [{ label: 'Copied source', before: '1,250', after: '1,250' }, { label: 'Destination', before: '—', after: '1,250' }],
+    source: 'Copied B2 formula =C2*D2; destination B3 selected',
+    final: 'B3 now contains =C3*D3 · preset result1250',
+  },
+} satisfies Record<string, { code: string; rows: SheetRow[]; source: string; final: string }>;
+
+function pastePrompt(option: keyof typeof pasteOptions): GamePrompt {
+  const { code, rows, source, final } = pasteOptions[option];
   return orderedPrompt(`paste-${option}`, 'paste-special', `PASTE ${option.toUpperCase()}`, `An internal copy is prepared. Open Paste Special, choose ${option}, then Enter to apply to B3.`,
-    [chordStep(['Control', 'Alt', 'KeyV']), key(optionCode), key('Enter')], {
+    [chordStep(['Control', 'Alt', 'KeyV']), key(code), key('Enter')], {
       ...sheet(`MODEL / PASTE SPECIAL ${option.toUpperCase()}`, rows, [1], source),
       frames: [
         { afterStep: 1, formula: `Paste Special dialog · choose ${option}`, selection: [1] },
@@ -215,7 +224,7 @@ function ribbonCues(prompt: GamePrompt, tool: string, labels: string[]): GamePro
 
 export const FINANCE_PROMPTS: GamePrompt[] = [
   bold, outline, fillDown, fillRight,
-  pastePrompt('values', 'KeyV'), pastePrompt('formats', 'KeyT'), pastePrompt('formulas', 'KeyF'),
+  pastePrompt('values'), pastePrompt('formats'), pastePrompt('formulas'),
   jumpEdge, selectEdge, selectRow, selectColumn,
   { ...ribbonCues(accounting, 'Accounting', ['KEYTIPS · H: Home', 'HOME · A: Accounting', 'ACCOUNTING · N: Currency menu', 'CURRENCY MENU · Enter: US dollars', 'US-DOLLAR ACCOUNTING APPLIED']), ribbon: { initialLabel: 'Alt: show ribbon KeyTips', tools: [{ label: 'Accounting ⌄', afterStep: 3 }], menu: { afterStep: 4, untilStep: 5, label: 'Accounting currency', options: ['$ English (United States)', '$ English (Australia)', '£ English (United Kingdom)', '€ Euro', 'Other formats…'], selectedIndex: 0 } } },
   ribbonCues(freeze, 'Freeze panes', ['KEYTIPS · W: View', 'VIEW · F: Freeze Panes', 'FREEZE PANES · F: Freeze Panes', 'PANES FROZEN']),
