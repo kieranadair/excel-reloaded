@@ -1,0 +1,43 @@
+{
+  "ticket": 13,
+  "status": "ready-for-human",
+  "implementation_commit": "e5ba941c95f9ad2066ea71bd1f35b442c1664ac8",
+  "layout_fix_commit": "321edbf",
+  "entry": "average-margin",
+  "displayed_path": [
+    "=AVERAGE(",
+    "ArrowUp",
+    "Control+Shift+ArrowUp",
+    ")",
+    "Enter"
+  ],
+  "sheet_cues": [
+    "B6 start",
+    "B5 reference",
+    "B2:B5 range",
+    "B6 preset25% on Enter"
+  ],
+  "base_points": 60000,
+  "deadline_ms": 30000,
+  "checks": {
+    "engine_tests": 25,
+    "typecheck": "passed",
+    "build": "passed",
+    "browser_formula": "passed; three layouts at1440/960/390; desktop sheet and keys visible together",
+    "browser_ribbon": "passed",
+    "browser_round": "passed",
+    "browser_layouts": "passed"
+  },
+  "reviews": {
+    "standards": "No actionable findings, including visibility follow-up.",
+    "spec": "No actionable findings, including visibility follow-up."
+  },
+  "reuse": "Test-only MIN fixture uses same generic steps; only AVERAGE added to production in this slice.",
+  "native_evidence": "Existing research/user Edge evidence reused; new checks are Linux Chromium, not native Excel certification.",
+  "scope": "Authored visual sheet frames/preset result only; no evaluator, workbook model, F4 requirement or backend.",
+  "screenshots": [
+    "implementation/formula-range.png",
+    "implementation/formula-success.png"
+  ],
+  "public_version": 5
+}

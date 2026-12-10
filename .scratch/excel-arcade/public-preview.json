@@ -1,16 +1,16 @@
 {
   "project_id": "appgprj_6b19ee91adc88191b16ee6b2317f64e2",
-  "version_id": "appgprj_6b19ee91adc88191b16ee6b2317f64e2~appgver_f4432764dca88191b9523a188c05062a",
-  "deployment_id": "appgdep_6b1a2c0fd8708191af44c924d39fef91",
+  "version_id": "appgprj_6b19ee91adc88191b16ee6b2317f64e2~appgver_33e7b451af5c8191826ff7705aedeb56",
+  "deployment_id": "appgdep_6b1a359fd52c8191b81cce2f65c28206",
   "url": "https://excel-reloaded-arcade-preview.kieran-adair324288.chatgpt.site",
   "audience": "public",
   "status": "succeeded",
   "published_at": "2026-12-10",
   "hosting_checkout": "/workspace/sites/excel-reloaded-preview",
-  "hosting_source_commit": "afa99ee4461b92d2c032358846fd6597385d6d1a",
+  "hosting_source_commit": "90c47df5a4ffdbd2050484d6debd248174cd1f64",
   "github_repository": "https://github.com/kieranadair/excel-reloaded",
-  "game_source_commit": "21f3df7",
-  "note": "Ticket 12: ordered AutoFit ribbon gameplay mixed with three chords; content-owned ribbon cues, two visual fixtures. B remains default; milestone-only callouts retained.",
-  "version_number": 4,
+  "game_source_commit": "321edbf",
+  "note": "Ticket13: keyboard-built AVERAGE with character hints, keyboard reference/range selection, authored formula text and preset result. B default and milestone callouts retained.",
+  "version_number": 5,
   "chosenLayout": "split"
 }

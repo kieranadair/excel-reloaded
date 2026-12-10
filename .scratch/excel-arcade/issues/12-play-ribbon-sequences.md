@@ -22,3 +22,7 @@ Implemented in `fc89ff7`. AutoFit uses Alt → H → O → I, two authored fixtu
 Verification: 18 engine tests, typecheck/build, full-round browser flow, layout/callout checks, focused ribbon browser check. Repeated-letter recognition exercised with a small ordered fixture, not an extra launch entry. Prior Windows Edge evidence reused; Linux Chromium checks do not claim fresh native Windows certification. See `implementation-12.json`.
 
 Review follow-up `21f3df7` makes ribbon illustration metadata content-owned and shares browser/error helpers. Both review axes report no remaining actionable findings. Exact AutoFit keys corroborated in `research/autofit-verification.json`; no new native Windows certification claimed. Published as existing public Site version 4.
+
+## User playtest — 2026-12-10
+
+“The game is looking good, and the ribbon function is working well.” This validates the public ribbon flow in the user’s setup; it does not claim a separate Excel execution test.
