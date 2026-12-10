@@ -9,7 +9,7 @@ Run gameplay checks: npm test
 Build portable static output: npm run build
 Serve the build locally: npm run preview -- --port 3000
 Check the served build: npm run test:browser
-Check layout comparisons and milestone callouts: npm run test:layouts
+Check responsive layout and milestone callouts: npm run test:layouts
 Check ordered ribbon input and width illustration: npm run test:ribbon
 Check formula typing, reference selection and result: npm run test:formula
 
@@ -52,9 +52,11 @@ letters accept either case. Sheet frames supply authored formula text and
 selection highlights per completed step. Enter reveals the preset result.
 These are illustrations, not workbook execution.
 
-B · Split deck is the user-selected default. The three comparison options
-remain available as reference. Use the
-on-screen selector, or ?layout=focus, ?layout=split and ?layout=dock. The
-ribbon illustrates ordered AutoFit steps; the sheet does not execute Excel.
+The chosen Split deck is the sole gameplay layout: sheet left, nearby key
+hints/instructions, score/avatar peripheral. A/C comparison modes and URL
+layout selection are removed; historical screenshots remain references.
+The ribbon illustrates ordered AutoFit steps; the sheet does not execute Excel.
+Layout refinement follows completed content/presentation in ticket 20,
+before final verification in ticket 19.
 Large word callouts mark clean streak milestones. Ordinary successes keep
 their points and cell feedback without a viewport-wide word popup.

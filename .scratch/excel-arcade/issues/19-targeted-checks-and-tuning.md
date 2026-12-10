@@ -2,7 +2,7 @@
 
 **What to build:** A player can use the built static game reliably in supported Windows browsers, and the final experience has received focused keyboard checks and gameplay tuning.
 
-**Blocked by:** 14: Expand the finance shortcut catalogue, 15: Complete the six-formula catalogue, 16: Add escalating difficulty and themed runs, 17: Deliver the arcade character celebrations and audio, 18: Deliver interchangeable rave backgrounds.
+**Blocked by:** 14: Expand the finance shortcut catalogue, 15: Complete the six-formula catalogue, 16: Add escalating difficulty and themed runs, 17: Deliver the arcade character celebrations and audio, 18: Deliver interchangeable rave backgrounds, 20: Refine the final gameplay layout.
 
 **Status:** ready-for-agent
 
@@ -16,3 +16,7 @@ Spec: [Excel arcade — solo first release](../spec.md).
 - [ ] Ensure documentation explains GitHub handoff/build commands and preserves prototype/screenshots/decision/asset provenance. Actual remote repository setup and public deployment remain destination-dependent actions, not assumed complete.
 - [ ] Playtest readability, input feel, score escalation, themed runs and asset energy; tune configurable values if evidence warrants and document changes. Review sheet clarity, never spreadsheet calculation fidelity.
 - [ ] Confirm all scope exclusions remain: no durable scores/history, accounts, multiplayer, Excel engine, hidden hints or rhythm gating. Summarise checks and material remaining limits without unsupported Windows certification claims.
+
+## Scheduling update — 2026-12-10
+
+User requested a late layout refinement pass. Ticket 20 follows 16–18 and precedes this final verification, so compatibility/layout checks cover the settled presentation.

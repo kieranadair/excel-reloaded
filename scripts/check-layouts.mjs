@@ -26,7 +26,7 @@ try {
   await page.clock.install({ time: start });
   await page.clock.pauseAt(new Date(start.getTime() + 1_000));
   await page.goto(origin);
-  await page.locator('.arena[data-layout="split"]').waitFor();
+  await page.locator('.arena').waitFor();
   await page.getByRole('button', { name: 'Start Round', exact: true }).click();
   const expectedMilestones = new Map([[5, 'HOT STREAK!'], [10, 'MODEL MAYHEM!'], [20, 'KEYBOARD OVERDRIVE!']]);
   for (let completion = 1; completion <= 21; completion += 1) {
@@ -47,41 +47,34 @@ try {
   assert.equal(await page.locator('.screen-celebration').count(), 0, 'A recovered prompt is not a streak milestone.');
   await page.clock.runFor(1_150);
 
-  const promptBefore = await page.locator('[data-prompt-id]').getAttribute('data-prompt-id');
-  await page.locator('[data-layout-choice="focus"]').click();
-  await page.locator('[data-phase="paused"]').waitFor();
-  assert.equal(await page.locator('[data-prompt-id]').getAttribute('data-prompt-id'), promptBefore, 'Changing layouts preserves the current prompt.');
-
   mkdirSync('test-results/layouts', { recursive: true });
-  for (const layout of ['focus', 'split', 'dock']) {
-    for (const width of [1440, 960, 390]) {
-      await page.setViewportSize({ width, height: 900 });
-      await page.goto(`${origin}/?layout=${layout}`);
-      await page.locator(`.arena[data-layout="${layout}"]`).waitFor();
-      await page.getByRole('button', { name: 'Start Round', exact: true }).click();
-      assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true, `${layout} must fit ${width}px without horizontal scrolling.`);
-      const ribbon = page.getByRole('region', { name: 'Excel ribbon illustration', exact: true });
-      await ribbon.waitFor();
-      const keys = await page.locator('.key-hints').boundingBox();
-      const sheet = await page.getByRole('region', { name: 'Spreadsheet illustration' }).boundingBox();
-      assert.ok(keys && sheet);
-      if (width >= 960) {
-        assert.ok(keys.y + keys.height <= 900 && sheet.y + sheet.height <= 900, `${layout}: sheet and keys should be visible together at ${width}px.`);
-      }
-      if (width === 1440 || width === 960) {
-        await page.screenshot({ path: `test-results/layouts/${layout}-${width}.png`, fullPage: true });
-      }
-      await page.locator(`[data-layout-choice="${layout === 'focus' ? 'split' : 'focus'}"]`).click();
-      await page.locator('[data-phase="paused"]').waitFor();
-      assert.equal(await page.evaluate(() => {
-        const sheet = document.querySelector('.sheet-panel');
-        const bounds = sheet.getBoundingClientRect();
-        return document.elementFromPoint(bounds.x + bounds.width / 2, bounds.y + bounds.height / 2)?.closest('.sheet-panel') === sheet;
-      }), true, `The workbook must remain unobscured when switching layouts at ${width}px.`);
+  for (const width of [1440, 960, 390]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto(origin);
+    assert.equal(await page.getByRole('region', { name: 'Compare play layouts' }).count(), 0);
+    await page.getByRole('button', { name: 'Start Round', exact: true }).click();
+    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true, `Play area must fit ${width}px without horizontal scrolling.`);
+    await page.getByRole('region', { name: 'Excel ribbon illustration', exact: true }).waitFor();
+    const keys = await page.locator('.key-hints').boundingBox();
+    const sheet = await page.getByRole('region', { name: 'Spreadsheet illustration' }).boundingBox();
+    assert.ok(keys && sheet);
+    if (width >= 960) {
+      assert.ok(keys.y + keys.height <= 900 && sheet.y + sheet.height <= 900, `Sheet and keys should be visible together at ${width}px.`);
+      assert.ok(sheet.x + sheet.width <= keys.x, 'Sheet stays left of the adjacent key hints.');
+      await page.screenshot({ path: `test-results/layouts/split-${width}.png`, fullPage: true });
     }
+    const promptBefore = await page.locator('[data-prompt-id]').getAttribute('data-prompt-id');
+    await page.getByRole('button', { name: 'Pause', exact: true }).click();
+    await page.locator('[data-phase="paused"]').waitFor();
+    assert.equal(await page.locator('[data-prompt-id]').getAttribute('data-prompt-id'), promptBefore);
+    assert.equal(await page.evaluate(() => {
+      const sheet = document.querySelector('.sheet-panel');
+      const bounds = sheet.getBoundingClientRect();
+      return document.elementFromPoint(bounds.x + bounds.width / 2, bounds.y + bounds.height / 2)?.closest('.sheet-panel') === sheet;
+    }), true, `The workbook must remain unobscured when paused at ${width}px.`);
   }
   assert.deepEqual(errors, []);
-  console.log('Layout checks passed: three playable layouts, shared prompt on switch, visible ribbon/sheet/keys and milestone-only callouts.');
+  console.log('Layout checks passed: single split deck, visible ribbon/sheet/keys, unobscured pause and milestone-only callouts.');
 } finally {
   await browser.close();
 }

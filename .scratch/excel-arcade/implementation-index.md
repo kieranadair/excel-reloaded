@@ -1,6 +1,6 @@
 # Excel arcade implementation tickets
 
-Approved nine-slice breakdown, published 2026-12-09. Each linked file is a separate implementation ticket with acceptance criteria and explicit blockers. Existing decision tickets 01–10 are preserved; implementation numbering continues at 11 to avoid collisions.
+Approved nine-slice breakdown, published 2026-12-09; user-requested layout follow-up added 2026-12-10. Each linked file is a separate implementation ticket with acceptance criteria and explicit blockers. Existing decision tickets 01–10 are preserved; implementation numbering continues at 11 to avoid collisions.
 
 [Build-ready spec](spec.md) · [Approved architecture](architecture.md) · [Prototype](prototype/play.html) · [Latest screenshot](prototype/screenshots/08-arcade-reference-pass.png)
 
@@ -14,6 +14,9 @@ Approved nine-slice breakdown, published 2026-12-09. Each linked file is a separ
 | [16: Add escalating difficulty and themed runs](issues/16-difficulty-and-themed-runs.md) | 14, 15 |
 | [17: Deliver the arcade character celebrations and audio](issues/17-arcade-avatar-audio.md) | 11 |
 | [18: Deliver interchangeable rave backgrounds](issues/18-interchangeable-rave-backgrounds.md) | 11 |
-| [19: Finish focused compatibility checks and gameplay tuning](issues/19-targeted-checks-and-tuning.md) | 14, 15, 16, 17, 18 |
+| [20: Refine the final gameplay layout](issues/20-refine-final-gameplay-layout.md) | 16, 17, 18 |
+| [19: Finish focused compatibility checks and gameplay tuning](issues/19-targeted-checks-and-tuning.md) | 14, 15, 16, 17, 18, 20 |
 
 **Tickets 11–13 are implemented and ready for human play review.** The user validated the ribbon flow. Next sequential slice is 14; other unblocked slices are 15, 17 and 18. After it completes, ribbon, formula, avatar/audio and background slices become available; follow the declared blockers. This index is navigation, not a combined ticket or implementation completion report.
+
+Only the chosen Split deck is maintained during implementation. Layout refinement is scheduled as 20 after 16–18, then final verification 19. Historical A/C screenshots remain reference material.

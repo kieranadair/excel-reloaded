@@ -4,12 +4,6 @@ import { ArcadeAvatar } from './components/ArcadeAvatar';
 import { ArcadeBackdrop } from './components/ArcadeBackdrop';
 
 const preferenceStorageKey = 'cellrush.preferences';
-const layouts = [
-  { id: 'focus', name: 'A · Focus stack', description: 'Keys above the sheet' },
-  { id: 'split', name: 'B · Split deck', description: 'Keys beside the result column · chosen layout' },
-  { id: 'dock', name: 'C · Sheet dock', description: 'Keys below the sheet' },
-] as const;
-type Layout = typeof layouts[number]['id'];
 const streakCallouts: Record<number, string> = {
   5: 'HOT STREAK!',
   10: 'MODEL MAYHEM!',
@@ -17,11 +11,6 @@ const streakCallouts: Record<number, string> = {
   30: 'UNSTOPPABLE!',
   50: 'EXCEL LEGEND!',
 };
-
-function initialLayout(): Layout {
-  const requested = new URLSearchParams(window.location.search).get('layout');
-  return layouts.find(layout => layout.id === requested)?.id ?? 'split';
-}
 
 function loadReducedEffects(): boolean {
   try {
@@ -156,7 +145,6 @@ export default function App() {
   const [state, setState] = useState(() => createRound());
   const [reducedEffects, setReducedEffects] = useState(loadReducedEffects);
   const [errorVisible, setErrorVisible] = useState(false);
-  const [layout, setLayout] = useState<Layout>(initialLayout);
   const [celebration, setCelebration] = useState<{ text: string; completion: number } | null>(null);
   const stateRef = useRef(state);
   const lastTimeRef = useRef(performance.now());
@@ -270,16 +258,6 @@ export default function App() {
     dispatch({ type: 'resume' });
     (document.activeElement as HTMLElement | null)?.blur();
   };
-  const chooseLayout = (nextLayout: Layout) => {
-    if (nextLayout === layout) return;
-    pause();
-    setCelebration(null);
-    setLayout(nextLayout);
-    const address = new URL(window.location.href);
-    address.searchParams.set('layout', nextLayout);
-    window.history.replaceState(null, '', address);
-    (document.activeElement as HTMLElement | null)?.blur();
-  };
   const successfulSheet = state.phase === 'success' || (['paused', 'countdown'].includes(state.phase) && state.successRemainingMs > 0);
   const activeRound = ['playing', 'success', 'countdown'].includes(state.phase);
   const promptTimeFraction = Math.max(0, Math.min(1, state.promptRemainingMs / state.prompt.deadlineMs));
@@ -288,7 +266,7 @@ export default function App() {
     : errorVisible ? 'MISS · CORRECT PROGRESS KEPT' : state.phase === 'playing' ? 'MAKE YOUR MOVE' : '90 SECONDS. MAKE THEM COUNT.';
 
   return (
-    <div className={`game-shell${reducedEffects ? ' reduced-effects' : ''}`} data-layout={layout}>
+    <div className={`game-shell${reducedEffects ? ' reduced-effects' : ''}`}>
       <ArcadeBackdrop />
       <header className="site-header">
         <div className="brand" aria-label="Cell Rush">CELL<span>RUSH</span><small>EXCEL AT FULL THROTTLE</small></div>
@@ -298,11 +276,7 @@ export default function App() {
         </nav>
       </header>
       <main className="play-area">
-        <section className="layout-comparison" aria-label="Compare play layouts">
-          <div className="comparison-heading"><span className="eyebrow">FIND YOUR FOCUS</span><span>Try a layout. Switching pauses your round.</span></div>
-          <div className="layout-options">{layouts.map(option => <button key={option.id} data-layout-choice={option.id} aria-pressed={layout === option.id} onClick={() => chooseLayout(option.id)}><strong>{option.name}</strong><span>{option.description}</span></button>)}</div>
-        </section>
-        <div className="arena" data-phase={state.phase} data-layout={layout} data-prompt-kind={state.prompt.kind}>
+        <div className="arena" data-phase={state.phase} data-prompt-kind={state.prompt.kind}>
           <div className="left-column">
             <ScriptedSheet state={state} completed={successfulSheet} />
             <section className="command-panel" aria-label="Current prompt" data-prompt-id={state.prompt.id} data-input-kind={state.prompt.kind}>
