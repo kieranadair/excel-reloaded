@@ -10,7 +10,7 @@
   "hosting_source_commit": "d8ed0eaa5d87163228287a5b73594417860e1567",
   "github_repository": "https://github.com/kieranadair/excel-reloaded",
   "game_source_commit": "36d4a94b060fe442c0533d994b5dc7ffa756639f",
-  "note": "Publicversion24 accepted byuser: All looking good. Finish this ticket. Ticket20 and follow-ups21/23 complete. Next19whenasked, music22after19. No deployment change for acceptance metadata.",
+  "note": "Publicversion24 remains accepted/unchanged. Ticket19 finalchecks complete:108tests, root+prefixofflineartifactaudits, userEdge/Chromelifecycle/settingschecks passed. Newdocs/auditCLI only; no redeploy. Next22musicwhenasked.",
   "version_number": 24,
   "chosenLayout": "split",
   "formulaEntryExperimentUrl": "https://excel-reloaded-arcade-preview.kieran-adair324288.chatgpt.site/formula-entry-lab.html",
