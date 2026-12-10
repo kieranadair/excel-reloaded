@@ -40,3 +40,5 @@ Latest user rules2026-12-10 supersede prior checklists: full-screen laptop/monit
 2026-12-10 follow-up: use contextual formula descriptions and Complete! success text. Move themedrunprogress out of instructionpanel into full-screenintro then avatarcounter/halo, with finalbonus payoff. Implemented aa7745d,101tests/typecheck/build pass, userbrowserfeedback pending. Success-only run.completed counter added; existing score/flawless rules unchanged. Evidence design/run-avatar-presentation.json.
 
 2026-12-10: Published contextual descriptions and avatar-run presentation as publicversion21. Spec/standards clear,101tests/typecheck/build pass. Evidence design/run-avatar-presentation.json. Await full-screen user feedback, no browser verification claimed.
+
+2026-12-10: User “Perfect” accepted prior runpresentation. Additional cosmetic refinements: ExcelReloaded brand with same white/yellow split, points rise near score before fading. be6b404 + sharedsizing reviewfix80e7c9e, publishedversion22. Build/typecheck/reviews clear, no browser or repeatedenginechecks.

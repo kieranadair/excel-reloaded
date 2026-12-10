@@ -1,4 +1,4 @@
-# Excel Shortcut Arcade
+# ExcelReloaded
 
 A speed-driven arcade game for practising Windows Excel shortcuts, especially those used in finance.
 

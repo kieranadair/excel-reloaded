@@ -199,3 +199,7 @@ Latest user feedback supersedes centred prompt placement and prior width ratio: 
 ## Contextual instructions and avatar run progress — 2026-12-10
 
 Formula prompts describe the action/use case rather than typing mechanics, and successful instruction text is Complete!. Preserve editorial headlines. Replace the themedrunbanner aboveinstructions with a brief full-screen theme+instruction intro that shrinks towardavatar, then a compact theme/successcounter/halo. Count successful prompts only, nottimeouts; mistakes retainprogress but loseflawlessbonus as before. Finalcleanrun triggers an obvious bonuscaption/halo/burst using the existing award. Pause dismisses intro without replay, counters persist; ReducedFX static. This extends presentation, not scoring.
+
+## Display name and award flight — 2026-12-10
+
+Product display name is ExcelReloaded: Excel in white, Reloaded in yellow, matching the existing split style. Floating avatar point gains rise toward the score box before fading; flight distance uses shared actor dimensions and avatar container height. Prior runpresentation accepted by user as Perfect. Internal preference/export identifiers and historical references are unchanged.

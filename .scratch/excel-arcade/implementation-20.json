@@ -28,22 +28,20 @@
     "afterPatch": "21targetedtests plus typecheck/build and whitespace passed"
   },
   "userChecks": {
-    "status": "pending current presentation feedback",
+    "status": "Prior runpresentation accepted by user: Perfect. Current two cosmetic refinements published; visual check pending.",
     "passCriteria": [
-      "Formula descriptions explain the real purpose; after correct Enter they say Complete!.",
-      "A themed run introduces itself fullscreen with a short instruction, then settles nearavatar without crowding the editorial headline.",
-      "Every run success incrementscount/fillsring; timeoutdoesnot; mistake marksbonuslost whileprogresscontinues.",
-      "Clean finalsuccess has obviouslargebonus text and avatarhalo/burst; pause/resume andReducedFX staycomfortable."
+      "ExcelReloaded name retains white/yellow split.",
+      "Point gains travel higher toward score before fading, no clipping; ReducedFX unchanged."
     ]
   },
   "deferredMusicTicket": 22,
   "nextTicket": "19 after layout feedback",
   "deployment": {
     "status": "succeeded",
-    "versionNumber": 21,
-    "versionId": "appgprj_6b19ee91adc88191b16ee6b2317f64e2~appgver_4e9e3abb98b881919ec8b6ec132b7c90",
-    "deploymentId": "appgdep_6b1b3159fffc8191aacdade7412ff3aa",
-    "hostingSourceCommit": "29cd03514bcd287e24404d8f6003b78d3082f860",
+    "versionNumber": 22,
+    "versionId": "appgprj_6b19ee91adc88191b16ee6b2317f64e2~appgver_b95e9095054c8191a85cd32f20e10dc2",
+    "deploymentId": "appgdep_6b1b339c23c88191bb96ae9960121c17",
+    "hostingSourceCommit": "7f9dd29e5b6e22022f95516b8532cfff4a8e503e",
     "url": "https://excel-reloaded-arcade-preview.kieran-adair324288.chatgpt.site"
   },
   "patches": [
@@ -56,14 +54,12 @@
   "verificationPolicy": "WORKING_RULES.txt: full-screen target only; all browser verification user-owned; agent cheap/fast automated checks only.",
   "layoutExperiment": "design/layout-workshop.json",
   "currentRevision": {
-    "sourceCommit": "aa7745df7dc1f24a8a5917ce6d8b69dbb4701b2c",
+    "sourceCommit": "80e7c9e188ea049f48e756bf32abaef186042b9f",
     "changes": [
-      "Formula descriptions now authored use cases; success Complete!",
-      "In-prompt themedrunbanner removed; full-screenintro with relatedmovecount and bonus then avatarcompacttracker",
-      "Success-only completedcounter and SVGhalo, mistakeforfeitsbonus but retainsprogress, timeoutdoesnotfill",
-      "Finalcleanbonus gets viewport bonuscaption and halo/burst aroundavatar; pause/ReducedFX rules retained"
+      "Brand ExcelReloaded whiteExcel/yellowReloaded, browser title and temporarystudylabels updated",
+      "Pointflight uses shared avatarsizing + containerheight to rise near score; staysopaque through78%, then fades; avatarclipremoved"
     ],
-    "checks": "101tests/typecheck/build/whitespace pass; spec/standards clear; no browser"
+    "checks": "typecheck/build/whitespace pass; spec/standards clear aftersharedsizing cleanup; no browser; previous101tests baseline (no enginechange)"
   },
   "revisionHistory": [
     {
@@ -86,6 +82,17 @@
         "Small yellow editorial headlines mapped to all34challenge IDs; e.g.MIN Anewlow,MAX Peakperformance"
       ],
       "checks": "100tests/typecheck/build/whitespace pass, spec/standards clear; no browser"
+    },
+    {
+      "sourceCommit": "aa7745df7dc1f24a8a5917ce6d8b69dbb4701b2c",
+      "changes": [
+        "Formula descriptions now authored use cases; success Complete!",
+        "In-prompt themedrunbanner removed; full-screenintro with relatedmovecount and bonus then avatarcompacttracker",
+        "Success-only completedcounter and SVGhalo, mistakeforfeitsbonus but retainsprogress, timeoutdoesnotfill",
+        "Finalcleanbonus gets viewport bonuscaption and halo/burst aroundavatar; pause/ReducedFX rules retained"
+      ],
+      "checks": "101tests/typecheck/build/whitespace pass; spec/standards clear; no browser",
+      "userFeedback": "Perfect (user,2026-12-10)"
     }
   ]
 }
