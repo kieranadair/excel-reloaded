@@ -1,16 +1,16 @@
 {
   "project_id": "appgprj_6b19ee91adc88191b16ee6b2317f64e2",
-  "version_id": "appgprj_6b19ee91adc88191b16ee6b2317f64e2~appgver_7b19fe998b20819186780d614c4a5ee6",
-  "deployment_id": "appgdep_6b1a4343c7f88191b97a4a56cb99911f",
+  "version_id": "appgprj_6b19ee91adc88191b16ee6b2317f64e2~appgver_be15113294788191a5412127603e17f5",
+  "deployment_id": "appgdep_6b1a4671884c8191b9652cbe827f7c67",
   "url": "https://excel-reloaded-arcade-preview.kieran-adair324288.chatgpt.site",
   "audience": "public",
   "status": "succeeded",
   "published_at": "2026-12-10",
   "hosting_checkout": "/workspace/sites/excel-reloaded-preview",
-  "hosting_source_commit": "04347ed6fe7e76a22fc9964d0673dd9ebb301d94",
+  "hosting_source_commit": "3c6a495d3f2d7ea128c57aa013cbbfffa77a5135",
   "github_repository": "https://github.com/kieranadair/excel-reloaded",
-  "game_source_commit": "cb8aa870d07d4ea332ffb4ed4dab917087e8dabb",
-  "note": "User-selected Alt,E,S Paste Special popup: V/F/T selects visible option, Enter applies. Accounting US-dollar menu and single Split deck retained.",
-  "version_number": 8,
+  "game_source_commit": "3a856a61879ba646a3b29841e212b3d051addb59",
+  "note": "Ticket15: all6typed functions with keyboard reference selection and authored sheet cues;34entry pool. SingleSplitdeck and visibleAltESPasteSpecial retained.",
+  "version_number": 9,
   "chosenLayout": "split"
 }

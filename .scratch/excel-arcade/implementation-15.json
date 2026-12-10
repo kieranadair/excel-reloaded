@@ -1,0 +1,68 @@
+{
+  "ticket": 15,
+  "status": "ready-for-human",
+  "implementation_commit": "3a856a61879ba646a3b29841e212b3d051addb59",
+  "workflows": [
+    {
+      "id": "average-margin",
+      "start": "B6",
+      "expression": "=AVERAGE(B2:B5)",
+      "deadline_seconds": 30
+    },
+    {
+      "id": "min-margin",
+      "start": "B6",
+      "expression": "=MIN(B2:B5)",
+      "deadline_seconds": 30
+    },
+    {
+      "id": "max-margin",
+      "start": "B6",
+      "expression": "=MAX(B2:B5)",
+      "deadline_seconds": 30
+    },
+    {
+      "id": "countif-negative",
+      "start": "B6",
+      "expression": "=COUNTIF(B2:B5,\"<0\")",
+      "deadline_seconds": 30
+    },
+    {
+      "id": "sumif-debt",
+      "start": "D5",
+      "expression": "=SUMIF(B2:B4,\"Debt\",C2:C4)",
+      "deadline_seconds": 45
+    },
+    {
+      "id": "xlookup-rate",
+      "start": "C6",
+      "expression": "=XLOOKUP(B6,$B$2:$B$5,$C$2:$C$5)",
+      "deadline_seconds": 45
+    }
+  ],
+  "pool": {
+    "shortcuts": 28,
+    "functions": 6,
+    "total": 34
+  },
+  "base_points": 60000,
+  "anchoring": "XLOOKUP arrays fixed for copy-down; lookupB6 relative. NoF4 in ordinaryAVERAGE/MIN/MAX.",
+  "checks": {
+    "tests": 78,
+    "typecheck": "passed",
+    "build": "passed",
+    "browser_six_formulas": "passed; realShift quotes/operators, commas, range highlights, F4, recovery/pause, Enter-only awards, responsivehints",
+    "browser_catalogue": "all34 entries passed",
+    "browser_paste": "passed",
+    "browser_round": "passed",
+    "browser_layout": "passed",
+    "browser_ribbon": "passed",
+    "browser_average": "passed"
+  },
+  "reviews": {
+    "spec": "No actionable findings",
+    "standards": "No actionable findings"
+  },
+  "limits": "Authored references, formula strings and preset values only. No calculation or native Excel execution claimed. Multi-argument reference origin aftercomma is staged from formula cell and retained as a focused native release-check topic.",
+  "public_version": 9
+}

@@ -20,3 +20,7 @@ Spec: [Excel arcade — solo first release](../spec.md).
 ## Scheduling update — 2026-12-10
 
 User requested a late layout refinement pass. Ticket 20 follows 16–18 and precedes this final verification, so compatibility/layout checks cover the settled presentation.
+
+## Formula follow-up from ticket15
+
+If targeted native Excel validation is needed, check the new multi-argument SUMIF/XLOOKUP pointing paths from D5/C6 after comma and the displayed F4 array anchoring. Content explicitly authors those reference origins; Linux Chromium verifies only captured keys/progression/illustration. Reuse the existing keyboard baseline rather than repeat the whole catalogue.
