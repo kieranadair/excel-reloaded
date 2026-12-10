@@ -1,3 +1,7 @@
+## Latest scheduling and input decision — 2026-12-10
+
+User requested one additional ticket before the next planned slice. **Ticket21 is published locally, ready-for-agent, not implemented. Order21 → 20 → 19.** See `issues/21-improve-input-hints-and-formula-flow.md` for full acceptance criteria. This update supersedes historical formula requirements below: larger distinct +/→; words in one box with per-letter progress; type =FUNCTION then automatically reveal prepared arguments/brackets, Enter confirms; remove manual formula argument/range/F4 steps while retaining standalone F4; delete row Shift+Space then Ctrl+Minus, column Ctrl+Space then Ctrl+Minus, selection visibly precedes deletion. Enter confirmation/pending suffix are recorded implementation interpretations. No runtime/test/deployment changes in this ticket-creation turn. Accepted ticket18 and live version13 remain unchanged.
+
 # Resume here — Excel arcade
 
 Updated2026-12-10 for user-requested compaction after **accepted ticket18, public version13**. Read this first. This is a checkpoint-only turn: no implementation, testing or deployment.
@@ -6,7 +10,7 @@ Updated2026-12-10 for user-requested compaction after **accepted ticket18, publi
 
 User: **“This works really well. ALl pass.”** All requested integrated ten-pattern playtest criteria are accepted. Ticket17 avatar/audio was also accepted earlier. Do not reopen the background style exploration, redo accepted checks or infer new work from this checkpoint request.
 
-**Next: ticket20, final gameplay layout refinement, only when asked. Then ticket19, focused final compatibility/tuning.** All blockers16/17/18 for20 are implemented. Tickets11–18 implemented;20/19 not implemented. Maintain the single chosen Split deck. Do not silently implement the remaining graph.
+**Next: newly requested ticket21, input hints and simplified formula flow, only when asked to implement. Then ticket20 layout refinement, then ticket19 focused final checks.** All blockers16/17/18 for20 are implemented. Tickets11–18 implemented;20/19 not implemented. Maintain the single chosen Split deck. Do not silently implement the remaining graph.
 
 Canonical repo `/workspace/excel-reloaded`, origin `https://github.com/kieranadair/excel-reloaded.git`, branch `main`. Runtime commits: `f534078` ten-pattern integration, `e907b68` shared render-cap fix. Metadata/checkpoint commit before this update: `dae8a99`. Inspect Git for current HEAD; this checkpoint will have its own later commit. Working tree was clean/tracking origin before this turn.
 
@@ -15,7 +19,7 @@ The `/workspace` root repository is managed/unusable. `/workspace/.scratch/excel
 Live public preview: **https://excel-reloaded-arcade-preview.kieran-adair324288.chatgpt.site**. Public Sitesversion13 successfully deployed and user accepted. `public-preview.json` owns current deployment IDs/source SHA. No deployment needed for this checkpoint-only change.
 
 Read next on implementation request:
-1. This checkpoint and the requested individual ticket, normally `issues/20-refine-final-gameplay-layout.md`.
+1. This checkpoint and the requested individual ticket, now `issues/21-improve-input-hints-and-formula-flow.md`.
 2. `spec.md`, `architecture.md`, `implementation-index.md`; latest corrections in this checkpoint/user messages supersede historical planning wording.
 3. `implementation-18.json`, `implementation-17.json`, `single-layout.json`, `layout-review.json` as relevant.
 4. Actual `src/App.tsx`, `src/styles.css`, `src/components/` and current presentation modules.

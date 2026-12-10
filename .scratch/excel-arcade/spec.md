@@ -161,3 +161,13 @@ The first background implementation was not accepted. Develop and iterate moving
 ### Approved ten-pattern integration direction
 
 Latest user instruction authorizes integration. Select10around the favourites Fractal overdose,Acid xerox,Seahorse spiral,Psychotropic ink and Chrome eclipse. Preserve dense flyer-like shapes, coherent fluorescent palettes, rough texture and surreal early-CG forms. Rotate colours independently of each fixed pattern identity. Chrome must use the same palette family. Every completion visibly affects current surface; manual switching and20-second active-play rotation required. Prior standalone-only instruction is superseded; preserved studies remain reference material.
+
+## Input feel correction — 2026-12-10 (ticket21)
+
+User requested a new implementation slice before final layout refinement:21 → 20 → 19. This decision supersedes earlier requirements for individual character boxes and manual formula-argument construction.
+
+- Larger visually distinct, differently coloured + (together/chords) and → (then/ordered steps), with meaning clear beyond colour alone.
+- Typed words occupy one box with progressive per-letter highlights, including function names.
+- For all six formula functions, type =FUNCTION; prepared arguments, parentheses and references then automatically fill and light up. Enter confirms. Keep formula text above the sheet and illustrate prepared references. No manual argument typing/navigation/F4 in those formula prompts; standalone F4 training remains. This is game assistance, not native Excel autocomplete.
+- Delete row: Shift + Space → Ctrl + Minus. Delete column: Ctrl + Space → Ctrl + Minus. Begin with a cell, illustrate whole-axis selection before deletion; two ordered two-key chords, four displayed key actions. Keep standalone selection exercises.
+- Existing input recovery/scoring/pause rules, accepted presentation and portable static architecture remain. Ticket21 owns focused checks and any documented allowance tuning; ticket20 refines the resulting layout.

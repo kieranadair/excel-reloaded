@@ -23,7 +23,7 @@ User requested a late layout refinement pass. Ticket 20 follows 16–18 and prec
 
 ## Formula follow-up from ticket15
 
-If targeted native Excel validation is needed, check the new multi-argument SUMIF/XLOOKUP pointing paths from D5/C6 after comma and the displayed F4 array anchoring. Content explicitly authors those reference origins; Linux Chromium verifies only captured keys/progression/illustration. Reuse the existing keyboard baseline rather than repeat the whole catalogue.
+Ticket21 supersedes manual multi-argument formula entry with typed function names, automatic authored argument reveal and Enter confirmation. Validate this current flow, not the historical SUMIF/XLOOKUP pointing paths. Native checks should focus only on genuinely uncertain real shortcut paths, including the paired selection/deletion workflow if needed. Retain prior research as historical evidence.
 
 ## Verification ownership update — 2026-12-10
 

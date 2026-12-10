@@ -2,7 +2,7 @@
 
 **What to build:** Fine-tune the single gameplay layout with the complete content and arcade presentation in place, keeping keys, instructions, ribbon and sheet readable with minimal eye movement.
 
-**Blocked by:** 16: Add escalating difficulty and themed runs, 17: Deliver the arcade character celebrations and audio, 18: Deliver interchangeable rave backgrounds.
+**Blocked by:** 16: Add escalating difficulty and themed runs, 17: Deliver the arcade character celebrations and audio, 18: Deliver interchangeable rave backgrounds, 21: Improve input hints and formula flow.
 
 **Status:** ready-for-agent
 
@@ -16,3 +16,7 @@ User requested this follow-up on 2026-12-10 after retiring layouts A and C. Sche
 - [ ] Keep foreground prompts readable during large celebrations and reactive backgrounds, including reduced FX. Preserve scoring/input/timing rules.
 - [ ] Keep one maintained gameplay layout. If temporary design experiments help, resolve them into the chosen layout rather than restoring an enduring layout selector or duplicating sheet implementations.
 - [ ] Use inexpensive responsive/browser captures and a focused user playtest; record decisions and update the single-layout checks before ticket 19's final verification. Preserve historical prototype/screenshots as references.
+
+## Comments
+
+2026-12-10: User inserted ticket21 before this layout pass. Review grouped words, enlarged separators, prefilled formula arguments and select-then-delete alongside the complete presentation. Execution order21 → 20 → 19.
