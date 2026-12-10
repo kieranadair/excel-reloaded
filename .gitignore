@@ -4,3 +4,4 @@ test-results/
 *.log
 .scratch/excel-arcade/research/jesus-on-es/Jesus_On_Es.lha
 .scratch/excel-arcade/research/jesus-on-es/extracted/
+dist-subdir/

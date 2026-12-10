@@ -1,148 +1,150 @@
-CELLRUSH
+ExcelReloaded
 
-Requires Node.js 22.12 or newer and npm.
+Read WORKING_RULES.txt before changing or reviewing this project.
+Target full-screen play on a Windows laptop or monitor. All browser checks
+belong to the user. Agent checks are cheap automated tests, typecheck,
+build and offline artifact audits. No half-screen checks. Keep code
+self-explanatory; no new Markdown in application code. Use TXT/JSON for
+new supporting documentation/evidence. Existing issue/control references
+remain in .scratch/excel-arcade.
 
-Install exact locked dependencies: npm ci
-Run local development: npm run dev -- --port 3000
-Check types: npm run typecheck
-Run gameplay checks: npm test
-Build portable static output: npm run build
-Serve the build locally: npm run preview -- --port 3000
-Check the served build: npm run test:browser
-Check responsive layout and milestone callouts: npm run test:layouts
-Check ordered ribbon input and width illustration: npm run test:ribbon
-Check AVERAGE typing, reference selection and result: npm run test:formula
-Check all six formula workflows: npm run test:formulas
-Check difficulty and themed-run presentation: npm run test:runs
-Check all finance catalogue paths and sheet cues: npm run test:catalogue
-Check the Paste Special popup and confirmation: npm run test:paste
+GETTING STARTED
 
-For a preview reached through a proxy hostname, set Vite's
-__VITE_ADDITIONAL_SERVER_ALLOWED_HOSTS environment variable to that exact
-hostname before starting the preview server. This is a server-session
-setting; no hosting-specific hostname belongs in the game or static build.
+Requires Node.js 22.12 or newer and npm. Repository:
+https://github.com/kieranadair/excel-reloaded
 
-The default build uses relative asset URLs and works at a domain root or
-subdirectory. To choose a deployment prefix explicitly:
-npm run build -- --base=/cellrush/
+Clone the repository, enter its directory, then:
+npm ci
+npm run dev -- --port 3000
 
-Publish the contents of dist to an ordinary static web host. No application
-server, database, private key, or Cloud connection is needed by the game.
+Use an ordinary static HTTP server or Vite for local browser play, not
+file://.
 
-The browser flow check targets http://127.0.0.1:3000 by default. Set APP_URL
-for another address. Set CHROMIUM_EXECUTABLE to an installed Chromium path,
-or install Playwright Chromium with npx playwright install chromium.
+FAST CHECKS
 
-Production code lives in src. The independent game module consumes keyboard
-events and elapsed milliseconds; React renders its state. Prompts own their
-input and illustrative sheet content. The sheet does not execute Excel.
+npm run typecheck
+npm test
+npm run build
+npm run check:static
 
-Existing design evidence remains in .scratch/excel-arcade, including the
-original prototype, screenshots, approved spec and tickets, research and
-asset provenance. Do not replace those references with the production app.
-Do not add Markdown files to application source; use self-explanatory code.
+check:static is an offline file/URL-resolution audit, not a browser test.
+It checks built HTML/chunk/CSS/worker/music references, deployment-prefix
+containment, music provenance, and runtime environment/credential signatures.
+It does not execute JavaScript, play audio or certify native shortcuts.
 
-The original Jesus On E's upload and extracted MOD music files remain local
-reference material and are excluded from Git. No reuse license is recorded.
-Their inventory and visual-direction notes remain in the tracked references.
+To check an explicit subdirectory build without replacing normal dist:
+npm run build -- --base=/excel-reloaded/ --outDir=dist-subdir
+npm run check:static -- dist-subdir /excel-reloaded/
 
-Tickets 11 through 16 implement 28 shortcuts across the 23 agreed finance
-families and six typed functions: AVERAGE, MIN, MAX, SUMIF, COUNTIF, XLOOKUP.
-Difficulty tiers and themed runs are active. The avatar remains a
-placeholder; soundtrack and advanced visual presets follow. The pool has 34 equally weighted entries.
-Catalogue entries own scenario variants, selected after entry sampling so
-examples do not change frequency. The highest unlocked difficulty is selected at each new prompt: tiers
-change at 30 and 60 elapsed seconds. An active prompt keeps its scenario
-and full authored allowance. Available lower tiers remain the fallback.
-Accounting follows Alt, H, A, N, Enter: N opens the authored currency menu,
-Enter applies the selected US-dollar default. Alt, H, K is Comma Style.
-The user verified this distinction in Windows Excel.
+Historical test:browser/test:layouts/test:ribbon/test:formula/test:formulas/
+test:runs/test:catalogue/test:paste scripts remain diagnostic references.
+They predate some UI revisions. They are not an agent check matrix and
+are not required for routine changes. Do not install/launch a browser for
+agent verification. Ask the user for concise feedback or use temporary
+mockup/input-export pages when a genuine uncertainty needs resolution.
 
-Ordered input steps may define a character or a held chord. Character input
-uses KeyboardEvent.key, so punctuation must be typed correctly; function
-letters accept either case. Sheet frames supply authored formula text and
-selection highlights per completed step. Enter reveals the preset result.
-These are illustrations, not workbook execution.
+STATIC HOSTING
 
-The chosen Split deck is the sole gameplay layout: sheet left, nearby key
-hints/instructions, score/avatar peripheral. A/C comparison modes and URL
-layout selection are removed; historical screenshots remain references.
-The ribbon illustrates authored menu paths; the sheet does not execute Excel.
-Layout refinement follows completed content/presentation in ticket 20,
-before final verification in ticket 19.
-Large word callouts mark clean streak milestones. Ordinary successes keep
-their points and cell feedback without a viewport-wide word popup.
+Publish all contents of dist, preserving assets/ and audio/, to a static
+host. The default Vite base is ./, supporting domain root or subdirectory
+placement. An explicit --base must match the host prefix. Serve JavaScript,
+CSS, HTML and MP3 files with their normal content types. No application
+server, database, private key, Cloud connection or runtime environment
+secret is required. The module background worker is a bundled asset,
+resolved relative to its parent chunk. Keep all built files together.
 
-Paste Special teaching path: Alt, E, S opens the visible popup; V selects
-Values, F selects Formulas, T selects Formats; Enter confirms. Option
-selection is illustrated in the popup before the sheet changes. This
-user-selected path supersedes the initial Ctrl+Alt+V teaching route.
+GitHub is the canonical source. The existing public preview and its source/
+deployment IDs are tracked in .scratch/excel-arcade/public-preview.json.
+That hosting checkout is separate; do not replace the GitHub origin.
+No deployment is needed for documentation/check-script-only changes.
 
-Formula content lives in src/game/formula-content.ts. Each authored input
-step supplies its formula text and highlighted reference selection.
-AVERAGE/MIN/MAX and COUNTIF allow 30 seconds; SUMIF/XLOOKUP allow 45.
-XLOOKUP locks its lookup/return arrays for a copy-down task, keeping its
-lookup cell relative. Simple aggregates have no F4 step. No formula parser
-or evaluator is used. Multi-argument scenarios stage each new argument
-from the formula cell; exact native Excel paths remain subject to the
-focused release checks rather than broad certification claims.
+GAME AND CONTENT
 
-Run themes are authored in src/game/run-themes.ts. Runs reorder two or
-three distinct compatible unused entries; they never add sampling weight.
-After five ordinary prompts, an eligible boundary has a default 25% chance
-of a run. Every run leaves five ordinary prompts before another can start.
-A flawless run adds its combined base points without a multiplier; errors
-or timeouts forfeit that bonus while prompt awards remain. Incomplete
-prompts/runs earn no new points/bonus at round end. Run progress, clean-run
-count and explicit engine milestones drive the HUD and celebrations;
-presentation timing cannot change awards. Configuration lives in
-src/game/round-config.ts.
+TypeScript/Vite/React. src/game consumes keyboard events and elapsed time;
+React and decorative rendering do not decide correctness or award points.
+The sheet is authored visual feedback, not Excel execution. No workbook,
+formula evaluator, backend/accounts/multiplayer or durable score storage.
 
-Verification ownership (user instruction, 2026-12-10): keep agent checks
-fast and targeted, normally relevant engine tests/typecheck/build. Existing
-browser scripts are optional diagnostics, not a mandatory stage matrix.
-Only use browser automation for a concrete wiring question that is cheap
-to answer. Give the user short stage pass criteria for visual/audio feel
-and native behaviour; small hosted input tests should export structured
-keyboard logs when needed. Record agent and user evidence separately.
+The catalogue has 35 equal-weight entries: 29 shortcut entries across 23
+finance families, plus AVERAGE/MIN/MAX/SUMIF/COUNTIF/XLOOKUP. Scenario
+variants are selected after entry sampling and add no weight. Difficulty
+rises at 30/60 elapsed seconds only when a new prompt starts. Available
+lower tiers remain fallback. Source content is in src/game/content.ts,
+finance-content.ts and formula-content.ts. Every new entry should have
+an editorial headline in src/presentation/challenge-headlines.ts.
 
-Arcade presentation: src/presentation/audio-assets.ts configures the initial
-music URL/volume and five default synthesized sound cues. Each cue can be
-replaced with a bundled URL and volume. Music resolves against Vite BASE_URL;
-public/audio contains the selected track and its provenance/license record.
-src/presentation/character.ts configures the procedural fighter palette,
-energy tiers and an optional replacement bundled image. Character reactions
-are presentation-only; engine recognition, scores and deadlines are unchanged.
-Music and Sounds controls are independent. Start/Resume unlock browser audio;
-playback pauses outside active play. Only music, sounds and FX preferences
-are saved under cellrush.preferences. No game results are persisted.
+Chords require simultaneous held keys. Releasing a correct key unlights
+it without a miss; prior taps do not complete a chord. Ordered prompts
+retain completed steps after mistakes. Formula letters use KeyboardEvent.key,
+case-insensitive, and repeat/composition are ignored. Blur/pause clears
+physical tracking; resume has a 3-second countdown. Successful prompts hold
+for 1.1 seconds while the round clock continues. Unfinished prompts/runs at
+zero earn no new award.
 
-Background scenes: src/presentation/backgrounds.ts registers liquid contours,
-wireframe fans, acid tiles and raster bands. Each renderer receives only a
-Canvas 2D context, presentation seconds and pulse strength. Add/replace entries
-in backgroundPresets without touching recognition or scoring. Scene selection
-is session-only: use Scene to cycle; earned streak/run milestones advance it.
-Ordinary completions pulse the current scene. Canvas is capped at 30 draws/sec,
-1.5 device pixel ratio and 1.5 million pixels; geometry counts are fixed.
-Pause, document visibility and Reduced FX/system reduced motion stop the loop.
-A CSS gradient remains available when Canvas 2D is unavailable. No third-party
-visual code/assets or new dependencies were adopted in this slice.
+All six formulas type =FUNCTION in one box, then automatically reveal
+prepared unboxed arguments and sheet reference cues; Enter confirms.
+Instructions describe the use case. Formula allowance 15 seconds/base 60,000.
+There is no manual argument/range navigation/F4 inside these formulas.
+Standalone F4 reference cycling remains. The sheet illustrates preset results.
 
-Ticket18 flyer-led replacement supersedes the original four-scene renderer.
-Ten scene identities share seven flyer-inspired palette families. Fixed
-fractal seeds and authored geometry preserve each identity; colour flows
-independently. The Scene button advances scene/palette. The round clock
-advances both every20 seconds of active play (including success holds),
-freezes while paused/counting down and resets its rotation schedule on Replay.
-Manual switching does not reset the round's20-second schedule. Milestones
-intensify completion response; they no longer force an extra scene switch.
+Accounting: Alt,H,A,N opens currency selection; Enter applies US default.
+Alt,H,K is CommaStyle. PasteSpecial: Alt,E,S opens a visible dialog,
+V/F/T selects values/formulas/formats, then Enter confirms.
 
-Rendering uses a Vite-bundled module Worker and OffscreenCanvas, capped at
-20 requests/sec and1M output pixels. One render can be in flight; late frames
-are replaced with current state instead of queueing. Raster buffers cap at
-320x180. Pause/hidden/reduced FX stop animation; reduced FX remains static
-between scene changes. Browsers without worker canvas get a low-cost CSS
-fallback. Worker startup/render errors also fall back without stopping play.
-Check deployed worker-asset loading and feel in Windows Edge during playtest.
+Insert one row/column: Ctrl + Shift + Equal opens Insert, R/C selects the axis,
+Enter applies. Insert two rows: Shift + Space, Shift + Down, Ctrl + Shift + Equal.
+Delete row/column: Shift + Space or Ctrl + Space, then Ctrl + Minus. Equal is the
+physical = key; with Shift it produces+. Both insertion cases are separate
+entries in the same family, using the ordered 25,000 point/10 second tier.
+Native teaching paths reflect the user's English Windows Excel checks.
 
-Current user working rules: read WORKING_RULES.txt. Target full-screen laptop/monitor play. All browser verification is user-owned; agent runs only cheap/fast automated checks. No new application Markdown; code must be self-explanatory.
+Runs contain 2–3 compatible distinct unused entries, eligible after five
+ordinary prompts, 25% chance, at least five ordinary prompts between runs.
+A flawless run bonus is combined base points without multiplier. Mistakes/
+timeouts forfeit it; recovered prompt points remain. The success-only
+completed counter fills the avatar halo, while index can advance on timeout.
+A full-screen intro docks toward the avatar; final clean completion shows
+the existing bonus award. Pause dismisses intros without replay. Rendering
+cannot award an unearned bonus. Config: src/game/round-config.ts.
+
+PRESENTATION AND REPLACEMENT
+
+One maintained full-screen Split deck: sheet left, nearby input slightly
+narrower, wider compact score/avatar right. Editorial yellow headlines are
+presentation copy. Success says Complete!. Historical layout alternatives
+are not production modes. Temporary formula-entry-lab.html and layout-lab.html
+remain isolated reference tools; neither is required to play the game.
+
+src/presentation/character.ts configures the original procedural fighter,
+palette and optional bundled replacement image. Audio config lives in
+src/presentation/audio-assets.ts: the user-selected Pixabay Acid Breaks 471277
+track plus five original synthesized cues, each replaceable with a URL.
+Music uses Vite BASE_URL. public/audio includes asset/source/license records.
+Start/Resume/Replay unlock playback; music pauses outside active play.
+Only music/sounds/FX preferences persist under cellrush.preferences (legacy
+internal key preserved across the ExcelReloaded rename). No scores persist.
+
+Ten original flyer-led rave patterns share seven palettes, fixed identities,
+manual switching and 20-second active-round rotation. Every completed prompt
+deforms the surface; milestones intensify it. A moduleWorker/OffscreenCanvas
+renderer caps 20 requests/sec, 1M output pixels, DPR 1.5, raster 320x180, one frame in
+flight/latest-only coalescing. Pause/hidden/ReducedFX stop ambient motion.
+Unsupported/failed worker rendering falls back to staticCSS. Renderer modules
+and replacement/provenance records live in src/presentation/background*.
+
+VERIFICATION SCOPE AND PRESERVED EVIDENCE
+
+User accepted public version24 and its current UI/content. The earlier Windows
+Edge 158/Windows 10 keyboard export and later user-native Excel corrections
+are preserved under .scratch/excel-arcade/research. Final ticket 19 user
+feedback passed Replay, away/back/resume and preference reload in Windows
+Edge and Chrome (browser versions for this final report not supplied).
+This records actual feedback, not exhaustive OS/locale/Excel certification.
+Mac and small-screen/mobile play are outside the current target.
+
+Prototype HTML/screenshots, approved decisions/spec/issues, design studies,
+asset provenance and accepted revisions remain in .scratch/excel-arcade.
+Do not overwrite them. Original Jesus On Es archive/MOD files remain excluded
+reference material, with no recorded reuse license and no runtime inclusion.
+Music-library expansion is ticket 22, scheduled after ticket 19; do not add
+tracks until that follow-up is requested.
