@@ -4,7 +4,7 @@
 
 **Blocked by:** 11: Play a complete round with chords.
 
-**Status:** ready-for-human
+**Status:** ready-for-agent
 
 Spec: [Excel arcade — solo first release](../spec.md).
 
@@ -19,3 +19,15 @@ Spec: [Excel arcade — solo first release](../spec.md).
 ## Implementation
 
 Four independently authored procedural scenes, replaceable renderer registry and completion/milestone event interface, Scene control, static Reduced FX, pause/hidden freeze and CSS fallback implemented in `6bc4a52`. Technical checks/reviews and focused user pass criteria: `../implementation-18.json`. No external visual source code adopted; research notices preserved.
+
+## User rejection and revised workflow
+
+Not accepted (2026-12-10): visuals feel like a boring retro disco rather than a rave, and one surface appeared static on correct completion. Passing technical reviews did not establish visual acceptance.
+
+- [ ] Iterate on standalone moving pattern studies in chat, informed by90s acid-house/rave design, before game integration. Initial alternatives: `../design/rave-studies.html`.
+- [ ] Obtain user direction on the pattern set before replacing production scenes.
+- [ ] Every correct completed prompt must visibly transform the active surface, including all presets.
+- [ ] Retain manual scene switching and add automatic switching every20 seconds. Intended default: count active play time and freeze with pause; do not tie rotation to music beats.
+- [ ] Repeat focused user visual acceptance before advancing to ticket20.
+
+Production remains on public version12 while studies are reviewed. No game changes or deployment in this visual-study turn.

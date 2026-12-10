@@ -2,6 +2,12 @@
 
 Updated 2026-12-10 after ticket18 implementation and public version12. Read this before continuing.
 
+## Latest steering — ticket18 NOT accepted
+
+User rejected public version12 backgrounds: boring/disco feel and one surface static on successful completion. **Do not advance to20.** First iterate patterns outside the game in this chat; integrate only after user direction. New requirements: notable surface transformation on EVERY completed prompt, manual switching retained, automatic scene rotation every20 seconds (intended active-play clock freezes on pause).
+
+Standalone original moving alternatives: `.scratch/excel-arcade/design/rave-studies.html` — Pressure tunnel, Chrome organism, Psychic signal, Broken transmission. In-chat interactive study, not production. Each has Play motion and Correct pattern controls; use success to judge the visible deformation, not just ambient motion. Research/evidence limits saved in `research/rave-design-rework.json`. No game runtime changes or deployment in this study turn. Current public version12 remains rejected as an aesthetic reference. Next action is iterate these studies from user feedback, then integrate/retest18, then20, then19.
+
 ## Verification split — latest user instruction
 
 Updated 2026-12-10 immediately before compaction. **Minimise agent tokens and processing.** The user explicitly reiterated this after ticket16. This instruction supersedes any implication that the historical eight-script browser matrix should run routinely.
@@ -12,7 +18,7 @@ Updated 2026-12-10 immediately before compaction. **Minimise agent tokens and pr
 - For a genuinely uncertain input path, provide a small hosted mini-test with structured keyboard-event output/downloadable JSON and a short expected path/pass criterion. Reuse the initial input-check workflow, rather than long agent browser investigations or asking for unstructured logs.
 - Record what the agent checked, what the user checked and what remains pending separately. Do not claim user playtest acceptance before their feedback. User checks can be combined with their normal stage review; they need not block an otherwise usable preview.
 
-Tickets17–18 are implemented, reviewed and published as public version12. User confirmed all ticket17 checks pass. Resume with ticket20 only when asked. Preserve all recorded game decisions and prototype. The low-cost verification policy above remains in force.
+Tickets17–18 are implemented, reviewed and published as public version12. User confirmed all ticket17 checks pass. Ticket18 is reopened for visual rework before ticket20. Preserve all recorded game decisions and prototype. The low-cost verification policy above remains in force.
 
 ## Resume instructions
 

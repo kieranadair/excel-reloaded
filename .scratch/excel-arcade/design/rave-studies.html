@@ -1,0 +1,155 @@
+<div id="rave-studies">
+  <div class="viz-carousel" aria-label="Rave surface studies">
+    <section data-variant="Pressure tunnel">
+      <div class="study" data-scene="tunnel" aria-label="Pressure tunnel">
+        <h3>Pressure tunnel</h3>
+        <canvas role="img" aria-label="Warped acid checkerboard tunnel; success sends an expanding pressure wave through the surface"></canvas>
+        <div class="study-controls"><button type="button" data-play>Play motion</button><button type="button" data-hit>Correct pattern</button><span role="status" aria-live="polite">Ready</span></div>
+      </div>
+    </section>
+    <section data-variant="Chrome organism" hidden>
+      <div class="study" data-scene="chrome" aria-label="Chrome organism">
+        <h3>Chrome organism</h3>
+        <canvas role="img" aria-label="Liquid metallic tendrils; success makes the whole organism expand and change shape"></canvas>
+        <div class="study-controls"><button type="button" data-play>Play motion</button><button type="button" data-hit>Correct pattern</button><span role="status" aria-live="polite">Ready</span></div>
+      </div>
+    </section>
+    <section data-variant="Psychic signal" hidden>
+      <div class="study" data-scene="psychic" aria-label="Psychic signal">
+        <h3>Psychic signal</h3>
+        <canvas role="img" aria-label="Surreal eye, acid rays and orbital symbols; success opens the eye and sends rays outward"></canvas>
+        <div class="study-controls"><button type="button" data-play>Play motion</button><button type="button" data-hit>Correct pattern</button><span role="status" aria-live="polite">Ready</span></div>
+      </div>
+    </section>
+    <section data-variant="Broken transmission" hidden>
+      <div class="study" data-scene="interference" aria-label="Broken transmission">
+        <h3>Broken transmission</h3>
+        <canvas role="img" aria-label="Distorted high contrast liquid interference; success ruptures and reorganises the entire pattern"></canvas>
+        <div class="study-controls"><button type="button" data-play>Play motion</button><button type="button" data-hit>Correct pattern</button><span role="status" aria-live="polite">Ready</span></div>
+      </div>
+    </section>
+  </div>
+</div>
+<style>
+#rave-studies .study { color: #f0f2e5; background: #08090c; padding: 16px; font-family: Arial, sans-serif; }
+#rave-studies h3 { margin: 0 0 14px; font-size: 18px; font-weight: 500; }
+#rave-studies canvas { display: block; width: 100%; aspect-ratio: 16 / 9; background: #08090c; }
+#rave-studies .study-controls { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; padding-top: 14px; }
+#rave-studies button { font: inherit; font-size: 14px; min-height: 44px; padding: 8px 14px; color: #f2f2e5; background: #252832; border: 1px solid #777e85; border-radius: 4px; }
+#rave-studies button[data-hit] { background: #e2ff32; color: #0a0d14; border-color: #e2ff32; }
+#rave-studies [role=status] { font-size: 14px; color: #d2d7ca; }
+</style>
+<script>
+(() => {
+  const root = document.getElementById('rave-studies');
+  const width = 960, height = 540, tau = Math.PI * 2;
+  const studies = [];
+  const noise = (n) => { const f = Math.sin(n * 12.9898) * 43758.5453; return f - Math.floor(f); };
+  function pressure(c,t,p) {
+    const phase = t * .12 + p * .16;
+    const centerX = 480 + Math.sin(t * .4) * 85, centerY = 270 + Math.cos(t * .3) * 45;
+    for (let ring = 34; ring > 0; ring--) {
+      const outer = Math.exp((ring + phase % 1) * .125) * 12;
+      const inner = outer / Math.exp(.125);
+      for (let cell = 0; cell < 40; cell++) {
+        const a = cell / 40 * tau + Math.sin(ring * .25 - t * .3) * .13 + p * Math.sin(ring * .55) * .12;
+        const b = a + tau / 40 * 1.02;
+        const distort = (angle,radius) => {
+          const ripple = 1 + Math.sin(angle * 5 + ring * .23 + t) * (.05 + p * .09);
+          return [centerX + Math.cos(angle) * radius * 1.25 * ripple, centerY + Math.sin(angle) * radius * ripple];
+        };
+        const points = [distort(a,outer),distort(b,outer),distort(b,inner),distort(a,inner)];
+        c.fillStyle = (ring + cell) % 2 ? '#cfff12' : '#10140c';
+        if ((ring + cell) % 11 === 0) c.fillStyle = '#f2eee1';
+        c.beginPath();points.forEach((v,i) => i ? c.lineTo(...v) : c.moveTo(...v));c.closePath();c.fill();
+      }
+    }
+    c.fillStyle = '#080a06';c.beginPath();c.ellipse(centerX,centerY,15,12,0,0,tau);c.fill();
+  }
+  function chrome(c,t,p) {
+    const points = [];
+    for(let arm=0;arm<5;arm++) {
+      for(let i=0;i<34;i++) {
+        const progress = i / 33;
+        const a = arm * tau / 5 + progress * 2.6 + t * .25 + p * progress * .65;
+        const radius = 30 + progress * (265 + p * 75);
+        points.push({x:480+Math.cos(a)*radius*1.4, y:270+Math.sin(a)*radius*.78, r:10+Math.sin(progress*Math.PI)*27 + p*7, depth:Math.sin(a)});
+      }
+    }
+    points.sort((a,b)=>a.depth-b.depth);
+    for(const point of points) {
+      const g=c.createRadialGradient(point.x-point.r*.35,point.y-point.r*.45,0,point.x,point.y,point.r);
+      g.addColorStop(0,'#f5ffff');g.addColorStop(.18,'#8effec');g.addColorStop(.35,'#223b9b');g.addColorStop(.64,'#071138');g.addColorStop(.8,'#7f71f2');g.addColorStop(1,'#090c17');
+      c.fillStyle=g;c.beginPath();c.arc(point.x,point.y,point.r,0,tau);c.fill();
+    }
+    const eye=c.createRadialGradient(465,252,5,480,270,70+p*18);eye.addColorStop(0,'#ffffff');eye.addColorStop(.25,'#e4ff34');eye.addColorStop(.52,'#1546b0');eye.addColorStop(.8,'#a7feee');eye.addColorStop(1,'#080f2b');
+    c.fillStyle=eye;c.beginPath();c.arc(480,270,70+p*18,0,tau);c.fill();
+  }
+  function psychic(c,t,p) {
+    for(let ray=0;ray<84;ray++) {
+      const a=ray*tau/84+t*.035;
+      const b=a+tau/84*.9;
+      c.fillStyle=ray%3===0?'#cfff1c':ray%3===1?'#4f1280':'#090a0f';
+      const warp=(angle)=>[480+Math.cos(angle)*820,270+Math.sin(angle)*820];
+      c.beginPath();c.moveTo(480,270);c.lineTo(...warp(a+Math.sin(t+ray*.5)*.015*p));c.lineTo(...warp(b));c.closePath();c.fill();
+    }
+    for(let orbit=0;orbit<9;orbit++) {
+      const a=orbit*tau/9-t*.15, r=200+Math.sin(t*.5+orbit)*35+p*65;
+      const x=480+Math.cos(a)*r*1.6,y=270+Math.sin(a)*r;
+      c.strokeStyle='#ece9c4';c.lineWidth=2;c.beginPath();c.arc(x,y,18,0,tau);c.moveTo(x-28,y);c.lineTo(x+28,y);c.moveTo(x,y-28);c.lineTo(x,y+28);c.stroke();
+    }
+    c.save();c.translate(480,270);c.rotate(Math.sin(t*.35)*.12);
+    c.fillStyle='#d8ff31';c.strokeStyle='#08090b';c.lineWidth=12;c.beginPath();c.moveTo(-200,0);c.bezierCurveTo(-75,-145-p*30,90,-145-p*30,200,0);c.bezierCurveTo(75,145+p*30,-90,145+p*30,-200,0);c.fill();c.stroke();
+    c.fillStyle='#7623b8';c.beginPath();c.arc(0,0,83+p*14,0,tau);c.fill();
+    for(let iris=0;iris<50;iris++){const a=iris*tau/50+t*.15;c.strokeStyle=iris%2?'#b4ff42':'#faf3dc';c.lineWidth=2;c.beginPath();c.moveTo(Math.cos(a)*35,Math.sin(a)*35);c.lineTo(Math.cos(a)*(78+p*14),Math.sin(a)*(78+p*14));c.stroke();}
+    c.fillStyle='#08090b';c.beginPath();c.arc(Math.sin(t*.4)*10,0,32+p*6,0,tau);c.fill();c.fillStyle='#ffffff';c.beginPath();c.arc(-15,-20,9,0,tau);c.fill();c.restore();
+  }
+  const buffer=document.createElement('canvas');buffer.width=192;buffer.height=108;
+  const bufferContext=buffer.getContext('2d');const field=bufferContext.createImageData(192,108);
+  function interference(c,t,p) {
+    const colors=[[7,8,13],[207,255,28],[239,32,130],[238,237,204]];
+    for(let y=0;y<108;y++)for(let x=0;x<192;x++) {
+      const u=(x-96)/32,v=(y-54)/32;
+      const d=Math.sqrt(u*u+v*v),a=Math.atan2(v,u);
+      const f=Math.sin(u*3+Math.sin(v*3+t)*1.6+t)+Math.sin(d*7-t*1.5+p*5*Math.sin(a*4))+Math.cos(a*6+d*3+t*.4);
+      const color=colors[(Math.floor((f+3)*2.2+p*.7))%4];const index=(y*192+x)*4;
+      field.data[index]=color[0];field.data[index+1]=color[1];field.data[index+2]=color[2];field.data[index+3]=255;
+    }
+    bufferContext.putImageData(field,0,0);c.imageSmoothingEnabled=false;c.drawImage(buffer,0,0,width,height);
+  }
+  const renderers={tunnel:pressure,chrome,psychic,interference};
+  function draw(study,pulse=0) {
+    const c=study.context;c.setTransform(1,0,0,1,0,0);c.fillStyle='#08090c';c.fillRect(0,0,width,height);
+    renderers[study.id](c,study.time,pulse*study.options.reactionStrength);
+    if(pulse>0) {
+      c.strokeStyle=`rgba(242,255,198,${pulse*.8})`;c.lineWidth=4*pulse;c.beginPath();c.ellipse(480,270,(1-pulse)*650+70,(1-pulse)*390+45,0,0,tau);c.stroke();
+    }
+    c.fillStyle='#000000';c.globalAlpha=.12;for(let y=0;y<height;y+=4)c.fillRect(0,y,width,1);c.globalAlpha=1;
+    c.fillStyle='#f8ffe4';for(let grain=0;grain<90;grain++){c.globalAlpha=noise(grain+Math.floor(study.time*8))*.25;c.fillRect(noise(grain+1)*width,noise(grain+333)*height,1,1);}c.globalAlpha=1;
+  }
+  let frameId=0,last=0;
+  function frame(now) {
+    frameId=0;const dt=last?Math.min((now-last)/1000,.08):0;last=now;
+    let needed=false;
+    studies.forEach(study=>{
+      const visible=!study.element.parentElement.hidden;
+      if(!visible)return;
+      const pulse=Math.max(0,1-(now-study.hitAt)/1150);
+      if(study.playing||pulse>0){study.time+=dt*study.options.speed;draw(study,pulse);needed=true;}
+      if(pulse===0&&study.hitAt!==-Infinity){study.hitAt=-Infinity;study.status.textContent='Ready';draw(study);}
+    });
+    if(needed)frameId=requestAnimationFrame(frame);else last=0;
+  }
+  function animate(){if(!frameId)frameId=requestAnimationFrame(frame);}
+  root.querySelectorAll('.study').forEach(element=>{
+    const canvas=element.querySelector('canvas');canvas.width=width;canvas.height=height;
+    const study={element,id:element.dataset.scene,context:canvas.getContext('2d'),playing:false,time:1.2,hitAt:-Infinity,status:element.querySelector('[role=status]'),options:{speed:1,reactionStrength:1}};
+    studies.push(study);draw(study);
+    element.querySelector('[data-play]').addEventListener('click',event=>{study.playing=!study.playing;event.currentTarget.textContent=study.playing?'Pause motion':'Play motion';animate();});
+    element.querySelector('[data-hit]').addEventListener('click',()=>{study.hitAt=performance.now();study.status.textContent='Correct — surface reaction';animate();});
+    if(globalThis.Tweak){const tweak=new Tweak({container:element,onChange:()=>draw(study)});tweak.addSlider(study.options,'speed',{label:'Motion speed',min:.3,max:1.6,step:.1});tweak.addSlider(study.options,'reactionStrength',{label:'Reaction strength',min:.5,max:1.5,step:.1});}
+  });
+  const observer=new MutationObserver(()=>{if(studies.some(study=>!study.element.parentElement.hidden&&study.playing))animate();});
+  observer.observe(root,{subtree:true,attributes:true,attributeFilter:['hidden']});
+})();
+</script>

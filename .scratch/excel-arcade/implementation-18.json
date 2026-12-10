@@ -1,7 +1,7 @@
 {
   "ticket": 18,
   "date": "2026-12-10",
-  "status": "implemented; user playtest pending",
+  "status": "not accepted; standalone visual iteration required",
   "codeCommit": "6bc4a52be834a3f430c32376c3f60d5e19435103",
   "presets": [
     "LIQUID sinusoidal distorted contours",
@@ -28,7 +28,7 @@
     "browser": "Not completed: supported sites-preview service exited on listen EPERM 127.0.0.1:4173. No alternative browser route or broad matrix run. Actual frame cost, responsiveness and visual acceptance pending user."
   },
   "userChecks": {
-    "status": "pending",
+    "status": "rejected: patterns feel boring/disco rather than rave; one surface does not visibly react to completion",
     "passCriteria": [
       "Use Scene to cycle LIQUID, VECTOR, ACID and RASTER; four distinct scenes render. Start a round: motion appears behind the unchanged sheet/keys.",
       "Ordinary success briefly pulses current scene; earned streak/run changes scene. Input timing and major slogan cadence remain unchanged.",
@@ -40,5 +40,15 @@
     "ticket": 17,
     "result": "All pass, user confirmed 2026-12-10"
   },
-  "nextTicket": 20
+  "nextTicket": 18,
+  "rework": {
+    "workflow": "Approve patterns in chat outside game before integration",
+    "requirements": [
+      "Research90s acid-house/rave flyer and video design",
+      "Every completed prompt visibly transforms the current surface",
+      "Retain manual switching and automatically rotate every20 seconds"
+    ],
+    "study": "design/rave-studies.html",
+    "runtimeChangesThisTurn": "none"
+  }
 }
