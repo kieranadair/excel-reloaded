@@ -1,0 +1,25 @@
+{
+  "date": "2026-12-10",
+  "ticket": 20,
+  "status": "user feedback recorded; pending implementation",
+  "workshop": "User reconsidered need for temporary editor; do not wait for workshop export before applying direct feedback. Preserve workshop as reference.",
+  "remove": [
+    "90 SECONDS. MAKE THEM COUNT.",
+    "Errors/timeouts running count (e.g.0 ERRORS /0 TIMEOUTS)",
+    "WINDOWS KEYBOARD / Chords: hold together. Arrows: press in order. / NO SKIP. ALL SPEED.",
+    "YOUR NEXT MOVE / Watch the selected cells / The sheet illustrates your keyboard move.",
+    "YOUR MOVE / FOLLOW IN ORDER and all variants",
+    "LIVE badge",
+    "LEVEL n from execution window",
+    "Player one/PLAYER01",
+    "Avatar reset/refocus wording",
+    "Avatar Streak00 label",
+    "Best streak display",
+    "Clean runs display (e.g.0 clean runs)"
+  ],
+  "keep": [
+    "Execution window label and remaining time",
+    "Underlying timers, scoring, streak/combo/run logic; request concerns display clutter."
+  ],
+  "responseRequested": "confirmed"
+}
