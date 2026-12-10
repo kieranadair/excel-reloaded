@@ -116,3 +116,14 @@ are presentation-only; engine recognition, scores and deadlines are unchanged.
 Music and Sounds controls are independent. Start/Resume unlock browser audio;
 playback pauses outside active play. Only music, sounds and FX preferences
 are saved under cellrush.preferences. No game results are persisted.
+
+Background scenes: src/presentation/backgrounds.ts registers liquid contours,
+wireframe fans, acid tiles and raster bands. Each renderer receives only a
+Canvas 2D context, presentation seconds and pulse strength. Add/replace entries
+in backgroundPresets without touching recognition or scoring. Scene selection
+is session-only: use Scene to cycle; earned streak/run milestones advance it.
+Ordinary completions pulse the current scene. Canvas is capped at 30 draws/sec,
+1.5 device pixel ratio and 1.5 million pixels; geometry counts are fixed.
+Pause, document visibility and Reduced FX/system reduced motion stop the loop.
+A CSS gradient remains available when Canvas 2D is unavailable. No third-party
+visual code/assets or new dependencies were adopted in this slice.
