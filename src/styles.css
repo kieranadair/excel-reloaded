@@ -229,6 +229,11 @@ button:disabled { opacity: .35; cursor: default; }
   .round-ticker { flex-direction: column; align-items: start; gap: 4px; }
   .round-ticker > span:last-child { text-align: left; }
   .round-overlay { position: fixed; inset: 193px 0 0; padding: 20px 15px; overflow-y: auto; display: grid; place-items: center; background: #070d1be8; pointer-events: auto; backdrop-filter: blur(6px); }
+  .round-overlay:not(.overlay-results) { inset: 12px 12px auto auto; width: 112px; padding: 0; display: block; background: transparent; backdrop-filter: none; overflow: visible; pointer-events: none; }
+  .round-overlay:not(.overlay-results) .overlay-card { width: 112px; padding: 0; border: 1px solid #65728c; background: #0a1023; pointer-events: auto; }
+  .round-overlay:not(.overlay-results) .overlay-card > p, .round-overlay:not(.overlay-results) .overlay-card > h1 { display: none; }
+  .round-overlay:not(.overlay-results) .primary-button { width: 100%; margin: 0; padding: 10px 6px; font-size: 14px; }
+  .round-overlay:not(.overlay-results) .countdown-number { font-size: 40px; }
   .overlay-card, .arena[data-layout='split'] .overlay-card { width: min(100%, 420px); border: 0; background: transparent; box-shadow: none; }
   .overlay-card > h1 { font-size: 48px; }
   .overlay-card > p:not(.eyebrow) { font-size: 11px; }

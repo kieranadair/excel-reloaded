@@ -54,6 +54,8 @@
     "layoutBrowserCheck": "passed at 1440,960,390px widths; desktop sheet and keys visible together at900px height",
     "milestones": "ordinary completions1\u20134,6\u20139,11\u201319,21 produce no major popup;5,10,20 produce expected popup; resume does not replay; recovered prompt does not trigger",
     "visualReview": "All three layouts inspected; Split deck sheet moved to left so keys sit near the result column. Focus/Dock command is aligned towards the selected column.",
-    "screenshots": "implementation/layouts/"
+    "screenshots": "implementation/layouts/",
+    "pausedWorkbookVisibility": "passed all3layouts at1440,960,390 using a point-hit visibility check after switching/pause",
+    "review": "Spec narrow-overlay finding fixed; standards ribbon-format inference improved with explicit typed lookup."
   }
 }

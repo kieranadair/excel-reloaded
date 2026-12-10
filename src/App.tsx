@@ -85,15 +85,22 @@ function RoundOverlay({ state, onStart, onResume }: {
   );
 }
 
+type RibbonNumberFormat = 'currency' | 'percentage' | 'number';
+const ribbonFormats: Partial<Record<string, { id: RibbonNumberFormat; label: string }>> = {
+  'currency-format': { id: 'currency', label: 'Currency' },
+  'percentage-format': { id: 'percentage', label: 'Percentage' },
+  'number-format': { id: 'number', label: 'Number' },
+};
+
 function WorkbookRibbon({ promptId, completed }: { promptId: string; completed: boolean }) {
-  const currentFormat = promptId.replace('-format', '');
+  const currentFormat = ribbonFormats[promptId];
 
   return (
-    <div className={`workbook-ribbon${completed ? ' ribbon-applied' : ''}`} role="region" aria-label="Excel ribbon illustration" data-active-format={currentFormat}>
+    <div className={`workbook-ribbon${completed ? ' ribbon-applied' : ''}`} role="region" aria-label="Excel ribbon illustration" data-active-format={currentFormat?.id}>
       <div className="ribbon-tabs"><span>File</span><strong>Home</strong><span>Insert</span><span>Formulas</span><span className="ribbon-caption">WORKBOOK VIEW</span></div>
       <div className="ribbon-groups" aria-hidden="true">
         <div className="ribbon-group ribbon-font"><div className="ribbon-tools"><span className="ribbon-font-name">Aptos <span>⌄</span></span><span className="ribbon-font-size">11</span><span className="ribbon-tool ribbon-bold">B</span><span className="ribbon-tool ribbon-italic">I</span><span className="ribbon-tool ribbon-underline">U</span></div><span className="ribbon-group-label">Font</span></div>
-        <div className="ribbon-group ribbon-number"><div className="ribbon-tools"><span className="ribbon-format-name">{!completed ? 'General' : currentFormat === 'currency' ? 'Currency' : currentFormat === 'percentage' ? 'Percentage' : 'Number'} <span>⌄</span></span>{[{ id: 'currency', label: '$' }, { id: 'percentage', label: '%' }, { id: 'number', label: '0.00' }].map(format => <span className={`ribbon-tool${currentFormat === format.id ? ' ribbon-target' : ''}`} key={format.id}>{format.label}</span>)}</div><span className="ribbon-group-label">Number</span></div>
+        <div className="ribbon-group ribbon-number"><div className="ribbon-tools"><span className="ribbon-format-name">{completed && currentFormat ? currentFormat.label : 'General'} <span>⌄</span></span>{[{ id: 'currency', label: '$' }, { id: 'percentage', label: '%' }, { id: 'number', label: '0.00' }].map(format => <span className={`ribbon-tool${currentFormat?.id === format.id ? ' ribbon-target' : ''}`} key={format.id}>{format.label}</span>)}</div><span className="ribbon-group-label">Number</span></div>
       </div>
     </div>
   );

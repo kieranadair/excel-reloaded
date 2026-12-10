@@ -68,6 +68,13 @@ try {
       if (width === 1440 || width === 960) {
         await page.screenshot({ path: `test-results/layouts/${layout}-${width}.png`, fullPage: true });
       }
+      await page.locator(`[data-layout-choice="${layout === 'focus' ? 'split' : 'focus'}"]`).click();
+      await page.locator('[data-phase="paused"]').waitFor();
+      assert.equal(await page.evaluate(() => {
+        const sheet = document.querySelector('.sheet-panel');
+        const bounds = sheet.getBoundingClientRect();
+        return document.elementFromPoint(bounds.x + bounds.width / 2, bounds.y + bounds.height / 2)?.closest('.sheet-panel') === sheet;
+      }), true, `The workbook must remain unobscured when switching layouts at ${width}px.`);
     }
   }
   assert.deepEqual(errors, []);
