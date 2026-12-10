@@ -1,5 +1,10 @@
-.rave-backdrop { background: radial-gradient(ellipse at 20% 80%, #254455, #15122f 40%, #080b19 80%); }
-.rave-backdrop canvas { display: block; width: 100%; height: 100%; opacity: .65; }
-.rave-backdrop::after { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 40%, #080b19db 15%, #080b1999 50%, #080b1933 100%); }
-.reduced-effects .rave-backdrop canvas { opacity: .35; }
-@media (prefers-reduced-motion: reduce) { .rave-backdrop canvas { opacity: .25; } }
+.rave-backdrop { --fallback-ink: #169fa8; --fallback-paper: #c9e52c; background: repeating-conic-gradient(from 17deg at 45% 48%, #0b1024 0 12deg, var(--fallback-ink) 12deg 24deg); }
+.rave-backdrop canvas { display: block; width: 100%; height: 100%; opacity: .88; }
+.rave-backdrop::after { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 40%, #080b19b3 10%, #080b1966 55%, #080b191a 100%); }
+.fallback-impact { display: none; position: absolute; inset: 0; background: var(--fallback-paper); pointer-events: none; }
+.rave-backdrop[data-renderer='fallback'] .fallback-impact { display: block; animation: fallback-hit 1.05s ease-out both; }
+.rave-backdrop[data-paused='true'] .fallback-impact { animation-play-state: paused; }
+.reduced-effects .rave-backdrop canvas { opacity: .5; }
+.reduced-effects .fallback-impact { display: none !important; }
+@keyframes fallback-hit { 0% { opacity: .35; } 100% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .rave-backdrop canvas { opacity: .45; } .fallback-impact { display: none !important; } }

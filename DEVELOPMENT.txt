@@ -127,3 +127,20 @@ Ordinary completions pulse the current scene. Canvas is capped at 30 draws/sec,
 Pause, document visibility and Reduced FX/system reduced motion stop the loop.
 A CSS gradient remains available when Canvas 2D is unavailable. No third-party
 visual code/assets or new dependencies were adopted in this slice.
+
+Ticket18 flyer-led replacement supersedes the original four-scene renderer.
+Ten scene identities share seven flyer-inspired palette families. Fixed
+fractal seeds and authored geometry preserve each identity; colour flows
+independently. The Scene button advances scene/palette. The round clock
+advances both every20 seconds of active play (including success holds),
+freezes while paused/counting down and resets its rotation schedule on Replay.
+Manual switching does not reset the round's20-second schedule. Milestones
+intensify completion response; they no longer force an extra scene switch.
+
+Rendering uses a Vite-bundled module Worker and OffscreenCanvas, capped at
+20 requests/sec and1M output pixels. One render can be in flight; late frames
+are replaced with current state instead of queueing. Raster buffers cap at
+320x180. Pause/hidden/reduced FX stop animation; reduced FX remains static
+between scene changes. Browsers without worker canvas get a low-cost CSS
+fallback. Worker startup/render errors also fall back without stopping play.
+Check deployed worker-asset loading and feel in Windows Edge during playtest.

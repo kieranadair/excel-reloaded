@@ -1,93 +1,56 @@
+import type { FieldPatternId } from './background-fields';
+import type { ScenePatternId } from './background-scenes';
+
+export type BackgroundPresetId = FieldPatternId | ScenePatternId;
 export type BackgroundReaction = { id: number; kind: 'complete' | 'streak' | 'run' };
-export type BackgroundFrame = { seconds: number; pulse: number };
-type SceneRenderer = (context: CanvasRenderingContext2D, frame: BackgroundFrame) => void;
-const palette = ['#33cfff', '#e5ff35', '#ff459c', '#9a66ff', '#45ffbe'];
+export type InkColour = readonly [number, number, number];
 
-function liquid(context: CanvasRenderingContext2D, { seconds, pulse }: BackgroundFrame) {
-  context.lineWidth = 3 + pulse * 4;
-  for (let ribbon = 0; ribbon < 12; ribbon += 1) {
-    context.beginPath();
-    for (let step = 0; step <= 100; step += 1) {
-      const angle = step / 100 * Math.PI * 2;
-      const radius = 100 + ribbon * 29 + Math.sin(angle * 3 + seconds * .7 + ribbon * .3) * (28 + pulse * 30);
-      const x = 720 + Math.cos(angle + seconds * .08) * radius * 1.7;
-      const y = 450 + Math.sin(angle) * radius + Math.cos(angle * 4 - seconds * .5) * 25;
-      if (step === 0) context.moveTo(x, y); else context.lineTo(x, y);
-    }
-    context.closePath();
-    context.strokeStyle = palette[ribbon % palette.length];
-    context.globalAlpha = .35 + ribbon / 30;
-    context.stroke();
-  }
-  context.globalAlpha = 1;
+export const backgroundPresets: readonly { id: BackgroundPresetId; label: string }[] = [
+  { id: 'fractal-overdose', label: 'FRACTAL OVERDOSE' },
+  { id: 'acid-xerox', label: 'ACID XEROX' },
+  { id: 'seahorse-spiral', label: 'SEAHORSE SPIRAL' },
+  { id: 'psychotropic-ink', label: 'PSYCHOTROPIC INK' },
+  { id: 'chrome-eclipse', label: 'CHROME ECLIPSE' },
+  { id: 'sonic-engraving', label: 'SONIC ENGRAVING' },
+  { id: 'hardcore-cut-up', label: 'HARDCORE CUT-UP' },
+  { id: 'dreamscape-transmission', label: 'DREAMSCAPE' },
+  { id: 'pressure-tunnel', label: 'PRESSURE TUNNEL' },
+  { id: 'spectral-canyon', label: 'SPECTRAL CANYON' },
+];
+
+export const backgroundPalettes: readonly { name: string; colours: readonly InkColour[] }[] = [
+  { name: 'Equinox', colours: [[9,8,29],[23,31,100],[8,142,167],[64,213,172],[221,233,26],[246,143,24],[210,45,38],[102,14,79]] },
+  { name: 'Acid press', colours: [[9,18,10],[20,78,35],[109,255,0],[220,249,19],[10,165,138],[244,145,24],[228,237,172],[58,26,86]] },
+  { name: 'Ultraviolet ink', colours: [[13,7,31],[77,24,133],[191,33,128],[242,99,48],[218,227,32],[18,164,183],[105,64,151],[229,211,160]] },
+  { name: 'Solar transmission', colours: [[17,12,31],[28,44,116],[17,163,177],[232,179,63],[240,97,28],[166,32,75],[102,53,127],[214,225,177]] },
+  { name: 'Hardcore print', colours: [[15,12,20],[211,26,43],[238,225,187],[27,36,105],[243,123,32],[167,29,89],[87,183,164],[206,225,41]] },
+  { name: 'Toxic ocean', colours: [[8,18,28],[5,109,137],[69,211,178],[180,237,25],[240,188,22],[230,65,51],[95,22,103],[210,222,174]] },
+  { name: 'Infrared paper', colours: [[18,8,28],[99,22,81],[216,45,46],[243,119,29],[224,208,40],[44,153,164],[40,53,119],[224,213,178]] },
+];
+
+export type BackgroundSelection = { presetId: BackgroundPresetId; paletteIndex: number };
+export function advanceBackground(selection: BackgroundSelection, steps = 1): BackgroundSelection {
+  const index = backgroundPresets.findIndex(preset => preset.id === selection.presetId);
+  return {
+    presetId: backgroundPresets[(index + steps) % backgroundPresets.length].id,
+    paletteIndex: (selection.paletteIndex + steps) % backgroundPalettes.length,
+  };
 }
 
-function wireframe(context: CanvasRenderingContext2D, { seconds, pulse }: BackgroundFrame) {
-  context.lineWidth = 1.5 + pulse * 1.5;
-  for (let fan = 0; fan < 3; fan += 1) {
-    const centerX = 210 + fan * 510;
-    const centerY = 450 + Math.sin(seconds * .4 + fan) * 110;
-    for (let line = 0; line < 36; line += 1) {
-      const angle = line * .19 + seconds * .22 + fan;
-      const radius = 120 + line * 6 + pulse * 45;
-      context.strokeStyle = line % 3 === 0 ? '#fff0dc' : '#ff345d';
-      context.beginPath();
-      context.moveTo(centerX + Math.cos(angle) * radius, centerY + Math.sin(angle) * radius);
-      context.lineTo(centerX + Math.cos(angle * 1.7 + 1.2) * radius, centerY + Math.sin(angle * 1.3) * radius);
-      context.stroke();
-    }
-  }
+export function backgroundPalette(index: number, seconds: number): readonly InkColour[] {
+  const colours = backgroundPalettes[index % backgroundPalettes.length].colours;
+  const phase = seconds / 18;
+  const offset = Math.floor(phase);
+  const blend = phase - offset;
+  return colours.map((colour, position) => {
+    if (position === 0) return colour;
+    const first = colours[1 + (position - 1 + offset) % (colours.length - 1)];
+    const next = colours[1 + (position + offset) % (colours.length - 1)];
+    return first.map((channel, component) => Math.round(channel + (next[component] - channel) * blend)) as unknown as InkColour;
+  });
 }
 
-function acidTiles(context: CanvasRenderingContext2D, { seconds, pulse }: BackgroundFrame) {
-  context.fillStyle = '#e7f522';
-  context.fillRect(0, 0, 1440, 900);
-  for (let row = 0; row < 8; row += 1) {
-    for (let column = 0; column < 13; column += 1) {
-      context.save();
-      context.translate(column * 130 + (row % 2) * 60, row * 130);
-      context.rotate(Math.sin(seconds * .5 + row * .4 + column * .6) * .6 + pulse * .3);
-      context.fillStyle = '#25317c';
-      context.beginPath();
-      context.moveTo(-20, -23); context.lineTo(28, -12); context.lineTo(12, 24); context.lineTo(-28, 9); context.closePath();
-      context.fill();
-      context.fillStyle = '#72a3af';
-      context.beginPath();
-      context.moveTo(-20, -23); context.lineTo(28, -12); context.lineTo(8, 0); context.lineTo(-28, 9); context.closePath();
-      context.fill();
-      context.restore();
-    }
-  }
-}
-
-function raster(context: CanvasRenderingContext2D, { seconds, pulse }: BackgroundFrame) {
-  for (let column = 0; column < 7; column += 1) {
-    for (let band = 0; band < 32; band += 1) {
-      const y = band * 29;
-      const wave = Math.sin(band * .3 + seconds * 1.2 + column);
-      const width = 65 + (wave + 1) * (30 + pulse * 15);
-      const x = column * 240 + Math.sin(seconds * .6 + band * .1) * 35;
-      context.fillStyle = palette[(column + Math.floor(band / 8)) % palette.length];
-      context.globalAlpha = .4 + (wave + 1) * .25;
-      context.fillRect(x - width / 2, y, width, 19 + wave * 5);
-      context.fillStyle = '#ffffff';
-      context.globalAlpha = .3;
-      context.fillRect(x - width / 2, y, width, 2);
-    }
-  }
-  context.globalAlpha = 1;
-}
-
-export const backgroundPresets = [
-  { id: 'liquid', label: 'LIQUID', render: liquid },
-  { id: 'wireframe', label: 'VECTOR', render: wireframe },
-  { id: 'acid', label: 'ACID', render: acidTiles },
-  { id: 'raster', label: 'RASTER', render: raster },
-] as const satisfies readonly { id: string; label: string; render: SceneRenderer }[];
-export type BackgroundPresetId = typeof backgroundPresets[number]['id'];
-
-export function nextBackground(current: BackgroundPresetId): BackgroundPresetId {
-  return backgroundPresets[(backgroundPresets.findIndex(preset => preset.id === current) + 1) % backgroundPresets.length].id;
-}
-
-export const backgroundRenderLimits = { fps: 30, maxPixels: 1_500_000, maxPixelRatio: 1.5 } as const;
+export const backgroundRenderLimits = { fps: 20, maxPixels: 1_000_000, maxPixelRatio: 1.5, rotationMs: 20_000 } as const;
+export type BackgroundRenderFrame = { presetId: BackgroundPresetId; paletteIndex: number; seconds: number; pulse: number; width: number; height: number };
+export type BackgroundWorkerRequest = { type: 'init'; canvas: OffscreenCanvas } | { type: 'render'; frame: BackgroundRenderFrame };
+export type BackgroundWorkerResponse = { type: 'ready' | 'rendered' | 'failed' };
