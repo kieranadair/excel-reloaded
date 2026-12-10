@@ -1,7 +1,7 @@
 # Excel arcade — solo first release
 
 Status: ready-for-agent
-Last consolidated: 2026-12-09
+Last consolidated: 2026-12-10
 
 ## Problem Statement
 
@@ -100,6 +100,8 @@ Build a browser-based, Windows-keyboard solo score attack. Players complete chor
 
 - Preserve latest prototype composition: sheet top-left, command and keys below; score/streak/timer top-right, avatar below. Keep the overall arena compact and tall, with a responsive 24–44px gap between desktop sides. Narrow windows can stack without horizontal overflow.
 - Keep growing formula text above the sheet as well as character hints in the shared input area. Changed cells get a delayed glow/sparkle during the success hold. Separate avatar effects vertically from input hints; major callouts intentionally blast across the viewport.
+- First public-playtest correction: compare three playable compact layouts (Focus stack, Split deck, Sheet dock) that cluster command/instructions, key hints, an illustrative ribbon and sheet. Keep score/avatar peripheral. The comparison is exploratory; the user has not chosen a final replacement layout. Layout changes preserve the prompt and pause active play. No new ribbon-sequence recognition is implied by the visual ribbon.
+- Reserve major viewport-wide word callouts for earned streak/achievement milestones, not every successful prompt. Ordinary success retains score updates, small point gains, avatar reaction and changed-cell feedback. Starting milestone thresholds are configurable at 5, 10, 20, 30 and 50 clean completions; pause/resume must not replay an earned callout.
 - Art direction draws on Jet Set Radio, Tetris Effect, DDR and Wipeout: chunky outlined typography, angular HUD accents, saturated lime/cyan/magenta/amber, floating geometry, layered particles and exaggerated score/action feedback. Reactions intensify with streaks and special achievements.
 - Additional user references: Liquid Shape Distortions for liquid WebGL motion/distortion and HYPERPOP's vaporwave article for chromatic text separation, holographic borders, gradients and restrained scanlines. Liquid Shape Distortions is an MIT-licensed adaptation candidate with notices retained. HYPERPOP repository is AGPL-3.0-or-later; use its visual techniques as inspiration for independently authored effects unless deliberately adopting that license. Keep these effects behind clear gameplay information; pulses follow completion/streak events. Background presets remain replaceable and reduced-FX compatible. Neither reference has yet been integrated or game-performance-tested.
 - User also identifies Jesus On E's via Exotica as a rave/demoscene feel reference, describing its raver visuals and ProTracker connection. Preserve that influence alongside the other references. Potential treatments include palette cycling, plasma-like colour, looping tunnels and kaleidoscopic geometry, chosen during visual implementation. These are design interpretations, not verified descriptions of the linked demo: its article was blocked by browser verification. No reuse rights or demo assets are assumed.

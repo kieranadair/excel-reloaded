@@ -1,0 +1,59 @@
+{
+  "date": "2026-12-10",
+  "reason": "First public playtest: excessive eye movement between keys, instructions, ribbon and sheet; giant popups too frequent on every success.",
+  "status": "implemented; ready for user layout comparison; no final layout selected",
+  "layouts": [
+    {
+      "id": "focus",
+      "label": "A \u00b7 Focus stack",
+      "arrangement": "keys and instructions immediately above the ribbon and sheet"
+    },
+    {
+      "id": "split",
+      "label": "B \u00b7 Split deck",
+      "arrangement": "keys and instructions beside a compact sheet"
+    },
+    {
+      "id": "dock",
+      "label": "C \u00b7 Sheet dock",
+      "arrangement": "keys and instructions integrated directly beneath the sheet"
+    }
+  ],
+  "comparisonRules": [
+    "same gameplay and current prompt across layout switches",
+    "switching pauses active round",
+    "workbook stays visible behind peripheral pause controls",
+    "layout selected in URL, no saved game history",
+    "ribbon remains illustrative; no ribbon-sequence engine in this follow-up"
+  ],
+  "majorCalloutStreaks": {
+    "5": "HOT STREAK!",
+    "10": "MODEL MAYHEM!",
+    "20": "KEYBOARD OVERDRIVE!",
+    "30": "UNSTOPPABLE!",
+    "50": "EXCEL LEGEND!"
+  },
+  "ordinarySuccessFeedback": [
+    "points",
+    "small point gain",
+    "avatar reaction",
+    "changed cells"
+  ],
+  "preserved": [
+    "original prototype",
+    "prior screenshots",
+    "independent game engine",
+    "round timings and scoring"
+  ],
+  "verification": {
+    "initialCheck": "Failed as expected: first ordinary completion displayed CASH BLAST! instead of no major callout.",
+    "typecheck": "passed",
+    "productionBuild": "passed",
+    "gameplayTests": 13,
+    "browserRoundFlow": "passed",
+    "layoutBrowserCheck": "passed at 1440,960,390px widths; desktop sheet and keys visible together at900px height",
+    "milestones": "ordinary completions1\u20134,6\u20139,11\u201319,21 produce no major popup;5,10,20 produce expected popup; resume does not replay; recovered prompt does not trigger",
+    "visualReview": "All three layouts inspected; Split deck sheet moved to left so keys sit near the result column. Focus/Dock command is aligned towards the selected column.",
+    "screenshots": "implementation/layouts/"
+  }
+}

@@ -1,14 +1,14 @@
 # Resume here — Excel arcade build
 
-Updated 2026-12-10 after implementation ticket 11 and the user supplied the GitHub destination.
+Updated 2026-12-10 after ticket 11, public hosting and first-playtest layout/callout follow-up.
 
 ## Current phase and next step
 
-Ticket 11 implemented and verified. Tickets 12–19 are not implemented. The canonical application checkout is now /workspace/excel-reloaded, origin https://github.com/kieranadair/excel-reloaded. Existing /workspace/.scratch/excel-arcade planning files remain preserved, with a matching reference copy in the checkout. Work from the checkout for future implementation.
+Ticket 11 and its first-playtest layout/callout follow-up are implemented and verified. Tickets 12–19 are not implemented. Current next step is user comparison of the three layouts, not automatic advancement to another implementation ticket. The canonical application checkout is now /workspace/excel-reloaded, origin https://github.com/kieranadair/excel-reloaded. Existing /workspace/.scratch/excel-arcade planning files remain preserved, with a matching reference copy in the checkout. Work from the checkout for future implementation.
 
 Read architecture.md, spec.md and implementation-index.md in the checkout, then the next requested ticket. The approved spec remains the requirements source; its historical statements that implementation has not started refer to planning time. Ticket 11 has a portable React/TypeScript/Vite application, independent chord engine, 13 focused gameplay tests and a scripted browser check. See implementation-11.json for evidence and DEVELOPMENT.txt at the checkout root for commands. No new Markdown was authored in application source; code is self-explanatory. Existing tracker/reference Markdown is preserved.
 
-Next unblocked slices: 12 ribbon sequences, 13 keyboard formulas, 17 avatar/audio, 18 backgrounds. Do not silently implement all remaining tickets. No public game deployment or multiplayer/storage architecture exists. The configured Cloud preview is development only.
+Next unblocked slices: 12 ribbon sequences, 13 keyboard formulas, 17 avatar/audio, 18 backgrounds. Do not silently implement all remaining tickets. The public Sites preview is live; see public-preview.json. No multiplayer/storage architecture exists. The Cloud portal preview denied user access and should not be offered as the main playtest link.
 
 Preserve prototype/play.html and prototype/screenshots/08-arcade-reference-pass.png as primary-source behaviour/visual references. Their original hashes are recorded in implementation-11.json and unchanged. The production app does not overwrite the prototype. Ticket 11 contains three representative formatting chords and a placeholder avatar; full content, formulas, audio and advanced effects remain later tickets.
 
@@ -36,7 +36,11 @@ Target researched 23 shortcut families and six typed formula functions AVERAGE, 
 
 ## Approved architecture and portability
 
-TypeScript + Vite, React interface, CSS/SVG foreground, Canvas/WebGL effects where useful. Input/round engine independent of React/effects. Content metadata and replaceable asset/preset configuration. Build conventional repository with lockfile and documented install/dev/test/build commands; static production output, root/configured-subdirectory hosting support. No Cloud URLs, attachment paths or absolute workspace paths in shipped app. Public host remains selectable (GitHub Pages/Cloudflare/Netlify etc). GitHub source destination is kieranadair/excel-reloaded (supplied 2026-12-10). Preserve prototype/screenshots/decisions/asset provenance for GitHub handoff. Check the canonical checkout for current commit/push state. No public game deployment. The original /workspace root has no usable repository; the canonical checkout is /workspace/excel-reloaded.
+TypeScript + Vite, React interface, CSS/SVG foreground, Canvas/WebGL effects where useful. Input/round engine independent of React/effects. Content metadata and replaceable asset/preset configuration. Build conventional repository with lockfile and documented install/dev/test/build commands; static production output, root/configured-subdirectory hosting support. No Cloud URLs, attachment paths or absolute workspace paths in shipped app. Public host remains selectable (GitHub Pages/Cloudflare/Netlify etc). GitHub source destination is kieranadair/excel-reloaded (supplied 2026-12-10). Preserve prototype/screenshots/decisions/asset provenance for GitHub handoff. Check the canonical checkout for current commit/push state. A public Sites preview was approved and published; deployment details are in public-preview.json. The original /workspace root has no usable repository; the canonical checkout is /workspace/excel-reloaded.
+
+## Current production layout comparison
+
+First public-playtest feedback requests less eye movement among keys, instructions, ribbon and sheet, plus rare milestone word callouts instead of a blast on every success. Compare three playable compact options (A Focus stack, B Split deck, C Sheet dock) before choosing a permanent layout. All three are playable with visible comparison buttons; query links ?layout=focus, ?layout=split, ?layout=dock select them directly. See layout-review.json for exact arrangements and passing verification; screenshots are in implementation/layouts/. No final layout selected yet. This follow-up does not implement tickets 12–19 or alter keyboard/scoring/round logic. The Home ribbon is illustrative only. Starting major callout milestones are 5/10/20/30/50 clean completions, adjustable; ordinary success retains small points and cell/avatar feedback. Preserve the original prototype as historical reference.
 
 ## Current prototype — do not regress
 

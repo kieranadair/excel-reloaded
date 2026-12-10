@@ -9,6 +9,7 @@ Run gameplay checks: npm test
 Build portable static output: npm run build
 Serve the build locally: npm run preview -- --port 3000
 Check the served build: npm run test:browser
+Check layout comparisons and milestone callouts: npm run test:layouts
 
 For a preview reached through a proxy hostname, set Vite's
 __VITE_ADDITIONAL_SERVER_ALLOWED_HOSTS environment variable to that exact
@@ -42,3 +43,9 @@ Their inventory and visual-direction notes remain in the tracked references.
 This slice implements ticket 11 only. It deliberately contains chords and
 an avatar placeholder. Ribbon paths, formulas, full content, soundtrack and
 advanced visual presets are subsequent approved tickets.
+
+The public playtest offers three temporary layout comparisons. Use the
+on-screen selector, or ?layout=focus, ?layout=split and ?layout=dock. The
+ribbon is an illustration; ribbon-sequence gameplay is a later ticket.
+Large word callouts mark clean streak milestones. Ordinary successes keep
+their points and cell feedback without a viewport-wide word popup.

@@ -4,6 +4,24 @@ import { ArcadeAvatar } from './components/ArcadeAvatar';
 import { ArcadeBackdrop } from './components/ArcadeBackdrop';
 
 const preferenceStorageKey = 'cellrush.preferences';
+const layouts = [
+  { id: 'focus', name: 'A · Focus stack', description: 'Keys above the sheet · recommended' },
+  { id: 'split', name: 'B · Split deck', description: 'Keys beside the sheet' },
+  { id: 'dock', name: 'C · Sheet dock', description: 'Keys below the sheet' },
+] as const;
+type Layout = typeof layouts[number]['id'];
+const streakCallouts: Record<number, string> = {
+  5: 'HOT STREAK!',
+  10: 'MODEL MAYHEM!',
+  20: 'KEYBOARD OVERDRIVE!',
+  30: 'UNSTOPPABLE!',
+  50: 'EXCEL LEGEND!',
+};
+
+function initialLayout(): Layout {
+  const requested = new URLSearchParams(window.location.search).get('layout');
+  return layouts.find(layout => layout.id === requested)?.id ?? 'focus';
+}
 
 function loadReducedEffects(): boolean {
   try {
@@ -28,7 +46,7 @@ function RoundOverlay({ state, onStart, onResume }: {
   if (state.phase === 'playing' || state.phase === 'success') return null;
 
   return (
-    <section className="round-overlay" aria-label="Round controls">
+    <section className={`round-overlay overlay-${state.phase}`} aria-label="Round controls">
       <div className="overlay-card">
         {state.phase === 'ready' && <>
           <p className="eyebrow">WINDOWS KEYS / SOLO SCORE ATTACK</p>
@@ -67,6 +85,20 @@ function RoundOverlay({ state, onStart, onResume }: {
   );
 }
 
+function WorkbookRibbon({ promptId, completed }: { promptId: string; completed: boolean }) {
+  const currentFormat = promptId.replace('-format', '');
+
+  return (
+    <div className={`workbook-ribbon${completed ? ' ribbon-applied' : ''}`} role="region" aria-label="Excel ribbon illustration" data-active-format={currentFormat}>
+      <div className="ribbon-tabs"><span>File</span><strong>Home</strong><span>Insert</span><span>Formulas</span><span className="ribbon-caption">WORKBOOK VIEW</span></div>
+      <div className="ribbon-groups" aria-hidden="true">
+        <div className="ribbon-group ribbon-font"><div className="ribbon-tools"><span className="ribbon-font-name">Aptos <span>⌄</span></span><span className="ribbon-font-size">11</span><span className="ribbon-tool ribbon-bold">B</span><span className="ribbon-tool ribbon-italic">I</span><span className="ribbon-tool ribbon-underline">U</span></div><span className="ribbon-group-label">Font</span></div>
+        <div className="ribbon-group ribbon-number"><div className="ribbon-tools"><span className="ribbon-format-name">{!completed ? 'General' : currentFormat === 'currency' ? 'Currency' : currentFormat === 'percentage' ? 'Percentage' : 'Number'} <span>⌄</span></span>{[{ id: 'currency', label: '$' }, { id: 'percentage', label: '%' }, { id: 'number', label: '0.00' }].map(format => <span className={`ribbon-tool${currentFormat === format.id ? ' ribbon-target' : ''}`} key={format.id}>{format.label}</span>)}</div><span className="ribbon-group-label">Number</span></div>
+      </div>
+    </div>
+  );
+}
+
 function ScriptedSheet({ state, completed }: { state: RoundState; completed: boolean }) {
   const { sheet } = state.prompt;
   const firstSelectedRow = Math.min(...sheet.selection) + 2;
@@ -76,6 +108,7 @@ function ScriptedSheet({ state, completed }: { state: RoundState; completed: boo
   return (
     <section className="sheet-panel" aria-label="Spreadsheet illustration">
       <div className="sheet-heading"><span>{sheet.heading}</span><span className="live-tag">LIVE</span></div>
+      <WorkbookRibbon promptId={state.prompt.id} completed={completed} />
       <div className="formula-bar"><span>{selectedAddress} · SELECTED RANGE</span><strong>{sheet.formula}</strong></div>
       <table>
         <thead><tr><th scope="col">A / METRIC</th><th scope="col">B / FY25</th></tr></thead>
@@ -97,8 +130,8 @@ function ScriptedSheet({ state, completed }: { state: RoundState; completed: boo
       </table>
       <div className="sheet-change" aria-live="polite">
         <span className="sheet-change-label">{completed ? 'APPLIED' : 'YOUR NEXT MOVE'}</span>
-        <strong>{completed ? state.prompt.title : 'Follow the keys below'}</strong>
-        <span>{completed ? `+${state.lastAward.toLocaleString('en-US')} points · look at the highlighted cells` : 'Turn keyboard practice into muscle memory.'}</span>
+        <strong>{completed ? `+${state.lastAward.toLocaleString('en-US')} points` : 'Watch the selected cells'}</strong>
+        <span>{completed ? 'Format applied · take in the change.' : 'The sheet illustrates your keyboard move.'}</span>
       </div>
       <div className="sheet-tabs"><span>▦ FORECAST</span><span aria-hidden="true">+</span></div>
     </section>
@@ -109,9 +142,12 @@ export default function App() {
   const [state, setState] = useState(() => createRound());
   const [reducedEffects, setReducedEffects] = useState(loadReducedEffects);
   const [errorVisible, setErrorVisible] = useState(false);
+  const [layout, setLayout] = useState<Layout>(initialLayout);
+  const [celebration, setCelebration] = useState<{ text: string; completion: number } | null>(null);
   const stateRef = useRef(state);
   const lastTimeRef = useRef(performance.now());
   const seenErrorsRef = useRef(0);
+  const seenCompletionRef = useRef(0);
 
   const dispatch = useCallback((event: RoundEvent) => {
     const nextState = roundReducer(stateRef.current, event);
@@ -188,6 +224,19 @@ export default function App() {
   }, [state.errors]);
 
   useEffect(() => {
+    if (state.completions === seenCompletionRef.current) return;
+    seenCompletionRef.current = state.completions;
+    const text = streakCallouts[state.streak];
+    if (state.completions === 0 || !text) {
+      setCelebration(null);
+      return;
+    }
+    setCelebration({ text, completion: state.completions });
+    const timeout = window.setTimeout(() => setCelebration(null), 1_050);
+    return () => window.clearTimeout(timeout);
+  }, [state.completions, state.streak]);
+
+  useEffect(() => {
     try {
       localStorage.setItem(preferenceStorageKey, JSON.stringify({ reducedEffects }));
     } catch {
@@ -198,12 +247,23 @@ export default function App() {
   const startRound = () => {
     lastTimeRef.current = performance.now();
     setErrorVisible(false);
+    setCelebration(null);
     dispatch({ type: 'start' });
     (document.activeElement as HTMLElement | null)?.blur();
   };
   const resumeRound = () => {
     lastTimeRef.current = performance.now();
     dispatch({ type: 'resume' });
+    (document.activeElement as HTMLElement | null)?.blur();
+  };
+  const chooseLayout = (nextLayout: Layout) => {
+    if (nextLayout === layout) return;
+    pause();
+    setCelebration(null);
+    setLayout(nextLayout);
+    const address = new URL(window.location.href);
+    address.searchParams.set('layout', nextLayout);
+    window.history.replaceState(null, '', address);
     (document.activeElement as HTMLElement | null)?.blur();
   };
   const successfulSheet = state.phase === 'success' || (['paused', 'countdown'].includes(state.phase) && state.successRemainingMs > 0);
@@ -214,7 +274,7 @@ export default function App() {
     : errorVisible ? 'MISS · CORRECT PROGRESS KEPT' : state.phase === 'playing' ? 'MAKE YOUR MOVE' : '90 SECONDS. MAKE THEM COUNT.';
 
   return (
-    <div className={`game-shell${reducedEffects ? ' reduced-effects' : ''}`}>
+    <div className={`game-shell${reducedEffects ? ' reduced-effects' : ''}`} data-layout={layout}>
       <ArcadeBackdrop />
       <header className="site-header">
         <div className="brand" aria-label="Cell Rush">CELL<span>RUSH</span><small>EXCEL AT FULL THROTTLE</small></div>
@@ -224,11 +284,15 @@ export default function App() {
         </nav>
       </header>
       <main className="play-area">
-        <div className="arena" data-phase={state.phase}>
+        <section className="layout-comparison" aria-label="Compare play layouts">
+          <div className="comparison-heading"><span className="eyebrow">FIND YOUR FOCUS</span><span>Try a layout. Switching pauses your round.</span></div>
+          <div className="layout-options">{layouts.map(option => <button key={option.id} data-layout-choice={option.id} aria-pressed={layout === option.id} onClick={() => chooseLayout(option.id)}><strong>{option.name}</strong><span>{option.description}</span></button>)}</div>
+        </section>
+        <div className="arena" data-phase={state.phase} data-layout={layout}>
           <div className="left-column">
             <ScriptedSheet state={state} completed={successfulSheet} />
             <section className="command-panel" aria-label="Current prompt" data-prompt-id={state.prompt.id}>
-              <div className="eyebrow">CHORD / HOLD TOGETHER</div>
+              <div className="eyebrow">YOUR MOVE / HOLD TOGETHER</div>
               <h2>{state.prompt.title}</h2>
               <div className="key-hints" aria-label="Required keys">
                 {state.prompt.keys.map((key, index) => (
@@ -247,11 +311,11 @@ export default function App() {
           </div>
           <div className="right-column">
             <section className="score-panel" aria-label="Round score">
-              <div className="power-line"><span>POWER LEVEL</span><strong>01</strong><span className="power-name">REDLINE</span><div className="power-bars" aria-hidden="true" /></div>
+              <div className="power-line"><span>PLAYER 01</span><div className="power-bars" aria-hidden="true" /></div>
               <div className="score-label">SCORE</div>
               <div className="score-total" aria-label={`Score ${state.score}`}>{state.score.toLocaleString('en-US', { minimumIntegerDigits: 6 })}</div>
               <div className="round-stats">
-                <div><span>STREAK / MULTIPLIER</span><strong>{state.streak} / {state.multiplier}×</strong></div>
+                <div><span>STREAK / MULTI</span><strong>{state.streak} / {state.multiplier}×</strong></div>
                 <div><span>ROUND</span><strong className="round-clock">{formatClock(state.roundRemainingMs)}</strong></div>
               </div>
               <div className="live-stat-row"><span>{state.completions} COMPLETED</span><span>BEST STREAK {state.bestStreak}</span></div>
@@ -263,7 +327,7 @@ export default function App() {
         </div>
         <p className="platform-note"><span>WINDOWS KEYBOARD</span> Keep the required keys held together. Any press order. <span>NO SKIP. ALL SPEED.</span></p>
       </main>
-      {state.phase === 'success' && <div key={state.completions} className="screen-celebration" aria-hidden="true">{state.prompt.callout}</div>}
+      {celebration && state.phase === 'success' && <div key={celebration.completion} className="screen-celebration" aria-hidden="true">{celebration.text}</div>}
       {errorVisible && activeRound && <div key={state.errors} className="mistake-flash" aria-hidden="true">✕</div>}
     </div>
   );
