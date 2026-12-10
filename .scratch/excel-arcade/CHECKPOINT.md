@@ -1,6 +1,6 @@
 # Resume here — Excel arcade
 
-Updated 2026-12-10 after ticket17 implementation and public version11. Read this before continuing.
+Updated 2026-12-10 after ticket18 implementation and public version12. Read this before continuing.
 
 ## Verification split — latest user instruction
 
@@ -12,27 +12,38 @@ Updated 2026-12-10 immediately before compaction. **Minimise agent tokens and pr
 - For a genuinely uncertain input path, provide a small hosted mini-test with structured keyboard-event output/downloadable JSON and a short expected path/pass criterion. Reuse the initial input-check workflow, rather than long agent browser investigations or asking for unstructured logs.
 - Record what the agent checked, what the user checked and what remains pending separately. Do not claim user playtest acceptance before their feedback. User checks can be combined with their normal stage review; they need not block an otherwise usable preview.
 
-Ticket17 is now implemented, reviewed and published as public version11. Resume with ticket18 only when asked. Preserve all recorded game decisions and prototype. The low-cost verification policy above remains in force.
+Tickets17–18 are implemented, reviewed and published as public version12. User confirmed all ticket17 checks pass. Resume with ticket20 only when asked. Preserve all recorded game decisions and prototype. The low-cost verification policy above remains in force.
 
 ## Resume instructions
 
-Planning and all nine implementation tickets are approved. Tickets 11–17 plus the public-playtest follow-ups are implemented, reviewed and published. **B · Split deck is the sole maintained gameplay layout:** “B definitely feels the best.” Do not restart layout exploration or planning. A/C, the comparison selector and layout-query handling are removed from production. Ticket 20 revisits the layout after16–18, before19 final verification. The next sequential implementation slice is **ticket 18, interchangeable rave backgrounds**, when asked. Layout refinement20 follows18 before finalverification19. Do not silently implement the whole graph.
+Planning and all nine implementation tickets are approved. Tickets 11–18 plus the public-playtest follow-ups are implemented, reviewed and published. **B · Split deck is the sole maintained gameplay layout:** “B definitely feels the best.” Do not restart layout exploration or planning. A/C, the comparison selector and layout-query handling are removed from production. Ticket 20 revisits the layout after16–18, before19 final verification. The next sequential implementation slice is **ticket 20, final gameplay layout refinement**, when asked. Layout refinement20 is next, then finalverification19. Do not silently implement the whole graph.
 
 **Canonical application checkout:** `/workspace/excel-reloaded`, origin `https://github.com/kieranadair/excel-reloaded`, branch `main`. The `/workspace` root itself has no usable Git repository. Work in the canonical checkout. Ticket16 code commit is `c7b5b17`; inspect Git for subsequent verification/checkpoint records and current state. The working tree was clean and tracking origin/main before this update.
 
-**Live public preview:** https://excel-reloaded-arcade-preview.kieran-adair324288.chatgpt.site . User explicitly approved public hosting after Cloud portal access failures. It is Sites version 11, successfully published. Reuse this Site, never create a duplicate. IDs, source commit and hosting snapshot are in `public-preview.json`.
+**Live public preview:** https://excel-reloaded-arcade-preview.kieran-adair324288.chatgpt.site . User explicitly approved public hosting after Cloud portal access failures. It is Sites version 12, successfully published. Reuse this Site, never create a duplicate. IDs, source commit and hosting snapshot are in `public-preview.json`.
 
 Read next, in order:
 1. This checkpoint.
 2. `architecture.md`, `spec.md`, `implementation-index.md`.
 3. `layout-review.json` for the chosen layout and callout correction.
-4. The next requested individual ticket, normally `issues/18-interchangeable-rave-backgrounds.md`.
+4. The next requested individual ticket, normally `issues/20-refine-final-gameplay-layout.md`.
 5. Actual `src/App.tsx`, `src/styles.css`, `src/game/` and the latest screenshots under `implementation/layouts/`.
 
 The original `/workspace/.scratch/excel-arcade/CHECKPOINT.md` is a synchronized entry point. Its other files are historical copies; the canonical checkout owns future work. Earlier spec/decision statements that production has not started or no public deployment exists are historical and superseded here.
 
 
-## Latest completed slice — ticket17
+## Latest completed slice — ticket18
+
+Implemented/reviewed in `6bc4a52`; commands/config docs in `e2ff8a7`. Public Sites version12 deployed successfully; IDs in `public-preview.json`. **Next20 (final layout refinement), then19 (focused final checks).** Do not implement either until asked. Historical next17/18 and unimplemented statements below are superseded here.
+
+- Four independently authored Canvas2D presets: LIQUID (distorted flowing contours), VECTOR (red-white fans), ACID (shaded polygon tiles on yellow), RASTER (neon bands). Registry/render functions in `src/presentation/backgrounds.ts`; memoized loop/lifecycle in `src/components/ArcadeBackdrop.tsx`; background-only mask in `backdrop.css`. CSS gradient fallback. No external visual code/assets or new dependencies; source notes in `background-sources.json`. Existing research/licenses preserved, no MIT/AGPL code adopted.
+- New Scene control cycles presets in memory only. Ordinary completion pulses current scene; streak/run milestone advances preset and pulses harder. Presentation seconds/pulse only; game rules, RNG/content sampling, scoring and timings unchanged. Foreground remains untouched/undistorted.
+- Capped30 draw/sec,1.5 DPR and1.5M pixels, fixed geometry counts. Pause/hidden/countdown/ready/results stops animation. Reduced FX and system reduced-motion render still frames; no latent pulse when leaving Reduced FX. Rendering time is local and freezes rather than jumping on resume.
+- Agent checks:97 tests, typecheck/build/whitespace pass; independent standards/spec reviews no findings; prototype hashes unchanged. Supported `sites-preview start` failed sandbox socket bind EPERM127.0.0.1:4173. **Actual frame cost, visual smoothness/readability and public scene loading not browser-verified**; no alternate browser route or broad matrix used.
+- **Ticket17 user checks all passed**, explicitly confirmed before this slice; recorded in implementation-17.json/ticket17.
+- **Ticket18 user playtest pending**: Scene cycles four distinct treatments; ordinary success pulses vs earned scene changes; pause freezes/Reduced FX static; full/half-monitor sheet+keys crisp/no overflow and typing smooth. Details in `implementation-18.json`.
+
+## Prior completed slice — ticket17
 
 Implemented and reviewed in `5d2bdc6`, replacement-art input reaction follow-up `6da97ef`. Public Sites version11 is successfully deployed at the same public URL; IDs in `public-preview.json`. Tickets11–17 are ready-for-human; **next18**, then20, then19. Historical statements below that avatar/audio17 are unimplemented or next are superseded by this section.
 
@@ -41,7 +52,7 @@ Implemented and reviewed in `5d2bdc6`, replacement-art input reaction follow-up 
 - Selected Acid Breaks MP3 copied into portable `public/audio/`, with retained source/Pixabay license record. Five original procedural cues (accepted, complete, miss, streak, run), also replaceable with bundled files. Config: `src/presentation/audio-assets.ts`; music URL resolves via Vite BASE_URL. Character config: `src/presentation/character.ts`, optional bundled image/palette/thresholds. Original SVG reused; no third-party character art. Provenance in `character-source.json` and `public/audio/sound-sources.json`.
 - Music and Sounds controls independent. Start/Replay/Resume explicitly unlock audio; running play/success only, paused/countdown/results silent; pending/rejected playback handled. Track restarts on Replay. `cellrush.preferences` saves reducedEffects/musicEnabled/soundsEnabled only, never scores/history.
 - Agent checks:97 tests passed (94 existing gameplay/content +3 audio lifecycle), typecheck/build/diff check passed; standards/spec reviews no actionable findings. No browser automation or listening claims. Original prototype/screenshot hashes unchanged.
-- **User checks pending**, short pass criteria in `implementation-17.json`: start/audio and accepted/success/miss feedback; milestone-only giant slogans; pause/tab-away silence/resume no replay; independent toggles and preference reload; Reduced FX readable; music/effect balance and energy. User checks do not block usable preview.
+- **User checks passed (user: “All pass.”)**, criteria in `implementation-17.json`: start/audio and accepted/success/miss feedback; milestone-only giant slogans; pause/tab-away silence/resume no replay; independent toggles and preference reload; Reduced FX readable; music/effect balance and energy. User checks do not block usable preview.
 
 ## User rules and approved scope
 
@@ -63,7 +74,7 @@ Formula content lives in `src/game/formula-content.ts`; the round engine is unch
 
 Pass `key` and `isComposing` with keyDown; actual character matching handles letter case/punctuation, Shift preparation and fresh range chords. `previousStepHeldCodes` separates legitimate rollover from stale input. Stable Start/Resume/Replay DOM.
 
-**B · Split deck:** spreadsheet on the left, instructions/keycaps directly to its right beside the result column; compact score/time/avatar sidebar at the far right. The workbook ribbon illustrates the authored command tools, menu milestones and Accounting currency dropdown. Its selected column widens and preset values are revealed on completion. No spreadsheet execution semantics determine correctness. Avatar remains a placeholder. User chose B after trying A Focus stack and C Sheet dock, then explicitly requested retiring A/C. Production now maintains only Split deck: no selector, alternative CSS or URL layout selection. Historical screenshots/prototype remain preserved. Do not mirror subsequent changes across alternate layouts.
+**B · Split deck:** spreadsheet on the left, instructions/keycaps directly to its right beside the result column; compact score/time/avatar sidebar at the far right. The workbook ribbon illustrates the authored command tools, menu milestones and Accounting currency dropdown. Its selected column widens and preset values are revealed on completion. No spreadsheet execution semantics determine correctness. Avatar now has expressive ticket17 actions. User chose B after trying A Focus stack and C Sheet dock, then explicitly requested retiring A/C. Production now maintains only Split deck: no selector, alternative CSS or URL layout selection. Historical screenshots/prototype remain preserved. Do not mirror subsequent changes across alternate layouts.
 
 Ready/paused/countdown controls sit in the peripheral sidebar, keeping the workbook visible. At ≤600px a compact header control keeps the workbook unobscured; results still use an overlay. Reduced FX stays supported. No layout/history persistence.
 
@@ -87,7 +98,7 @@ Target researched 23 finance shortcut families plus six typed functions: AVERAGE
 
 Ticket 13 captures: `implementation/formula-range.png`, `implementation/formula-success.png`; verification/reviews: `implementation-13.json`. Ticket 12 capture: `implementation/ribbon-success.png`; verification/reviews: `implementation-12.json`; exact-path corroboration: `research/autofit-verification.json`. Latest layout captures: `implementation/layouts/{focus,split,dock}-{1440,960}.png`. Original prototype/screenshot SHA256s are in `implementation-11.json` and remain unchanged. Both independent ticket 12 and 13 review axes have no remaining actionable findings. Final formula checks found stacked-layout A could exceed900px; `321edbf` reduces formula table spacing in A/C only, B unchanged. The expanded formula browser check now sweeps all three layouts at1440/960/390 and confirms desktop sheet/keys visible together. Prior AutoFit primary-source wording conflict is preserved; Microsoft confirms the menu route and Ablebits independently confirms exact KeyTips, as recorded in the verification JSON. No fresh native Windows execution claimed. Historical planning is in `checkpoint-planning-history.md`; previous longer implementation checkpoint is `checkpoint-before-b-layout.txt`.
 
-Downloaded soundtrack: `assets/audio/acid-breaks-471277.mp3`, user-selected Pixabay Acid Breaks, 8,444,928 bytes, 263.904s. Provenance JSON/license summary/README saved; not wired into production yet. One track/default suitably licensed sounds initially; assets remain replaceable.
+Downloaded soundtrack: `assets/audio/acid-breaks-471277.mp3`, user-selected Pixabay Acid Breaks, 8,444,928 bytes, 263.904s. Provenance JSON/license summary/README saved; wired into production in ticket17. One track/default suitably licensed sounds initially; assets remain replaceable.
 
 `research/trippy-visual-references.md`: Liquid Shape Distortions is MIT (notice saved), possible rendering adaptation without editor/export/analytics. HYPERPOP theme is AGPL-3.0-or-later: independent CSS inspiration by default. Blocked Reddit/YouTube/Exotica pages were not watched/read; don't claim otherwise. Four user stills were viewed: blue curved trails on black; red-white wireframe fan; tiled shaded polygons on acid yellow; neon raster-band columns. Candidate motion is inferred from stills. Preserve pixel edges, saturated limited palettes/black space and readable foreground.
 
