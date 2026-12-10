@@ -24,7 +24,8 @@
     "build": "passed",
     "diffWhitespace": "passed",
     "browserAutomation": "Not run per user preference; visual/viewport checks delegated to user. Old browser matrix evidence is historical, not current certification.",
-    "reviews": "pending"
+    "reviews": "Initial spec clear; standards optional duplicate scene lookup fixed; patch recheck pending",
+    "afterPatch": "21targetedtests plus typecheck/build and whitespace passed"
   },
   "userChecks": {
     "status": "pending",
@@ -33,12 +34,20 @@
       "Try a short chord, long ribbon path, select/delete and XLOOKUP. Keys, unboxed formula arguments, ribbon menus/dialogs and sheet labels stay readable without overlapping or horizontal page scrolling.",
       "Check Start, Pause/Resume/countdown, success hold and results: controls remain reachable and the workbook/keys stay visible during pause.",
       "Avatar/point flares stay peripheral; normal success and milestone celebrations retain the accepted feel. Check Reduced FX once.",
-      "At a narrower window, the single layout stacks clearly; report any clipping or awkward wrapping along with approximate window size."
+      "At a narrower window, the single layout stacks clearly; report any clipping or awkward wrapping along with approximate window size.",
+      "Before completing a chord, press and release one required key: its light follows the hold, no X or points. Hold all keys together to complete; try an ordered compound chord too."
     ]
   },
   "deferredMusicTicket": 22,
   "nextTicket": "19 after layout feedback",
   "deployment": {
     "status": "pending"
-  }
+  },
+  "patches": [
+    {
+      "ticket": 23,
+      "sourceCommit": "06da6ab",
+      "behavior": "live per-key chord highlights, no miss on release; recognition unchanged"
+    }
+  ]
 }

@@ -1,0 +1,16 @@
+{
+  "ticket": 23,
+  "date": "2026-12-10",
+  "status": "implemented; user visual check pending",
+  "sourceCommit": "06da6ab",
+  "cause": "UI displayed historical acceptedKeys for chords although recognition already required simultaneous physical hold.",
+  "change": "Standalone chords and current compound-chord keycaps use fresh held physical keys; release unlights without changing engine misses. Ordered completed steps and success hold remain accepted.",
+  "agentChecks": {
+    "keyboardRegression": "Separate taps no miss/no award; overlap completes cleanly",
+    "targetedTests": "21passed",
+    "typecheckBuild": "passed",
+    "whitespace": "passed",
+    "browser": "Not run; user visual feedback pending"
+  },
+  "userCheck": "Press/release a required key before completing chord: light follows hold, no X; hold all required keys to complete. Try current select/delete compound chord too."
+}

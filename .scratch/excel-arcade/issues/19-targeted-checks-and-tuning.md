@@ -2,7 +2,7 @@
 
 **What to build:** A player can use the built static game reliably in supported Windows browsers, and the final experience has received focused keyboard checks and gameplay tuning.
 
-**Blocked by:** 14: Expand the finance shortcut catalogue, 15: Complete the six-formula catalogue, 16: Add escalating difficulty and themed runs, 17: Deliver the arcade character celebrations and audio, 18: Deliver interchangeable rave backgrounds, 20: Refine the final gameplay layout.
+**Blocked by:** 14: Expand the finance shortcut catalogue, 15: Complete the six-formula catalogue, 16: Add escalating difficulty and themed runs, 17: Deliver the arcade character celebrations and audio, 18: Deliver interchangeable rave backgrounds, 20: Refine the final gameplay layout, 23: Make chord highlights follow held keys.
 
 **Status:** ready-for-agent
 

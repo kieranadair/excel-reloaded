@@ -181,3 +181,7 @@ User selected option2, Boxed name, from the five-format temporary tester. Only =
 ## Layout refinement — ticket20, 2026-12-10
 
 Retain the single Split deck and chosen boxed formula name. Desktop deck capped1080px with22px peripheral gap and16px sheet/command gap, near-balanced columns to give keys/arguments more space. Viewport-aware500–640px minimum desktop height resets for compact stacked fallback at900px. Improve sheet/ribbon/formula labels, authored metric/value column proportions and long-input wrapping while preserving AutoFit. User verifies full/half-monitor feel; no broad browser campaign. Music expansion is deferred as22 after current19.
+
+## Live chord cue patch — ticket23, 2026-12-10
+
+Required chord keycaps reflect currently held eligible physical keys, not prior taps. Releasing before completion unlights without a miss; whole chord must overlap to complete. Same per-key cue for the current compound step, while completed ordered steps retain logical acceptance. Existing recognizer already enforced simultaneous hold. Ship with20 before19; music22 remains deferred.

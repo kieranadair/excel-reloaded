@@ -16,7 +16,8 @@ Approved nine-slice breakdown, published 2026-12-09; user-requested layout follo
 | [18: Deliver interchangeable rave backgrounds](issues/18-interchangeable-rave-backgrounds.md) | 11 |
 | [21: Improve input hints and formula flow](issues/21-improve-input-hints-and-formula-flow.md) | 14, 15 |
 | [20: Refine the final gameplay layout](issues/20-refine-final-gameplay-layout.md) | 16, 17, 18, 21 |
-| [19: Finish focused compatibility checks and gameplay tuning](issues/19-targeted-checks-and-tuning.md) | 14, 15, 16, 17, 18, 20 |
+| [23: Make chord highlights follow held keys](issues/23-live-chord-key-highlights.md) | 11 |
+| [19: Finish focused compatibility checks and gameplay tuning](issues/19-targeted-checks-and-tuning.md) | 14, 15, 16, 17, 18, 20, 23 |
 
 **Tickets11–18 are implemented. User acceptance is recorded for17audio/avatar and18final ten-pattern backgrounds; latest18feedback: “This works really well. ALl pass.”** The user also validated the ribbon flow. Ticket21 is implemented with user playtest pending. User approved the integrated boxed presentation. Ticket20 layout refinement is now implemented with user visual feedback pending; next19 (final focused checks) after that feedback; follow the declared blockers. This index is navigation, not a combined ticket or implementation completion report.
 
@@ -25,3 +26,5 @@ Only the chosen Split deck is maintained during implementation. Layout refinemen
 ## Deferred follow-up
 
 [22: Expand music library with13unique user-selected tracks](issues/22-expand-music-library.md), blocked by19. Explicitly scheduled after this round, not part of20/19.
+
+Ticket23 was added as a user-reported patch during20 and is implemented alongside it; both await focused user feedback before19.
