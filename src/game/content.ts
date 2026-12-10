@@ -1,3 +1,4 @@
+import { withRunTheme } from './run-themes';
 import { FINANCE_PROMPTS } from './finance-content';
 import { FORMULA_PROMPTS } from './formula-content';
 export { FORMULA_PROMPTS } from './formula-content';
@@ -100,4 +101,4 @@ export const RIBBON_PROMPTS: GamePrompt[] = [{
   callout: 'ROOM TO GROW!',
 }];
 
-export const GAME_PROMPTS: GamePrompt[] = [...CHORD_PROMPTS, ...RIBBON_PROMPTS, ...FINANCE_PROMPTS, ...FORMULA_PROMPTS];
+export const GAME_PROMPTS: GamePrompt[] = [...CHORD_PROMPTS, ...RIBBON_PROMPTS, ...FINANCE_PROMPTS, ...FORMULA_PROMPTS].map(withRunTheme);

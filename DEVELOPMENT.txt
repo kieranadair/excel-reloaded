@@ -13,6 +13,7 @@ Check responsive layout and milestone callouts: npm run test:layouts
 Check ordered ribbon input and width illustration: npm run test:ribbon
 Check AVERAGE typing, reference selection and result: npm run test:formula
 Check all six formula workflows: npm run test:formulas
+Check difficulty and themed-run presentation: npm run test:runs
 Check all finance catalogue paths and sheet cues: npm run test:catalogue
 Check the Paste Special popup and confirmation: npm run test:paste
 
@@ -45,13 +46,14 @@ The original Jesus On E's upload and extracted MOD music files remain local
 reference material and are excluded from Git. No reuse license is recorded.
 Their inventory and visual-direction notes remain in the tracked references.
 
-Tickets 11 through 15 implement 28 shortcuts across the 23 agreed finance
+Tickets 11 through 16 implement 28 shortcuts across the 23 agreed finance
 families and six typed functions: AVERAGE, MIN, MAX, SUMIF, COUNTIF, XLOOKUP.
-The avatar remains a placeholder; escalation, soundtrack and advanced
-visual presets follow. The pool has 34 equally weighted entries.
+Difficulty tiers and themed runs are active. The avatar remains a
+placeholder; soundtrack and advanced visual presets follow. The pool has 34 equally weighted entries.
 Catalogue entries own scenario variants, selected after entry sampling so
-examples do not change frequency. The lowest available difficulty is used
-until the escalation rules are added in ticket 16.
+examples do not change frequency. The highest unlocked difficulty is selected at each new prompt: tiers
+change at 30 and 60 elapsed seconds. An active prompt keeps its scenario
+and full authored allowance. Available lower tiers remain the fallback.
 Accounting follows Alt, H, A, N, Enter: N opens the authored currency menu,
 Enter applies the selected US-dollar default. Alt, H, K is Comma Style.
 The user verified this distinction in Windows Excel.
@@ -84,3 +86,14 @@ lookup cell relative. Simple aggregates have no F4 step. No formula parser
 or evaluator is used. Multi-argument scenarios stage each new argument
 from the formula cell; exact native Excel paths remain subject to the
 focused release checks rather than broad certification claims.
+
+Run themes are authored in src/game/run-themes.ts. Runs reorder two or
+three distinct compatible unused entries; they never add sampling weight.
+After five ordinary prompts, an eligible boundary has a default 25% chance
+of a run. Every run leaves five ordinary prompts before another can start.
+A flawless run adds its combined base points without a multiplier; errors
+or timeouts forfeit that bonus while prompt awards remain. Incomplete
+prompts/runs earn no new points/bonus at round end. Run progress, clean-run
+count and explicit engine milestones drive the HUD and celebrations;
+presentation timing cannot change awards. Configuration lives in
+src/game/round-config.ts.

@@ -1,3 +1,24 @@
+export interface RunTheme {
+  id: string;
+  label: string;
+  callout: string;
+}
+
+export interface PresentationMilestone {
+  id: string;
+  kind: 'streak' | 'run';
+  text: string;
+  bonus: number;
+}
+
+export interface ThemedRun {
+  theme: RunTheme;
+  entryIds: string[];
+  index: number;
+  flawless: boolean;
+  basePoints: number;
+}
+
 export interface PromptInput {
   code: string;
   label: string;
@@ -31,6 +52,7 @@ export interface GamePrompt {
   kind: 'chord' | 'ordered' | 'formula';
   id: string;
   family?: string;
+  theme?: RunTheme;
   variantId?: string;
   title: string;
   instruction: string;
@@ -81,6 +103,7 @@ export type RoundPhase = 'ready' | 'playing' | 'success' | 'paused' | 'countdown
 
 export interface RoundOptions {
   random?: () => number;
+  themedRunChance?: number;
   durationMs?: number;
   prompts?: GamePrompt[];
 }
@@ -88,6 +111,12 @@ export interface RoundOptions {
 export interface RoundState {
   phase: RoundPhase;
   pausedPhase: 'playing' | 'success';
+  difficulty: 1 | 2 | 3;
+  themedRun: ThemedRun | null;
+  cleanRuns: number;
+  lastRunAward: number;
+  ordinaryPromptsSinceRun: number;
+  milestones: PresentationMilestone[];
   prompt: GamePrompt;
   acceptedKeys: string[];
   heldCodes: string[];

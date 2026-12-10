@@ -1,5 +1,6 @@
 import { GAME_PROMPTS } from './content';
-import type { GamePrompt, PromptInput, RoundEvent, RoundOptions, RoundState } from './types';
+import { DEFAULT_THEMED_RUN_CHANCE, ORDINARY_PROMPTS_BETWEEN_RUNS, STREAK_CALLOUTS } from './round-config';
+import type { GamePrompt, PresentationMilestone, PromptInput, RoundEvent, RoundOptions, RoundState, ThemedRun } from './types';
 
 export type { GamePrompt, RoundEvent, RoundOptions, RoundState } from './types';
 
@@ -22,10 +23,13 @@ function shuffledBag(prompts: GamePrompt[], random: () => number, previousId?: s
   return bag;
 }
 
-function chooseScenario(prompt: GamePrompt, random: () => number): GamePrompt {
+function chooseScenario(prompt: GamePrompt, random: () => number, difficulty: 1 | 2 | 3): GamePrompt {
   if (prompt.variants?.length) {
-    const startingDifficulty = Math.min(...prompt.variants.map(variant => variant.difficulty));
-    const available = prompt.variants.filter(variant => variant.difficulty === startingDifficulty);
+    const eligible = prompt.variants.filter(variant => variant.difficulty <= difficulty);
+    const selectedDifficulty = eligible.length > 0
+      ? Math.max(...eligible.map(variant => variant.difficulty))
+      : Math.min(...prompt.variants.map(variant => variant.difficulty));
+    const available = prompt.variants.filter(variant => variant.difficulty === selectedDifficulty);
     const scenario = available[Math.floor(random() * available.length)];
     return {
       ...prompt, variantId: scenario.id, instruction: scenario.instruction,
@@ -46,9 +50,11 @@ export function createRound(options: RoundOptions = {}): RoundState {
     throw new Error('Round duration must be positive.');
   }
   const [entry, ...remainingBag] = shuffledBag(prompts, options.random ?? Math.random);
-  const prompt = chooseScenario(entry, options.random ?? Math.random);
+  const prompt = chooseScenario(entry, options.random ?? Math.random, 1);
   return {
-    phase: 'ready', pausedPhase: 'playing', prompt, acceptedKeys: [], heldCodes: [], blockedCodes: [], previousStepHeldCodes: [],
+    phase: 'ready', pausedPhase: 'playing', difficulty: 1,
+    themedRun: null, cleanRuns: 0, lastRunAward: 0, ordinaryPromptsSinceRun: 0, milestones: [],
+    prompt, acceptedKeys: [], heldCodes: [], blockedCodes: [], previousStepHeldCodes: [],
     roundRemainingMs: durationMs, promptRemainingMs: prompt.deadlineMs,
     successRemainingMs: 0, countdownRemainingMs: 0,
     score: 0, completions: 0, errors: 0, timeouts: 0, streak: 0, bestStreak: 0, multiplier: 1,
@@ -56,15 +62,47 @@ export function createRound(options: RoundOptions = {}): RoundState {
   };
 }
 
+function planThemedRun(bag: GamePrompt[], previousId: string, random: () => number, chance: number): { bag: GamePrompt[]; themedRun: ThemedRun | null } {
+  const groups = new Map<string, GamePrompt[]>();
+  for (const entry of bag) {
+    if (entry.theme) groups.set(entry.theme.id, [...(groups.get(entry.theme.id) ?? []), entry]);
+  }
+  const compatible = [...groups.values()].filter(entries => entries.length >= 2 && entries.some(entry => entry.id !== previousId));
+  if (compatible.length === 0 || chance === 0 || random() >= chance) return { bag, themedRun: null };
+  const candidates = compatible[Math.floor(random() * compatible.length)];
+  const first = candidates.find(entry => entry.id !== previousId)!;
+  const ordered = [first, ...candidates.filter(entry => entry.id !== first.id)];
+  const entries = ordered.slice(0, random() < 0.5 ? 2 : 3);
+  const entryIds = entries.map(entry => entry.id);
+  return {
+    bag: [...entries, ...bag.filter(entry => !entryIds.includes(entry.id))],
+    themedRun: { theme: first.theme!, entryIds, index: 0, flawless: true, basePoints: entries.reduce((total, entry) => total + entry.basePoints, 0) },
+  };
+}
+
 function nextPrompt(state: RoundState): RoundState {
-  const bag = state.remainingBag.length > 0
+  let bag = state.remainingBag.length > 0
     ? state.remainingBag
     : shuffledBag(state.options.prompts ?? GAME_PROMPTS, state.options.random ?? Math.random, state.prompt.id);
+  let themedRun = state.themedRun && state.themedRun.index < state.themedRun.entryIds.length - 1
+    ? { ...state.themedRun, index: state.themedRun.index + 1 }
+    : null;
+  let ordinaryPromptsSinceRun = state.ordinaryPromptsSinceRun;
+  if (!themedRun && ordinaryPromptsSinceRun >= ORDINARY_PROMPTS_BETWEEN_RUNS) {
+    const plan = planThemedRun(bag, state.prompt.id, state.options.random ?? Math.random, state.options.themedRunChance ?? DEFAULT_THEMED_RUN_CHANCE);
+    bag = plan.bag;
+    themedRun = plan.themedRun;
+    if (themedRun) ordinaryPromptsSinceRun = 0;
+  }
   const [entry, ...remainingBag] = bag;
-  const prompt = chooseScenario(entry, state.options.random ?? Math.random);
+  const elapsedMs = (state.options.durationMs ?? 90_000) - state.roundRemainingMs;
+  const difficulty = elapsedMs >= 60_000 ? 3 : elapsedMs >= 30_000 ? 2 : 1;
+  const prompt = chooseScenario(entry, state.options.random ?? Math.random, difficulty);
   return {
-    ...state, phase: 'playing', prompt, remainingBag, promptRemainingMs: prompt.deadlineMs,
+    ...state, phase: 'playing', difficulty, themedRun, ordinaryPromptsSinceRun,
+    prompt, remainingBag, promptRemainingMs: prompt.deadlineMs,
     successRemainingMs: 0, acceptedKeys: [], blockedCodes: [...state.heldCodes], previousStepHeldCodes: [], promptHadError: false,
+    lastRunAward: 0, milestones: [],
   };
 }
 
@@ -73,10 +111,19 @@ function completePrompt(state: RoundState): RoundState {
   const multiplier = streak >= 20 ? 4 : streak >= 10 ? 3 : streak >= 5 ? 2 : 1;
   const remainingFraction = Math.min(1, Math.max(0, state.promptRemainingMs / state.prompt.deadlineMs));
   const lastAward = Math.round(state.prompt.basePoints * (1 + remainingFraction) * multiplier);
+  const completions = state.completions + 1;
+  const finishesRun = state.themedRun && state.themedRun.index === state.themedRun.entryIds.length - 1;
+  const lastRunAward = finishesRun && state.themedRun!.flawless && !state.promptHadError ? state.themedRun!.basePoints : 0;
+  const milestones: PresentationMilestone[] = [];
+  const streakText = STREAK_CALLOUTS[streak];
+  if (streakText) milestones.push({ id: `${completions}-streak`, kind: 'streak', text: streakText, bonus: 0 });
+  if (lastRunAward > 0) milestones.push({ id: `${completions}-run`, kind: 'run', text: state.themedRun!.theme.callout, bonus: lastRunAward });
   return {
     ...state, phase: 'success', successRemainingMs: SUCCESS_HOLD_MS,
-    score: state.score + lastAward, completions: state.completions + 1,
-    streak, bestStreak: Math.max(state.bestStreak, streak), multiplier, lastAward,
+    score: state.score + lastAward + lastRunAward, completions,
+    streak, bestStreak: Math.max(state.bestStreak, streak), multiplier, lastAward, lastRunAward, milestones,
+    cleanRuns: state.cleanRuns + (lastRunAward > 0 ? 1 : 0),
+    ordinaryPromptsSinceRun: state.themedRun ? 0 : state.ordinaryPromptsSinceRun + 1,
   };
 }
 
@@ -90,7 +137,10 @@ function recogniseChord(state: RoundState): RoundState {
 }
 
 function recordMistake(state: RoundState, heldCodes: string[]): RoundState {
-  return { ...state, heldCodes, errors: state.errors + 1, streak: 0, multiplier: 1, promptHadError: true };
+  return {
+    ...state, heldCodes, errors: state.errors + 1, streak: 0, multiplier: 1, promptHadError: true,
+    themedRun: state.themedRun ? { ...state.themedRun, flawless: false } : null,
+  };
 }
 
 function isModifier(code: string): boolean {
@@ -191,7 +241,9 @@ function advanceTime(state: RoundState, elapsedMs: number): RoundState {
     if (next.roundRemainingMs === 0) return { ...next, phase: 'results', heldCodes: [], blockedCodes: [] };
     if (next.phase === 'success' && next.successRemainingMs === 0) next = nextPrompt(next);
     else if (next.phase === 'playing' && next.promptRemainingMs === 0) {
-      next = nextPrompt({ ...next, timeouts: next.timeouts + 1, streak: 0, multiplier: 1 });
+      next = nextPrompt({ ...next, timeouts: next.timeouts + 1, streak: 0, multiplier: 1,
+        ordinaryPromptsSinceRun: next.themedRun ? 0 : next.ordinaryPromptsSinceRun + 1,
+        themedRun: next.themedRun ? { ...next.themedRun, flawless: false } : null });
     }
   }
   return next;

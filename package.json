@@ -19,7 +19,8 @@
     "test:formula": "node scripts/check-formula.mjs",
     "test:catalogue": "node scripts/check-catalogue.mjs",
     "test:paste": "node scripts/check-paste.mjs",
-    "test:formulas": "node scripts/check-formulas.mjs"
+    "test:formulas": "node scripts/check-formulas.mjs",
+    "test:runs": "node scripts/check-runs.mjs"
   },
   "dependencies": {
     "react": "^19.2.0",

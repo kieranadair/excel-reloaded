@@ -46,7 +46,11 @@ try {
     if (id === 'toggle-autofilter') assert.ok(await sheet.locator('.sheet-filter').count() >= 2);
     if (id === 'group-details') assert.equal(await sheet.getByLabel('Detail rows grouped').count(), 1);
     if (id === 'ungroup-details') assert.equal(await sheet.getByLabel('Detail rows grouped').count(), 0);
-    if (id === 'reference-cycle') assert.match(await page.locator('.formula-bar strong').textContent(), /=B2\*10%/);
+    if (id === 'reference-cycle') {
+      const variant = await page.locator('[data-prompt-id]').getAttribute('data-variant-id');
+      const expectedReference = variant === 'fixed-row' ? '=B$2*10%' : variant === 'fixed-column' ? '=$B2*10%' : '=B2*10%';
+      assert.equal(await page.locator('.formula-bar strong').textContent(), expectedReference);
+    }
     for (const width of [1440, 960, 390]) {
       await page.setViewportSize({ width, height: 900 });
       assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true, `${id} fits ${width}px without horizontal scrolling.`);

@@ -24,7 +24,11 @@ try {
     await completeDisplayedPrompt(page);
     const callout = page.locator('.screen-celebration');
     const displayedCallout = await callout.count() ? await callout.textContent() : null;
-    assert.equal(displayedCallout, expectedMilestones.get(completion) ?? null);
+    if (await callout.count() && await callout.getAttribute('data-kind') === 'run') {
+      assert.ok(Number(await page.locator('.arena').getAttribute('data-run-award')) > 0, 'A run callout requires an earned bonus.');
+    } else {
+      assert.equal(displayedCallout, expectedMilestones.get(completion) ?? null);
+    }
     if (completion === 5) {
       await page.getByRole('button', { name: 'Pause', exact: true }).click();
       await page.getByRole('button', { name: 'Resume', exact: true }).click();
