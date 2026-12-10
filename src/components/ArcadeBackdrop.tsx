@@ -44,8 +44,22 @@ export const ArcadeBackdrop = memo(function ArcadeBackdrop({ presetId, paletteIn
     let busy = false;
     let dirty = true;
     let failed = false;
+    let lastRequestedAt = -Infinity;
+    let pendingRenderTimeout: number | null = null;
     const render = () => {
       if (!ready || failed || busy) { dirty = true; return; }
+      const remainingDelay = 1000 / backgroundRenderLimits.fps - (performance.now() - lastRequestedAt);
+      if (remainingDelay > 0) {
+        dirty = true;
+        if (pendingRenderTimeout === null) pendingRenderTimeout = window.setTimeout(() => {
+          pendingRenderTimeout = null;
+          render();
+        }, remainingDelay);
+        return;
+      }
+      if (pendingRenderTimeout !== null) window.clearTimeout(pendingRenderTimeout);
+      pendingRenderTimeout = null;
+      lastRequestedAt = performance.now();
       dirty = false;
       busy = true;
       const settings = settingsRef.current;
@@ -78,6 +92,7 @@ export const ArcadeBackdrop = memo(function ArcadeBackdrop({ presetId, paletteIn
     const fail = () => {
       failed = true;
       cancelAnimationFrame(frameId);
+      if (pendingRenderTimeout !== null) window.clearTimeout(pendingRenderTimeout);
       worker.terminate();
       canvas.remove();
       host.dataset.renderer = 'fallback';
@@ -96,6 +111,7 @@ export const ArcadeBackdrop = memo(function ArcadeBackdrop({ presetId, paletteIn
     document.addEventListener('visibilitychange', refresh);
     return () => {
       cancelAnimationFrame(frameId);
+      if (pendingRenderTimeout !== null) window.clearTimeout(pendingRenderTimeout);
       worker.terminate();
       canvas.remove();
       controllerRef.current = null;
