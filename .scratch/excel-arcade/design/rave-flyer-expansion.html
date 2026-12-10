@@ -1,0 +1,150 @@
+<div id="rave-flyer-expansion">
+  <div class="viz-carousel" aria-label="Five more flyer-led rave studies">
+    <section data-variant="Seahorse spiral">
+      <div class="study" data-scene="seahorse" aria-label="Seahorse spiral">
+        <h3>Seahorse spiral</h3><canvas role="img" aria-label="A deep fractal field of interlocking spirals in cyan, yellow, orange and plum; correct input zooms and rotates its entire structure"></canvas>
+        <div class="study-controls"><button type="button" data-play>Play motion</button><button type="button" data-hit>Correct pattern</button><span role="status" aria-live="polite">Ready</span></div>
+      </div>
+    </section>
+    <section data-variant="Chrome eclipse" hidden>
+      <div class="study" data-scene="eclipse" aria-label="Chrome eclipse">
+        <h3>Chrome eclipse</h3><canvas role="img" aria-label="A giant reflective early-CG planet hangs over a checkerboard horizon; correct input deforms the floor and expands the planet's orbital rings"></canvas>
+        <div class="study-controls"><button type="button" data-play>Play motion</button><button type="button" data-hit>Correct pattern</button><span role="status" aria-live="polite">Ready</span></div>
+      </div>
+    </section>
+    <section data-variant="Hardcore cut-up" hidden>
+      <div class="study" data-scene="cutup" aria-label="Hardcore cut-up">
+        <h3>Hardcore cut-up</h3><canvas role="img" aria-label="Red, black and cream warped checks, jagged cuts and angular streaks; correct input shears the printed field"></canvas>
+        <div class="study-controls"><button type="button" data-play>Play motion</button><button type="button" data-hit>Correct pattern</button><span role="status" aria-live="polite">Ready</span></div>
+      </div>
+    </section>
+    <section data-variant="Psychotropic ink" hidden>
+      <div class="study" data-scene="ink" aria-label="Psychotropic ink">
+        <h3>Psychotropic ink</h3><canvas role="img" aria-label="Dense multicolour marbled ink with nested contour bands; correct input folds and remaps the whole liquid field"></canvas>
+        <div class="study-controls"><button type="button" data-play>Play motion</button><button type="button" data-hit>Correct pattern</button><span role="status" aria-live="polite">Ready</span></div>
+      </div>
+    </section>
+    <section data-variant="Sonic engraving" hidden>
+      <div class="study" data-scene="engraving" aria-label="Sonic engraving">
+        <h3>Sonic engraving</h3><canvas role="img" aria-label="Fluorescent yellow and black engraved interference contours ripple like a dense signal field; correct input sends a pressure wave through all the lines"></canvas>
+        <div class="study-controls"><button type="button" data-play>Play motion</button><button type="button" data-hit>Correct pattern</button><span role="status" aria-live="polite">Ready</span></div>
+      </div>
+    </section>
+  </div>
+</div>
+<style>
+#rave-flyer-expansion .study { color: #f5f1df; background: #09090b; padding: 16px; font-family: Arial, sans-serif; }
+#rave-flyer-expansion h3 { margin: 0 0 14px; font-size: 18px; font-weight: 500; }
+#rave-flyer-expansion canvas { display: block; width: 100%; aspect-ratio: 16 / 9; background: #09090b; }
+#rave-flyer-expansion .study-controls { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; padding-top: 14px; }
+#rave-flyer-expansion button { font: inherit; font-size: 14px; min-height: 44px; padding: 8px 14px; color: #f5f1df; background: #262626; border: 1px solid #92918a; border-radius: 3px; }
+#rave-flyer-expansion button[data-hit] { background: #c6ff00; color: #080b05; border-color: #c6ff00; }
+#rave-flyer-expansion [role=status] { font-size: 14px; color: #d6d6cc; }
+</style>
+<script>
+(() => {
+  const root=document.getElementById('rave-flyer-expansion');
+  const width=960,height=540,tau=Math.PI*2,studies=[];
+  const buffer=document.createElement('canvas');buffer.width=360;buffer.height=204;
+  const bufferContext=buffer.getContext('2d');const pixels=bufferContext.createImageData(360,204);
+  const spectrum=[[13,7,35],[19,35,103],[7,144,170],[79,211,171],[231,234,30],[244,140,29],[203,42,40],[110,16,79]];
+  const marble=[[22,24,69],[18,132,157],[75,215,180],[218,222,55],[235,123,27],[173,33,61],[92,31,103],[217,203,123]];
+  function blend(inks,index) {
+    const wrapped=((index%inks.length)+inks.length)%inks.length,low=Math.floor(wrapped),fraction=wrapped-low;
+    return inks[low].map((value,channel)=>value+(inks[(low+1)%inks.length][channel]-value)*fraction);
+  }
+  function polygon(c,points,fill){c.fillStyle=fill;c.beginPath();points.forEach((point,index)=>index?c.lineTo(...point):c.moveTo(...point));c.closePath();c.fill();}
+  function printField(c,t,p,kind) {
+    const angle=t*.04+p*.45,cos=Math.cos(angle),sin=Math.sin(angle);
+    for(let y=0;y<204;y++)for(let x=0;x<360;x++) {
+      const u=(x-180)/102,v=(y-102)/102;
+      let colour;
+      if(kind==='seahorse') {
+        const zoom=.013*(1+Math.sin(t*.2)*.18)/(1+p*.45);
+        const ca=-.74543+(u*cos-v*sin)*zoom,cb=.113008+(u*sin+v*cos)*zoom;
+        let a=0,b=0,iteration=0;
+        while(a*a+b*b<40&&iteration<116){const next=a*a-b*b+ca;b=2*a*b+cb;a=next;iteration++;}
+        colour=iteration===116?[9,7,24]:blend(spectrum,iteration*.27+t*.25+p*2);
+      } else if(kind==='cutup') {
+        const a=Math.atan2(v,u),r=Math.hypot(u,v);
+        const shear=u+Math.sin(v*5+t)*(.2+p*.2)+p*.25*Math.sin(v*16);
+        const check=(Math.floor(shear*9+t*.2)+Math.floor(v*10+Math.sin(u*3-t)*1.3))%2;
+        const slice=Math.sin(a*5-r*9+t*.5+p*3);
+        colour=slice>.48?[218,26,35]:check===0?[15,13,16]:[232,226,203];
+        if(Math.abs(Math.sin(v*10+u*4+t*.7))<.07)colour=[15,13,16];
+      } else if(kind==='ink') {
+        const a=u+Math.sin(v*2.6+t*.45)*.7+Math.sin(u*1.8+v*2-t*.25)*.3;
+        const b=v+Math.sin(u*2.9-t*.35)*.7+Math.cos(v*2.2+u*.7+t*.4)*.4;
+        const fold=Math.sin(a*3.1+Math.sin(b*3.3)) + Math.cos(b*3.4+Math.sin(a*2.5)) + Math.sin(a*b*2+t*.3+p*2.8);
+        const bands=(fold+3)*6+p*3;
+        colour=blend(marble,bands);
+        if(bands%1<.11)colour=[28,21,53];
+      } else {
+        const radius=Math.hypot(u+.38,v-.12);
+        const pressure=p*Math.sin(radius*11-(1-p)*8);
+        const warp=u+Math.sin(v*2.4+t*.5)*.42+pressure*.3;
+        const bend=v+Math.sin(u*2.8-t*.4)*.4;
+        const contour=Math.sin(warp*34+Math.sin(bend*4)*7)+Math.sin(bend*29+Math.sin(warp*3)*5);
+        colour=contour>-.05?[226,244,24]:[14,19,11];
+        if(Math.sin(u*2+v*3+t*.3)>.93&&contour>-.05)colour=[250,132,23];
+      }
+      const grit=((x*127+y*83+Math.floor(t*3)*31)%23-11)*.8,index=(y*360+x)*4;
+      pixels.data[index]=Math.max(0,colour[0]+grit);pixels.data[index+1]=Math.max(0,colour[1]+grit);pixels.data[index+2]=Math.max(0,colour[2]+grit);pixels.data[index+3]=255;
+    }
+    bufferContext.putImageData(pixels,0,0);c.imageSmoothingEnabled=false;c.drawImage(buffer,0,0,width,height);
+    if(kind==='cutup') {
+      c.save();c.translate(480,270);c.rotate(-.24+Math.sin(t*.2)*.05+p*.1);
+      for(let strip=0;strip<3;strip++) {
+        const y=-110+strip*110;
+        polygon(c,[[-650,y],[-120,y-30],[130,y+20],[650,y-15],[650,y+6],[130,y+45],[-120,y-7],[-650,y+22]],strip%2?'#e8e2cb':'#131014');
+      }c.restore();
+    }
+  }
+  function eclipse(c,t,p) {
+    const sky=c.createLinearGradient(0,0,0,height);sky.addColorStop(0,'#090c35');sky.addColorStop(.48,'#462067');sky.addColorStop(.66,'#d2524a');sky.addColorStop(1,'#e9a23f');c.fillStyle=sky;c.fillRect(0,0,width,height);
+    for(let star=0;star<100;star++) {
+      const x=(star*137.9)%width,y=(star*61.7)%320;c.fillStyle=star%4?'#d5ca9f':'#e6faf0';c.globalAlpha=.3+(star%7)*.08;c.fillRect(x,y,1+star%2,1+star%2);
+    }c.globalAlpha=1;
+    const horizon=355;
+    for(let row=0;row<21;row++)for(let column=-16;column<17;column++) {
+      const z=.4+row*.28,far=z+.28,offset=(t*.32)%1;
+      const project=(x,depth)=>[480+x*112/depth,horizon+88/depth+Math.sin(x*.6+t+depth*2)*p*16/depth];
+      polygon(c,[project(column+offset,z),project(column+1+offset,z),project(column+1+offset,far),project(column+offset,far)],(row+column)%2===0?'#c9903b':'#1d2858');
+    }
+    const x=480+Math.sin(t*.18)*35,y=231+Math.sin(t*.3)*8,r=139+p*15;
+    const metal=c.createLinearGradient(x-r,y-r,x+r,y+r);
+    metal.addColorStop(0,'#15245b');metal.addColorStop(.2,'#84b7cc');metal.addColorStop(.39,'#e9f5dc');metal.addColorStop(.48,'#263b73');metal.addColorStop(.5,'#131c41');metal.addColorStop(.56,'#d0914b');metal.addColorStop(.76,'#4c2d59');metal.addColorStop(1,'#111833');c.fillStyle=metal;c.beginPath();c.arc(x,y,r,0,tau);c.fill();
+    c.save();c.translate(x,y);c.rotate(-.35+Math.sin(t*.2)*.15+p*.2);
+    for(let ring=0;ring<6;ring++) {
+      c.strokeStyle=ring%2?'#e8d89f':'#27b6b8';c.lineWidth=ring===0?3:1.2;c.beginPath();c.ellipse(0,0,r*1.4+ring*13+p*25,r*.24+ring*7,0,0,tau);c.stroke();
+    }c.restore();
+    c.strokeStyle='#dae7d0';c.lineWidth=1;c.beginPath();c.arc(x,y,r*.96,Math.PI*1.05,Math.PI*1.7);c.stroke();
+  }
+  function draw(study,pulse=0) {
+    const c=study.context;c.globalAlpha=1;c.fillStyle='#09090b';c.fillRect(0,0,width,height);
+    if(study.id==='eclipse')eclipse(c,study.time,pulse*study.options.reactionStrength);else printField(c,study.time,pulse*study.options.reactionStrength,study.id);
+    c.globalAlpha=.13;c.fillStyle='#08090e';for(let y=0;y<height;y+=3)c.fillRect(0,y,width,1);c.globalAlpha=1;
+  }
+  let frameId=0,last=0,lastDraw=0;
+  function frame(now) {
+    frameId=0;const dt=last?Math.min((now-last)/1000,.1):0;last=now;let needed=false;
+    studies.forEach(study=>{
+      if(study.element.parentElement.hidden)return;
+      const pulse=Math.max(0,1-(now-study.hitAt)/1250);
+      if(study.playing||pulse>0){study.time+=dt*study.options.speed;if(now-lastDraw>=62){draw(study,pulse);lastDraw=now;}needed=true;}
+      if(pulse===0&&study.hitAt!==-Infinity){study.hitAt=-Infinity;study.status.textContent='Ready';draw(study);}
+    });
+    if(needed)frameId=requestAnimationFrame(frame);else{last=0;lastDraw=0;}
+  }
+  function animate(){if(!frameId)frameId=requestAnimationFrame(frame);}
+  root.querySelectorAll('.study').forEach(element=>{
+    const canvas=element.querySelector('canvas');canvas.width=width;canvas.height=height;
+    const study={element,id:element.dataset.scene,context:canvas.getContext('2d'),playing:false,time:1.2,hitAt:-Infinity,status:element.querySelector('[role=status]'),options:{speed:1,reactionStrength:1}};
+    studies.push(study);draw(study);
+    element.querySelector('[data-play]').addEventListener('click',event=>{study.playing=!study.playing;event.currentTarget.textContent=study.playing?'Pause motion':'Play motion';animate();});
+    element.querySelector('[data-hit]').addEventListener('click',()=>{study.hitAt=performance.now();study.status.textContent='Correct — surface reaction';animate();});
+    if(globalThis.Tweak){const tweak=new Tweak({container:element,onChange:()=>draw(study)});tweak.addSlider(study.options,'speed',{label:'Motion speed',min:.3,max:1.6,step:.1});tweak.addSlider(study.options,'reactionStrength',{label:'Reaction strength',min:.5,max:1.5,step:.1});}
+  });
+  const observer=new MutationObserver(()=>{if(studies.some(study=>!study.element.parentElement.hidden&&study.playing))animate();});observer.observe(root,{subtree:true,attributes:true,attributeFilter:['hidden']});
+})();
+</script>

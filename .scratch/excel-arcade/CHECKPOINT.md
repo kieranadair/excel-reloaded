@@ -2,7 +2,15 @@
 
 Updated 2026-12-10 after ticket18 implementation and public version12. Read this before continuing.
 
-## Latest steering — supplied flyer references supersede twee refinements
+## Latest selection — keep all flyer-led studies and add five
+
+User says original3flyer-led studies are much stronger and instructs **keep all**, make5more in the same style. **Fractal overdose, Dreamscape transmission, Acid xerox are explicitly selected and preserved unchanged** in `design/rave-flyer-studies.html`.
+
+Five additional retained candidates in `design/rave-flyer-expansion.html`: **Seahorse spiral** (dense Mandelbrot field), **Chrome eclipse** (reflective planet/checker horizon), **Hardcore cut-up** (red/cream/black graphic checks), **Psychotropic ink** (multicolour marbling), **Sonic engraving** (yellow-black interference contours). Each has Play motion/Correct pattern; all8retained, no discards. New5visual feedback pending; do not claim accepted before user sees them. Preferences in `design/rave-study-feedback.json`; notes/checks in `research/rave-flyer-expansion.json`. Original artwork independent, no copied reference assets. Cheap syntax/all5renderer reaction execution passed; no browser/performance certification.
+
+Production still unchanged/publicversion12. Next: user feedback on5more, not integration or ticket20 unless directed. Every-completion surface reaction/manual switching/20-second active-play rotation remain requirements for eventual game integration.
+
+## Prior steering — supplied flyer references supersede twee refinements
 
 User says latest Ion rush/Hyperdrive/Shard riot studies are still too twee. Supplied9directly viewed collage/print references: Equinox-style dense fractals, Dreamscape/Telepathy/Fantazia surreal early-CG skies/grids/spheres, warped checks, fluorescent acid-green/black graphics, rough printing and hardcore visual density. **Stop treating polished neon decoration/cute fragments as the goal.** Do not claim user accepted the latest colour/shard versions.
 

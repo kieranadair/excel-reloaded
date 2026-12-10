@@ -1,0 +1,17 @@
+{
+  "date": "2026-12-10",
+  "request": "Five more works in the approved flyer-led style; keep all",
+  "original3": "Preserved unchanged in rave-flyer-studies.html",
+  "newStudy": "design/rave-flyer-expansion.html",
+  "new5": {
+    "Seahorse spiral": "Mandelbrot seahorse region with coloured iteration bands and zoom/twist response",
+    "Chrome eclipse": "Reflective early-CG planet, checkerboard horizon and orbital ring response",
+    "Hardcore cut-up": "Red/cream/black sheared checks and ragged printed strips",
+    "Psychotropic ink": "Dense domain-warped marbled ink with dark contour edges",
+    "Sonic engraving": "Acid-yellow/black dense interference contours and pressure-wave response"
+  },
+  "sources": "Same directly inspected user-supplied rave flyer collages; no source art/code copied",
+  "checks": "Script syntax and all5renderer/Correct pattern paths executed with minimal canvas adapter; visual acceptance and integration performance remain unclaimed",
+  "production": "Unchanged; no deployment",
+  "retention": "All original3plus new5 retained as requested; earlier study archives preserved"
+}

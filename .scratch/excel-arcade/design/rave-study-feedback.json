@@ -22,17 +22,23 @@
     "Every completed prompt visibly transforms every active surface",
     "Manual switching and automatic20-second active-play rotation"
   ],
-  "next": "User feedback on flyer-led reset; do not integrate or advance ticket20",
+  "next": "User feedback on5additional standalone studies; no production integration yet",
   "latestUserFeedback": {
-    "result": "Latest Ion rush/Hyperdrive/Shard riot studies still too twee",
-    "newEvidence": "User supplied9collages/prints of90s rave flyers,fractals,surreal CGI,acid smiley/optical print treatments",
-    "direction": "Use dense fractal complexity, warped checks, rough fluorescent ink and surreal early-CG spatial compositions; reduce polished decorative neon/cute fragments"
+    "result": "All3flyer-led studies are much stronger; keep all",
+    "approvedSet": [
+      "Fractal overdose",
+      "Dreamscape transmission",
+      "Acid xerox"
+    ],
+    "request": "Make5more in the same style; retain all"
   },
-  "latestStudy": "design/rave-flyer-studies.html",
+  "latestStudy": "design/rave-flyer-expansion.html",
   "latestOptions": [
-    "Fractal overdose: mathematical Julia field with moving palette/geometry and grain",
-    "Dreamscape transmission: orange-blue sky, buckling checker floor, metallic spheres",
-    "Acid xerox: fluorescent green/black warped optical checks and halftone"
+    "Seahorse spiral",
+    "Chrome eclipse",
+    "Hardcore cut-up",
+    "Psychotropic ink",
+    "Sonic engraving"
   ],
   "terrainDecision": {
     "winner": "Spectral canyon (terrain study4)",
@@ -58,5 +64,20 @@
     ],
     "requestedColourChange": "More futuristic rave colours for both",
     "prismRework": "Keep action spiral but make it louder, sharper and more chaotic; replace blunt cube-like fragments with angular splinters"
+  },
+  "retainedFlyerCollection": {
+    "original3": [
+      "Fractal overdose",
+      "Dreamscape transmission",
+      "Acid xerox"
+    ],
+    "new5": [
+      "Seahorse spiral",
+      "Chrome eclipse",
+      "Hardcore cut-up",
+      "Psychotropic ink",
+      "Sonic engraving"
+    ],
+    "retention": "Keep all8; new5await visual feedback, original3explicitly selected by user"
   }
 }
