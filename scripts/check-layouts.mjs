@@ -24,6 +24,7 @@ try {
   await page.clock.install({ time: start });
   await page.clock.pauseAt(new Date(start.getTime() + 1_000));
   await page.goto(origin);
+  await page.locator('.arena[data-layout="split"]').waitFor();
   await page.getByRole('button', { name: 'Start Round', exact: true }).click();
   const expectedMilestones = new Map([[5, 'HOT STREAK!'], [10, 'MODEL MAYHEM!'], [20, 'KEYBOARD OVERDRIVE!']]);
   for (let completion = 1; completion <= 21; completion += 1) {
@@ -45,7 +46,7 @@ try {
   await page.clock.runFor(1_150);
 
   const promptBefore = await page.locator('[data-prompt-id]').getAttribute('data-prompt-id');
-  await page.locator('[data-layout-choice="split"]').click();
+  await page.locator('[data-layout-choice="focus"]').click();
   await page.locator('[data-phase="paused"]').waitFor();
   assert.equal(await page.locator('[data-prompt-id]').getAttribute('data-prompt-id'), promptBefore, 'Changing layouts preserves the current prompt.');
 

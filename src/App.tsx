@@ -5,8 +5,8 @@ import { ArcadeBackdrop } from './components/ArcadeBackdrop';
 
 const preferenceStorageKey = 'cellrush.preferences';
 const layouts = [
-  { id: 'focus', name: 'A · Focus stack', description: 'Keys above the sheet · recommended' },
-  { id: 'split', name: 'B · Split deck', description: 'Keys beside the sheet' },
+  { id: 'focus', name: 'A · Focus stack', description: 'Keys above the sheet' },
+  { id: 'split', name: 'B · Split deck', description: 'Keys beside the result column · chosen layout' },
   { id: 'dock', name: 'C · Sheet dock', description: 'Keys below the sheet' },
 ] as const;
 type Layout = typeof layouts[number]['id'];
@@ -20,7 +20,7 @@ const streakCallouts: Record<number, string> = {
 
 function initialLayout(): Layout {
   const requested = new URLSearchParams(window.location.search).get('layout');
-  return layouts.find(layout => layout.id === requested)?.id ?? 'focus';
+  return layouts.find(layout => layout.id === requested)?.id ?? 'split';
 }
 
 function loadReducedEffects(): boolean {

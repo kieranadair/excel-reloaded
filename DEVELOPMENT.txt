@@ -44,7 +44,8 @@ This slice implements ticket 11 only. It deliberately contains chords and
 an avatar placeholder. Ribbon paths, formulas, full content, soundtrack and
 advanced visual presets are subsequent approved tickets.
 
-The public playtest offers three temporary layout comparisons. Use the
+B · Split deck is the user-selected default. The three comparison options
+remain available as reference. Use the
 on-screen selector, or ?layout=focus, ?layout=split and ?layout=dock. The
 ribbon is an illustration; ribbon-sequence gameplay is a later ticket.
 Large word callouts mark clean streak milestones. Ordinary successes keep
