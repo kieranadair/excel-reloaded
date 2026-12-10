@@ -68,5 +68,19 @@
     "ungroup-details"
   ],
   "limits": "Scripted illustrations; no workbook evaluator. Linux Chromium automation is not broad native Windows certification. Existing Edge evidence and user Accounting check reused.",
-  "public_version": 7
+  "public_version": 7,
+  "paste_followup": {
+    "commit": "cb8aa870d07d4ea332ffb4ed4dab917087e8dabb",
+    "path": [
+      "Alt",
+      "E",
+      "S",
+      "V/F/T",
+      "Enter"
+    ],
+    "popup": "Visible after S; radio selection after option; closes/apply onEnter.",
+    "checks": "66tests, build/typecheck, focusedpaste(all3options+wrongkey+1440/960/390), catalogueandlayoutbrowserchecks passed.",
+    "public_version": 8,
+    "capture": "implementation/paste-special-popup.png"
+  }
 }

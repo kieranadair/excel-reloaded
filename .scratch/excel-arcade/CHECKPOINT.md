@@ -8,7 +8,7 @@ Planning and all nine implementation tickets are approved. Tickets 11–14 plus 
 
 **Canonical application checkout:** `/workspace/excel-reloaded`, origin `https://github.com/kieranadair/excel-reloaded`, branch `main`. The `/workspace` root itself has no usable Git repository. Work in the canonical checkout. Ticket14 code commits are `b89150f` and metadata review cleanup `6a37642`; inspect Git for subsequent verification/checkpoint records and current state. The working tree was clean and tracking origin/main before this update.
 
-**Live public preview:** https://excel-reloaded-arcade-preview.kieran-adair324288.chatgpt.site . User explicitly approved public hosting after Cloud portal access failures. It is Sites version 7, successfully published. Reuse this Site, never create a duplicate. IDs, source commit and hosting snapshot are in `public-preview.json`.
+**Live public preview:** https://excel-reloaded-arcade-preview.kieran-adair324288.chatgpt.site . User explicitly approved public hosting after Cloud portal access failures. It is Sites version 8, successfully published. Reuse this Site, never create a duplicate. IDs, source commit and hosting snapshot are in `public-preview.json`.
 
 Read next, in order:
 1. This checkpoint.

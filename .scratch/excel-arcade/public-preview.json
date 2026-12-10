@@ -1,16 +1,16 @@
 {
   "project_id": "appgprj_6b19ee91adc88191b16ee6b2317f64e2",
-  "version_id": "appgprj_6b19ee91adc88191b16ee6b2317f64e2~appgver_671378150da88191be447badc8fd7472",
-  "deployment_id": "appgdep_6b1a3c7036048191b93df6eb6187ec85",
+  "version_id": "appgprj_6b19ee91adc88191b16ee6b2317f64e2~appgver_7b19fe998b20819186780d614c4a5ee6",
+  "deployment_id": "appgdep_6b1a4343c7f88191b97a4a56cb99911f",
   "url": "https://excel-reloaded-arcade-preview.kieran-adair324288.chatgpt.site",
   "audience": "public",
   "status": "succeeded",
   "published_at": "2026-12-10",
   "hosting_checkout": "/workspace/sites/excel-reloaded-preview",
-  "hosting_source_commit": "96182dd8c02938007e2e627b6850862e75ea4b0c",
+  "hosting_source_commit": "04347ed6fe7e76a22fc9964d0673dd9ebb301d94",
   "github_repository": "https://github.com/kieranadair/excel-reloaded",
-  "game_source_commit": "6a37642",
-  "note": "Ticket14 finance catalogue:28 shortcuts/23families plusAVERAGE; Accounting Alt,H,A,N,Enter withUS default. SingleSplitdeck retained.",
-  "version_number": 7,
+  "game_source_commit": "cb8aa870d07d4ea332ffb4ed4dab917087e8dabb",
+  "note": "User-selected Alt,E,S Paste Special popup: V/F/T selects visible option, Enter applies. Accounting US-dollar menu and single Split deck retained.",
+  "version_number": 8,
   "chosenLayout": "split"
 }
