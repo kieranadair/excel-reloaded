@@ -23,5 +23,12 @@
     "Existing game built assets byte-identical before publishing tester"
   ],
   "userChecks": "Try formats and report number plus preference for argument colour timing",
-  "deployment": "pending"
+  "deployment": {
+    "status": "succeeded",
+    "version": 15,
+    "versionId": "appgprj_6b19ee91adc88191b16ee6b2317f64e2~appgver_4f1a810b40b88191a7edee76a4549cbf",
+    "deploymentId": "appgdep_6b1a9f5d75f08191ba7531b63d55b84e",
+    "url": "https://excel-reloaded-arcade-preview.kieran-adair324288.chatgpt.site/formula-entry-lab.html",
+    "hostingCommit": "d95dfc5fbf623d3b784cc93b1c6953fe809cbd43"
+  }
 }

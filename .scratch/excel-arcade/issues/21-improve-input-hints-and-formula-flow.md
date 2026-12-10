@@ -29,3 +29,5 @@ User requested this additional ticket on 2026-12-10 before proceeding to the pre
 2026-12-10 implementation: commits1ca6b7f and22fd967. 99tests passed, targeted9tests and production build passed after review fixes. Formula allowances now15s (previous30/45s) for shortened input, formula base60000 retained; select/delete now ordered tier25000/10s. Browser/native playtest remains pending, not accepted. See evidence for concise user pass criteria. Publication recorded separately.
 
 2026-12-10: Both review rechecks clear. Published to existing public Site as version14; implementation-21.json and public-preview.json record IDs and source. User playtest pending.
+
+2026-12-10 user feedback: formula layout still clunky. Pause integration/layout work and compare five minimal interactive formats at public/formula-entry-lab.html (separate public test route). Same-size function/arguments; compare floating, name-only keycap, underline, Enter below, soft name capsule; precoloured vs completion-coloured args. Main game unchanged. Await preference before integrating. Evidence design/formula-entry-lab.json.

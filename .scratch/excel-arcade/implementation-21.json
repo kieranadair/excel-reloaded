@@ -29,7 +29,7 @@
     "browserAutomation": "Not run per user preference; user owns visual/native input feel."
   },
   "userChecks": {
-    "status": "pending; not accepted yet",
+    "status": "Formula presentation needs refinement per user; temporary five-option lab published, awaiting preference. Other criteria not newly certified.",
     "passCriteria": [
       "Chords show large pink + signs; ordered steps show large cyan arrows. Both remain easy to distinguish at your normal window size and with Reduced FX.",
       "Try MIN or AVERAGE and XLOOKUP: =FUNCTION appears in one box, letters fill as typed, then arguments light up automatically and the full formula appears above the sheet. Enter confirms; typing arguments is unnecessary.",
@@ -46,5 +46,6 @@
     "deploymentId": "appgdep_6b1a9b6c05048191948ab51b09e86e1d",
     "hostingSourceCommit": "80f12d1bc6eaec348aed15cc6800ec1a38fa6098",
     "url": "https://excel-reloaded-arcade-preview.kieran-adair324288.chatgpt.site"
-  }
+  },
+  "experiment": "design/formula-entry-lab.json"
 }

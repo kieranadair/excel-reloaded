@@ -1,16 +1,17 @@
 {
   "project_id": "appgprj_6b19ee91adc88191b16ee6b2317f64e2",
-  "version_id": "appgprj_6b19ee91adc88191b16ee6b2317f64e2~appgver_0eb826f507408191a5a98840a97213d1",
-  "deployment_id": "appgdep_6b1a9b6c05048191948ab51b09e86e1d",
+  "version_id": "appgprj_6b19ee91adc88191b16ee6b2317f64e2~appgver_4f1a810b40b88191a7edee76a4549cbf",
+  "deployment_id": "appgdep_6b1a9f5d75f08191ba7531b63d55b84e",
   "url": "https://excel-reloaded-arcade-preview.kieran-adair324288.chatgpt.site",
   "audience": "public",
   "status": "succeeded",
   "published_at": "2026-12-10",
   "hosting_checkout": "/workspace/sites/excel-reloaded-preview",
-  "hosting_source_commit": "80f12d1bc6eaec348aed15cc6800ec1a38fa6098",
+  "hosting_source_commit": "d95dfc5fbf623d3b784cc93b1c6953fe809cbd43",
   "github_repository": "https://github.com/kieranadair/excel-reloaded",
   "game_source_commit": "22fd967d7922865fd93d3d5611dcad8bbba44e09",
-  "note": "Ticket21 implemented and published: grouped formula typing, prepared arguments, distinct chord/sequence separators, select-then-delete. User playtest pending. Accepted backgrounds/audio retained. Next20 after feedback.",
-  "version_number": 14,
-  "chosenLayout": "split"
+  "note": "Temporary formula-entry-lab.html added as separate route; main game source/assets unchanged from version14. Formula input format awaiting user selection; ticket21 not accepted yet.",
+  "version_number": 15,
+  "chosenLayout": "split",
+  "formulaEntryExperimentUrl": "https://excel-reloaded-arcade-preview.kieran-adair324288.chatgpt.site/formula-entry-lab.html"
 }
