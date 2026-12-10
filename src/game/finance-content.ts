@@ -176,11 +176,9 @@ function structuralSheet(action: 'insert' | 'delete', axis: 'rows' | 'columns'):
     successMessage: action === 'insert' ? 'Blank columnB inserted · old columns shifted right.' : 'ColumnB removed · later columns shifted left.',
   };
 }
-const insertStructure = withVariants(chordPrompt('insert-structure', 'insert-structure', 'INSERT ROW / COLUMN', 'Entire row3 is selected. Insert a blank row above it.', ['Control', 'Shift', 'Equal'], structuralSheet('insert', 'rows')), [{
-  id: 'column', difficulty: 2, instruction: 'Entire columnB is selected. Insert a blank column before it.', keys: ['Control', 'Shift', 'Equal'].map(key), sheet: structuralSheet('insert', 'columns'),
-}]);
-function deletionSheet(axis: 'rows' | 'columns'): Sheet {
-  const prepared = structuralSheet('delete', axis);
+function structuralSelectionSheet(action: 'insert' | 'delete', axis: 'rows' | 'columns'): Sheet {
+  const prepared = structuralSheet(action, axis);
+  const actionHint = action === 'insert' ? 'Ctrl + Shift + = inserts before the selection' : 'Ctrl + − deletes the selection';
   const selectedAppearance = prepared.appearance!.before;
   return {
     ...prepared,
@@ -190,15 +188,20 @@ function deletionSheet(axis: 'rows' | 'columns'): Sheet {
       after: selectedAppearance,
     },
     frames: [{
-      afterStep: 1, formula: axis === 'rows' ? 'Entire row3 selected · Ctrl + − deletes it' : 'Entire columnB selected · Ctrl + − deletes it',
+      afterStep: 1, formula: `${axis === 'rows' ? 'Entire row3 selected' : 'Entire columnB selected'} · ${actionHint}`,
       selection: prepared.selection, appearance: selectedAppearance,
     }],
   };
 }
+const insertStructure = withVariants(orderedPrompt('insert-structure', 'insert-structure', 'SELECT & INSERT ROW / COLUMN', 'Select row3 with Shift + Space, then insert a blank row above it with Ctrl + Shift + = (+).',
+  [chordStep(['Shift', 'Space']), chordStep(['Control', 'Shift', 'Equal'])], structuralSelectionSheet('insert', 'rows')), [{
+  id: 'column', difficulty: 2, instruction: 'Select columnB with Ctrl + Space, then insert a blank column before it with Ctrl + Shift + = (+).',
+  keys: [chordStep(['Control', 'Space']), chordStep(['Control', 'Shift', 'Equal'])], sheet: structuralSelectionSheet('insert', 'columns'),
+}]);
 const rowDeletionKeys = [chordStep(['Shift', 'Space']), chordStep(['Control', 'Minus'])];
-const deleteStructure = withVariants(orderedPrompt('delete-structure', 'delete-structure', 'SELECT & DELETE ROW / COLUMN', 'Select row3 with Shift + Space, then delete it with Ctrl + −.', rowDeletionKeys, deletionSheet('rows')), [{
+const deleteStructure = withVariants(orderedPrompt('delete-structure', 'delete-structure', 'SELECT & DELETE ROW / COLUMN', 'Select row3 with Shift + Space, then delete it with Ctrl + −.', rowDeletionKeys, structuralSelectionSheet('delete', 'rows')), [{
   id: 'column', difficulty: 2, instruction: 'Select columnB with Ctrl + Space, then delete it with Ctrl + −.',
-  keys: [chordStep(['Control', 'Space']), chordStep(['Control', 'Minus'])], sheet: deletionSheet('columns'),
+  keys: [chordStep(['Control', 'Space']), chordStep(['Control', 'Minus'])], sheet: structuralSelectionSheet('delete', 'columns'),
 }]);
 
 const anchorSheet: Sheet = {
