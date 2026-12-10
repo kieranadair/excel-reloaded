@@ -17,6 +17,6 @@ Approved nine-slice breakdown, published 2026-12-09; user-requested layout follo
 | [20: Refine the final gameplay layout](issues/20-refine-final-gameplay-layout.md) | 16, 17, 18 |
 | [19: Finish focused compatibility checks and gameplay tuning](issues/19-targeted-checks-and-tuning.md) | 14, 15, 16, 17, 18, 20 |
 
-**Tickets 11–16 are implemented and ready for human play review.** The user validated the ribbon flow. Next sequential slice is 17; the other independently unblocked slice is 18; follow the declared blockers. This index is navigation, not a combined ticket or implementation completion report.
+**Tickets 11–17 are implemented and ready for human play review.** The user validated the ribbon flow. Next sequential slice is 18; follow the declared blockers. This index is navigation, not a combined ticket or implementation completion report.
 
 Only the chosen Split deck is maintained during implementation. Layout refinement is scheduled as 20 after 16–18, then final verification 19. Historical A/C screenshots remain reference material.

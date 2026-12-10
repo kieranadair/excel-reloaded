@@ -1,0 +1,38 @@
+{
+  "ticket": 17,
+  "date": "2026-12-10",
+  "status": "implemented; user playtest pending",
+  "codeCommits": [
+    "5d2bdc6d52a25a82e3a1d74eed9e2f0e5a5f6774",
+    "6da97ef"
+  ],
+  "agentChecks": {
+    "tests": "97 passed (94 gameplay/content + 3 audio lifecycle)",
+    "typecheck": "passed",
+    "build": "passed; BASE_URL music path and public audio copied to dist",
+    "diffWhitespace": "passed",
+    "prototype": "original playable HTML and screenshot SHA256 unchanged",
+    "standardsReview": "no findings",
+    "specReview": "no actionable findings",
+    "browserAutomation": "not run; user handles audio/feel checks"
+  },
+  "changes": [
+    "event-driven input/success/miss/milestone moves; streak energy tiers",
+    "500ms cosmetic score count with exact accessible score",
+    "selected Acid Breaks music and five original synthesized replaceable cues",
+    "independent music/sounds/FX preferences only",
+    "music pauses outside active play; gesture unlock and rejected playback handling",
+    "delayed cell glow and 1.1s hold preserved"
+  ],
+  "userChecks": {
+    "status": "pending",
+    "passCriteria": [
+      "Start: music plays; accepted keys produce small reactions; completion adds points and briefly holds changed cells.",
+      "Ordinary successes have no giant slogan. Five clean completions or flawless themed run earns a major move. Mistakes show X/recoil and retain correct progress.",
+      "Pause/tab away stops audio; resume restarts after countdown without replaying earned slogans/sounds.",
+      "Music/Sounds controls work independently. Disable both and select Reduced FX, reload: preferences retained and sound stays off. Reduced FX keeps readable static progress.",
+      "Review volume balance, energy and key readability; report intrusive effects."
+    ]
+  },
+  "nextTicket": 18
+}

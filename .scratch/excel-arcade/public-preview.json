@@ -1,16 +1,16 @@
 {
   "project_id": "appgprj_6b19ee91adc88191b16ee6b2317f64e2",
-  "version_id": "appgprj_6b19ee91adc88191b16ee6b2317f64e2~appgver_96ba08681ef081919acfc8ed8c89d0fa",
-  "deployment_id": "appgdep_6b1a4adf5cdc8191bb405dbff593b131",
+  "version_id": "appgprj_6b19ee91adc88191b16ee6b2317f64e2~appgver_88620d8105588191b14fc52a6bdf73f7",
+  "deployment_id": "appgdep_6b1a6274db448191b0298722bddc41c9",
   "url": "https://excel-reloaded-arcade-preview.kieran-adair324288.chatgpt.site",
   "audience": "public",
   "status": "succeeded",
   "published_at": "2026-12-10",
   "hosting_checkout": "/workspace/sites/excel-reloaded-preview",
-  "hosting_source_commit": "4c82eb2c65942421e9722f67f0c14f13272f3edb",
+  "hosting_source_commit": "8447c189225ab6378f312ac83e2503282642af9a",
   "github_repository": "https://github.com/kieranadair/excel-reloaded",
-  "game_source_commit": "c7b5b177cbabfbf997366b4392510e83766113aa",
-  "note": "Ticket16 difficulty tiers and related-command runs with flawless bonuses.34entry pool; singleSplitdeck, sixformulas, visibleAltESPasteSpecial andAccountingUSdefault retained.",
-  "version_number": 10,
+  "game_source_commit": "6da97ef",
+  "note": "Ticket17 expressive avatar and score feedback, selected Acid Breaks music, configurable synthesized sounds, independent saved audio/FX preferences. User audio/feel playtest pending; no routine browser automation.",
+  "version_number": 11,
   "chosenLayout": "split"
 }
