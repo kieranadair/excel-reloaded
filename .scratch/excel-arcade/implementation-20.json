@@ -1,7 +1,7 @@
 {
   "ticket": 20,
   "date": "2026-12-10",
-  "status": "implemented; user visual playtest pending",
+  "status": "completed; user accepted",
   "sourceCommit": "af30881",
   "changes": [
     "Single Split deck retained, desktop max1080px (was1040), sidebar gutter22px (was17)",
@@ -28,7 +28,7 @@
     "afterPatch": "21targetedtests plus typecheck/build and whitespace passed"
   },
   "userChecks": {
-    "status": "pending insertion paths feedback",
+    "status": "accepted by user: All looking good. Finish this ticket.",
     "passCriteria": [
       "Single row/column: insert chord opens dialog, R/C highlights entireaxis choice, Enter inserts one.",
       "Two rows: ShiftSpace thenShiftDown visiblyselects3:4; insertchord adds2blankrows together."
@@ -110,5 +110,11 @@
       ],
       "checks": "typecheck/build/whitespace pass; spec/standards clear aftersharedsizing cleanup; no browser; previous101tests baseline (no enginechange)"
     }
-  ]
+  ],
+  "acceptance": {
+    "date": "2026-12-10",
+    "quote": "All looking good. Finish this ticket.",
+    "publicVersion": 24,
+    "scope": "Current integrated release and ticket20 refinements, including input/chord follow-ups; records user feedback, not an agent browser/native certification."
+  }
 }

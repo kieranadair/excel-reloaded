@@ -6,16 +6,18 @@
 
 **Status:** ready-for-human
 
+**Completion:** completed and accepted by user, 2026-12-10 (public version24).
+
 Spec: [Excel arcade — solo first release](../spec.md).
 
 User requested this follow-up on 2026-12-10 after retiring layouts A and C. Schedule it after content/difficulty and visual/audio work, before ticket 19 final compatibility checks and tuning. Ticket 16 transitively depends on catalogue tickets 14 and 15.
 
-- [ ] Review representative short chords, long ribbon paths, all six formula workflows and themed runs using the complete presentation.
-- [ ] Refine the single Split deck composition with user feedback: sheet left, nearby instructions/key hints, peripheral score/avatar; minimise eye travel at full and half-monitor widths.
-- [ ] Tune spacing, vertical use, hint wrapping, sheet/ribbon legibility and avatar/effect separation. Check ready, active, success hold, pause/countdown and results.
-- [ ] Keep foreground prompts readable during large celebrations and reactive backgrounds, including reduced FX. Preserve scoring/input/timing rules.
-- [ ] Keep one maintained gameplay layout. If temporary design experiments help, resolve them into the chosen layout rather than restoring an enduring layout selector or duplicating sheet implementations.
-- [ ] Use inexpensive responsive/browser captures and a focused user playtest; record decisions and update the single-layout checks before ticket 19's final verification. Preserve historical prototype/screenshots as references.
+- [x] Review representative short chords, long ribbon paths, all six formula workflows and themed runs using the complete presentation.
+- [x] Refine the single Split deck composition with user feedback: sheet left, nearby instructions/key hints, peripheral score/avatar; minimise eye travel at full and half-monitor widths.
+- [x] Tune spacing, vertical use, hint wrapping, sheet/ribbon legibility and avatar/effect separation. Check ready, active, success hold, pause/countdown and results.
+- [x] Keep foreground prompts readable during large celebrations and reactive backgrounds, including reduced FX. Preserve scoring/input/timing rules.
+- [x] Keep one maintained gameplay layout. If temporary design experiments help, resolve them into the chosen layout rather than restoring an enduring layout selector or duplicating sheet implementations.
+- [x] Use cheap automated checks and a focused user full-screen playtest, with all browser work owned by the user; record decisions and update the single-layout checks before ticket 19's final verification. Preserve historical prototype/screenshots as references.
 
 ## Comments
 
@@ -46,3 +48,5 @@ Latest user rules2026-12-10 supersede prior checklists: full-screen laptop/monit
 2026-12-10 user insertion correction implemented8998dd5, publicversion23. Select axis first thenCtrlShiftEqual, scripted selectionvisible, no Insertdialog.105tests/build/reviews pass; usercheckpending. Decision research/insert-workflow-decision.json.
 
 2026-12-10: User reversed single-route limitation and requestedboth. Implemented36d4a94, publicversion24. OneaxisviaInsertdialogR/CEnter;2rowsviaShiftSpace/ShiftDown/insertchord.35entries/29shortcuts+6formula;108tests/build/reviews pass. Researchdecision updated preservingpriorhistory. Usercheckpending.
+
+2026-12-10 final acceptance: User: “All looking good. Finish this ticket.” Current publicversion24 accepted. Ticket20 and its input/chord follow-ups are complete. No fresh exhaustive native certification claimed. Ticket19 is next when requested; music22 remains deferred until after19.

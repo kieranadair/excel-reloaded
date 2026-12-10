@@ -6,6 +6,8 @@
 
 **Status:** ready-for-human
 
+**Completion:** completed and accepted by user, 2026-12-10 (public version24).
+
 Spec: [Excel arcade — solo first release](../spec.md).
 
 User requested this additional ticket on 2026-12-10 before proceeding to the previously scheduled layout refinement. Execution order: **21 → 20 → 19**. Implemented; focused user playtest pending. Evidence: [implementation-21.json](../implementation-21.json).
@@ -33,3 +35,5 @@ User requested this additional ticket on 2026-12-10 before proceeding to the pre
 2026-12-10 user feedback: formula layout still clunky. Pause integration/layout work and compare five minimal interactive formats at public/formula-entry-lab.html (separate public test route). Same-size function/arguments; compare floating, name-only keycap, underline, Enter below, soft name capsule; precoloured vs completion-coloured args. Main game unchanged. Await preference before integrating. Evidence design/formula-entry-lab.json.
 
 2026-12-10: User: “Boxed name is the clear winner.” Integrated option2: name-only box, same-size unboxed arguments colour after final letter. Runtime dbd66aa; public version16. Build/typecheck and both focused reviews pass. Await integrated revision feedback; selection approval does not imply all ticket criteria accepted.
+
+2026-12-10 final acceptance: User: “All looking good. Finish this ticket.” Current publicversion24 accepted. Ticket20 and its input/chord follow-ups are complete. No fresh exhaustive native certification claimed. Ticket19 is next when requested; music22 remains deferred until after19.

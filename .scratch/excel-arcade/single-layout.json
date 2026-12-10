@@ -64,5 +64,11 @@
     "promptPlacement": "Upper area via1fr/auto/3fr spare-space grid",
     "headlines": "34authored editorial puns",
     "pointFlare": "30\u201350px with outlined scale/rise effect"
+  },
+  "acceptance": {
+    "date": "2026-12-10",
+    "status": "accepted",
+    "quote": "All looking good. Finish this ticket.",
+    "publicVersion": 24
   }
 }

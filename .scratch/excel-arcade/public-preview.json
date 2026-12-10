@@ -10,9 +10,13 @@
   "hosting_source_commit": "d8ed0eaa5d87163228287a5b73594417860e1567",
   "github_repository": "https://github.com/kieranadair/excel-reloaded",
   "game_source_commit": "36d4a94b060fe442c0533d994b5dc7ffa756639f",
-  "note": "Both insertion paths taught: one row/column viaInsertdialog R/C Enter; two rows viaShiftSpace ShiftDown CtrlShiftEqual.35entries/29shortcuts+6formula.108tests/build/reviews clear; user checks pending.",
+  "note": "Publicversion24 accepted byuser: All looking good. Finish this ticket. Ticket20 and follow-ups21/23 complete. Next19whenasked, music22after19. No deployment change for acceptance metadata.",
   "version_number": 24,
   "chosenLayout": "split",
   "formulaEntryExperimentUrl": "https://excel-reloaded-arcade-preview.kieran-adair324288.chatgpt.site/formula-entry-lab.html",
-  "layoutWorkshopUrl": "https://excel-reloaded-arcade-preview.kieran-adair324288.chatgpt.site/layout-lab.html"
+  "layoutWorkshopUrl": "https://excel-reloaded-arcade-preview.kieran-adair324288.chatgpt.site/layout-lab.html",
+  "userAcceptance": {
+    "date": "2026-12-10",
+    "quote": "All looking good. Finish this ticket."
+  }
 }

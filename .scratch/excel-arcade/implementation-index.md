@@ -19,7 +19,7 @@ Approved nine-slice breakdown, published 2026-12-09; user-requested layout follo
 | [23: Make chord highlights follow held keys](issues/23-live-chord-key-highlights.md) | 11 |
 | [19: Finish focused compatibility checks and gameplay tuning](issues/19-targeted-checks-and-tuning.md) | 14, 15, 16, 17, 18, 20, 23 |
 
-**Tickets11–18 are implemented. User acceptance is recorded for17audio/avatar and18final ten-pattern backgrounds; latest18feedback: “This works really well. ALl pass.”** The user also validated the ribbon flow. Ticket21 is implemented with user playtest pending. User approved the integrated boxed presentation. Ticket20 layout refinement is now implemented with user visual feedback pending; next19 (final focused checks) after that feedback; follow the declared blockers. This index is navigation, not a combined ticket or implementation completion report.
+**Tickets11–18 and the input/layout follow-ups21,20,23 are implemented. User accepted the current version24 release: “All looking good. Finish this ticket.” Ticket20 is complete, including its input/chord and insertion refinements. Next19 (focused final compatibility/tuning), only when requested.** This index is navigation, not a combined ticket. All browser checks remain user-owned and full-screen only under WORKING_RULES.txt.
 
 Only the chosen Split deck is maintained during implementation. Layout refinement is scheduled as 20 after 16–18 and21, then final verification 19. Historical A/C screenshots remain reference material.
 
@@ -27,4 +27,4 @@ Only the chosen Split deck is maintained during implementation. Layout refinemen
 
 [22: Expand music library with13unique user-selected tracks](issues/22-expand-music-library.md), blocked by19. Explicitly scheduled after this round, not part of20/19.
 
-Ticket23 was added as a user-reported patch during20 and is implemented alongside it; both await focused user feedback before19.
+Ticket23 was added as a user-reported patch during20 and is implemented alongside it; both are accepted by the user;19 is next.

@@ -1,7 +1,7 @@
 {
   "ticket": 21,
   "date": "2026-12-10",
-  "status": "implemented; user playtest pending",
+  "status": "completed; user accepted",
   "codeCommits": [
     "1ca6b7f",
     "22fd967",
@@ -31,7 +31,7 @@
     "presentationRevision": "Build/typecheck and whitespace passed; both focused review rechecks clear. No repeated engine suite/browser checks for presentation-only change."
   },
   "userChecks": {
-    "status": "User: This looks great (2026-12-10), accepting integrated boxed formula presentation and authorizing next ticket20. This records feedback as given, not an exhaustive native keyboard certification.",
+    "status": "accepted by user: All looking good. Finish this ticket.",
     "passCriteria": [
       "Chords show large pink + signs; ordered steps show large cyan arrows. Both remain easy to distinguish at your normal window size and with Reduced FX.",
       "Formula name including = is boxed, letters fill progressively; arguments are outside the box at the same size and colour after last function letter. Enter confirms.",
@@ -49,5 +49,11 @@
     "hostingSourceCommit": "397e2788d079ea22c489e8bbdc59e098ab5d188c",
     "url": "https://excel-reloaded-arcade-preview.kieran-adair324288.chatgpt.site"
   },
-  "experiment": "design/formula-entry-lab.json"
+  "experiment": "design/formula-entry-lab.json",
+  "acceptance": {
+    "date": "2026-12-10",
+    "quote": "All looking good. Finish this ticket.",
+    "publicVersion": 24,
+    "scope": "Current integrated release and ticket20 refinements, including input/chord follow-ups; records user feedback, not an agent browser/native certification."
+  }
 }
