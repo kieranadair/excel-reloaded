@@ -14,87 +14,59 @@ function text(state: RoundState, value: string): RoundState {
   for (const character of value) state = tap(state, codes[character] ?? (/\d/.test(character) ? `Digit${character}` : `Key${character.toUpperCase()}`), character);
   return state;
 }
-function chord(state: RoundState, ...codes: string[]): RoundState {
-  for (const code of [...codes].reverse()) state = roundReducer(state, { type: 'keyDown', code });
-  for (const code of codes) state = roundReducer(state, { type: 'keyUp', code });
-  return state;
-}
-function upRange(state: RoundState, count: number): RoundState {
-  state = tap(state, 'ArrowUp');
-  for (let index = 1; index < count; index += 1) state = chord(state, 'ShiftLeft', 'ArrowUp');
-  return state;
-}
-function conditional(state: RoundState): RoundState {
-  state = text(state, '=sumif(');
-  state = tap(tap(state, 'ArrowLeft'), 'ArrowLeft');
-  state = upRange(state, 3);
-  state = text(state, ',"Debt",');
-  state = upRange(tap(state, 'ArrowLeft'), 3);
-  return text(state, ')');
-}
-function lookup(state: RoundState): RoundState {
-  state = tap(text(state, '=xlookup('), 'ArrowLeft');
-  state = text(state, ',');
-  state = tap(upRange(tap(state, 'ArrowLeft'), 4), 'F4');
-  state = text(state, ',');
-  state = tap(upRange(state, 4), 'F4');
-  return text(state, ')');
-}
+describe('prepared formula entry', () => {
+  it('reveals the prepared lookup only after its last function letter, then waits for Enter', () => {
+    let state = text(start('xlookup-rate'), '=xlooku');
+    const frame = () => state.prompt.sheet.frames!.filter(frame => frame.afterStep <= state.acceptedKeys.length).at(-1)!;
+    expect(frame().formula).toBe('=XLOOKU');
+    state = text(state, 'p');
+    expect(frame().formula).toBe('=XLOOKUP(B6,$B$2:$B$5,$C$2:$C$5)');
+    expect(frame().selection).toEqual([0, 1, 2, 3]);
+    expect(state.phase).toBe('playing');
+    expect(state.score).toBe(0);
+    state = tap(state, 'Enter');
+    expect(state.phase).toBe('success');
+    expect(state.errors).toBe(0);
+  });
+});
 
-describe('six formula catalogue workflows', () => {
-  for (const [id, name] of [['average-margin', 'average'], ['min-margin', 'min'], ['max-margin', 'max']]) {
-    it(`builds ${name} with its keyboard-selected margin range and no anchoring step`, () => {
-      let state = text(start(id), `=${name}(`);
-      state = tap(state, 'ArrowUp');
-      state = chord(state, 'ControlLeft', 'ShiftLeft', 'ArrowUp');
-      state = text(state, ')');
-      expect(state.phase).toBe('playing');
-      expect(state.score).toBe(0);
-      state = tap(state, 'Enter');
-      expect(state.phase).toBe('success');
-      expect(state.errors).toBe(0);
-      expect(state.prompt.keys.some(step => step.code === 'F4')).toBe(false);
-    });
-  }
-  it('builds SUMIF using two selected ranges and a quoted criterion before Enter', () => {
-    let state = conditional(start('sumif-debt'));
-    expect(state.phase).toBe('playing');
-    expect(state.score).toBe(0);
-    state = tap(state, 'Enter');
-    expect(state.phase).toBe('success');
-    expect(state.errors).toBe(0);
-    expect(state.prompt.sheet.frames!.at(-1)!.formula).toBe('=SUMIF(B2:B4,"Debt",C2:C4)');
-  });
-  it('builds COUNTIF with a selected range and actual quote/operator characters', () => {
-    let state = text(start('countif-negative'), '=countif(');
-    state = upRange(state, 4);
-    state = text(state, ',"<0")');
-    state = tap(state, 'Enter');
-    expect(state.phase).toBe('success');
-    expect(state.errors).toBe(0);
-  });
-  it('builds XLOOKUP with a selected lookup cell and anchored data ranges', () => {
-    let state = lookup(start('xlookup-rate'));
-    expect(state.phase).toBe('playing');
-    expect(state.score).toBe(0);
-    state = tap(state, 'Enter');
-    expect(state.phase).toBe('success');
-    expect(state.errors).toBe(0);
-    expect(state.prompt.sheet.frames!.at(-1)!.formula).toBe('=XLOOKUP(B6,$B$2:$B$5,$C$2:$C$5)');
-  });
-  it('keeps a conditional expression after a wrong criterion character and resumes it after pause', () => {
-    let state = upRange(text(start('countif-negative'), '=COUNTIF('), 4);
-    state = text(state, ',');
-    const accepted = state.acceptedKeys.length;
-    state = tap(state, 'Quote', "'");
-    expect(state.acceptedKeys.length).toBe(accepted);
-    expect(state.errors).toBe(1);
-    state = roundReducer(state, { type: 'pause' });
-    state = roundReducer(state, { type: 'tick', elapsedMs: 20_000 });
-    state = roundReducer(state, { type: 'resume' });
-    state = roundReducer(state, { type: 'tick', elapsedMs: 3_000 });
-    state = tap(text(state, '"<0")'), 'Enter');
-    expect(state.phase).toBe('success');
-    expect(state.streak).toBe(0);
-  });
+for (const [id, prefix, expected] of [
+  ['average-margin', '=average', '=AVERAGE(B2:B5)'],
+  ['min-margin', '=min', '=MIN(B2:B5)'],
+  ['max-margin', '=max', '=MAX(B2:B5)'],
+  ['sumif-debt', '=sumif', '=SUMIF(B2:B4,"Debt",C2:C4)'],
+  ['countif-negative', '=countif', '=COUNTIF(B2:B5,"<0")'],
+]) it(`confirms prepared ${id} without requiring argument keystrokes`, () => {
+  let state = text(start(id), prefix);
+  expect(state.prompt.sheet.frames!.filter(frame => frame.afterStep <= state.acceptedKeys.length).at(-1)!.formula).toBe(expected);
+  expect(state.score).toBe(0);
+  state = tap(state, 'Enter');
+  expect(state.phase).toBe('success');
+  expect(state.errors).toBe(0);
+});
+
+it('keeps word progress after a mistake and pause, ignores repeats, and gives no unfinished award', () => {
+  let state = text(start('xlookup-rate'), '=xlo');
+  state = roundReducer(state, { type: 'keyDown', code: 'KeyO', key: 'o', repeat: true });
+  expect(state.acceptedKeys).toHaveLength(4);
+  state = text(state, 'z');
+  expect(state.errors).toBe(1);
+  expect(state.acceptedKeys).toHaveLength(4);
+  state = roundReducer(state, { type: 'pause' });
+  state = roundReducer(state, { type: 'tick', elapsedMs: 20_000 });
+  state = roundReducer(state, { type: 'resume' });
+  state = roundReducer(state, { type: 'tick', elapsedMs: 3_000 });
+  state = text(state, 'okup');
+  expect(state.score).toBe(0);
+  state = tap(state, 'Enter');
+  expect(state.phase).toBe('success');
+  expect(state.streak).toBe(0);
+
+  const prompt = FORMULA_PROMPTS.find(prompt => prompt.id === 'min-margin')!;
+  let expiring = roundReducer(createRound({ prompts: [prompt], durationMs: 1_000 }), { type: 'start' });
+  expiring = text(expiring, '=min');
+  expiring = roundReducer(expiring, { type: 'tick', elapsedMs: 1_000 });
+  expiring = tap(expiring, 'Enter');
+  expect(expiring.phase).toBe('results');
+  expect(expiring.score).toBe(0);
 });

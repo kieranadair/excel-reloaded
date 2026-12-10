@@ -84,7 +84,22 @@ button:disabled { opacity: .35; cursor: default; }
 .command-panel h2 { font: 900 italic 29px/1.05 Arial, sans-serif; letter-spacing: -.4px; margin: 7px 0 12px; text-transform: uppercase; }
 .key-hints { display: flex; flex-wrap: wrap; gap: 9px; }
 .key-group { display: flex; align-items: center; gap: 9px; }
-.key-join { color: #7e86a7; font-size: 13px; }
+.key-join { display: inline-grid; place-items: center; flex: 0 0 auto; font: 900 29px/1 Arial, sans-serif; min-width: 25px; }
+.chord-join, .chord-legend { color: #ff71cf; }
+.sequence-join, .sequence-legend { color: #6af0ff; }
+.sequence-join { min-width: 32px; font-size: 34px; }
+.input-legend { display: flex; gap: 18px; color: #c9d2e7; font: bold 10px/1.5 Arial, sans-serif; margin: 0 0 10px; }
+.input-legend > span { display: flex; gap: 5px; align-items: center; }
+.input-legend b { font: 900 20px/1 Arial, sans-serif; }
+.physical-step { display: inline-flex; align-items: center; gap: 5px; }
+.key-group { min-width: 0; max-width: 100%; }
+.arena .key-hints .typed-word { display: flex; flex-wrap: wrap; justify-content: flex-start; align-items: center; gap: 3px 0; height: auto; min-height: 43px; max-width: 100%; font: bold 20px/1.5 monospace; padding: 7px 11px; }
+.typed-letters { display: inline-flex; }
+.typed-letters > span { padding: 0 1px; color: #a7b1c9; }
+.typed-letters .letter-accepted { color: #bdffe4; background: #255c4a; }
+.typed-letters > span[aria-current='step'] { color: var(--acid); box-shadow: inset 0 -3px var(--acid); }
+.automatic-input { color: #a7b1c9; font-size: .8em; overflow-wrap: anywhere; }
+.automatic-input.automatic-filled { color: #bdffe4; background: #255c4a; }
 .key-hints kbd { display: grid; place-items: center; border: 2px solid #8791b0; min-width: 43px; height: 39px; padding: 7px 13px; background: #151b32; color: #f4f6ff; box-shadow: 0 4px #35394f; font: bold 18px Arial, sans-serif; }
 .key-hints kbd.key-accepted { background: #255c4a; border-color: #64f0d6; color: #c7ffeb; box-shadow: 0 4px #234551, 0 0 20px #45dcb21a; }
 .input-instruction { min-height: 19px; color: #d6ed95; font-size: 14px; line-height: 1.4; margin: 13px 0 10px; }

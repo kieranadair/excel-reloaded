@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { createRound, roundReducer, type RoundEvent, type RoundState } from './game/round';
+import { InputHints } from './components/InputHints';
 import { ArcadeAvatar } from './components/ArcadeAvatar';
 import { ArcadeBackdrop } from './components/ArcadeBackdrop';
 import { backgroundPresets, advanceBackground, backgroundRenderLimits, type BackgroundSelection, type BackgroundReaction } from './presentation/backgrounds';
@@ -391,14 +392,7 @@ export default function App() {
                 <small>{state.lastRunAward > 0 ? `FLAWLESS · +${state.lastRunAward.toLocaleString('en-US')} BONUS` : state.themedRun.flawless ? `KEEP IT CLEAN · +${state.themedRun.basePoints.toLocaleString('en-US')} RUN BONUS` : 'BONUS LOST · KEEP YOUR PROMPT POINTS'}</small>
               </div>}
               <h2>{state.prompt.title}</h2>
-              <div className={`key-hints${state.prompt.kind === 'formula' ? ' formula-hints' : ''}`} aria-label="Required keys">
-                {state.prompt.keys.map((key, index) => (
-                  <div className={`key-group${key.character ? ' character-group' : ''}`} key={`${index}-${key.code}`}>
-                    {index > 0 && !key.character && <span className="key-join" aria-hidden="true">{state.prompt.kind !== 'chord' ? '→' : '+'}</span>}
-                    <kbd data-code={key.code} data-character={key.character} data-chord={key.chord?.join('+')} aria-current={state.prompt.kind !== 'chord' && index === state.acceptedKeys.length ? 'step' : undefined} className={successfulSheet || (state.prompt.kind !== 'chord' ? index < state.acceptedKeys.length : state.acceptedKeys.includes(key.code)) ? 'key-accepted' : ''}>{key.label}</kbd>
-                  </div>
-                ))}
-              </div>
+              <InputHints prompt={state.prompt} acceptedKeys={state.acceptedKeys} completed={successfulSheet} />
               <p className="input-instruction">{successfulSheet ? 'COMPLETE · watch the highlighted cells.' : state.prompt.instruction}</p>
               <div className="prompt-deadline" role="progressbar" aria-label="Prompt time remaining" aria-valuemin={0} aria-valuemax={state.prompt.deadlineMs / 1000} aria-valuenow={Math.ceil(state.promptRemainingMs / 1000)}>
                 <div style={{ transform: `scaleX(${promptTimeFraction})` }} />

@@ -57,6 +57,7 @@ export interface GamePrompt {
   title: string;
   instruction: string;
   keys: PromptInput[];
+  automaticInput?: { afterStep: number; text: string };
   basePoints: number;
   deadlineMs: number;
   sheet: {

@@ -182,8 +182,26 @@ function structuralSheet(action: 'insert' | 'delete', axis: 'rows' | 'columns'):
 const insertStructure = withVariants(chordPrompt('insert-structure', 'insert-structure', 'INSERT ROW / COLUMN', 'Entire row3 is selected. Insert a blank row above it.', ['Control', 'Shift', 'Equal'], structuralSheet('insert', 'rows')), [{
   id: 'column', difficulty: 2, instruction: 'Entire columnB is selected. Insert a blank column before it.', keys: ['Control', 'Shift', 'Equal'].map(key), sheet: structuralSheet('insert', 'columns'),
 }]);
-const deleteStructure = withVariants(chordPrompt('delete-structure', 'delete-structure', 'DELETE ROW / COLUMN', 'Entire row3 is selected. Delete it so later rows move up.', ['Control', 'Minus'], structuralSheet('delete', 'rows')), [{
-  id: 'column', difficulty: 2, instruction: 'Entire columnB is selected. Delete it so later columns move left.', keys: ['Control', 'Minus'].map(key), sheet: structuralSheet('delete', 'columns'),
+function deletionSheet(axis: 'rows' | 'columns'): Sheet {
+  const prepared = structuralSheet('delete', axis);
+  const selectedAppearance = prepared.appearance!.before;
+  return {
+    ...prepared,
+    formula: axis === 'rows' ? 'Start in B3 · select the entire row first' : 'Start in B2 · select the entire column first',
+    appearance: {
+      before: { selectionMode: 'cells', selectedColumns: [0] },
+      after: selectedAppearance,
+    },
+    frames: [{
+      afterStep: 1, formula: axis === 'rows' ? 'Entire row3 selected · Ctrl + − deletes it' : 'Entire columnB selected · Ctrl + − deletes it',
+      selection: prepared.selection, appearance: selectedAppearance,
+    }],
+  };
+}
+const rowDeletionKeys = [chordStep(['Shift', 'Space']), chordStep(['Control', 'Minus'])];
+const deleteStructure = withVariants(orderedPrompt('delete-structure', 'delete-structure', 'SELECT & DELETE ROW / COLUMN', 'Select row3 with Shift + Space, then delete it with Ctrl + −.', rowDeletionKeys, deletionSheet('rows')), [{
+  id: 'column', difficulty: 2, instruction: 'Select columnB with Ctrl + Space, then delete it with Ctrl + −.',
+  keys: [chordStep(['Control', 'Space']), chordStep(['Control', 'Minus'])], sheet: deletionSheet('columns'),
 }]);
 
 const anchorSheet: Sheet = {
