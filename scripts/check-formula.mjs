@@ -62,14 +62,18 @@ try {
   assert.equal(await page.locator('kbd.key-accepted').count(), 13);
   assert.equal(await page.locator('.screen-celebration').count(), 0);
   await page.screenshot({ path: 'test-results/formula-success.png', fullPage: true });
-  for (const width of [1440, 960, 390]) {
-    await page.setViewportSize({ width, height: 900 });
-    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
-    if (width >= 960) {
-      const keys = await page.locator('.key-hints').boundingBox();
-      const sheet = await page.locator('.sheet-panel').boundingBox();
-      assert.ok(keys.y + keys.height <= 900 && sheet.y + sheet.height <= 900);
+  for (const layout of ['focus', 'split', 'dock']) {
+    await page.locator(`[data-layout-choice="${layout}"]`).click();
+    for (const width of [1440, 960, 390]) {
+      await page.setViewportSize({ width, height: 900 });
+      assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true, `${layout} formula fits ${width}px horizontally.`);
+      if (width >= 960) {
+        const keys = await page.locator('.key-hints').boundingBox();
+        const sheet = await page.locator('.sheet-panel').boundingBox();
+        assert.ok(keys.y + keys.height <= 900 && sheet.y + sheet.height <= 900, `${layout} formula keeps keys and sheet in view at ${width}px.`);
+      }
     }
+    await page.setViewportSize({ width: 1440, height: 900 });
   }
   assert.deepEqual(errors, []);
   console.log('Formula browser check passed: character hints, case, recovery, repeats, growing formula, keyboard range, pause, Enter result and responsive layout.');

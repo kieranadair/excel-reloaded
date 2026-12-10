@@ -302,7 +302,7 @@ export default function App() {
           <div className="comparison-heading"><span className="eyebrow">FIND YOUR FOCUS</span><span>Try a layout. Switching pauses your round.</span></div>
           <div className="layout-options">{layouts.map(option => <button key={option.id} data-layout-choice={option.id} aria-pressed={layout === option.id} onClick={() => chooseLayout(option.id)}><strong>{option.name}</strong><span>{option.description}</span></button>)}</div>
         </section>
-        <div className="arena" data-phase={state.phase} data-layout={layout}>
+        <div className="arena" data-phase={state.phase} data-layout={layout} data-prompt-kind={state.prompt.kind}>
           <div className="left-column">
             <ScriptedSheet state={state} completed={successfulSheet} />
             <section className="command-panel" aria-label="Current prompt" data-prompt-id={state.prompt.id} data-input-kind={state.prompt.kind}>
