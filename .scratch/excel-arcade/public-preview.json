@@ -1,14 +1,15 @@
 {
   "project_id": "appgprj_6b19ee91adc88191b16ee6b2317f64e2",
-  "version_id": "appgprj_6b19ee91adc88191b16ee6b2317f64e2~appgver_6c3c55d3ab248191a5d83d00510e33d1",
-  "deployment_id": "appgdep_6b19ef1edb808191a014d30559728586",
+  "version_id": "appgprj_6b19ee91adc88191b16ee6b2317f64e2~appgver_3f993d72f454819193cb9075bba13611",
+  "deployment_id": "appgdep_6b19f464decc819182ef3ea52e72a8ab",
   "url": "https://excel-reloaded-arcade-preview.kieran-adair324288.chatgpt.site",
   "audience": "public",
   "status": "succeeded",
   "published_at": "2026-12-10",
   "hosting_checkout": "/workspace/sites/excel-reloaded-preview",
-  "hosting_source_commit": "eeb6f9121823468db69a2bcc4199d5ea31ec001c",
+  "hosting_source_commit": "6e19dc327901dc644b2164cbc2544b8f995e43c9",
   "github_repository": "https://github.com/kieranadair/excel-reloaded",
-  "game_source_commit": "07c271d",
-  "note": "Public standalone static preview authorized after Cloud portal access failure. No gameplay changes. Reuse this Site for updates; do not create another."
+  "game_source_commit": "743bbb347cbc364f2527e36d573bf9aef6c1598c",
+  "note": "Public preview updated with three playable layout comparisons and milestone-only word callouts. Final layout awaits user choice. Reuse this Site for updates.",
+  "version_number": 2
 }
