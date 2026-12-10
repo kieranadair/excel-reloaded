@@ -1,0 +1,147 @@
+{
+  "date": "2026-12-10",
+  "purpose": "Canonical master list of user-liked visual studies; does not authorize integration by itself",
+  "selected": [
+    {
+      "number": 1,
+      "name": "Pressure tunnel",
+      "description": "Warped acid checkerboard tunnel",
+      "study": "rave-studies.html",
+      "scene": "tunnel",
+      "status": "user liked/keep"
+    },
+    {
+      "number": 2,
+      "name": "Broken transmission",
+      "description": "Multicolour liquid interference",
+      "study": "rave-studies.html",
+      "scene": "interference",
+      "status": "user liked/keep"
+    },
+    {
+      "number": 3,
+      "name": "Acid rays",
+      "description": "Warped radial rays and symbols; no eye",
+      "study": "rave-signal-studies.html",
+      "scene": "rays",
+      "status": "user liked/keep"
+    },
+    {
+      "number": 4,
+      "name": "Phase machine",
+      "description": "Dense vector-scope loops",
+      "study": "rave-signal-studies.html",
+      "scene": "phase",
+      "status": "user liked/keep"
+    },
+    {
+      "number": 5,
+      "name": "Spectral canyon",
+      "description": "Perspective neon waveform landscape",
+      "study": "rave-terrain-colours.html",
+      "scene": "canyon",
+      "status": "user liked/keep"
+    },
+    {
+      "number": 6,
+      "name": "Fractal overdose",
+      "description": "Dense multicolour Julia fractals",
+      "study": "rave-flyer-studies.html",
+      "scene": "fractal",
+      "status": "user liked/keep"
+    },
+    {
+      "number": 7,
+      "name": "Dreamscape transmission",
+      "description": "Surreal checkerboard landscape and metallic spheres",
+      "study": "rave-flyer-studies.html",
+      "scene": "dreamscape",
+      "status": "user liked/keep"
+    },
+    {
+      "number": 8,
+      "name": "Acid xerox",
+      "description": "Fluorescent green/black warped optical print",
+      "study": "rave-flyer-studies.html",
+      "scene": "xerox",
+      "status": "user liked/keep"
+    },
+    {
+      "number": 9,
+      "name": "Seahorse spiral",
+      "description": "Interlocking multicolour Mandelbrot spirals",
+      "study": "rave-flyer-expansion.html",
+      "scene": "seahorse",
+      "status": "user liked/keep"
+    },
+    {
+      "number": 10,
+      "name": "Chrome eclipse",
+      "description": "Reflective planet above a checkerboard horizon",
+      "study": "rave-flyer-expansion.html",
+      "scene": "eclipse",
+      "status": "user liked/keep"
+    },
+    {
+      "number": 11,
+      "name": "Hardcore cut-up",
+      "description": "Red/cream/black checks and jagged strips",
+      "study": "rave-flyer-expansion.html",
+      "scene": "cutup",
+      "status": "user liked/keep"
+    },
+    {
+      "number": 12,
+      "name": "Psychotropic ink",
+      "description": "Dense multicolour marbled contours",
+      "study": "rave-flyer-expansion.html",
+      "scene": "ink",
+      "status": "user liked/keep"
+    },
+    {
+      "number": 13,
+      "name": "Sonic engraving",
+      "description": "Acid-yellow/black signal-like interference contours",
+      "study": "rave-flyer-expansion.html",
+      "scene": "engraving",
+      "status": "user liked/keep"
+    }
+  ],
+  "partialLikes": [
+    {
+      "name": "Yellow rush",
+      "liked": "Motion/geometry",
+      "outstanding": "Colour revision; Ion rush palette later called too twee",
+      "study": "rave-arcade-studies.html",
+      "scene": "yellow"
+    },
+    {
+      "name": "Laser drive",
+      "liked": "Motion/geometry",
+      "outstanding": "Colour revision; Hyperdrive palette later called too twee",
+      "study": "rave-arcade-studies.html",
+      "scene": "laser"
+    },
+    {
+      "name": "Prism storm",
+      "liked": "Spiral on correct-pattern action",
+      "outstanding": "Sharper/louder rework required; Shard riot later called too twee",
+      "study": "rave-arcade-studies.html",
+      "scene": "prism"
+    }
+  ],
+  "supersededOrDiscarded": {
+    "Psychic signal with eye": "Replaced by selected Acid rays without eye",
+    "Waveform terrain": "Developed into selected Spectral canyon",
+    "Ultraviolet terrain": "Discarded by user",
+    "Acid voltage": "Discarded by user",
+    "Infrared system": "Discarded by user"
+  },
+  "latestApproval": "User: Yes to all, referring to five flyer-expansion studies",
+  "integrationRequirements": [
+    "Every completed prompt visibly affects active surface",
+    "Manual switching",
+    "Automatic switching every20 seconds of active play, frozen on pause"
+  ],
+  "production": "No integration/deployment in this turn; public version12 remains unchanged"
+}

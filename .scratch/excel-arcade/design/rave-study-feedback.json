@@ -22,15 +22,16 @@
     "Every completed prompt visibly transforms every active surface",
     "Manual switching and automatic20-second active-play rotation"
   ],
-  "next": "User feedback on5additional standalone studies; no production integration yet",
+  "next": "Present master list; do not infer request to integrate",
   "latestUserFeedback": {
-    "result": "All3flyer-led studies are much stronger; keep all",
-    "approvedSet": [
-      "Fractal overdose",
-      "Dreamscape transmission",
-      "Acid xerox"
-    ],
-    "request": "Make5more in the same style; retain all"
+    "result": "Yes to all5flyer-expansion studies; requests master list of everything liked",
+    "newlyApproved": [
+      "Seahorse spiral",
+      "Chrome eclipse",
+      "Hardcore cut-up",
+      "Psychotropic ink",
+      "Sonic engraving"
+    ]
   },
   "latestStudy": "design/rave-flyer-expansion.html",
   "latestOptions": [
@@ -52,9 +53,17 @@
   "activeKeepers": [
     "Pressure tunnel",
     "Broken transmission",
-    "Acid rays (no eye)",
+    "Acid rays",
     "Phase machine",
-    "Spectral canyon"
+    "Spectral canyon",
+    "Fractal overdose",
+    "Dreamscape transmission",
+    "Acid xerox",
+    "Seahorse spiral",
+    "Chrome eclipse",
+    "Hardcore cut-up",
+    "Psychotropic ink",
+    "Sonic engraving"
   ],
   "latestUserRequest": "More exciting/flashy DDR energy; animate the yellow prototype pattern; continue90s rave,Tetris Effect,rave-game/music-video research",
   "arcadeFeedback": {
@@ -78,6 +87,7 @@
       "Psychotropic ink",
       "Sonic engraving"
     ],
-    "retention": "Keep all8; new5await visual feedback, original3explicitly selected by user"
-  }
+    "retention": "All8explicitly selected by user; latest5confirmed Yes to all"
+  },
+  "masterList": "design/pattern-master-list.json"
 }

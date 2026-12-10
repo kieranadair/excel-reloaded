@@ -2,7 +2,13 @@
 
 Updated 2026-12-10 after ticket18 implementation and public version12. Read this before continuing.
 
-## Latest selection — keep all flyer-led studies and add five
+## Latest approval — master pattern list
+
+User says **Yes to all**5flyer-expansion patterns. All8flyer-led studies now explicitly selected. Asked for master list of everything liked; **no integration request**. Canonical `design/pattern-master-list.json` records13selected patterns with exact study/scene pointers: Pressure tunnel, Broken transmission, Acid rays(no eye), Phase machine, Spectral canyon, Fractal overdose, Dreamscape transmission, Acid xerox, Seahorse spiral, Chrome eclipse, Hardcore cut-up, Psychotropic ink, Sonic engraving.
+
+Also records3partial likes separately: Yellow rush/Laser drive motion liked but colour revisions not accepted; Prism storm action spiral liked but full/sharper revision not accepted. Do not promote Ion rush, Hyperdrive or Shard riot to approved after user called those too twee. Eye version superseded by Acid rays; basic Waveform terrain superseded by Spectral canyon; other3terrain variants discarded. No approved pattern lost. Production unchanged/publicversion12. Next respond to user's master list review/instructions; don't silently integrate or move to20. Every-completion response/manual switching/20-second active-play automatic rotation remain required.
+
+## Prior selection — keep all flyer-led studies and add five
 
 User says original3flyer-led studies are much stronger and instructs **keep all**, make5more in the same style. **Fractal overdose, Dreamscape transmission, Acid xerox are explicitly selected and preserved unchanged** in `design/rave-flyer-studies.html`.
 
