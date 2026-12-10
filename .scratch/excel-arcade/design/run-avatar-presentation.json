@@ -1,0 +1,41 @@
+{
+  "date": "2026-12-10",
+  "status": "implemented and published; user visual feedback pending",
+  "sourceCommit": "aa7745df7dc1f24a8a5917ce6d8b69dbb4701b2c",
+  "request": [
+    "Use-case descriptions under formulas, not typing instructions",
+    "Success copy Complete!",
+    "Replace in-prompt themedrunbanner with full-screeninstructionintro that docks nearavatar",
+    "Successcounter/halo fills, finalcleancompletion earns visiblebigbonus"
+  ],
+  "implementation": [
+    "Sixformula descriptions authored in content; preparedFormula preserves them",
+    "RunIntroduction1.35s entry/docking animation with relatedmovecount and existingbonusamount",
+    "RunProgress nearavatar: theme/successcount/bonusstate and authoredSVGhalo",
+    "ThemedRun.completed increments only on successfulcompletion, nottimeout; existingflawlessbonusrules unchanged",
+    "Finalcleanrun existingviewportcallout adds bonuscaption; halo glow/burst aroundavatar",
+    "Intro suppressed for other earnedcelebrations, pauses/countdown/results; no resume replay",
+    "ReducedFX static, no new music/assets/gameplayblocking"
+  ],
+  "checks": {
+    "tests": "101passed",
+    "typecheckBuild": "passed",
+    "whitespace": "passed",
+    "reviews": "Spec and standards clear",
+    "browser": "None; user-owned per WORKING_RULES.txt"
+  },
+  "userChecks": [
+    "Formula descriptions explain the real purpose; after correct Enter they say Complete!.",
+    "A themed run introduces itself fullscreen with a short instruction, then settles nearavatar without crowding the editorial headline.",
+    "Every run success incrementscount/fillsring; timeoutdoesnot; mistake marksbonuslost whileprogresscontinues.",
+    "Clean finalsuccess has obviouslargebonus text and avatarhalo/burst; pause/resume andReducedFX staycomfortable."
+  ],
+  "deployment": {
+    "status": "succeeded",
+    "versionNumber": 21,
+    "versionId": "appgprj_6b19ee91adc88191b16ee6b2317f64e2~appgver_4e9e3abb98b881919ec8b6ec132b7c90",
+    "deploymentId": "appgdep_6b1b3159fffc8191aacdade7412ff3aa",
+    "hostingSource": "29cd03514bcd287e24404d8f6003b78d3082f860",
+    "url": "https://excel-reloaded-arcade-preview.kieran-adair324288.chatgpt.site"
+  }
+}

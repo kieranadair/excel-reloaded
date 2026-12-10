@@ -36,3 +36,7 @@ Latest user rules2026-12-10 supersede prior checklists: full-screen laptop/monit
 2026-12-10: Direct expanded/decluttered revision2831244 published as public version19.100tests/typecheck/build/whitespace and both static review axes pass. No agent browser work. Await user full-screen feedback; no workshop/export requirement.
 
 2026-12-10: User requested prompt near upperthird, narrower input/wider sidebar, larger point popups and newspaper-like yellow headlines. Implemented ff73698, publicversion20.100tests/typecheck/build/whitespace and both reviews pass; no browser checks. All34challenges have authored headline copy; existing gameplay/input/scoring unchanged. User visual feedback pending.
+
+2026-12-10 follow-up: use contextual formula descriptions and Complete! success text. Move themedrunprogress out of instructionpanel into full-screenintro then avatarcounter/halo, with finalbonus payoff. Implemented aa7745d,101tests/typecheck/build pass, userbrowserfeedback pending. Success-only run.completed counter added; existing score/flawless rules unchanged. Evidence design/run-avatar-presentation.json.
+
+2026-12-10: Published contextual descriptions and avatar-run presentation as publicversion21. Spec/standards clear,101tests/typecheck/build pass. Evidence design/run-avatar-presentation.json. Await full-screen user feedback, no browser verification claimed.

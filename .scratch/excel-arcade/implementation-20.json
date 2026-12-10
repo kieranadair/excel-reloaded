@@ -28,22 +28,22 @@
     "afterPatch": "21targetedtests plus typecheck/build and whitespace passed"
   },
   "userChecks": {
-    "status": "pending full-screen feedback on latest revision",
+    "status": "pending current presentation feedback",
     "passCriteria": [
-      "Instruction group feels near upper third rather than vertically centred.",
-      "Narrower input still fits comfortably, sidebar has enough width for score/avatar.",
-      "Point gains above avatar look large and energetic without becoming unreadable.",
-      "Yellow headline copy feels pithy and relevant; suggest replacements freely."
+      "Formula descriptions explain the real purpose; after correct Enter they say Complete!.",
+      "A themed run introduces itself fullscreen with a short instruction, then settles nearavatar without crowding the editorial headline.",
+      "Every run success incrementscount/fillsring; timeoutdoesnot; mistake marksbonuslost whileprogresscontinues.",
+      "Clean finalsuccess has obviouslargebonus text and avatarhalo/burst; pause/resume andReducedFX staycomfortable."
     ]
   },
   "deferredMusicTicket": 22,
   "nextTicket": "19 after layout feedback",
   "deployment": {
     "status": "succeeded",
-    "versionNumber": 20,
-    "versionId": "appgprj_6b19ee91adc88191b16ee6b2317f64e2~appgver_468b2e01aa7c8191b02d36086819b1fb",
-    "deploymentId": "appgdep_6b1b2edd5b3881919ef9971c2072b27c",
-    "hostingSourceCommit": "47abb77adf9bfed02749ba8918cee6da63fb40ec",
+    "versionNumber": 21,
+    "versionId": "appgprj_6b19ee91adc88191b16ee6b2317f64e2~appgver_4e9e3abb98b881919ec8b6ec132b7c90",
+    "deploymentId": "appgdep_6b1b3159fffc8191aacdade7412ff3aa",
+    "hostingSourceCommit": "29cd03514bcd287e24404d8f6003b78d3082f860",
     "url": "https://excel-reloaded-arcade-preview.kieran-adair324288.chatgpt.site"
   },
   "patches": [
@@ -56,14 +56,14 @@
   "verificationPolicy": "WORKING_RULES.txt: full-screen target only; all browser verification user-owned; agent cheap/fast automated checks only.",
   "layoutExperiment": "design/layout-workshop.json",
   "currentRevision": {
-    "sourceCommit": "ff73698eeaa6a5e3396d392a4f0ec2f47d76ce7f",
+    "sourceCommit": "aa7745df7dc1f24a8a5917ce6d8b69dbb4701b2c",
     "changes": [
-      "Prompt content grouped in command-content, upper placement through1fr/auto/3fr grid spacing",
-      "Sheet/input ratio1:.98, sidebar260\u2013350px (was210\u2013260)",
-      "Point flares30\u201350px (was16), bright outlines/shadows and1s scale-rise;ReducedFX remainsstatic",
-      "Small yellow editorial headlines mapped to all34challenge IDs; e.g.MIN Anewlow,MAX Peakperformance"
+      "Formula descriptions now authored use cases; success Complete!",
+      "In-prompt themedrunbanner removed; full-screenintro with relatedmovecount and bonus then avatarcompacttracker",
+      "Success-only completedcounter and SVGhalo, mistakeforfeitsbonus but retainsprogress, timeoutdoesnotfill",
+      "Finalcleanbonus gets viewport bonuscaption and halo/burst aroundavatar; pause/ReducedFX rules retained"
     ],
-    "checks": "100tests/typecheck/build/whitespace pass, spec/standards clear; no browser"
+    "checks": "101tests/typecheck/build/whitespace pass; spec/standards clear; no browser"
   },
   "revisionHistory": [
     {
@@ -76,6 +76,16 @@
         "Removed requested redundant text/status/player/streak/cleanrun clutter, preserved execution window and time"
       ],
       "checks": "100tests/typecheck/build/whitespace passed, spec+standards clear; no browser"
+    },
+    {
+      "sourceCommit": "ff73698eeaa6a5e3396d392a4f0ec2f47d76ce7f",
+      "changes": [
+        "Prompt content grouped in command-content, upper placement through1fr/auto/3fr grid spacing",
+        "Sheet/input ratio1:.98, sidebar260\u2013350px (was210\u2013260)",
+        "Point flares30\u201350px (was16), bright outlines/shadows and1s scale-rise;ReducedFX remainsstatic",
+        "Small yellow editorial headlines mapped to all34challenge IDs; e.g.MIN Anewlow,MAX Peakperformance"
+      ],
+      "checks": "100tests/typecheck/build/whitespace pass, spec/standards clear; no browser"
     }
   ]
 }

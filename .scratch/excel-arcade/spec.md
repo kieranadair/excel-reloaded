@@ -195,3 +195,7 @@ User superseded workshop-driven layout exploration with direct instructions. Exp
 ## Prompt focus and editorial copy — 2026-12-10
 
 Latest user feedback supersedes centred prompt placement and prior width ratio: group instructions/keys in the upper-third region, reduce input width relative to sheet (1:.98) and increase sidebar260–350px. Make point gains above avatar larger/brighter with punchy motion, keeping ReducedFX static. Restore small yellow text above the command as authored, pithy action-specific newspaper-style wordplay, not the old generic YOURMOVE label.34headline entries in presentation/challenge-headlines.ts; future challenges should receive their own. Gameplay unchanged; browser review user-owned.
+
+## Contextual instructions and avatar run progress — 2026-12-10
+
+Formula prompts describe the action/use case rather than typing mechanics, and successful instruction text is Complete!. Preserve editorial headlines. Replace the themedrunbanner aboveinstructions with a brief full-screen theme+instruction intro that shrinks towardavatar, then a compact theme/successcounter/halo. Count successful prompts only, nottimeouts; mistakes retainprogress but loseflawlessbonus as before. Finalcleanrun triggers an obvious bonuscaption/halo/burst using the existing award. Pause dismisses intro without replay, counters persist; ReducedFX static. This extends presentation, not scoring.
