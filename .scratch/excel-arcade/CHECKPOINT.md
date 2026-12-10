@@ -2,7 +2,13 @@
 
 Updated 2026-12-10 after ticket18 implementation and public version12. Read this before continuing.
 
-## Latest design feedback — terrain colour iteration
+## Latest visual direction — Spectral canyon selected
+
+User selected terrain-study4 **Spectral canyon** as clear winner and discarded Ultraviolet terrain/Acid voltage/Infrared system from active consideration. Keep prior selected Pressure tunnel, Broken transmission, Acid rays(no eye), Phase machine. User wants more exciting/flashy DDR energy, animated yellow prototype pattern, and further90s rave/Tetris/rave-game/music-video-informed studies.
+
+New standalone study `design/rave-arcade-studies.html`: **Yellow rush** (acid-yellow tiled field ripples/tumbles), **Laser drive** (neon perspective corridor boost), **Prism storm** (faceted fragments through depth with scatter bursts). Each has Play motion/Correct pattern; none is integrated. Source observations and limits in `research/rave-arcade-motion-research.json`; preferences in `design/rave-study-feedback.json`. Historical originals preserved. Next: get feedback and iterate standalone, do not integrate or advance to20 yet. Every-completion reaction/manual switching/20-second active-play scene rotation remain requirements.
+
+## Prior design feedback — terrain colour iteration
 
 User likes signal-study1 **Acid rays** and3 **Phase machine**; keep them alongside earlier **Pressure tunnel** and **Broken transmission**. Signal-study4 **Waveform terrain** is nearly right in form, but needs more rave/futuristic colours. New study `design/rave-terrain-colours.html`: Ultraviolet terrain, Acid voltage, Infrared system (same waveform geometry/new emissive palettes), Spectral canyon (deeper perspective alternative). Each has Play motion/Correct pattern. Latest preferences in `design/rave-study-feedback.json`; extra research/limitations in `research/rave-terrain-colour-research.json`. Production unchanged. Await user response and keep iterating outside game; do not integrate or move to20 yet. Manual switching, automatic20-second active-play rotation and every-completion surface reaction remain required.
 

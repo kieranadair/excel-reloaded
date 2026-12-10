@@ -22,7 +22,7 @@
     "Every completed prompt visibly transforms every active surface",
     "Manual switching and automatic20-second active-play rotation"
   ],
-  "next": "User feedback on terrain palettes; standalone iteration continues; do not integrate yet",
+  "next": "Continue standalone visual iteration from user feedback; no production integration yet",
   "latestUserFeedback": {
     "keep": [
       "Acid rays (signal study1)",
@@ -34,11 +34,27 @@
       "Broken transmission"
     ]
   },
-  "latestStudy": "design/rave-terrain-colours.html",
+  "latestStudy": "design/rave-arcade-studies.html",
   "latestOptions": [
-    "Ultraviolet terrain",
-    "Acid voltage",
-    "Infrared system",
+    "Yellow rush",
+    "Laser drive",
+    "Prism storm"
+  ],
+  "terrainDecision": {
+    "winner": "Spectral canyon (terrain study4)",
+    "discarded": [
+      "Ultraviolet terrain",
+      "Acid voltage",
+      "Infrared system"
+    ],
+    "scope": "Discard the other terrain variants from active consideration; historical study retained for reference"
+  },
+  "activeKeepers": [
+    "Pressure tunnel",
+    "Broken transmission",
+    "Acid rays (no eye)",
+    "Phase machine",
     "Spectral canyon"
-  ]
+  ],
+  "latestUserRequest": "More exciting/flashy DDR energy; animate the yellow prototype pattern; continue90s rave,Tetris Effect,rave-game/music-video research"
 }
