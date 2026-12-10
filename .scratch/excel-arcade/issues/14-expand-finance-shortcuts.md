@@ -25,3 +25,7 @@ Added horizontal fill, prepared Paste Special paths with Enter confirmation, edg
 The user directly checked Windows Excel: Alt,H,K is Comma Style; Alt,H,A,N opens the Accounting currency dropdown; Enter applies the system-default currency. The user authorised a US-dollar default in the simulation, displaying9999 as `$ 9,999.00`. This is recorded in `research/accounting-user-check.json` and supersedes the earlier shorthand/candidate.
 
 Verification:66 tests, typecheck/build, catalogue browser pass completing all29 entries with zero errors/timeouts and responsive checks at1440/960/390, plus formula/ribbon/round/layout regressions. Both independent review axes have no remaining actionable findings. Native evidence is scoped to the user check and existing baseline; no broad new Windows certification claimed. Published to the existing public Site version7. See `implementation-14.json`.
+
+## User correction — visible Paste Special workflow
+
+User requested either Alt,E,S with popup or Alt,H,V with dropdown, emphasising visible interface feedback. Chosen path: Alt,E,S → visible Paste Special → V/F/T → Enter. All three entries now display the popup after S, highlight the selected option and apply only on Enter. This supersedes Ctrl+Alt+V in the initial implementation. 66tests and focused paste/catalogue/layout browser checks pass.

@@ -257,3 +257,12 @@ button:disabled { opacity: .35; cursor: default; }
 .ribbon-menu { display: grid; gap: 2px; margin: 6px 9px; padding: 5px; border: 1px solid #69ccb4; background: #0d2822; font: 11px/1.4 Arial, sans-serif; }
 .ribbon-menu [role='option'] { padding: 4px 6px; }
 .ribbon-menu [aria-selected='true'] { background: #345d40; color: var(--acid); border: 1px solid #b7ed83; }
+
+.sheet-table-wrap.dialog-open { min-height: 270px; }
+.sheet-dialog { position: absolute; z-index: 4; top: 10px; left: 8px; right: 8px; max-width: 320px; margin: 0 auto; padding: 12px; border: 2px solid #93c9ba; background: #112b29; box-shadow: 6px 6px #050f18db; color: #e7f3e8; }
+.sheet-dialog h3 { margin: 0 0 9px; padding-bottom: 8px; border-bottom: 1px solid #587f72; font: bold 16px Arial, sans-serif; }
+.dialog-options { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; }
+.dialog-options [role='radio'] { display: flex; align-items: center; gap: 6px; padding: 7px 5px; border: 1px solid transparent; font: 13px Arial, sans-serif; }
+.dialog-options .dialog-option-selected { border-color: var(--acid); background: #33573a; color: var(--acid); }
+.sheet-dialog p { margin: 10px 0; font: 11px/1.4 Arial, sans-serif; color: #b2cec5; }
+.dialog-confirm { border: 1px solid #84b6a4; padding: 6px; text-align: center; color: var(--acid); font: bold 12px Arial, sans-serif; }

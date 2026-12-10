@@ -13,6 +13,7 @@ Check responsive layout and milestone callouts: npm run test:layouts
 Check ordered ribbon input and width illustration: npm run test:ribbon
 Check formula typing, reference selection and result: npm run test:formula
 Check all finance catalogue paths and sheet cues: npm run test:catalogue
+Check the Paste Special popup and confirmation: npm run test:paste
 
 For a preview reached through a proxy hostname, set Vite's
 __VITE_ADDITIONAL_SERVER_ALLOWED_HOSTS environment variable to that exact
@@ -67,3 +68,8 @@ Layout refinement follows completed content/presentation in ticket 20,
 before final verification in ticket 19.
 Large word callouts mark clean streak milestones. Ordinary successes keep
 their points and cell feedback without a viewport-wide word popup.
+
+Paste Special teaching path: Alt, E, S opens the visible popup; V selects
+Values, F selects Formulas, T selects Formats; Enter confirms. Option
+selection is illustrated in the popup before the sheet changes. This
+user-selected path supersedes the initial Ctrl+Alt+V teaching route.

@@ -64,6 +64,15 @@ export interface GamePrompt {
     tools: { label: string; afterStep: number }[];
     menu?: { afterStep: number; untilStep: number; label: string; options: string[]; selectedIndex: number };
   };
+  dialog?: {
+    afterStep: number;
+    untilStep: number;
+    title: string;
+    options: string[];
+    initialOption: string;
+    selectedOption: string;
+    selectionAfterStep: number;
+  };
   milestones?: { afterStep: number; label: string }[];
   callout: string;
 }

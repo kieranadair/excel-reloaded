@@ -103,8 +103,25 @@ function WorkbookRibbon({ state, completed }: { state: RoundState; completed: bo
   );
 }
 
+function PromptDialog({ state }: { state: RoundState }) {
+  const dialog = state.prompt.dialog;
+  if (!dialog || state.acceptedKeys.length < dialog.afterStep || state.acceptedKeys.length >= dialog.untilStep) return null;
+  const selected = state.acceptedKeys.length >= dialog.selectionAfterStep ? dialog.selectedOption : dialog.initialOption;
+  return (
+    <section className="sheet-dialog" role="dialog" aria-label={dialog.title}>
+      <h3>{dialog.title}</h3>
+      <div className="dialog-options" role="radiogroup" aria-label="Paste attribute">
+        {dialog.options.map(option => <div role="radio" aria-checked={option === selected} className={option === selected ? 'dialog-option-selected' : ''} key={option}><span aria-hidden="true">{option === selected ? '◉' : '○'}</span>{option}</div>)}
+      </div>
+      <p>Use the displayed option key, then press Enter.</p>
+      <div className="dialog-confirm">Enter to confirm</div>
+    </section>
+  );
+}
+
 function ScriptedSheet({ state, completed }: { state: RoundState; completed: boolean }) {
-  const { sheet } = state.prompt;
+  const { sheet, dialog } = state.prompt;
+  const dialogOpen = dialog && state.acceptedKeys.length >= dialog.afterStep && state.acceptedKeys.length < dialog.untilStep;
   const frame = sheet.frames?.filter(cue => cue.afterStep <= state.acceptedKeys.length).at(-1);
   const appearance = { ...(completed ? sheet.appearance?.after : sheet.appearance?.before), ...frame?.appearance };
   const selection = frame?.selection ?? sheet.selection;
@@ -138,7 +155,8 @@ function ScriptedSheet({ state, completed }: { state: RoundState; completed: boo
       <div className="sheet-heading"><span>{sheet.heading}</span><span className="live-tag">LIVE</span></div>
       <WorkbookRibbon state={state} completed={completed} />
       <div className="formula-bar"><span>{selectedAddress} · SELECTED RANGE</span><strong>{frame?.formula ?? sheet.formula}</strong></div>
-      <div className={`sheet-table-wrap${appearance.grouped ? ' sheet-grouped' : ''}`}>
+      <div className={`sheet-table-wrap${appearance.grouped ? ' sheet-grouped' : ''}${dialogOpen ? ' dialog-open' : ''}`}>
+        <PromptDialog state={state} />
         {appearance.grouped && <div className="sheet-group-marker" style={{ top: `${((Math.min(...selection) + 1) / (rows.length + 1)) * 100}%`, height: `${((Math.max(...selection) - Math.min(...selection) + 1) / (rows.length + 1)) * 100}%` }} aria-label="Detail rows grouped"><span>−</span></div>}
         <table className={`${appearance.gridlines === false ? ' sheet-no-gridlines' : ''}${appearance.frozen ? ' sheet-frozen' : ''}`} data-column-fitted={sheet.columnWidth ? completed : undefined}>
           {sheet.columnWidth && <colgroup><col style={{ width: `${100 - (completed ? sheet.columnWidth.after : sheet.columnWidth.before)}%` }} /><col style={{ width: `${completed ? sheet.columnWidth.after : sheet.columnWidth.before}%` }} /></colgroup>}

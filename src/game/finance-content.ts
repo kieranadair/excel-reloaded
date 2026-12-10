@@ -102,16 +102,24 @@ const pasteOptions = {
 
 function pastePrompt(option: keyof typeof pasteOptions): GamePrompt {
   const { code, rows, source, final } = pasteOptions[option];
-  return orderedPrompt(`paste-${option}`, 'paste-special', `PASTE ${option.toUpperCase()}`, `An internal copy is prepared. Open Paste Special, choose ${option}, then Enter to apply to B3.`,
-    [chordStep(['Control', 'Alt', 'KeyV']), key(code), key('Enter')], {
-      ...sheet(`MODEL / PASTE SPECIAL ${option.toUpperCase()}`, rows, [1], source),
-      frames: [
-        { afterStep: 1, formula: `Paste Special dialog · choose ${option}`, selection: [1] },
-        { afterStep: 2, formula: `${option.toUpperCase()} selected · Enter confirms`, selection: [1] },
-        { afterStep: 3, formula: final, selection: [1] },
-      ],
-      successMessage: `${option[0].toUpperCase() + option.slice(1)} pasted · destination shown.`,
-    });
+  const selectedOption = option[0].toUpperCase() + option.slice(1);
+  return {
+    ...orderedPrompt(`paste-${option}`, 'paste-special', `PASTE ${option.toUpperCase()}`, `Alt → E → S opens Paste Special. Choose ${option}, then Enter to apply to B3.`,
+      [key('Alt'), key('KeyE'), key('KeyS'), key(code), key('Enter')], {
+        ...sheet(`MODEL / PASTE SPECIAL ${option.toUpperCase()}`, rows, [1], source),
+        frames: [
+          { afterStep: 3, formula: `Paste Special open · choose ${option}`, selection: [1] },
+          { afterStep: 4, formula: `${option.toUpperCase()} selected · Enter confirms`, selection: [1] },
+          { afterStep: 5, formula: final, selection: [1] },
+        ],
+        successMessage: `${selectedOption} pasted · destination shown.`,
+      }),
+    dialog: {
+      afterStep: 3, untilStep: 5, title: 'Paste Special',
+      options: ['All', 'Formulas', 'Values', 'Formats'], initialOption: 'All',
+      selectedOption, selectionAfterStep: 4,
+    },
+  };
 }
 
 const edgeBase = { ...model, formula: 'Active B2 · contiguous data block', selection: [0], appearance: { before: { rangeAddress: 'B2' }, after: { rangeAddress: 'B5' } }, frames: [{ afterStep: 2, formula: 'Active cell moved to B5 · contiguous data edge', selection: [3] }] } satisfies Sheet;

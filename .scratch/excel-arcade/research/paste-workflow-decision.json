@@ -2,7 +2,7 @@
   "checked": "2026-12-10",
   "question": "Compare Ctrl+V, then standaloneCtrl, then V/F post-paste menu against direct Paste Special for finance practice.",
   "finding": "User sequence is a valid post-paste-options workflow, distinct from opening Paste Special before applying the paste. No evidence establishes a measured finance-wide popularity ranking.",
-  "decision": "Retain Ctrl+Alt+V, then V(values)/F(formulas)/T(formats), thenEnter as the game teaching path. It is directly documented by Microsoft, consistent across the three taught attributes and already verified in the engine/browser. Recognise the user workflow as valid; do not label it incorrect. Legacy Alt,E,S is another documented way to open the same dialog, including the initial finance-practitioner submission.",
+  "decision": "User explicitly selected an Alt-menu path. Use Alt,E,S to open the visible Paste Special popup; V values/F formulas/T formats selects the attribute; Enter applies it. Ctrl+Alt+V remains a valid documented alternative but is not the displayed teaching path.",
   "sources": [
     {
       "url": "https://support.microsoft.com/en-us/office/paste-options-8ea795b0-87cd-46af-9b59-ed4d8b1669ad",
@@ -20,5 +20,7 @@
     }
   ],
   "finance_source_limits": "Direct Macabacus, Breaking Into Wall Street, Wall Street Prep, A Simple Model, Financial Edge, WallStreetMojo and EDUCBA fetches returned403; CFI PDF451; guessedStreetOfWalls articles404. No claims about their teaching or finance popularity are attributed to blocked pages.",
-  "change": "No application code or scoring change needed. Save rationale for future catalogue work; alternatives are not silently accepted for a differently displayed path."
+  "change": "All three paste prompts now show the actual stylised popup after S, selected option after V/F/T, sheet result only after Enter.",
+  "previous_decision": "Retain Ctrl+Alt+V, then V(values)/F(formulas)/T(formats), thenEnter as the game teaching path. It is directly documented by Microsoft, consistent across the three taught attributes and already verified in the engine/browser. Recognise the user workflow as valid; do not label it incorrect. Legacy Alt,E,S is another documented way to open the same dialog, including the initial finance-practitioner submission.",
+  "user_direction": "Choose between Alt,E,S popup or Alt,H,V dropdown; actually seeing the interface is important. Selected Alt,E,S because its dialog and option keys are already documented."
 }
