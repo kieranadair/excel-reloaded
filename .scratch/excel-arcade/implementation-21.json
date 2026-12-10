@@ -25,7 +25,7 @@
     "fullSuite": "99 passed before review refinements",
     "afterReview": "9 relevant formula/deletion tests passed; typecheck and production build passed",
     "diffWhitespace": "passed",
-    "review": "Initial spec finding missing lookup-cell highlight fixed; standards readability recommendations addressed. Final recheck pending.",
+    "review": "Spec and standards reviews clear after lookup-cell cue and readability fixes; both reviewers rechecked.",
     "browserAutomation": "Not run per user preference; user owns visual/native input feel."
   },
   "userChecks": {
@@ -40,6 +40,11 @@
   },
   "nextTicket": "20 after ticket21 playtest feedback",
   "deployment": {
-    "status": "pending"
+    "status": "succeeded",
+    "versionNumber": 14,
+    "versionId": "appgprj_6b19ee91adc88191b16ee6b2317f64e2~appgver_0eb826f507408191a5a98840a97213d1",
+    "deploymentId": "appgdep_6b1a9b6c05048191948ab51b09e86e1d",
+    "hostingSourceCommit": "80f12d1bc6eaec348aed15cc6800ec1a38fa6098",
+    "url": "https://excel-reloaded-arcade-preview.kieran-adair324288.chatgpt.site"
   }
 }

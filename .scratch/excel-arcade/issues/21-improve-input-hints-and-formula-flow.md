@@ -27,3 +27,5 @@ User requested this additional ticket on 2026-12-10 before proceeding to the pre
 2026-12-10: Requested directly by user. Enter confirmation and prepared pending suffix are implementation interpretations recorded explicitly here. This decision supersedes the old formula requirement to manually construct arguments using navigation and F4. It does not change native shortcut paths elsewhere. Ticket20 should refine the layout after these input changes, and ticket19 should validate the simplified current flow rather than obsolete multi-argument pointing paths.
 
 2026-12-10 implementation: commits1ca6b7f and22fd967. 99tests passed, targeted9tests and production build passed after review fixes. Formula allowances now15s (previous30/45s) for shortened input, formula base60000 retained; select/delete now ordered tier25000/10s. Browser/native playtest remains pending, not accepted. See evidence for concise user pass criteria. Publication recorded separately.
+
+2026-12-10: Both review rechecks clear. Published to existing public Site as version14; implementation-21.json and public-preview.json record IDs and source. User playtest pending.

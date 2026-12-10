@@ -1,16 +1,16 @@
 {
   "project_id": "appgprj_6b19ee91adc88191b16ee6b2317f64e2",
-  "version_id": "appgprj_6b19ee91adc88191b16ee6b2317f64e2~appgver_1c4b2a49d36c8191ace20117ba2f47ad",
-  "deployment_id": "appgdep_6b1a950a45f4819183ff0d4fd76dc080",
+  "version_id": "appgprj_6b19ee91adc88191b16ee6b2317f64e2~appgver_0eb826f507408191a5a98840a97213d1",
+  "deployment_id": "appgdep_6b1a9b6c05048191948ab51b09e86e1d",
   "url": "https://excel-reloaded-arcade-preview.kieran-adair324288.chatgpt.site",
   "audience": "public",
   "status": "succeeded",
   "published_at": "2026-12-10",
   "hosting_checkout": "/workspace/sites/excel-reloaded-preview",
-  "hosting_source_commit": "fef6e01b60b9240c9d5878864a1b08be272048f2",
+  "hosting_source_commit": "80f12d1bc6eaec348aed15cc6800ec1a38fa6098",
   "github_repository": "https://github.com/kieranadair/excel-reloaded",
-  "game_source_commit": "e907b68b205066a8f6925c23d446821227f1782b",
-  "note": "Ticket18ten-pattern rework accepted by user: This works really well. ALl pass. Shared7palettes,20-second active-play/manual switching, completion response, boundedworker andReducedFX. Next20layoutwhenasked.",
-  "version_number": 13,
+  "game_source_commit": "22fd967d7922865fd93d3d5611dcad8bbba44e09",
+  "note": "Ticket21 implemented and published: grouped formula typing, prepared arguments, distinct chord/sequence separators, select-then-delete. User playtest pending. Accepted backgrounds/audio retained. Next20 after feedback.",
+  "version_number": 14,
   "chosenLayout": "split"
 }
