@@ -52,3 +52,5 @@
   .expressive-avatar * { animation: none !important; }
   .expressive-avatar .avatar-burst { display: none; }
 }
+.expressive-avatar .avatar-actor[data-action="input"] .avatar-figure { animation: fighter-input .22s ease-out both; }
+@keyframes fighter-input { 40% { transform: translateY(-2px) rotate(2deg); } 100% { transform: none; } }

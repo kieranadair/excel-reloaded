@@ -105,3 +105,14 @@ Only use browser automation for a concrete wiring question that is cheap
 to answer. Give the user short stage pass criteria for visual/audio feel
 and native behaviour; small hosted input tests should export structured
 keyboard logs when needed. Record agent and user evidence separately.
+
+Arcade presentation: src/presentation/audio-assets.ts configures the initial
+music URL/volume and five default synthesized sound cues. Each cue can be
+replaced with a bundled URL and volume. Music resolves against Vite BASE_URL;
+public/audio contains the selected track and its provenance/license record.
+src/presentation/character.ts configures the procedural fighter palette,
+energy tiers and an optional replacement bundled image. Character reactions
+are presentation-only; engine recognition, scores and deadlines are unchanged.
+Music and Sounds controls are independent. Start/Resume unlock browser audio;
+playback pauses outside active play. Only music, sounds and FX preferences
+are saved under cellrush.preferences. No game results are persisted.
