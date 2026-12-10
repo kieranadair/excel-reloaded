@@ -1,16 +1,16 @@
 {
   "project_id": "appgprj_6b19ee91adc88191b16ee6b2317f64e2",
-  "version_id": "appgprj_6b19ee91adc88191b16ee6b2317f64e2~appgver_be15113294788191a5412127603e17f5",
-  "deployment_id": "appgdep_6b1a4671884c8191b9652cbe827f7c67",
+  "version_id": "appgprj_6b19ee91adc88191b16ee6b2317f64e2~appgver_96ba08681ef081919acfc8ed8c89d0fa",
+  "deployment_id": "appgdep_6b1a4adf5cdc8191bb405dbff593b131",
   "url": "https://excel-reloaded-arcade-preview.kieran-adair324288.chatgpt.site",
   "audience": "public",
   "status": "succeeded",
   "published_at": "2026-12-10",
   "hosting_checkout": "/workspace/sites/excel-reloaded-preview",
-  "hosting_source_commit": "3c6a495d3f2d7ea128c57aa013cbbfffa77a5135",
+  "hosting_source_commit": "4c82eb2c65942421e9722f67f0c14f13272f3edb",
   "github_repository": "https://github.com/kieranadair/excel-reloaded",
-  "game_source_commit": "3a856a61879ba646a3b29841e212b3d051addb59",
-  "note": "Ticket15: all6typed functions with keyboard reference selection and authored sheet cues;34entry pool. SingleSplitdeck and visibleAltESPasteSpecial retained.",
-  "version_number": 9,
+  "game_source_commit": "c7b5b177cbabfbf997366b4392510e83766113aa",
+  "note": "Ticket16 difficulty tiers and related-command runs with flawless bonuses.34entry pool; singleSplitdeck, sixformulas, visibleAltESPasteSpecial andAccountingUSdefault retained.",
+  "version_number": 10,
   "chosenLayout": "split"
 }
