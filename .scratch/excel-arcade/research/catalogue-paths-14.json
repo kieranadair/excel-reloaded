@@ -178,5 +178,16 @@
     "missing_guessed_articles": "Several guessed Ablebits/Exceldemy paths returned404; no claims attributed to them.",
     "search_results": "Raw Bing results were irrelevant/incomplete and were not used as evidence."
   },
-  "native_followup": "Only unresolved paths merit a short targeted user mini-test if remaining uncertainty affects release; do not run an exhaustive whole-catalogue recertification."
+  "native_followup": "Only unresolved paths merit a short targeted user mini-test if remaining uncertainty affects release; do not run an exhaustive whole-catalogue recertification.",
+  "subsequent_accounting_resolution": {
+    "evidence": "accounting-user-check.json",
+    "path": [
+      "Alt",
+      "H",
+      "A",
+      "N",
+      "Enter"
+    ],
+    "outcome": "User directly checked WindowsExcel. N opens currency dropdown; Enter applies default. Game defaultsUS dollars by userinstruction. AltHK isCommaStyle."
+  }
 }

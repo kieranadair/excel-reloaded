@@ -1,0 +1,72 @@
+{
+  "ticket": 14,
+  "status": "ready-for-human",
+  "implementation_commit": "b89150f7a9f9507747ede59a746e80861de5c08f",
+  "review_cleanup_commit": "6a37642",
+  "shortcut_entries": 28,
+  "shortcut_families": 23,
+  "total_pool": 29,
+  "typed_formulas": "AVERAGE only; remaining functions are ticket15",
+  "sampling": "Equal entry bag; scenario/fixture after entry. Lowest available difficulty until ticket16.",
+  "accounting": {
+    "path": [
+      "Alt",
+      "H",
+      "A",
+      "N",
+      "Enter"
+    ],
+    "menu_after": "N",
+    "apply_after": "Enter",
+    "default": "US dollars, authorised by user",
+    "example": "9999 \u2192 $ 9,999.00",
+    "evidence": "research/accounting-user-check.json"
+  },
+  "checks": {
+    "tests": 66,
+    "typecheck": "passed",
+    "build": "passed",
+    "browser_catalogue": "all29 entries; zero input errors/timeouts;1440/960/390 responsive",
+    "browser_formula": "passed",
+    "browser_ribbon": "passed",
+    "browser_round": "passed",
+    "browser_layouts": "passed"
+  },
+  "reviews": {
+    "standards": "Clear after grouping Paste Special option metadata",
+    "spec": "No actionable findings"
+  },
+  "observed_entries": [
+    "toggle-autofilter",
+    "accounting-format",
+    "select-column",
+    "reference-cycle",
+    "paste-formulas",
+    "number-format",
+    "autofit-column",
+    "toggle-gridlines",
+    "fill-down",
+    "jump-data-edge",
+    "select-row",
+    "group-details",
+    "fill-right",
+    "percentage-format",
+    "outline-border",
+    "paste-formats",
+    "select-data-edge",
+    "trace-dependents",
+    "trace-precedents",
+    "insert-structure",
+    "autosum",
+    "freeze-panes",
+    "average-margin",
+    "bold",
+    "currency-format",
+    "paste-values",
+    "delete-structure",
+    "worksheet-navigation",
+    "ungroup-details"
+  ],
+  "limits": "Scripted illustrations; no workbook evaluator. Linux Chromium automation is not broad native Windows certification. Existing Edge evidence and user Accounting check reused.",
+  "public_version": 7
+}
