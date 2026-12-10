@@ -1,0 +1,24 @@
+{
+  "checked": "2026-12-10",
+  "question": "Compare Ctrl+V, then standaloneCtrl, then V/F post-paste menu against direct Paste Special for finance practice.",
+  "finding": "User sequence is a valid post-paste-options workflow, distinct from opening Paste Special before applying the paste. No evidence establishes a measured finance-wide popularity ranking.",
+  "decision": "Retain Ctrl+Alt+V, then V(values)/F(formulas)/T(formats), thenEnter as the game teaching path. It is directly documented by Microsoft, consistent across the three taught attributes and already verified in the engine/browser. Recognise the user workflow as valid; do not label it incorrect. Legacy Alt,E,S is another documented way to open the same dialog, including the initial finance-practitioner submission.",
+  "sources": [
+    {
+      "url": "https://support.microsoft.com/en-us/office/paste-options-8ea795b0-87cd-46af-9b59-ed4d8b1669ad",
+      "fetched": true,
+      "excerpt": "This is what happens when you press CTRL+V to paste. ... Paste Special ... Keyboard Shortcut: Press Ctrl+Alt+V."
+    },
+    {
+      "url": "https://support.microsoft.com/en-us/office/keyboard-shortcuts-in-excel-1798d9d5-842a-42b8-9c99-9b7213f0040f",
+      "evidence": "Existing fetched Windows reference: Ctrl+Alt+V or Alt+E+S opens dialog; V values, F formulas, T formatting."
+    },
+    {
+      "url": "https://www.ablebits.com/office-addins-blog/excel-paste-special-shortcuts-features/",
+      "fetched": true,
+      "excerpt": "Article teaches Ctrl+Alt+V and Alt+E,S; select option and Enter. Reader comment from2020-07-21 independently describes Ctrl+V thenCtrl thenV. The comment is practitioner evidence, not official documentation or prevalence data."
+    }
+  ],
+  "finance_source_limits": "Direct Macabacus, Breaking Into Wall Street, Wall Street Prep, A Simple Model, Financial Edge, WallStreetMojo and EDUCBA fetches returned403; CFI PDF451; guessedStreetOfWalls articles404. No claims about their teaching or finance popularity are attributed to blocked pages.",
+  "change": "No application code or scoring change needed. Save rationale for future catalogue work; alternatives are not silently accepted for a differently displayed path."
+}
