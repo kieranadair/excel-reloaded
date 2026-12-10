@@ -185,3 +185,5 @@ Retain the single Split deck and chosen boxed formula name. Desktop deck capped1
 ## Live chord cue patch — ticket23, 2026-12-10
 
 Required chord keycaps reflect currently held eligible physical keys, not prior taps. Releasing before completion unlights without a miss; whole chord must overlap to complete. Same per-key cue for the current compound step, while completed ordered steps retain logical acceptance. Existing recognizer already enforced simultaneous hold. Ship with20 before19; music22 remains deferred.
+
+Latest user rules2026-12-10 supersede prior checklists: full-screen laptop/monitor only, no half-screen checks. Agent cheap/fast automated tests/typecheck/build only. ALL browser checks/captures belong to user, no exceptions for agent browser wiring. Use short questions, minimal mockup sites or structured user-returned outputs when useful. Self-explanatory code; no Markdown in application code; WORKING_RULES.txt is authoritative.

@@ -24,3 +24,5 @@ User requested this follow-up on 2026-12-10 after retiring layouts A and C. Sche
 2026-12-10 implemented: af30881. Single Split deck refined; 99tests/typecheck/build passed. Agent reviewed authored structures/layout rules statically; no browser/capture matrix per explicit user verification preference. Focused visual pass criteria and pending checks in implementation-20.json; user acceptance not yet recorded. No gameplay or soundtrack changes. Music follow-up22 saved after19.
 
 2026-12-10: Published existing public Site version17. Spec/standards reviews clear after live-chord patch. User visual feedback remains pending; see implementation record.
+
+Latest user rules2026-12-10 supersede prior checklists: full-screen laptop/monitor only, no half-screen checks. Agent cheap/fast automated tests/typecheck/build only. ALL browser checks/captures belong to user, no exceptions for agent browser wiring. Use short questions, minimal mockup sites or structured user-returned outputs when useful. Self-explanatory code; no Markdown in application code; WORKING_RULES.txt is authoritative.

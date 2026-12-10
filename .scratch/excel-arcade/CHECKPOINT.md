@@ -1,3 +1,7 @@
+## Mandatory latest user rules — 2026-12-10
+
+Read `/workspace/excel-reloaded/WORKING_RULES.txt` first (also linked from repo AGENTS.md/DEVELOPMENT.txt). Full-screen laptop/monitor play only; **no half-screen monitoring/testing**. Self-explanatory code; **no Markdown in application codebase**, TXT/JSON for new supporting docs, preserve required existing tracker/control files. Agent may run only cheap/fast automated checks. **ALL browser work belongs to the user**, overriding every earlier cheap-browser exception, screenshot/viewport checklist and generic skill QA rule. Ask concise questions; open-ended/A/B/C/D feedback, minimal temporary mockup sites and downloadable structured user-returned outputs are allowed as useful. Pass these rules to any coding/review agents. Old full/half and browser-check wording below/archives is historical and superseded. This instruction-only turn changes no app/build/deployment or acceptance status.
+
 # Resume here — Excel arcade, public version17
 
 Updated2026-12-10 after ticket20 and user-requested chord patch23. Canonical repo `/workspace/excel-reloaded`, main, GitHub `https://github.com/kieranadair/excel-reloaded`. Root `/workspace/.scratch/excel-arcade/CHECKPOINT.md` is synchronized entry point. Read this first. Prior complete checkpoint retained as `checkpoint-before-layout20.txt`; older prototype/design history remains preserved.
@@ -17,7 +21,7 @@ Live https://excel-reloaded-arcade-preview.kieran-adair324288.chatgpt.site . Sam
 
 ## User playtest criteria
 
-1. Full/half-monitor: sheet, nearby keys/instructions/ribbon readable and comfortable, sidebar separated. Try short chord, long ribbon path, select/delete and XLOOKUP; no overlap/horizontal page scrolling.
+1. Full-screen laptop/monitor: sheet, nearby keys/instructions/ribbon readable and comfortable, sidebar separated. Try short chord, long ribbon path, select/delete and XLOOKUP; no overlap/horizontal page scrolling.
 2. Before completing a chord, hold then release one required key: light follows hold, no X or points. Hold all simultaneously to complete. Try current compound chord too.
 3. Start/pause/resume/countdown/successhold/results reachable; workbook/key area stays clear. Check milestone/ordinary feedback and ReducedFX once. Report approximate window size if awkward.
 
@@ -27,7 +31,7 @@ Saved17userlinks as13unique tracks in `issues/22-expand-music-library.md`; Class
 
 ## Preserved decisions and working rules
 
-- User strongly prioritises token/processing economy: agent fast targeted engine checks/typecheck/build; user visual/audio/native Windows Edge playtest. No routine browser/catalogue/viewport sweeps, screenshots or exhaustive native recertification. Small hosted input logger only genuinely uncertain cases. Historical browser evidence is not current certification.
+- User strongly prioritises token/processing economy: agent cheap/fast targeted automated tests/typecheck/build only; user ALL browser, visual/audio/native Windows Edge playtests. No agent browser work. Small hosted input logger only genuinely uncertain cases. Historical browser evidence is not current certification.
 - Self explanatory code, strictly no new Markdown in application code; existing local tracker/spec Markdown allowed. New evidenceJSON/docsTXT. Implement skill installed `/home/agent/.codex/plugins/cache/mattpocock/mattpocock-skills/1.3.2/skills/engineering/implement/SKILL.md`; apply on /implement; keyboard/elapsed-time seam agreed. Code-review baseline pretaskHEAD, fresh standards/spec reviewers, fixes separate commits. No pending agents.
 - Portable static TypeScript/Vite/React Windows Excel arcade, solo90s, speed/correctness not beat. Keys always visible, noSkip, no accounts/backend/multiplayer/leaderboard/saved scores. Preferences music/sound/FX only. Sheet authored visual illusion, never build Excel/evaluator/workbook.
 - B Split deck retained, A/C retired. Score/avatar peripheral. Giant slogans earned streak/run only; ordinary success gains/avatar/cell effects1.1s hold. Accepted audio17, ten backgrounds18 unchanged.

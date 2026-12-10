@@ -28,3 +28,5 @@ Ticket21 supersedes manual multi-argument formula entry with typed function name
 ## Verification ownership update — 2026-12-10
 
 User explicitly prioritises minimising agent tokens/processing. User playtests and short structured hosted input checks should carry the work better suited to them. Separate agent evidence from completed/pending user checks. The older extensive browser suite is retained for targeted diagnosis, not required to run wholesale.
+
+Latest user rules2026-12-10 supersede prior checklists: full-screen laptop/monitor only, no half-screen checks. Agent cheap/fast automated tests/typecheck/build only. ALL browser checks/captures belong to user, no exceptions for agent browser wiring. Use short questions, minimal mockup sites or structured user-returned outputs when useful. Self-explanatory code; no Markdown in application code; WORKING_RULES.txt is authoritative.

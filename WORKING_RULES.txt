@@ -1,0 +1,13 @@
+USER WORKING RULES — 2026-12-10
+
+These instructions supersede older layout and verification guidance.
+
+1. Target full-screen play on a laptop or monitor. Do not spend effort checking, optimising or asking the user to check half-screen layouts. Existing responsive fallbacks may remain; they are not a verification target.
+
+2. Code must be self-explanatory. Do not add Markdown to the application codebase. Use plain TXT or JSON for new supporting documentation/evidence. Preserve existing planning/control files required by the local Markdown issue-tracker workflow; do not turn application source into prose documentation.
+
+3. Agent checks are restricted to cheap, fast automated checks such as focused unit tests, typecheck and build. ALL browser-based checks are performed by the user: no agent browser automation, browser inspection, screenshots, viewport sweeps or browser matrices. This overrides earlier exceptions for cheap browser wiring checks and any skill's generic browser-QA guidance.
+
+4. For user verification, provide concise questions/pass criteria. Open-ended feedback and A/B/C/D comparisons are welcome. Build minimal temporary mockup sites when a quick experiment will resolve uncertainty. Sites may offer structured/downloadable results the user can return when useful. Do not require structured output when simple feedback suffices.
+
+5. Carry these rules into delegated coding/review instructions. Separate fast automated evidence, user feedback and pending user checks; never claim browser verification the agent did not perform.

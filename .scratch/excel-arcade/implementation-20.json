@@ -30,11 +30,10 @@
   "userChecks": {
     "status": "pending",
     "passCriteria": [
-      "At full and half-monitor width, the sheet and nearby keys/instructions feel comfortable to follow without excessive eye movement; sidebar has enough separation.",
+      "At full-screen laptop or monitor size, the sheet and nearby keys/instructions feel comfortable to follow without excessive eye movement; sidebar has enough separation.",
       "Try a short chord, long ribbon path, select/delete and XLOOKUP. Keys, unboxed formula arguments, ribbon menus/dialogs and sheet labels stay readable without overlapping or horizontal page scrolling.",
       "Check Start, Pause/Resume/countdown, success hold and results: controls remain reachable and the workbook/keys stay visible during pause.",
       "Avatar/point flares stay peripheral; normal success and milestone celebrations retain the accepted feel. Check Reduced FX once.",
-      "At a narrower window, the single layout stacks clearly; report any clipping or awkward wrapping along with approximate window size.",
       "Before completing a chord, press and release one required key: its light follows the hold, no X or points. Hold all keys together to complete; try an ordered compound chord too."
     ]
   },
@@ -54,5 +53,6 @@
       "sourceCommit": "06da6ab",
       "behavior": "live per-key chord highlights, no miss on release; recognition unchanged"
     }
-  ]
+  ],
+  "verificationPolicy": "WORKING_RULES.txt: full-screen target only; all browser verification user-owned; agent cheap/fast automated checks only."
 }

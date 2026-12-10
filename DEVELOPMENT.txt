@@ -144,3 +144,5 @@ are replaced with current state instead of queueing. Raster buffers cap at
 between scene changes. Browsers without worker canvas get a low-cost CSS
 fallback. Worker startup/render errors also fall back without stopping play.
 Check deployed worker-asset loading and feel in Windows Edge during playtest.
+
+Current user working rules: read WORKING_RULES.txt. Target full-screen laptop/monitor play. All browser verification is user-owned; agent runs only cheap/fast automated checks. No new application Markdown; code must be self-explanatory.
