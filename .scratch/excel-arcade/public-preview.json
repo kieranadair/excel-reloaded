@@ -1,17 +1,18 @@
 {
   "project_id": "appgprj_6b19ee91adc88191b16ee6b2317f64e2",
-  "version_id": "appgprj_6b19ee91adc88191b16ee6b2317f64e2~appgver_4c58f866f2e081919699914f7a0433d6",
-  "deployment_id": "appgdep_6b1aa370effc8191b05a80048d6e2778",
+  "version_id": "appgprj_6b19ee91adc88191b16ee6b2317f64e2~appgver_eb72534268d881919cd55d33efa64114",
+  "deployment_id": "appgdep_6b1aa796bb7c8191b4033fbae4eb4cee",
   "url": "https://excel-reloaded-arcade-preview.kieran-adair324288.chatgpt.site",
   "audience": "public",
   "status": "succeeded",
   "published_at": "2026-12-10",
   "hosting_checkout": "/workspace/sites/excel-reloaded-preview",
-  "hosting_source_commit": "f72fd8890e8518717735f244340ce2d13a1f3d31",
+  "hosting_source_commit": "7d2a41591375e9b9677dce39baa6682c4a682bc9",
   "github_repository": "https://github.com/kieranadair/excel-reloaded",
-  "game_source_commit": "06da6abd757f884b4956566608fb54f904deb260",
-  "note": "Ticket20 Split deck refinement plus23 live chord highlighting patch. User visual checks pending. Boxed formula accepted; music follow-up22 after19; no new audio bundled.",
-  "version_number": 17,
+  "game_source_commit": "81c7f36263645722a6a79a6af1647b63c4e35aab",
+  "note": "Temporary static layout workshop published at/layout-lab.html. Main game layout/behavior unchanged. Await user layout export; ticket20 not accepted. Full-screen only; all browser feedback user-owned.",
+  "version_number": 18,
   "chosenLayout": "split",
-  "formulaEntryExperimentUrl": "https://excel-reloaded-arcade-preview.kieran-adair324288.chatgpt.site/formula-entry-lab.html"
+  "formulaEntryExperimentUrl": "https://excel-reloaded-arcade-preview.kieran-adair324288.chatgpt.site/formula-entry-lab.html",
+  "layoutWorkshopUrl": "https://excel-reloaded-arcade-preview.kieran-adair324288.chatgpt.site/layout-lab.html"
 }

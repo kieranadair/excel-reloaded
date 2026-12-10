@@ -41,5 +41,13 @@
     "All four preset rectangles within laptop/monitor canvas bounds",
     "Built main+lab entry asset references exist; main entry excludes workshop-specific CSS/JS"
   ],
-  "deployment": "pending"
+  "deployment": {
+    "status": "succeeded",
+    "version": 18,
+    "versionId": "appgprj_6b19ee91adc88191b16ee6b2317f64e2~appgver_eb72534268d881919cd55d33efa64114",
+    "deploymentId": "appgdep_6b1aa796bb7c8191b4033fbae4eb4cee",
+    "hostingSource": "7d2a41591375e9b9677dce39baa6682c4a682bc9",
+    "githubSource": "81c7f36263645722a6a79a6af1647b63c4e35aab",
+    "url": "https://excel-reloaded-arcade-preview.kieran-adair324288.chatgpt.site/layout-lab.html"
+  }
 }
