@@ -56,10 +56,11 @@
     "visualReview": "All three layouts inspected; Split deck sheet moved to left so keys sit near the result column. Focus/Dock command is aligned towards the selected column.",
     "screenshots": "implementation/layouts/",
     "pausedWorkbookVisibility": "passed all3layouts at1440,960,390 using a point-hit visibility check after switching/pause",
-    "review": "Standards and spec reviews have no remaining actionable findings; narrow pause-overlay and ribbon-format mapping findings resolved and verified."
+    "review": "Standards and spec reviews have no remaining actionable findings; narrow pause-overlay and ribbon-format mapping findings resolved and verified.",
+    "chosenDefault": "Build/typecheck and layout browser check pass with Split deck as initial default."
   },
   "publishedPreview": "https://excel-reloaded-arcade-preview.kieran-adair324288.chatgpt.site",
-  "previewVersion": 2,
+  "previewVersion": 3,
   "chosenLayout": "split",
   "chosenBy": "user",
   "decision": "B definitely feels the best",

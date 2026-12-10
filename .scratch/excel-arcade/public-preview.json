@@ -1,15 +1,16 @@
 {
   "project_id": "appgprj_6b19ee91adc88191b16ee6b2317f64e2",
-  "version_id": "appgprj_6b19ee91adc88191b16ee6b2317f64e2~appgver_3f993d72f454819193cb9075bba13611",
-  "deployment_id": "appgdep_6b19f464decc819182ef3ea52e72a8ab",
+  "version_id": "appgprj_6b19ee91adc88191b16ee6b2317f64e2~appgver_69173ff4cd3c819196df55daec7d7d50",
+  "deployment_id": "appgdep_6b19f63a69d081918c0fe3c44295e8ae",
   "url": "https://excel-reloaded-arcade-preview.kieran-adair324288.chatgpt.site",
   "audience": "public",
   "status": "succeeded",
   "published_at": "2026-12-10",
   "hosting_checkout": "/workspace/sites/excel-reloaded-preview",
-  "hosting_source_commit": "6e19dc327901dc644b2164cbc2544b8f995e43c9",
+  "hosting_source_commit": "2a410c44046bbbdece7fd467b820aa587c972b97",
   "github_repository": "https://github.com/kieranadair/excel-reloaded",
-  "game_source_commit": "743bbb347cbc364f2527e36d573bf9aef6c1598c",
-  "note": "Public preview updated with three playable layout comparisons and milestone-only word callouts. Final layout awaits user choice. Reuse this Site for updates.",
-  "version_number": 2
+  "game_source_commit": "27dd53d2dc8f59b98f745d2447eb04bf1ce342ef",
+  "note": "User chose B \u00b7 Split deck. It is the default, with sheet left and keys/instructions beside its result column. Milestone-only word callouts retained. Reuse this Site for updates.",
+  "version_number": 3,
+  "chosenLayout": "split"
 }
