@@ -28,20 +28,20 @@
     "afterPatch": "21targetedtests plus typecheck/build and whitespace passed"
   },
   "userChecks": {
-    "status": "Prior runpresentation accepted by user: Perfect. Current two cosmetic refinements published; visual check pending.",
+    "status": "pending insertion paths feedback",
     "passCriteria": [
-      "ExcelReloaded name retains white/yellow split.",
-      "Point gains travel higher toward score before fading, no clipping; ReducedFX unchanged."
+      "Single row/column: insert chord opens dialog, R/C highlights entireaxis choice, Enter inserts one.",
+      "Two rows: ShiftSpace thenShiftDown visiblyselects3:4; insertchord adds2blankrows together."
     ]
   },
   "deferredMusicTicket": 22,
   "nextTicket": "19 after layout feedback",
   "deployment": {
     "status": "succeeded",
-    "versionNumber": 23,
-    "versionId": "appgprj_6b19ee91adc88191b16ee6b2317f64e2~appgver_95a6d700cbdc8191ab416b6453329c51",
-    "deploymentId": "appgdep_6b1b35c7859881918c3384979cfb48a7",
-    "hostingSourceCommit": "3d4f6bd475491a6c4b86e174f36b57326938f4f3",
+    "versionNumber": 24,
+    "versionId": "appgprj_6b19ee91adc88191b16ee6b2317f64e2~appgver_4f612a8f6fe08191b4e50f17406fd3a7",
+    "deploymentId": "appgdep_6b1b373572f08191a56e5cd7827dfa6f",
+    "hostingSourceCommit": "d8ed0eaa5d87163228287a5b73594417860e1567",
     "url": "https://excel-reloaded-arcade-preview.kieran-adair324288.chatgpt.site"
   },
   "patches": [
@@ -60,12 +60,14 @@
   "verificationPolicy": "WORKING_RULES.txt: full-screen target only; all browser verification user-owned; agent cheap/fast automated checks only.",
   "layoutExperiment": "design/layout-workshop.json",
   "currentRevision": {
-    "sourceCommit": "80e7c9e188ea049f48e756bf32abaef186042b9f",
+    "sourceCommit": "36d4a94b060fe442c0533d994b5dc7ffa756639f",
     "changes": [
-      "Brand ExcelReloaded whiteExcel/yellowReloaded, browser title and temporarystudylabels updated",
-      "Pointflight uses shared avatarsizing + containerheight to rise near score; staysopaque through78%, then fades; avatarclipremoved"
+      "Bothinsertionworkflows: singleviaInsertdialog, multiplerowsviaselection/chord",
+      "Newtwo-rowentry ->35entries/29shortcuts+6formula; samefamily; headlineauthored",
+      "Optional varianttitle/dialog overrides preserve correctcolumnprompt presentation"
     ],
-    "checks": "typecheck/build/whitespace pass; spec/standards clear aftersharedsizing cleanup; no browser; previous101tests baseline (no enginechange)"
+    "checks": "108tests/typecheck/build/whitespace/spec+standards clear; no browser",
+    "evidence": "research/insert-workflow-decision.json"
   },
   "revisionHistory": [
     {
@@ -99,6 +101,14 @@
       ],
       "checks": "101tests/typecheck/build/whitespace pass; spec/standards clear; no browser",
       "userFeedback": "Perfect (user,2026-12-10)"
+    },
+    {
+      "sourceCommit": "80e7c9e188ea049f48e756bf32abaef186042b9f",
+      "changes": [
+        "Brand ExcelReloaded whiteExcel/yellowReloaded, browser title and temporarystudylabels updated",
+        "Pointflight uses shared avatarsizing + containerheight to rise near score; staysopaque through78%, then fades; avatarclipremoved"
+      ],
+      "checks": "typecheck/build/whitespace pass; spec/standards clear aftersharedsizing cleanup; no browser; previous101tests baseline (no enginechange)"
     }
   ]
 }

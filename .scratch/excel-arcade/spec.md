@@ -207,3 +207,7 @@ Product display name is ExcelReloaded: Excel in white, Reloaded in yellow, match
 ## Insertion path correction — 2026-12-10
 
 Choose select-then-insert to mirrordelete: Shift+Space row or Ctrl+Space column, then Ctrl+Shift+Equal (Shift+= produces+). Beginfromcell, visiblyselectentireaxis beforeinsertion; noInsertdialog in chosenpath. Existingidentity/weight retained, orderedtier25k/10s. Decision research/insert-workflow-decision.json.
+
+## Both insertion use cases — 2026-12-10 (supersedes previous single-route decision)
+
+User explicitly wants both. Single row/column: Ctrl+Shift+Equal opens visibleInsertdialog, R/C selectsEntireRow/Column, Enter appliesone. Multiple rows: Shift+Space, Shift+Down selectsrows3:4, Ctrl+Shift+Equal inserts2blankrows. Distinctinsert-many-rows entry; originalsingleentry keepsrow/columnvariants.35equal-weightentries (29shortcuts+6formula), same23families. Bothordered25k/10s. Dialogtitle/options/choice and commandtitle can vary by scenario.
