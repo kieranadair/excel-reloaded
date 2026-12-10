@@ -7,3 +7,7 @@ const keyLabels: Record<string, string> = {
 export function keyLabel(code: string): string {
   return keyLabels[code] ?? code.replace(/^Key|^Digit/, '');
 }
+
+export function canonicalKey(code: string): string {
+  return code.replace(/^(Control|Shift|Alt|Meta)(Left|Right)$/, '$1');
+}

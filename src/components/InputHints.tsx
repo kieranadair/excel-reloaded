@@ -1,14 +1,16 @@
 import { Fragment } from 'react';
-import { keyLabel } from '../game/key-labels';
+import { canonicalKey, keyLabel } from '../game/key-labels';
 import type { GamePrompt, PromptInput } from '../game/types';
 
 function Separator({ chord }: { chord: boolean }) {
   return <span className={`key-join ${chord ? 'chord-join' : 'sequence-join'}`} aria-label={chord ? 'together' : 'then'}>{chord ? '+' : '→'}</span>;
 }
 
-export function InputHints({ prompt, acceptedKeys, completed }: {
+export function InputHints({ prompt, acceptedKeys, heldCodes, blockedCodes, completed }: {
   prompt: GamePrompt;
   acceptedKeys: string[];
+  heldCodes: string[];
+  blockedCodes: string[];
   completed: boolean;
 }) {
   const groups: { start: number; inputs: PromptInput[] }[] = [];
@@ -17,8 +19,9 @@ export function InputHints({ prompt, acceptedKeys, completed }: {
     if (input.character && previous?.inputs[0].character) previous.inputs.push(input);
     else groups.push({ start: index, inputs: [input] });
   }
+  const isHeld = (code: string) => heldCodes.some(held => !blockedCodes.includes(held) && canonicalKey(held) === code);
   const isAccepted = (index: number) => completed || (prompt.kind === 'chord'
-    ? acceptedKeys.includes(prompt.keys[index].code)
+    ? isHeld(prompt.keys[index].code)
     : index < acceptedKeys.length);
 
   return <>
@@ -37,7 +40,7 @@ export function InputHints({ prompt, acceptedKeys, completed }: {
           </span> : <span className={`physical-step${isAccepted(start) ? ' step-accepted' : ''}`} aria-current={current ? 'step' : undefined} data-code={input.code} data-chord={input.chord?.join('+')}>
             {(input.chord ? input.chord.map(keyLabel) : [input.label]).map((label, index) => <Fragment key={index}>
               {index > 0 && <Separator chord />}
-              <kbd data-code={input.chord?.[index] ?? input.code} className={isAccepted(start) ? 'key-accepted' : ''} aria-current={current ? 'step' : undefined}>{label}</kbd>
+              <kbd data-code={input.chord?.[index] ?? input.code} className={isAccepted(start) || (current && input.chord && isHeld(input.chord[index])) ? 'key-accepted' : ''} aria-current={current ? 'step' : undefined}>{label}</kbd>
             </Fragment>)}
           </span>}
         </div>;

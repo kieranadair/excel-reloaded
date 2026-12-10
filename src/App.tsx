@@ -215,6 +215,8 @@ export default function App() {
   const seenMissesRef = useRef(0);
   const seenCompletionRef = useRef(0);
 
+  const selectedSceneLabel = backgroundPresets.find(preset => preset.id === background.presetId)?.label;
+
   const dispatch = useCallback((event: RoundEvent) => {
     const previous = stateRef.current;
     const nextState = roundReducer(previous, event);
@@ -377,7 +379,7 @@ export default function App() {
       <header className="site-header">
         <div className="brand" aria-label="Cell Rush">CELL<span>RUSH</span><small>EXCEL AT FULL THROTTLE</small></div>
         <nav className="header-controls" aria-label="Game controls">
-          <button onClick={() => { setBackground(value => advanceBackground(value)); (document.activeElement as HTMLElement | null)?.blur(); }} aria-label="Change background scene" title={backgroundPresets.find(preset => preset.id === background.presetId)?.label}>Scene: {backgroundPresets.find(preset => preset.id === background.presetId)?.label}</button>
+          <button onClick={() => { setBackground(value => advanceBackground(value)); (document.activeElement as HTMLElement | null)?.blur(); }} aria-label="Change background scene" title={selectedSceneLabel}>Scene: {selectedSceneLabel}</button>
           <button onClick={() => togglePreference('reducedEffects')} aria-pressed={reducedEffects}>FX: {reducedEffects ? 'REDUCED' : 'FULL'}</button>
           <button onClick={() => togglePreference('musicEnabled')} aria-pressed={musicEnabled}>Music: {musicEnabled ? 'ON' : 'OFF'}</button>
           <button onClick={() => togglePreference('soundsEnabled')} aria-pressed={soundsEnabled}>Sounds: {soundsEnabled ? 'ON' : 'OFF'}</button>
@@ -396,7 +398,7 @@ export default function App() {
                 <small>{state.lastRunAward > 0 ? `FLAWLESS · +${state.lastRunAward.toLocaleString('en-US')} BONUS` : state.themedRun.flawless ? `KEEP IT CLEAN · +${state.themedRun.basePoints.toLocaleString('en-US')} RUN BONUS` : 'BONUS LOST · KEEP YOUR PROMPT POINTS'}</small>
               </div>}
               <h2>{state.prompt.title}</h2>
-              <InputHints prompt={state.prompt} acceptedKeys={state.acceptedKeys} completed={successfulSheet} />
+              <InputHints prompt={state.prompt} acceptedKeys={state.acceptedKeys} heldCodes={state.heldCodes} blockedCodes={state.blockedCodes} completed={successfulSheet} />
               <p className="input-instruction">{successfulSheet ? 'COMPLETE · watch the highlighted cells.' : state.prompt.instruction}</p>
               <div className="prompt-deadline" role="progressbar" aria-label="Prompt time remaining" aria-valuemin={0} aria-valuemax={state.prompt.deadlineMs / 1000} aria-valuenow={Math.ceil(state.promptRemainingMs / 1000)}>
                 <div style={{ transform: `scaleX(${promptTimeFraction})` }} />

@@ -281,3 +281,19 @@ it('mixes catalogue entries equally while selecting AutoFit fixtures separately'
   expect(seen.every((id, index) => index === 0 || id !== seen[index - 1])).toBe(true);
   expect(headings.size).toBeGreaterThan(0);
 });
+
+it('does not miss or complete when correct chord keys are tapped separately, and completes only on overlap', () => {
+  let state = press(startRound(), 'ControlLeft');
+  state = roundReducer(state, { type: 'keyUp', code: 'ControlLeft' });
+  state = press(state, 'ShiftRight');
+  state = roundReducer(state, { type: 'keyUp', code: 'ShiftRight' });
+  state = press(state, 'Digit5');
+  expect(state.phase).toBe('playing');
+  expect(state.heldCodes).toEqual(['Digit5']);
+  expect(state.errors).toBe(0);
+  expect(state.score).toBe(0);
+  state = press(state, 'ControlRight', 'ShiftLeft');
+  expect(state.phase).toBe('success');
+  expect(state.errors).toBe(0);
+  expect(state.streak).toBe(1);
+});

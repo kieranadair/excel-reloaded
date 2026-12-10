@@ -1,3 +1,4 @@
+import { canonicalKey } from './key-labels';
 import { GAME_PROMPTS } from './content';
 import { DEFAULT_THEMED_RUN_CHANCE, ORDINARY_PROMPTS_BETWEEN_RUNS, STREAK_CALLOUTS } from './round-config';
 import type { GamePrompt, PresentationMilestone, PromptInput, RoundEvent, RoundOptions, RoundState, ThemedRun } from './types';
@@ -6,10 +7,6 @@ export type { GamePrompt, RoundEvent, RoundOptions, RoundState } from './types';
 
 const SUCCESS_HOLD_MS = 1_100;
 const RESUME_COUNTDOWN_MS = 3_000;
-
-function canonicalKey(code: string): string {
-  return code.replace(/^(Control|Shift|Alt|Meta)(Left|Right)$/, '$1');
-}
 
 function shuffledBag(prompts: GamePrompt[], random: () => number, previousId?: string): GamePrompt[] {
   const bag = [...prompts];
