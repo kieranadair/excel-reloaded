@@ -1,0 +1,44 @@
+{
+  "ticket": 20,
+  "date": "2026-12-10",
+  "status": "implemented; user visual playtest pending",
+  "sourceCommit": "af30881",
+  "changes": [
+    "Single Split deck retained, desktop max1080px (was1040), sidebar gutter22px (was17)",
+    "Near-balanced sheet/command columns1:.94 (was1:.76), internal16pxgap (was9)",
+    "Desktop focus deck500\u2013640px minimum height based on viewport; compact fallback resets minimum height",
+    "Stack fallback at900px instead800; no new persistent layout alternatives",
+    "Stronger sheet/formula/ribbon labels; explicit metric/value column proportions preserving authored AutoFit widths",
+    "Wrapping for compound chords and ribbon tools; bounded scene button with full title",
+    "Larger peripheral score/avatar separation; selected boxed formula presentation unchanged"
+  ],
+  "preserved": [
+    "Round/input/scoring/timing/content and music",
+    "Ten accepted backgrounds and reactions",
+    "Boxed formula name with same-size unboxed arguments",
+    "Prototype and historical captures; temporary formula tester"
+  ],
+  "agentChecks": {
+    "tests": "99 passed",
+    "typecheck": "passed",
+    "build": "passed",
+    "diffWhitespace": "passed",
+    "browserAutomation": "Not run per user preference; visual/viewport checks delegated to user. Old browser matrix evidence is historical, not current certification.",
+    "reviews": "pending"
+  },
+  "userChecks": {
+    "status": "pending",
+    "passCriteria": [
+      "At full and half-monitor width, the sheet and nearby keys/instructions feel comfortable to follow without excessive eye movement; sidebar has enough separation.",
+      "Try a short chord, long ribbon path, select/delete and XLOOKUP. Keys, unboxed formula arguments, ribbon menus/dialogs and sheet labels stay readable without overlapping or horizontal page scrolling.",
+      "Check Start, Pause/Resume/countdown, success hold and results: controls remain reachable and the workbook/keys stay visible during pause.",
+      "Avatar/point flares stay peripheral; normal success and milestone celebrations retain the accepted feel. Check Reduced FX once.",
+      "At a narrower window, the single layout stacks clearly; report any clipping or awkward wrapping along with approximate window size."
+    ]
+  },
+  "deferredMusicTicket": 22,
+  "nextTicket": "19 after layout feedback",
+  "deployment": {
+    "status": "pending"
+  }
+}

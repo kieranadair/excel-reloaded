@@ -31,7 +31,7 @@
     "presentationRevision": "Build/typecheck and whitespace passed; both focused review rechecks clear. No repeated engine suite/browser checks for presentation-only change."
   },
   "userChecks": {
-    "status": "User chose option2 Boxed name; selected style integrated/published. Integrated revision playtest not yet reported; do not infer all-pass.",
+    "status": "User: This looks great (2026-12-10), accepting integrated boxed formula presentation and authorizing next ticket20. This records feedback as given, not an exhaustive native keyboard certification.",
     "passCriteria": [
       "Chords show large pink + signs; ordered steps show large cyan arrows. Both remain easy to distinguish at your normal window size and with Reduced FX.",
       "Formula name including = is boxed, letters fill progressively; arguments are outside the box at the same size and colour after last function letter. Enter confirms.",

@@ -177,3 +177,7 @@ Ticket21 implementation tuning: formula allowance15s for all six abbreviated inp
 ## Selected formula presentation — 2026-12-10
 
 User selected option2, Boxed name, from the five-format temporary tester. Only =FUNCTION is in a keycap, with per-letter accepted highlights. Prepared arguments sit outside the box at the same font size, dim before the last function letter and coloured afterward. Enter remains a separate keycap after the sequence arrow. Integrated in public version16; tester preserved. Recognition and formula workflow unchanged.
+
+## Layout refinement — ticket20, 2026-12-10
+
+Retain the single Split deck and chosen boxed formula name. Desktop deck capped1080px with22px peripheral gap and16px sheet/command gap, near-balanced columns to give keys/arguments more space. Viewport-aware500–640px minimum desktop height resets for compact stacked fallback at900px. Improve sheet/ribbon/formula labels, authored metric/value column proportions and long-input wrapping while preserving AutoFit. User verifies full/half-monitor feel; no broad browser campaign. Music expansion is deferred as22 after current19.

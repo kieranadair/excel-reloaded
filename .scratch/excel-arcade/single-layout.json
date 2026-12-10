@@ -29,5 +29,21 @@
   },
   "gameplay": "No recognition/scoring/timing/content changes.",
   "history": "Original prototype and prior layout screenshots retained.",
-  "public_version": 6
+  "public_version": 6,
+  "ticket20Refinement": {
+    "date": "2026-12-10",
+    "sourceCommit": "af30881",
+    "activeLayout": "Split deck",
+    "desktopMaxWidth": 1080,
+    "sidebarGap": 22,
+    "sheetCommandGap": 16,
+    "sheetCommandRatio": [
+      1,
+      0.94
+    ],
+    "stackBelowOrAt": 900,
+    "desktopMinHeight": "clamp(500px, calc(100svh - 220px), 640px)",
+    "checks": "99tests/typecheck/build passed; no new browser sweep; focused user criteria in implementation-20.json",
+    "acceptance": "pending user visual feedback"
+  }
 }

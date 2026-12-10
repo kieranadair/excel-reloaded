@@ -84,5 +84,12 @@
     "layoutRefinementTicket": 20,
     "order": "16/17/18 \u2192 20 \u2192 19",
     "checks": "Build/typecheck and all four browser checks passed."
+  },
+  "ticket20CurrentReview": {
+    "implementation": "implementation-20.json",
+    "status": "implemented; focused user visual feedback pending",
+    "chosenLayout": "split",
+    "retiredAlternativesRemainRetired": true,
+    "historicalBrowserEvidence": "Original verification above predates20; not rerun or claimed current."
   }
 }
