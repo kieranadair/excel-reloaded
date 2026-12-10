@@ -1,0 +1,20 @@
+{
+  "music": {
+    "file": "acid-breaks-471277.mp3",
+    "title": "БИТВА ( Acid Breaks ) - ВЛАДИСЛАВ ЗАВОРИН",
+    "author": "ВЛАДИСЛАВ_ЗАВОРИН",
+    "sourceRecord": "acid-breaks-471277.source.json",
+    "license": "https://pixabay.com/service/license-summary/",
+    "licenseSnapshot": "pixabay-license-summary.html",
+    "selectedBy": "user",
+    "usage": "Embedded background music within the game; not offered as a standalone download."
+  },
+  "sounds": {
+    "cues": ["accepted", "complete", "miss", "streak", "run"],
+    "source": "src/presentation/audio-assets.ts",
+    "rendering": "Original procedural oscillator tones, rendered live through Web Audio. No third-party recordings or melodies used.",
+    "license": "CC0-1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "replacement": "Each sound accepts either a tones array or a URL with volume in the shared audio asset configuration."
+  }
+}

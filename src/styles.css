@@ -272,3 +272,10 @@ button:disabled { opacity: .35; cursor: default; }
 .themed-run > strong { font: bold 16px Arial, sans-serif; }
 .themed-run > small { grid-column: 1 / -1; color: #b7d8b8; font-size: 8px; line-height: 1.5; }
 .themed-run[data-flawless='false'] { border-color: #b77c9b; background: #322137; }
+
+.header-controls { flex-wrap: wrap; justify-content: end; }
+.presentation-paused .changed-cell,
+.presentation-paused .cell-spark { animation-play-state: paused; }
+@media (max-width: 600px) {
+  .header-controls { justify-content: start; padding-right: 112px; }
+}

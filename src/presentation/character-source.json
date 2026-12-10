@@ -1,0 +1,6 @@
+{
+  "asset": "Pixel arcade fighter",
+  "source": "Original project procedural SVG preserved from src/components/ArcadeAvatar.tsx; no third-party character art incorporated",
+  "treatment": "Independently authored CSS limb reactions and milestone jump/spin, inspired by the approved arcade references",
+  "replacement": "Configure imageUrl, palette and energy thresholds in character.ts; use a bundled asset URL for replacement art"
+}
