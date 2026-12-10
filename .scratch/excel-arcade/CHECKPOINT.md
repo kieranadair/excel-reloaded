@@ -1,6 +1,18 @@
 # Resume here — Excel arcade
 
-Updated 2026-12-10 after ticket16 difficulty/themed-run implementation, review and publication. Read this before continuing.
+Updated 2026-12-10 for user-requested compaction checkpoint after ticket16 and the explicit low-cost verification split. Read this before continuing.
+
+## Verification split — latest user instruction
+
+Updated 2026-12-10 immediately before compaction. **Minimise agent tokens and processing.** The user explicitly reiterated this after ticket16. This instruction supersedes any implication that the historical eight-script browser matrix should run routinely.
+
+- Agent runs only easy, fast, targeted checks: relevant controlled engine tests, typecheck and build. Do not repeat broad checks without a specific change/failure that justifies them.
+- Browser automation is exceptional and narrowly scoped to a concrete wiring uncertainty that is cheap to resolve. Do not routinely walk the catalogue, sweep viewports, collect screenshots, or rerun every browser script each stage. Existing scripts/evidence remain available as references and optional diagnostics.
+- For each implementation stage, provide the user a short checklist with explicit pass criteria. The user handles visual feel/readability, music/audio and native Windows/Edge/Excel behaviour when that is faster and better suited to them.
+- For a genuinely uncertain input path, provide a small hosted mini-test with structured keyboard-event output/downloadable JSON and a short expected path/pass criterion. Reuse the initial input-check workflow, rather than long agent browser investigations or asking for unstructured logs.
+- Record what the agent checked, what the user checked and what remains pending separately. Do not claim user playtest acceptance before their feedback. User checks can be combined with their normal stage review; they need not block an otherwise usable preview.
+
+This is a checkpoint-only turn: no new implementation, browser checks or deployment. Resume with ticket17 only when asked. Preserve all recorded game decisions, prototype and current public version10.
 
 ## Resume instructions
 

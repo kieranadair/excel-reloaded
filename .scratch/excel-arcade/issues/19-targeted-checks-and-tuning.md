@@ -9,7 +9,7 @@
 Spec: [Excel arcade — solo first release](../spec.md).
 
 - [ ] Reuse existing research, first Windows Edge structured results and preceding slice checks broadly; identify remaining gaps rather than rerun an exhaustive full-catalogue campaign.
-- [ ] Agent performs inexpensive controlled-input/time checks, representative browser flows, Start/Resume/Replay stability, resize/layout and built-output asset checks.
+- [ ] Agent performs fast targeted controlled-input/time checks, typecheck/build and cheap asset checks. Browser automation is limited to a concrete cheap wiring uncertainty; do not routinely run full browser/catalogue/viewport matrices. Give the user concise pass criteria for normal play, Start/Resume/Replay, layout, audio/visual feel and native behaviour.
 - [ ] Where native Windows verification is faster for the user, provide a short hosted mini-test with structured export containing test ID/version, expected input, observed events, verdict/side-effect notes and relevant browser/layout context.
 - [ ] Cover representative Edge/Chrome behaviour and newly uncertain paths, repeated letters/modifiers, rapid input and focus recovery only as warranted. Record actual supported scope and resolve observed failures without invented shortcut substitutions.
 - [ ] Smoke-test production static output at root and a configured subdirectory; confirm no Cloud-only origins, workspace paths, missing assets, private credentials or custom server/database requirement.
@@ -24,3 +24,7 @@ User requested a late layout refinement pass. Ticket 20 follows 16–18 and prec
 ## Formula follow-up from ticket15
 
 If targeted native Excel validation is needed, check the new multi-argument SUMIF/XLOOKUP pointing paths from D5/C6 after comma and the displayed F4 array anchoring. Content explicitly authors those reference origins; Linux Chromium verifies only captured keys/progression/illustration. Reuse the existing keyboard baseline rather than repeat the whole catalogue.
+
+## Verification ownership update — 2026-12-10
+
+User explicitly prioritises minimising agent tokens/processing. User playtests and short structured hosted input checks should carry the work better suited to them. Separate agent evidence from completed/pending user checks. The older extensive browser suite is retained for targeted diagnosis, not required to run wholesale.

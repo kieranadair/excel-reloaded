@@ -97,3 +97,11 @@ prompts/runs earn no new points/bonus at round end. Run progress, clean-run
 count and explicit engine milestones drive the HUD and celebrations;
 presentation timing cannot change awards. Configuration lives in
 src/game/round-config.ts.
+
+Verification ownership (user instruction, 2026-12-10): keep agent checks
+fast and targeted, normally relevant engine tests/typecheck/build. Existing
+browser scripts are optional diagnostics, not a mandatory stage matrix.
+Only use browser automation for a concrete wiring question that is cheap
+to answer. Give the user short stage pass criteria for visual/audio feel
+and native behaviour; small hosted input tests should export structured
+keyboard logs when needed. Record agent and user evidence separately.
