@@ -203,3 +203,7 @@ Formula prompts describe the action/use case rather than typing mechanics, and s
 ## Display name and award flight — 2026-12-10
 
 Product display name is ExcelReloaded: Excel in white, Reloaded in yellow, matching the existing split style. Floating avatar point gains rise toward the score box before fading; flight distance uses shared actor dimensions and avatar container height. Prior runpresentation accepted by user as Perfect. Internal preference/export identifiers and historical references are unchanged.
+
+## Insertion path correction — 2026-12-10
+
+Choose select-then-insert to mirrordelete: Shift+Space row or Ctrl+Space column, then Ctrl+Shift+Equal (Shift+= produces+). Beginfromcell, visiblyselectentireaxis beforeinsertion; noInsertdialog in chosenpath. Existingidentity/weight retained, orderedtier25k/10s. Decision research/insert-workflow-decision.json.

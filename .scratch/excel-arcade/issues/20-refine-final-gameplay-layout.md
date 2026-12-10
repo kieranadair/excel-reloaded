@@ -42,3 +42,5 @@ Latest user rules2026-12-10 supersede prior checklists: full-screen laptop/monit
 2026-12-10: Published contextual descriptions and avatar-run presentation as publicversion21. Spec/standards clear,101tests/typecheck/build pass. Evidence design/run-avatar-presentation.json. Await full-screen user feedback, no browser verification claimed.
 
 2026-12-10: User “Perfect” accepted prior runpresentation. Additional cosmetic refinements: ExcelReloaded brand with same white/yellow split, points rise near score before fading. be6b404 + sharedsizing reviewfix80e7c9e, publishedversion22. Build/typecheck/reviews clear, no browser or repeatedenginechecks.
+
+2026-12-10 user insertion correction implemented8998dd5, publicversion23. Select axis first thenCtrlShiftEqual, scripted selectionvisible, no Insertdialog.105tests/build/reviews pass; usercheckpending. Decision research/insert-workflow-decision.json.

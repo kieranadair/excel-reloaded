@@ -1,0 +1,29 @@
+{
+  "date": "2026-12-10",
+  "source": "User WindowsExcelworkflow correction",
+  "decision": "Select whole row/column before Ctrl+Shift+Equal; no Insert dialog path.",
+  "rationale": [
+    "Mirrors the selected deletion workflow",
+    "Builds selection muscle memory and supports future multiple-axis selection scenarios",
+    "Authored cell-to-whole-axis frame and action cue make target visible before mutation"
+  ],
+  "row": [
+    "Shift+Space",
+    "Ctrl+Shift+Equal"
+  ],
+  "column": [
+    "Ctrl+Space",
+    "Ctrl+Shift+Equal"
+  ],
+  "display": "Equal is physical=key; Shift produces+.",
+  "scope": "One row/column examples retained; no new multiple-insert scenarios or added samplingweight. Generic structural selection helper reused fordelete.",
+  "balance": "Insertion nowexisting orderedtier25000points/10000ms insteadchord10000/5000ms.",
+  "checks": [
+    "4new keyboard-boundary tests red then green, including rollover/recovery/pause",
+    "105fulltests/typecheck/build/whitespace pass",
+    "spec+standards clear; no browser"
+  ],
+  "sourceCommit": "8998dd57301c97c9ec24d2ce89796de0eea23e5c",
+  "publicVersion": 23,
+  "userFeedback": "pending insertion path check"
+}
