@@ -28,22 +28,22 @@
     "afterPatch": "21targetedtests plus typecheck/build and whitespace passed"
   },
   "userChecks": {
-    "status": "pending full-screen feedback on direct expansion/declutter revision; no workshop export required",
+    "status": "pending full-screen feedback on latest revision",
     "passCriteria": [
-      "Overall laptop/monitor full-screen scale, font readability and near-balanced sheet/input proportions feel right.",
-      "Input slightly wider, gently transparent with thin yellow border; sheet opaque; inner gap smaller than sidebar gap.",
-      "Score wider and compact; avatar visibly larger without intruding on keys.",
-      "Requested extra labels are gone; execution window/time remain; check start/pause/resume normally."
+      "Instruction group feels near upper third rather than vertically centred.",
+      "Narrower input still fits comfortably, sidebar has enough width for score/avatar.",
+      "Point gains above avatar look large and energetic without becoming unreadable.",
+      "Yellow headline copy feels pithy and relevant; suggest replacements freely."
     ]
   },
   "deferredMusicTicket": 22,
   "nextTicket": "19 after layout feedback",
   "deployment": {
     "status": "succeeded",
-    "versionNumber": 19,
-    "versionId": "appgprj_6b19ee91adc88191b16ee6b2317f64e2~appgver_58179d2be02881918ece27c187fb24dc",
-    "deploymentId": "appgdep_6b1abab8dc1c819198794c79de5f65d4",
-    "hostingSourceCommit": "60c95dd5bb5383aa24decde85ed12e28a2d4b5f4",
+    "versionNumber": 20,
+    "versionId": "appgprj_6b19ee91adc88191b16ee6b2317f64e2~appgver_468b2e01aa7c8191b02d36086819b1fb",
+    "deploymentId": "appgdep_6b1b2edd5b3881919ef9971c2072b27c",
+    "hostingSourceCommit": "47abb77adf9bfed02749ba8918cee6da63fb40ec",
     "url": "https://excel-reloaded-arcade-preview.kieran-adair324288.chatgpt.site"
   },
   "patches": [
@@ -56,14 +56,26 @@
   "verificationPolicy": "WORKING_RULES.txt: full-screen target only; all browser verification user-owned; agent cheap/fast automated checks only.",
   "layoutExperiment": "design/layout-workshop.json",
   "currentRevision": {
-    "sourceCommit": "2831244a338a26d5050fd8f59b6be6a3341f7bd1",
-    "decisionSource": "design/layout-declutter-feedback.json",
+    "sourceCommit": "ff73698eeaa6a5e3396d392a4f0ec2f47d76ce7f",
     "changes": [
-      "Expanded full-screen footprint, input slightly wider than sheet",
-      "Larger sheet/input typography, compact wider score and larger avatar",
-      "Translucent input with own yellow outline, opaque sheet, no common boundingframe or divider",
-      "Removed requested redundant text/status/player/streak/cleanrun clutter, preserved execution window and time"
+      "Prompt content grouped in command-content, upper placement through1fr/auto/3fr grid spacing",
+      "Sheet/input ratio1:.98, sidebar260\u2013350px (was210\u2013260)",
+      "Point flares30\u201350px (was16), bright outlines/shadows and1s scale-rise;ReducedFX remainsstatic",
+      "Small yellow editorial headlines mapped to all34challenge IDs; e.g.MIN Anewlow,MAX Peakperformance"
     ],
-    "checks": "100tests/typecheck/build/whitespace passed, spec+standards clear; no browser"
-  }
+    "checks": "100tests/typecheck/build/whitespace pass, spec/standards clear; no browser"
+  },
+  "revisionHistory": [
+    {
+      "sourceCommit": "2831244a338a26d5050fd8f59b6be6a3341f7bd1",
+      "decisionSource": "design/layout-declutter-feedback.json",
+      "changes": [
+        "Expanded full-screen footprint, input slightly wider than sheet",
+        "Larger sheet/input typography, compact wider score and larger avatar",
+        "Translucent input with own yellow outline, opaque sheet, no common boundingframe or divider",
+        "Removed requested redundant text/status/player/streak/cleanrun clutter, preserved execution window and time"
+      ],
+      "checks": "100tests/typecheck/build/whitespace passed, spec+standards clear; no browser"
+    }
+  ]
 }

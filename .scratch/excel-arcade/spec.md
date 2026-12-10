@@ -191,3 +191,7 @@ Latest user rules2026-12-10 supersede prior checklists: full-screen laptop/monit
 ## Direct full-screen composition revision — 2026-12-10
 
 User superseded workshop-driven layout exploration with direct instructions. Expand game to near-full laptop/monitor screen (cap1760px); input slightly wider than sheet1.08:1. Increase both font sets while keeping sheet smaller. Widen score without increasing height, compact stats horizontally and enlarge avatar below. Remove shared sheet/input frame and strong left divider; translucent input has its own thin yellow outline, sheet stays opaque. Inner18–24px gap remains smaller than peripheral28–38px gap. Remove listed HUD clutter per design/layout-declutter-feedback.json, retain execution window/time without level. Game logic unchanged; user verifies all visual behavior.
+
+## Prompt focus and editorial copy — 2026-12-10
+
+Latest user feedback supersedes centred prompt placement and prior width ratio: group instructions/keys in the upper-third region, reduce input width relative to sheet (1:.98) and increase sidebar260–350px. Make point gains above avatar larger/brighter with punchy motion, keeping ReducedFX static. Restore small yellow text above the command as authored, pithy action-specific newspaper-style wordplay, not the old generic YOURMOVE label.34headline entries in presentation/challenge-headlines.ts; future challenges should receive their own. Gameplay unchanged; browser review user-owned.
