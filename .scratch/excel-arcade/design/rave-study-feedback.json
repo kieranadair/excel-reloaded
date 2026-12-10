@@ -22,23 +22,17 @@
     "Every completed prompt visibly transforms every active surface",
     "Manual switching and automatic20-second active-play rotation"
   ],
-  "next": "User feedback on palette/shard refinements; still outside game, no integration",
+  "next": "User feedback on flyer-led reset; do not integrate or advance ticket20",
   "latestUserFeedback": {
-    "keep": [
-      "Acid rays (signal study1)",
-      "Phase machine (signal study3)"
-    ],
-    "near": "Waveform terrain (signal study4): shape nearly right; make colours more rave/futuristic",
-    "earlierKeepers": [
-      "Pressure tunnel",
-      "Broken transmission"
-    ]
+    "result": "Latest Ion rush/Hyperdrive/Shard riot studies still too twee",
+    "newEvidence": "User supplied9collages/prints of90s rave flyers,fractals,surreal CGI,acid smiley/optical print treatments",
+    "direction": "Use dense fractal complexity, warped checks, rough fluorescent ink and surreal early-CG spatial compositions; reduce polished decorative neon/cute fragments"
   },
-  "latestStudy": "design/rave-arcade-refinements.html",
+  "latestStudy": "design/rave-flyer-studies.html",
   "latestOptions": [
-    "Ion rush (Yellow rush motion, cyan/pink/UV tiles)",
-    "Hyperdrive (Laser drive motion, electric neon palette)",
-    "Shard riot (reworked Prism storm; strong coherent spiral + sharp jagged shards)"
+    "Fractal overdose: mathematical Julia field with moving palette/geometry and grain",
+    "Dreamscape transmission: orange-blue sky, buckling checker floor, metallic spheres",
+    "Acid xerox: fluorescent green/black warped optical checks and halftone"
   ],
   "terrainDecision": {
     "winner": "Spectral canyon (terrain study4)",

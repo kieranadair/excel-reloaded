@@ -2,7 +2,13 @@
 
 Updated 2026-12-10 after ticket18 implementation and public version12. Read this before continuing.
 
-## Latest refinement — approved motions, new colours and shards
+## Latest steering — supplied flyer references supersede twee refinements
+
+User says latest Ion rush/Hyperdrive/Shard riot studies are still too twee. Supplied9directly viewed collage/print references: Equinox-style dense fractals, Dreamscape/Telepathy/Fantazia surreal early-CG skies/grids/spheres, warped checks, fluorescent acid-green/black graphics, rough printing and hardcore visual density. **Stop treating polished neon decoration/cute fragments as the goal.** Do not claim user accepted the latest colour/shard versions.
+
+New standalone in-chat study `design/rave-flyer-studies.html`: Fractal overdose (dense mathematical Julia field), Dreamscape transmission (orange-blue sky/warped checker floor/metallic spheres), Acid xerox (fluorescent green-black optical checks and halftone). All have Play motion/Correct pattern. Source observations/limits in `research/user-flyer-visual-reset.json`; preferences in `design/rave-study-feedback.json`. No source artwork copied. Runtime paths checked cheaply; visual acceptance pending. Game remains unchanged/publicversion12; ticket18 rework still open. Next: user feedback on this reset, iterate outside game. Keep historical Spectral canyon selection and originals preserved. Every-completion response/manual switching/20-second active-play scene rotation still required for eventual integration.
+
+## Prior refinement — approved motions, new colours and shards
 
 User likes arcade-study1 **Yellow rush** and2 **Laser drive**: preserve geometry/motion, change colours to futuristic rave. For3 **Prism storm**, user likes action spiral but wants a louder spiral and sharper, more chaotic shapes. New standalone study `design/rave-arcade-refinements.html`: **Ion rush** (same tile wave; cyan/pink/UV on dark violet), **Hyperdrive** (same corridor; electric neon palette), **Shard riot** (jagged elongated shards, seven spiral streams, strong whole-field action twist). JavaScript/three scene action paths executed with minimal canvas adapter, no browser visual acceptance claimed.
 
