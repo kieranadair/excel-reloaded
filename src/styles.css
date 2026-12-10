@@ -93,12 +93,13 @@ button:disabled { opacity: .35; cursor: default; }
 .input-legend b { font: 900 20px/1 Arial, sans-serif; }
 .physical-step { display: inline-flex; align-items: center; gap: 5px; }
 .key-group { min-width: 0; max-width: 100%; }
-.arena .key-hints .typed-word { display: flex; flex-wrap: wrap; justify-content: flex-start; align-items: center; gap: 3px 0; height: auto; min-height: 43px; max-width: 100%; font: bold 20px/1.5 monospace; padding: 7px 11px; }
+.typed-entry { display: flex; align-items: baseline; flex-wrap: wrap; min-width: 0; max-width: 100%; gap: 3px; font: bold 20px/1.5 monospace; }
+.arena .key-hints .typed-word { display: flex; flex-wrap: wrap; justify-content: flex-start; align-items: center; gap: 3px 0; height: auto; min-height: 43px; max-width: 100%; font: inherit; padding: 7px 11px; }
 .typed-letters { display: inline-flex; }
 .typed-letters > span { padding: 0 1px; color: #a7b1c9; }
 .typed-letters .letter-accepted { color: #bdffe4; background: #255c4a; }
 .typed-letters > span[aria-current='step'] { color: var(--acid); box-shadow: inset 0 -3px var(--acid); }
-.automatic-input { white-space: normal; color: #a7b1c9; font-size: .8em; overflow-wrap: anywhere; }
+.automatic-input { white-space: normal; color: #a7b1c9; font: inherit; overflow-wrap: anywhere; }
 .automatic-input.automatic-filled { color: #bdffe4; background: #255c4a; }
 .key-hints kbd { display: grid; place-items: center; border: 2px solid #8791b0; min-width: 43px; height: 39px; padding: 7px 13px; background: #151b32; color: #f4f6ff; box-shadow: 0 4px #35394f; font: bold 18px Arial, sans-serif; }
 .key-hints kbd.key-accepted { background: #255c4a; border-color: #64f0d6; color: #c7ffeb; box-shadow: 0 4px #234551, 0 0 20px #45dcb21a; }

@@ -30,10 +30,11 @@ export function InputHints({ prompt, acceptedKeys, completed }: {
         const automatic = prompt.automaticInput?.afterStep === start + inputs.length ? prompt.automaticInput : undefined;
         return <div className="key-group" key={start}>
           {groupIndex > 0 && <Separator chord={prompt.kind === 'chord'} />}
-          {input.character ? <kbd className="typed-word" aria-label={`Type ${inputs.map(key => key.character).join('')}`}>
+          {input.character ? <span className="typed-entry"><kbd className="typed-word" aria-label={`Type ${inputs.map(key => key.character).join('')}`}>
             <span className="typed-letters">{inputs.map((key, offset) => <span key={offset} data-character={key.character} className={isAccepted(start + offset) ? 'letter-accepted' : ''} aria-current={current && start + offset === acceptedKeys.length ? 'step' : undefined}>{key.label}</span>)}</span>
+          </kbd>
             {automatic && <span className={`automatic-input${completed || acceptedKeys.length >= automatic.afterStep ? ' automatic-filled' : ''}`} aria-label={`Automatically filled arguments: ${automatic.text}`}>{automatic.text}</span>}
-          </kbd> : <span className={`physical-step${isAccepted(start) ? ' step-accepted' : ''}`} aria-current={current ? 'step' : undefined} data-code={input.code} data-chord={input.chord?.join('+')}>
+          </span> : <span className={`physical-step${isAccepted(start) ? ' step-accepted' : ''}`} aria-current={current ? 'step' : undefined} data-code={input.code} data-chord={input.chord?.join('+')}>
             {(input.chord ? input.chord.map(keyLabel) : [input.label]).map((label, index) => <Fragment key={index}>
               {index > 0 && <Separator chord />}
               <kbd data-code={input.chord?.[index] ?? input.code} className={isAccepted(start) ? 'key-accepted' : ''} aria-current={current ? 'step' : undefined}>{label}</kbd>
