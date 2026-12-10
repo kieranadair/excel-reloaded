@@ -26,3 +26,5 @@ User requested this follow-up on 2026-12-10 after retiring layouts A and C. Sche
 2026-12-10: Published existing public Site version17. Spec/standards reviews clear after live-chord patch. User visual feedback remains pending; see implementation record.
 
 Latest user rules2026-12-10 supersede prior checklists: full-screen laptop/monitor only, no half-screen checks. Agent cheap/fast automated tests/typecheck/build only. ALL browser checks/captures belong to user, no exceptions for agent browser wiring. Use short questions, minimal mockup sites or structured user-returned outputs when useful. Self-explanatory code; no Markdown in application code; WORKING_RULES.txt is authoritative.
+
+2026-12-10: User still unhappy with space use; requested temporary static layout editor/options. layout-lab.html supplies four starters and six draggable/resizable real game components, full-screen laptop/monitor targets, clean/larger preview and downloadable JSON. Main game layout unchanged until selection/export. Evidence design/layout-workshop.json. All browser checks user-owned.

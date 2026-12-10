@@ -28,7 +28,7 @@
     "afterPatch": "21targetedtests plus typecheck/build and whitespace passed"
   },
   "userChecks": {
-    "status": "pending",
+    "status": "User remains unhappy with use of space; temporary layout workshop awaiting exported arrangement or preference. Ticket20 not accepted.",
     "passCriteria": [
       "At full-screen laptop or monitor size, the sheet and nearby keys/instructions feel comfortable to follow without excessive eye movement; sidebar has enough separation.",
       "Try a short chord, long ribbon path, select/delete and XLOOKUP. Keys, unboxed formula arguments, ribbon menus/dialogs and sheet labels stay readable without overlapping or horizontal page scrolling.",
@@ -54,5 +54,6 @@
       "behavior": "live per-key chord highlights, no miss on release; recognition unchanged"
     }
   ],
-  "verificationPolicy": "WORKING_RULES.txt: full-screen target only; all browser verification user-owned; agent cheap/fast automated checks only."
+  "verificationPolicy": "WORKING_RULES.txt: full-screen target only; all browser verification user-owned; agent cheap/fast automated checks only.",
+  "layoutExperiment": "design/layout-workshop.json"
 }

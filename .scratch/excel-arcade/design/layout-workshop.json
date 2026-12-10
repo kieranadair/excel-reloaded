@@ -1,0 +1,45 @@
+{
+  "date": "2026-12-10",
+  "status": "temporary editor built; awaiting user layout export or preference",
+  "route": "/layout-lab.html",
+  "sources": [
+    "layout-lab.html",
+    "src/layout-lab.tsx",
+    "src/layout-lab.css"
+  ],
+  "panels": [
+    "sheet+formula",
+    "ribbon",
+    "task+instructions",
+    "required keys",
+    "score+clock",
+    "avatar"
+  ],
+  "presets": [
+    "A Compact split",
+    "B Wide workbook",
+    "C Input above sheet",
+    "D Sheet right"
+  ],
+  "features": [
+    "Drag panel title; resize bottom-right corner",
+    "Pixel inspector and optional8px snap; arrows on title move, Shift+arrow moves32px",
+    "Full-window/laptop1366x768/monitor1920x1080 target canvases with fit scale",
+    "Short chord/ribbon dropdown/XLOOKUP static samples using real game components",
+    "Hide guides and larger preview",
+    "Download or copy exported JSON with pixel rectangles, canvas size, sample, preset and optional note"
+  ],
+  "constraints": [
+    "No gameplay/audio/timers or keyboard capture; components rendered inert",
+    "No agent browser checks; user owns visual/interaction feedback",
+    "Production game layout and engine behavior unchanged",
+    "Production A/C alternatives remain retired; workshop is separate temporary route"
+  ],
+  "verification": [
+    "100automatedtests pass",
+    "Typecheck/build/whitespace pass",
+    "All four preset rectangles within laptop/monitor canvas bounds",
+    "Built main+lab entry asset references exist; main entry excludes workshop-specific CSS/JS"
+  ],
+  "deployment": "pending"
+}

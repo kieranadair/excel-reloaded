@@ -69,7 +69,7 @@ const ribbonFormats: Partial<Record<string, { id: RibbonNumberFormat; label: str
   'accounting-format': { id: 'accounting', label: 'Accounting' },
 };
 
-function WorkbookRibbon({ state, completed }: { state: RoundState; completed: boolean }) {
+export function WorkbookRibbon({ state, completed }: { state: RoundState; completed: boolean }) {
   const currentFormat = ribbonFormats[state.prompt.id];
   const milestone = state.prompt.milestones?.filter(cue => cue.afterStep <= state.acceptedKeys.length).at(-1);
   const menu = state.prompt.ribbon?.menu;
@@ -106,7 +106,7 @@ function PromptDialog({ state }: { state: RoundState }) {
   );
 }
 
-function ScriptedSheet({ state, completed }: { state: RoundState; completed: boolean }) {
+export function ScriptedSheet({ state, completed }: { state: RoundState; completed: boolean }) {
   const { sheet, dialog } = state.prompt;
   const dialogOpen = dialog && state.acceptedKeys.length >= dialog.afterStep && state.acceptedKeys.length < dialog.untilStep;
   const frame = sheet.frames?.filter(cue => cue.afterStep <= state.acceptedKeys.length).at(-1);
