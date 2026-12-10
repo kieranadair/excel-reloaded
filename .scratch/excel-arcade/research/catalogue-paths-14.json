@@ -1,0 +1,182 @@
+{
+  "checked_at": "2026-12-10",
+  "scope": "Bounded documentation check for ticket14; English Windows desktop Excel paths. No native Excel or Windows browser execution performed.",
+  "baseline": "Reuse research/finance-shortcuts.md, finance-practitioner-followup.md, windows-edge-first-pass.md and the earlier user input export. This record supplements rather than recertifies those sources.",
+  "verified": [
+    {
+      "command": "Paste Special values/formats/formulas",
+      "path": [
+        "Ctrl+Alt+V",
+        "V / T / F",
+        "Enter"
+      ],
+      "sources": [
+        {
+          "url": "https://support.microsoft.com/en-us/office/keyboard-shortcuts-in-excel-1798d9d5-842a-42b8-9c99-9b7213f0040f",
+          "excerpt": "After you have copied the data, press Ctrl+Alt+V, or Alt+E+S to open the Paste Special dialog box. Paste only the formulas as entered in the formula bar. F; Paste only the values (not the formulas). V; Paste only the copied formatting. T."
+        },
+        {
+          "url": "https://www.ablebits.com/office-addins-blog/excel-paste-special-shortcuts-features/",
+          "excerpt": "Select the desired paste option, and click OK or press the Enter key. ... Press Excel's paste values shortcut: Ctrl + Alt + V, then V. Press Enter. Done! The formulas are replaced with calculated values."
+        }
+      ],
+      "context": "Seed an internal copied source and selected destination. T is Formats, not Transpose. No real clipboard required."
+    },
+    {
+      "command": "Contextual F4 reference cycling",
+      "path": [
+        "F4",
+        "F4",
+        "F4",
+        "F4"
+      ],
+      "sources": [
+        {
+          "url": "https://support.microsoft.com/en-us/excel/switch-between-relative-absolute-and-mixed-references",
+          "excerpt": "In the formula bar, select the reference that you want to change. Press F4 to switch between the reference types."
+        },
+        {
+          "url": "https://www.ablebits.com/office-addins-blog/relative-absolute-reference-excel/",
+          "excerpt": "If you've selected a relative cell reference with no $ sign, like A1, repeatedly hitting the F4 key toggles between an absolute reference with both dollar signs like $A$1, absolute row A$1, absolute column $A1, and then back to the relative reference A1."
+        }
+      ],
+      "context": "Already in formula edit mode with the relevant reference selected. Ordinary AVERAGE/MIN/MAX must not force anchoring. Outside formula reference context F4 repeats last action, so context must stay visible."
+    },
+    {
+      "command": "AutoSum",
+      "path": [
+        "Alt+=",
+        "Enter"
+      ],
+      "sources": [
+        {
+          "url": "https://support.microsoft.com/en-us/office/keyboard-shortcuts-in-excel-1798d9d5-842a-42b8-9c99-9b7213f0040f",
+          "excerpt": "Insert the Sum formula Alt+Equal sign (=)"
+        }
+      ],
+      "context": "Stage an empty total cell adjacent to a contiguous numeric range. Insertion proposes SUM; Enter accepts the proposal. Enter semantics are standard formula confirmation, not a calculated sheet test."
+    },
+    {
+      "command": "Insert rows",
+      "path": [
+        "Ctrl+Shift+="
+      ],
+      "sources": [
+        {
+          "url": "https://support.microsoft.com/en-us/office/keyboard-shortcuts-in-excel-1798d9d5-842a-42b8-9c99-9b7213f0040f",
+          "excerpt": "Open the Insert dialog box to insert blank cells. Ctrl+Shift+Plus sign (+)"
+        },
+        {
+          "url": "https://www.ablebits.com/office-addins-blog/excel-insert-row-shortcut/",
+          "excerpt": "Use one of these keyboard shortcuts to insert new rows: Ctrl + Shift + Plus on the main pad; Ctrl + Plus on the numerical pad. ... the new blank rows will be inserted above the selected position."
+        }
+      ],
+      "context": "Preselect full rows to teach insertion rather than a cell-shift choice. US main keyboard physical Equal with Ctrl+Shift produces the plus shortcut."
+    },
+    {
+      "command": "Delete rows/columns",
+      "path": [
+        "Ctrl+-"
+      ],
+      "sources": [
+        {
+          "url": "https://support.microsoft.com/en-us/office/keyboard-shortcuts-in-excel-1798d9d5-842a-42b8-9c99-9b7213f0040f",
+          "excerpt": "Open the Delete dialog box to delete selected cells. Ctrl+Minus sign (-)"
+        }
+      ],
+      "context": "Preselect entire rows or columns. The fully selected structure determines the deletion endpoint; interior cell selection requires an extra choice. Existing research remains basis for this established context."
+    },
+    {
+      "command": "Group / Ungroup rows",
+      "path": [
+        "Alt+Shift+Right",
+        "Alt+Shift+Left"
+      ],
+      "sources": [
+        {
+          "url": "https://www.ablebits.com/office-addins-blog/excel-group-rows/",
+          "excerpt": "To create a new group faster, press the Shift + Alt + Right Arrow shortcut instead of clicking the Group button on the ribbon. ... Select the rows you want to ungroup. ... Or press Shift + Alt + Left Arrow which is the Ungroup shortcut in Excel. In the Ungroup dialog box, select Rows and click OK."
+        }
+      ],
+      "context": "Use full-row preselection; partial cells can require Rows/Columns dialog choice. Grouping creates an outline; it does not itself collapse details. Do not illustrate automatic collapse as the grouping command."
+    },
+    {
+      "command": "Worksheet navigation",
+      "path": [
+        "Ctrl+PageDown",
+        "Ctrl+PageUp"
+      ],
+      "sources": [
+        {
+          "url": "https://support.microsoft.com/en-us/office/keyboard-shortcuts-in-excel-1798d9d5-842a-42b8-9c99-9b7213f0040f",
+          "excerpt": "Move to the next sheet in a workbook. Ctrl+Page down. ... Move to the previous sheet in a workbook. Ctrl+Page up."
+        }
+      ],
+      "context": "Seed multiple worksheet tabs, show actual active-tab transition. Prior browser capture evidence is reused; browser interception is not newly native-certified."
+    }
+  ],
+  "semantics_confirmed_exact_keytips_not_newly_verified": [
+    {
+      "command": "Accounting",
+      "proposed_path": [
+        "Alt",
+        "H",
+        "A",
+        "N"
+      ],
+      "rejected_unverified_practitioner_path": [
+        "Alt",
+        "H",
+        "K"
+      ],
+      "source": "https://support.microsoft.com/en-us/excel/format-numbers-as-currency-in-excel",
+      "excerpt": "You can display a number with the default currency symbol by selecting the cell or range of cells, and then selecting Accounting Number Format in the Number group on the Home tab. (If you want to apply the Currency format instead, select the cells, and press Ctrl+Shift+$.)",
+      "note": "Primary source confirms distinct Accounting action, not KeyTips. Alt,H,K suspected to be Comma Style by parent and researcher; this bounded fetch did not prove it. Do not certify it as Accounting. Alt,H,A,N remains to corroborate separately or targeted native check."
+    },
+    {
+      "command": "Freeze panes",
+      "path": [
+        "Alt",
+        "W",
+        "F",
+        "F"
+      ],
+      "source": "https://support.microsoft.com/en-us/excel/get-started/freeze-panes-to-lock-rows-and-columns",
+      "context": "Start unfrozen; selected cell determines rows above/columns left. Show divider and retained headings during authored scroll, not calculated workbook behavior. Exact repeated-F path is reused practitioner knowledge, not newly printed by fetched source."
+    },
+    {
+      "command": "Toggle gridlines",
+      "path": [
+        "Alt",
+        "W",
+        "V",
+        "G"
+      ],
+      "source": "https://support.microsoft.com/en-us/excel/show-or-hide-gridlines-on-a-worksheet",
+      "context": "Toggle worksheet gridline display, not cell borders. Exact KeyTips not printed in fetched article."
+    },
+    {
+      "command": "Trace precedents/dependents",
+      "path": [
+        "Alt",
+        "M",
+        "P / D"
+      ],
+      "source": "https://support.microsoft.com/en-us/excel/display-the-relationships-between-formulas-and-cells",
+      "excerpt": "On the Formulas tab, in the Formula Auditing group, click Trace Precedents. ... To display a tracer arrow to each cell that is dependent on the active cell ... click Trace Dependents.",
+      "context": "Arrows show relationships; no actual selection/navigation. Precedents point toward active formula; dependents point away from active input. Exact letters not printed in fetched article."
+    }
+  ],
+  "fetch_limitations": {
+    "primary_pages_fetched": true,
+    "blocked_secondary_hosts": [
+      "exceljet.net (403)",
+      "automateexcel.com (403)",
+      "wallstreetprep.com (403)",
+      "excelcampus.com (403)"
+    ],
+    "missing_guessed_articles": "Several guessed Ablebits/Exceldemy paths returned404; no claims attributed to them.",
+    "search_results": "Raw Bing results were irrelevant/incomplete and were not used as evidence."
+  },
+  "native_followup": "Only unresolved paths merit a short targeted user mini-test if remaining uncertainty affects release; do not run an exhaustive whole-catalogue recertification."
+}

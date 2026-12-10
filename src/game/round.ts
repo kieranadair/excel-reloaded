@@ -22,7 +22,16 @@ function shuffledBag(prompts: GamePrompt[], random: () => number, previousId?: s
   return bag;
 }
 
-function chooseFixture(prompt: GamePrompt, random: () => number): GamePrompt {
+function chooseScenario(prompt: GamePrompt, random: () => number): GamePrompt {
+  if (prompt.variants?.length) {
+    const startingDifficulty = Math.min(...prompt.variants.map(variant => variant.difficulty));
+    const available = prompt.variants.filter(variant => variant.difficulty === startingDifficulty);
+    const scenario = available[Math.floor(random() * available.length)];
+    return {
+      ...prompt, variantId: scenario.id, instruction: scenario.instruction,
+      keys: scenario.keys, sheet: scenario.sheet, deadlineMs: scenario.deadlineMs ?? prompt.deadlineMs,
+    };
+  }
   if (!prompt.fixtures?.length) return prompt;
   return { ...prompt, sheet: prompt.fixtures[Math.floor(random() * prompt.fixtures.length)] };
 }
@@ -37,7 +46,7 @@ export function createRound(options: RoundOptions = {}): RoundState {
     throw new Error('Round duration must be positive.');
   }
   const [entry, ...remainingBag] = shuffledBag(prompts, options.random ?? Math.random);
-  const prompt = chooseFixture(entry, options.random ?? Math.random);
+  const prompt = chooseScenario(entry, options.random ?? Math.random);
   return {
     phase: 'ready', pausedPhase: 'playing', prompt, acceptedKeys: [], heldCodes: [], blockedCodes: [], previousStepHeldCodes: [],
     roundRemainingMs: durationMs, promptRemainingMs: prompt.deadlineMs,
@@ -52,7 +61,7 @@ function nextPrompt(state: RoundState): RoundState {
     ? state.remainingBag
     : shuffledBag(state.options.prompts ?? GAME_PROMPTS, state.options.random ?? Math.random, state.prompt.id);
   const [entry, ...remainingBag] = bag;
-  const prompt = chooseFixture(entry, state.options.random ?? Math.random);
+  const prompt = chooseScenario(entry, state.options.random ?? Math.random);
   return {
     ...state, phase: 'playing', prompt, remainingBag, promptRemainingMs: prompt.deadlineMs,
     successRemainingMs: 0, acceptedKeys: [], blockedCodes: [...state.heldCodes], previousStepHeldCodes: [], promptHadError: false,

@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { advanceToPrompt } from './complete-displayed-prompt.mjs';
 import { existsSync, mkdirSync } from 'node:fs';
 import { chromium } from 'playwright';
 
@@ -16,11 +17,7 @@ try {
   await page.clock.pauseAt(new Date(start.getTime() + 1000));
   await page.goto(appUrl);
   await page.getByRole('button', { name: 'Start Round', exact: true }).click();
-  for (let index = 0; index < 5; index += 1) {
-    if (await page.locator('[data-prompt-id]').getAttribute('data-prompt-id') === 'autofit-column') break;
-    const seconds = Number(await page.getByRole('progressbar', { name: 'Prompt time remaining' }).getAttribute('aria-valuemax'));
-    await page.clock.runFor(seconds * 1000);
-  }
+  await advanceToPrompt(page, 'autofit-column');
   await page.locator('[data-prompt-id="autofit-column"]').waitFor();
   const column = page.locator('.sheet-panel tbody td').first();
   const before = await column.boundingBox();

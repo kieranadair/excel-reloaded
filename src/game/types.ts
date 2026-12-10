@@ -5,25 +5,65 @@ export interface PromptInput {
   chord?: string[];
 }
 
+export interface SheetAppearance {
+  bold?: boolean;
+  outline?: boolean;
+  gridlines?: boolean;
+  filter?: boolean;
+  frozen?: boolean;
+  grouped?: boolean;
+  trace?: 'precedents' | 'dependents';
+  traceRows?: number[];
+  activeTab?: string;
+  rangeAddress?: string;
+  selectedColumns?: number[];
+  selectionMode?: 'cells' | 'rows' | 'columns';
+}
+
+export interface SheetRow {
+  label: string;
+  before: string;
+  after: string;
+  extraCells?: { before: string; after: string }[];
+}
+
 export interface GamePrompt {
   kind: 'chord' | 'ordered' | 'formula';
   id: string;
+  family?: string;
+  variantId?: string;
   title: string;
   instruction: string;
   keys: PromptInput[];
   basePoints: number;
   deadlineMs: number;
   sheet: {
-    frames?: { afterStep: number; formula: string; selection: number[] }[];
+    frames?: { afterStep: number; formula: string; selection: number[]; appearance?: SheetAppearance }[];
     successMessage?: string;
     columnWidth?: { before: number; after: number };
     heading: string;
     formula: string;
-    rows: { label: string; before: string; after: string }[];
+    rows: SheetRow[];
+    afterRows?: SheetRow[];
+    columnHeadings?: string[];
+    appearance?: { before: SheetAppearance; after: SheetAppearance };
+    tabs?: string[];
     selection: number[];
   };
+  variants?: {
+    id: string;
+    difficulty: 1 | 2 | 3;
+    instruction: string;
+    keys: PromptInput[];
+    sheet: GamePrompt['sheet'];
+    deadlineMs?: number;
+  }[];
   fixtures?: GamePrompt['sheet'][];
-  ribbon?: { initialLabel: string; tools: { label: string; afterStep: number }[] };
+  ribbon?: {
+    initialLabel: string;
+    tools: { label: string; afterStep: number }[];
+    menu?: { afterStep: number; untilStep: number; label: string; options: string[]; selectedIndex: number };
+  };
   milestones?: { afterStep: number; label: string }[];
   callout: string;
 }

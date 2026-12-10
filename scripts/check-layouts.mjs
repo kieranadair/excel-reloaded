@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { completeOrderedPrompt } from './complete-ordered-prompt.mjs';
+import { completeDisplayedPrompt } from './complete-displayed-prompt.mjs';
 import { existsSync, mkdirSync } from 'node:fs';
 import { chromium } from 'playwright';
 
@@ -12,15 +12,6 @@ const errors = [];
 page.on('pageerror', error => errors.push(error.message));
 const start = new Date('2030-01-01T00:00:00Z');
 
-async function completePrompt() {
-  if (await completeOrderedPrompt(page)) return;
-  const codes = await page.locator('[data-code]').evaluateAll(keys => keys.map(key => key.dataset.code));
-  const physical = codes.map(code => code === 'Control' ? 'ControlLeft' : code === 'Shift' ? 'ShiftRight' : code);
-  for (const code of physical) await page.keyboard.down(code);
-  await page.locator('[data-phase="success"]').waitFor();
-  for (const code of physical) await page.keyboard.up(code);
-  await page.clock.runFor(1);
-}
 
 try {
   await page.clock.install({ time: start });
@@ -30,7 +21,7 @@ try {
   await page.getByRole('button', { name: 'Start Round', exact: true }).click();
   const expectedMilestones = new Map([[5, 'HOT STREAK!'], [10, 'MODEL MAYHEM!'], [20, 'KEYBOARD OVERDRIVE!']]);
   for (let completion = 1; completion <= 21; completion += 1) {
-    await completePrompt();
+    await completeDisplayedPrompt(page);
     const callout = page.locator('.screen-celebration');
     const displayedCallout = await callout.count() ? await callout.textContent() : null;
     assert.equal(displayedCallout, expectedMilestones.get(completion) ?? null);
@@ -43,7 +34,7 @@ try {
     await page.clock.runFor(1_150);
   }
   await page.keyboard.press('KeyX');
-  await completePrompt();
+  await completeDisplayedPrompt(page);
   assert.equal(await page.locator('.screen-celebration').count(), 0, 'A recovered prompt is not a streak milestone.');
   await page.clock.runFor(1_150);
 

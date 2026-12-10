@@ -12,6 +12,7 @@ Check the served build: npm run test:browser
 Check responsive layout and milestone callouts: npm run test:layouts
 Check ordered ribbon input and width illustration: npm run test:ribbon
 Check formula typing, reference selection and result: npm run test:formula
+Check all finance catalogue paths and sheet cues: npm run test:catalogue
 
 For a preview reached through a proxy hostname, set Vite's
 __VITE_ADDITIONAL_SERVER_ALLOWED_HOSTS environment variable to that exact
@@ -42,9 +43,15 @@ The original Jesus On E's upload and extracted MOD music files remain local
 reference material and are excluded from Git. No reuse license is recorded.
 Their inventory and visual-direction notes remain in the tracked references.
 
-Tickets 11 through 13 implement chords, AutoFit and keyboard-built AVERAGE,
-with an avatar placeholder. The full catalogue, soundtrack and advanced
-visual presets are subsequent approved tickets.
+Tickets 11 through 14 implement 28 shortcuts across the 23 agreed finance
+families, plus keyboard-built AVERAGE, with an avatar placeholder. The
+remaining typed functions, soundtrack and advanced visual presets follow.
+Catalogue entries own scenario variants, selected after entry sampling so
+examples do not change frequency. The lowest available difficulty is used
+until the escalation rules are added in ticket 16.
+Accounting follows Alt, H, A, N, Enter: N opens the authored currency menu,
+Enter applies the selected US-dollar default. Alt, H, K is Comma Style.
+The user verified this distinction in Windows Excel.
 
 Ordered input steps may define a character or a held chord. Character input
 uses KeyboardEvent.key, so punctuation must be typed correctly; function
@@ -55,7 +62,7 @@ These are illustrations, not workbook execution.
 The chosen Split deck is the sole gameplay layout: sheet left, nearby key
 hints/instructions, score/avatar peripheral. A/C comparison modes and URL
 layout selection are removed; historical screenshots remain references.
-The ribbon illustrates ordered AutoFit steps; the sheet does not execute Excel.
+The ribbon illustrates authored menu paths; the sheet does not execute Excel.
 Layout refinement follows completed content/presentation in ticket 20,
 before final verification in ticket 19.
 Large word callouts mark clean streak milestones. Ordinary successes keep

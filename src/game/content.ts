@@ -1,3 +1,4 @@
+import { FINANCE_PROMPTS } from './finance-content';
 import type { GamePrompt } from './types';
 
 const margins = [
@@ -10,7 +11,7 @@ const margins = [
 export const CHORD_PROMPTS: GamePrompt[] = [
   {
     kind: 'chord',
-    id: 'percentage-format',
+    id: 'percentage-format', family: 'percentage-format',
     title: 'PERCENTAGE FORMAT',
     instruction: 'Format the selected margins as percentages.',
     keys: [{ code: 'Control', label: 'Ctrl' }, { code: 'Shift', label: 'Shift' }, { code: 'Digit5', label: '5' }],
@@ -21,7 +22,7 @@ export const CHORD_PROMPTS: GamePrompt[] = [
   },
   {
     kind: 'chord',
-    id: 'currency-format',
+    id: 'currency-format', family: 'currency-format',
     title: 'CURRENCY FORMAT',
     instruction: 'Format the selected cash flows as currency.',
     keys: [{ code: 'Control', label: 'Ctrl' }, { code: 'Shift', label: 'Shift' }, { code: 'Digit4', label: '4' }],
@@ -41,7 +42,7 @@ export const CHORD_PROMPTS: GamePrompt[] = [
   },
   {
     kind: 'chord',
-    id: 'number-format',
+    id: 'number-format', family: 'number-format',
     title: 'NUMBER FORMAT',
     instruction: 'Make the selected revenue figures readable.',
     keys: [{ code: 'Control', label: 'Ctrl' }, { code: 'Shift', label: 'Shift' }, { code: 'Digit1', label: '1' }],
@@ -73,7 +74,7 @@ const autoFitSheet: GamePrompt['sheet'] = {
 };
 
 export const RIBBON_PROMPTS: GamePrompt[] = [{
-  kind: 'ordered', id: 'autofit-column', title: 'AUTOFIT COLUMN WIDTH',
+  kind: 'ordered', id: 'autofit-column', family: 'autofit', title: 'AUTOFIT COLUMN WIDTH',
   instruction: 'Column B is selected. Press Alt → H → O → I to reveal its values.',
   keys: [{ code: 'Alt', label: 'Alt' }, { code: 'KeyH', label: 'H' }, { code: 'KeyO', label: 'O' }, { code: 'KeyI', label: 'I' }],
   basePoints: 25_000, deadlineMs: 10_000,
@@ -137,4 +138,4 @@ export const FORMULA_PROMPTS: GamePrompt[] = [{
   callout: 'MODEL MASTER!',
 }];
 
-export const GAME_PROMPTS: GamePrompt[] = [...CHORD_PROMPTS, ...RIBBON_PROMPTS, ...FORMULA_PROMPTS];
+export const GAME_PROMPTS: GamePrompt[] = [...CHORD_PROMPTS, ...RIBBON_PROMPTS, ...FINANCE_PROMPTS, ...FORMULA_PROMPTS];

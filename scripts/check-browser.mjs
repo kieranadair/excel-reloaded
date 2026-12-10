@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { completeOrderedPrompt } from './complete-ordered-prompt.mjs';
+import { completeDisplayedPrompt } from './complete-displayed-prompt.mjs';
 import { existsSync, mkdirSync } from 'node:fs';
 import { chromium } from 'playwright';
 
@@ -20,15 +20,6 @@ async function assertPhase(expected) {
   await page.locator(`[data-phase="${expected}"]`).waitFor();
 }
 
-async function completeDisplayedPrompt() {
-  if (await completeOrderedPrompt(page)) return;
-  const codes = await page.locator('[data-code]').evaluateAll(keys => keys.map(key => key.dataset.code));
-  assert.ok(codes.length >= 2, 'The prompt must display every required chord key.');
-  const physicalCodes = codes.map(code => code === 'Control' ? 'ControlLeft' : code === 'Shift' ? 'ShiftRight' : code);
-  for (const code of [...physicalCodes].reverse()) await page.keyboard.down(code);
-  await assertPhase('success');
-  for (const code of physicalCodes) await page.keyboard.up(code);
-}
 
 try {
   const clockStart = new Date('2030-01-01T00:00:00Z');
@@ -43,7 +34,7 @@ try {
   await startButton.click();
   await assertPhase('playing');
   const firstPrompt = await page.locator('[data-prompt-id]').getAttribute('data-prompt-id');
-  await completeDisplayedPrompt();
+  await completeDisplayedPrompt(page, true);
   mkdirSync('test-results', { recursive: true });
   await page.screenshot({ path: 'test-results/chord-success.png', fullPage: true });
   await page.clock.runFor(1_050);
@@ -55,7 +46,7 @@ try {
   await page.keyboard.press('KeyX');
   await assertPhase('playing');
   await page.keyboard.up('ControlLeft');
-  await completeDisplayedPrompt();
+  await completeDisplayedPrompt(page, true);
   await page.getByRole('button', { name: 'Pause', exact: true }).click();
   await assertPhase('paused');
   await page.clock.runFor(15_000);
