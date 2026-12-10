@@ -14,6 +14,7 @@ export interface PresentationMilestone {
 export interface ThemedRun {
   theme: RunTheme;
   entryIds: string[];
+  completed: number;
   index: number;
   flawless: boolean;
   basePoints: number;

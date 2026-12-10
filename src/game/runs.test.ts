@@ -64,6 +64,7 @@ describe('difficulty and themed runs', () => {
     expect(state.lastAward).toBe(40_000);
     expect(state.lastRunAward).toBe(20_000);
     expect(state.cleanRuns).toBe(1);
+    expect(state.themedRun?.completed).toBe(state.themedRun?.entryIds.length);
     expect(state.milestones).toContainEqual({ id: '7-run', kind: 'run', text: 'MODEL BUILDER!', bonus: 20_000 });
     state = tick(state, 1100);
     expect(state.themedRun).toBeNull();
@@ -248,4 +249,23 @@ describe('difficulty and themed runs', () => {
     expect(state.promptRemainingMs).toBe(90_000);
   });
 
+});
+
+it('counts successful run prompts for the avatar ring without filling it for a timeout', () => {
+  let state = ordinaryFive(start(Array.from({ length: 12 }, (_, index) => prompt(`entry-${index}`)), () => 0.75));
+  expect(state.themedRun?.entryIds).toHaveLength(3);
+  expect(state.themedRun?.completed).toBe(0);
+  state = complete(state);
+  expect(state.themedRun?.completed).toBe(1);
+  state = tick(state, 1100);
+  state = tick(state, 5000);
+  expect(state.themedRun?.index).toBe(2);
+  expect(state.themedRun?.completed).toBe(1);
+  state = roundReducer(state, { type: 'pause' });
+  expect(state.themedRun?.completed).toBe(1);
+  state = roundReducer(state, { type: 'resume' });
+  state = tick(state, 3000);
+  state = complete(state);
+  expect(state.themedRun?.completed).toBe(2);
+  expect(state.lastRunAward).toBe(0);
 });

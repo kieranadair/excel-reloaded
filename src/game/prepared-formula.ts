@@ -1,7 +1,7 @@
 import type { GamePrompt, SheetAppearance } from './types';
 
 export function preparedFormula(
-  prompt: Omit<GamePrompt, 'kind' | 'keys' | 'instruction' | 'deadlineMs'>,
+  prompt: Omit<GamePrompt, 'kind' | 'keys' | 'deadlineMs'>,
   name: string,
   argumentsText: string,
   references: { rows: number[]; columns: number[]; cells?: SheetAppearance['referenceCells'] },
@@ -16,7 +16,6 @@ export function preparedFormula(
   return {
     ...prompt,
     kind: 'formula',
-    instruction: `Type ${prefix}. Prepared arguments fill automatically; press Enter to confirm.`,
     keys: [...keys, { code: 'Enter', label: 'Enter' }],
     deadlineMs: 15_000,
     automaticInput: { afterStep: keys.length, text: argumentsText },

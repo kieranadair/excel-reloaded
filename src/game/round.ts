@@ -73,7 +73,7 @@ function planThemedRun(bag: GamePrompt[], previousId: string, random: () => numb
   const entryIds = entries.map(entry => entry.id);
   return {
     bag: [...entries, ...bag.filter(entry => !entryIds.includes(entry.id))],
-    themedRun: { theme: first.theme!, entryIds, index: 0, flawless: true, basePoints: entries.reduce((total, entry) => total + entry.basePoints, 0) },
+    themedRun: { theme: first.theme!, entryIds, completed: 0, index: 0, flawless: true, basePoints: entries.reduce((total, entry) => total + entry.basePoints, 0) },
   };
 }
 
@@ -116,7 +116,7 @@ function completePrompt(state: RoundState): RoundState {
   if (streakText) milestones.push({ id: `${completions}-streak`, kind: 'streak', text: streakText, bonus: 0 });
   if (lastRunAward > 0) milestones.push({ id: `${completions}-run`, kind: 'run', text: state.themedRun!.theme.callout, bonus: lastRunAward });
   return {
-    ...state, phase: 'success', successRemainingMs: SUCCESS_HOLD_MS,
+    ...state, themedRun: state.themedRun ? { ...state.themedRun, completed: state.themedRun.completed + 1 } : null, phase: 'success', successRemainingMs: SUCCESS_HOLD_MS,
     score: state.score + lastAward + lastRunAward, completions,
     streak, bestStreak: Math.max(state.bestStreak, streak), multiplier, lastAward, lastRunAward, milestones,
     cleanRuns: state.cleanRuns + (lastRunAward > 0 ? 1 : 0),

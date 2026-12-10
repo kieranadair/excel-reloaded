@@ -1,3 +1,5 @@
+import { RunProgress } from './RunPresentation';
+import type { ThemedRun } from '../game/types';
 import type { CSSProperties } from 'react';
 import { arcadeCharacter } from '../presentation/character';
 import './avatar.css';
@@ -11,6 +13,8 @@ type ArcadeAvatarProps = {
   streak: number;
   reducedEffects: boolean;
   paused: boolean;
+  run?: ThemedRun | null;
+  runBonus?: number;
 };
 
 const actionLabels: Partial<Record<AvatarAction, string>> = {
@@ -49,7 +53,7 @@ function PixelFighter() {
   );
 }
 
-export function ArcadeAvatar({ action, actionId, award, streak, reducedEffects, paused }: ArcadeAvatarProps) {
+export function ArcadeAvatar({ action, actionId, award, streak, reducedEffects, paused, run, runBonus = 0 }: ArcadeAvatarProps) {
   const energy = arcadeCharacter.energyThresholds.filter((threshold) => streak >= threshold).length;
   const style = { '--avatar-energy': energy } as CSSProperties;
   const gainsPoints = (action === 'success' || action === 'milestone') && award > 0;
@@ -63,6 +67,7 @@ export function ArcadeAvatar({ action, actionId, award, streak, reducedEffects, 
       style={style}
       aria-label="Arcade character"
     >
+      {run && <RunProgress run={run} bonus={runBonus} />}
       <div className="avatar-orbit" aria-hidden="true" />
       {/* Only a new presentation event restarts the move. Pause changes play state. */}
       <div className="avatar-actor" data-action={action} key={actionId}>

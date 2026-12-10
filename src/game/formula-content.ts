@@ -4,6 +4,9 @@ import { preparedFormula } from './prepared-formula';
 function aggregatePrompt(name: 'AVERAGE' | 'MIN' | 'MAX', result: string): GamePrompt {
   const displayName = name === 'AVERAGE' ? 'Average' : name === 'MIN' ? 'Minimum' : 'Maximum';
   return preparedFormula({
+    instruction: name === 'AVERAGE' ? 'Find the average quarterly margin to summarise overall profitability.'
+      : name === 'MIN' ? 'Find the lowest quarterly margin to identify the weakest period.'
+        : 'Find the highest quarterly margin to identify the strongest period.',
     id: `${name.toLowerCase()}-margin`, title: `${name} MARGIN`, basePoints: 60_000,
     sheet: {
       heading: `FORECAST / ${name} MARGIN`, formula: 'B6 · ready for your formula',
@@ -22,6 +25,7 @@ function aggregatePrompt(name: 'AVERAGE' | 'MIN' | 'MAX', result: string): GameP
 
 function countifPrompt(): GamePrompt {
   return preparedFormula({
+    instruction: 'Count quarters with negative cash flow to see how often the model runs short.',
     id: 'countif-negative', title: 'COUNT NEGATIVE CASH FLOWS',
     basePoints: 60_000,
     sheet: {
@@ -47,6 +51,7 @@ function sumifPrompt(): GamePrompt {
     { label: 'Debt income total', before: '—', after: '—', extraCells: [{ before: '—', after: '—' }, { before: '—', after: '300' }] },
   ];
   return preparedFormula({
+    instruction: 'Add income from Debt investments only, excluding Equity income.',
     id: 'sumif-debt', title: 'SUM DEBT INCOME',
     basePoints: 60_000,
     sheet: {
@@ -62,6 +67,7 @@ function sumifPrompt(): GamePrompt {
 function xlookupPrompt(): GamePrompt {
   const appearance: SheetAppearance = { selectedColumns: [1] };
   return preparedFormula({
+    instruction: 'Find an investment code in the table and return its matching value.',
     id: 'xlookup-rate', title: 'LOOK UP INVESTMENT VALUE',
     basePoints: 60_000,
     sheet: {
