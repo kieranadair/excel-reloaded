@@ -1,0 +1,45 @@
+{
+  "ticket": 21,
+  "date": "2026-12-10",
+  "status": "implemented; user playtest pending",
+  "codeCommits": [
+    "1ca6b7f",
+    "22fd967"
+  ],
+  "changes": [
+    "Large colour/shape-distinct together/then separators and readable legend",
+    "Contiguous typed characters grouped in one keycap with per-letter states",
+    "Six formulas type =FUNCTION, automatically reveal authored suffix and reference cues, Enter confirms",
+    "Select-then-delete row/column as ordered two-chord workflows; original entry identity retained",
+    "Shared preparedFormula helper and structured physical-key labels; independent keyboard engine unchanged"
+  ],
+  "balance": {
+    "formulaDeadlineMs": 15000,
+    "previousFormulaDeadlineMs": [
+      30000,
+      45000
+    ],
+    "reason": "Only 5\u20139 required keystrokes including Enter remain; no argument-entry or navigation steps. Formula base remains60000. Deletion now uses existing ordered tier25000/10000ms instead of single-chord10000/5000ms."
+  },
+  "agentChecks": {
+    "fullSuite": "99 passed before review refinements",
+    "afterReview": "9 relevant formula/deletion tests passed; typecheck and production build passed",
+    "diffWhitespace": "passed",
+    "review": "Initial spec finding missing lookup-cell highlight fixed; standards readability recommendations addressed. Final recheck pending.",
+    "browserAutomation": "Not run per user preference; user owns visual/native input feel."
+  },
+  "userChecks": {
+    "status": "pending; not accepted yet",
+    "passCriteria": [
+      "Chords show large pink + signs; ordered steps show large cyan arrows. Both remain easy to distinguish at your normal window size and with Reduced FX.",
+      "Try MIN or AVERAGE and XLOOKUP: =FUNCTION appears in one box, letters fill as typed, then arguments light up automatically and the full formula appears above the sheet. Enter confirms; typing arguments is unnecessary.",
+      "For XLOOKUP, source arrays and the separate lookup cell highlight after the last function letter; the result changes only after Enter.",
+      "Delete row: Shift+Space selects the entire row, then Ctrl+Minus deletes. Delete column: Ctrl+Space selects the column, then Ctrl+Minus deletes; keeping Ctrl held should work.",
+      "A wrong letter/key shows X without losing accepted progress. Pause/resume preserves progress and does not award a prepared but unconfirmed formula."
+    ]
+  },
+  "nextTicket": "20 after ticket21 playtest feedback",
+  "deployment": {
+    "status": "pending"
+  }
+}

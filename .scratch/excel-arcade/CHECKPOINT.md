@@ -1,6 +1,6 @@
-## Latest scheduling and input decision — 2026-12-10
+## Latest implementation — ticket21, 2026-12-10
 
-User requested one additional ticket before the next planned slice. **Ticket21 is published locally, ready-for-agent, not implemented. Order21 → 20 → 19.** See `issues/21-improve-input-hints-and-formula-flow.md` for full acceptance criteria. This update supersedes historical formula requirements below: larger distinct +/→; words in one box with per-letter progress; type =FUNCTION then automatically reveal prepared arguments/brackets, Enter confirms; remove manual formula argument/range/F4 steps while retaining standalone F4; delete row Shift+Space then Ctrl+Minus, column Ctrl+Space then Ctrl+Minus, selection visibly precedes deletion. Enter confirmation/pending suffix are recorded implementation interpretations. No runtime/test/deployment changes in this ticket-creation turn. Accepted ticket18 and live version13 remain unchanged.
+**Ticket21 implemented; user playtest pending. Do not mark accepted until feedback.** Runtime1ca6b7f plus review fixes22fd967. Larger pink + / cyan → with together/then legend; grouped typed words with per-letter progress; all six formulas type =FUNCTION then authored arguments/references automatically reveal, Enter confirms. No manual formula argument/navigation/F4; independent F4 shortcut retained. XLOOKUP arrays plus separate lookup-cell cue. Delete row Shift+Space → Ctrl+Minus; delete column Ctrl+Space → Ctrl+Minus, authored cell→whole-axis selection→deletion. Same catalogue identities/weight. Formulas15s instead30/45s, base60000 unchanged; deletion existing ordered tier25000/10s. Generic round/keyboard engine unchanged. Fast99tests passed, targeted9+build/typecheck after review refinements; no browser automation. Review and deploy outcome in implementation-21.json/public-preview.json. Next20 after ticket21 feedback, then19. Preserve all accepted18background/audio/prototype decisions. New content modules prepared-formula.ts/key-labels.ts and component InputHints.tsx. No new Markdown in application code.
 
 # Resume here — Excel arcade
 
@@ -10,7 +10,7 @@ Updated2026-12-10 for user-requested compaction after **accepted ticket18, publi
 
 User: **“This works really well. ALl pass.”** All requested integrated ten-pattern playtest criteria are accepted. Ticket17 avatar/audio was also accepted earlier. Do not reopen the background style exploration, redo accepted checks or infer new work from this checkpoint request.
 
-**Next: newly requested ticket21, input hints and simplified formula flow, only when asked to implement. Then ticket20 layout refinement, then ticket19 focused final checks.** All blockers16/17/18 for20 are implemented. Tickets11–18 implemented;20/19 not implemented. Maintain the single chosen Split deck. Do not silently implement the remaining graph.
+**Next: user playtest ticket21, then ticket20 layout refinement when asked, then ticket19 focused final checks.** All blockers16/17/18 for20 are implemented. Tickets11–18 implemented;20/19 not implemented. Maintain the single chosen Split deck. Do not silently implement the remaining graph.
 
 Canonical repo `/workspace/excel-reloaded`, origin `https://github.com/kieranadair/excel-reloaded.git`, branch `main`. Runtime commits: `f534078` ten-pattern integration, `e907b68` shared render-cap fix. Metadata/checkpoint commit before this update: `dae8a99`. Inspect Git for current HEAD; this checkpoint will have its own later commit. Working tree was clean/tracking origin before this turn.
 

@@ -18,6 +18,6 @@ Approved nine-slice breakdown, published 2026-12-09; user-requested layout follo
 | [20: Refine the final gameplay layout](issues/20-refine-final-gameplay-layout.md) | 16, 17, 18, 21 |
 | [19: Finish focused compatibility checks and gameplay tuning](issues/19-targeted-checks-and-tuning.md) | 14, 15, 16, 17, 18, 20 |
 
-**Tickets11–18 are implemented. User acceptance is recorded for17audio/avatar and18final ten-pattern backgrounds; latest18feedback: “This works really well. ALl pass.”** The user also validated the ribbon flow. Next sequential slice is 21 (input hints and formula flow), then 20 (final layout refinement), then 19 (final focused checks); follow the declared blockers. This index is navigation, not a combined ticket or implementation completion report.
+**Tickets11–18 are implemented. User acceptance is recorded for17audio/avatar and18final ten-pattern backgrounds; latest18feedback: “This works really well. ALl pass.”** The user also validated the ribbon flow. Ticket21 is implemented with user playtest pending. After its feedback, next sequential slice is20 (final layout refinement), then19 (final focused checks); follow the declared blockers. This index is navigation, not a combined ticket or implementation completion report.
 
 Only the chosen Split deck is maintained during implementation. Layout refinement is scheduled as 20 after 16–18 and21, then final verification 19. Historical A/C screenshots remain reference material.

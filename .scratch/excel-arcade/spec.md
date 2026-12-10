@@ -71,9 +71,9 @@ Build a browser-based, Windows-keyboard solo score attack. Players complete chor
 - Families describe coverage, not randomisation weight. Give each independently taught command an explicit catalogue identity; direction, fixture and difficulty variants remain inside that entry. Clarify entry identities when authoring content rather than weighting by the number of examples.
 - Reuse existing primary-source research and the successful Windows Edge input trial broadly. Select the best practical workflow for each scenario, rather than merely any valid path. Use short targeted checks for new or uncertain cases; do not require a new exhaustive certification project.
 - Exact language/layout/version support must describe the workflows and keyboards actually checked. Do not imply Linux scripted input proves native Windows behaviour. Never silently replace a real shortcut with an invented game-specific equivalent.
-- Formula paths combine typed syntax and keyboard reference/range-selection actions; addresses are not manually typed in place of those actions. Characters, including punctuation, appear as individually highlighted input hints. Accept either case for function letters. Enter completes the displayed workflow.
+- Formula prompts type =FUNCTION in a single box with per-letter progress, case-insensitive letters. Prepared arguments/brackets/references then fill automatically with corresponding sheet highlights. Enter confirms; no manual argument/navigation/F4 steps in these six formula prompts (ticket21 supersedes prior pointing workflows).
 - For anchoring steps, show and illustrate Excel's absolute/mixed/relative reference cycle in the relevant context; F4 is not an unconditional lock toggle.
-- Mirror useful reference anchoring only in relevant scenarios. Do not force F4 in ordinary AVERAGE/MIN/MAX tasks. A representative path types =AVERAGE(, selects B5 from B6 with Up, expands to B2:B5 with Ctrl+Shift+Up, then types ) and presses Enter. More complex patterns are authored from researched workflows, with corresponding scripted cues.
+- Reference-cycle training remains an independent shortcut. Prepared XLOOKUP arrays can show useful fixed references, but formula prompts do not require F4. Historical manual pointing workflows remain preserved in research and Git history.
 
 ### Input and recovery
 
@@ -171,3 +171,5 @@ User requested a new implementation slice before final layout refinement:21 → 
 - For all six formula functions, type =FUNCTION; prepared arguments, parentheses and references then automatically fill and light up. Enter confirms. Keep formula text above the sheet and illustrate prepared references. No manual argument typing/navigation/F4 in those formula prompts; standalone F4 training remains. This is game assistance, not native Excel autocomplete.
 - Delete row: Shift + Space → Ctrl + Minus. Delete column: Ctrl + Space → Ctrl + Minus. Begin with a cell, illustrate whole-axis selection before deletion; two ordered two-key chords, four displayed key actions. Keep standalone selection exercises.
 - Existing input recovery/scoring/pause rules, accepted presentation and portable static architecture remain. Ticket21 owns focused checks and any documented allowance tuning; ticket20 refines the resulting layout.
+
+Ticket21 implementation tuning: formula allowance15s for all six abbreviated inputs (formerly30/45s), base60000 retained; combined select/delete uses existing ordered tier25000points/10s. User playtest pending.
