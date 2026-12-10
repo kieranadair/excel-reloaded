@@ -193,11 +193,47 @@ function structuralSelectionSheet(action: 'insert' | 'delete', axis: 'rows' | 'c
     }],
   };
 }
-const insertStructure = withVariants(orderedPrompt('insert-structure', 'insert-structure', 'SELECT & INSERT ROW / COLUMN', 'Select row3 with Shift + Space, then insert a blank row above it with Ctrl + Shift + = (+).',
-  [chordStep(['Shift', 'Space']), chordStep(['Control', 'Shift', 'Equal'])], structuralSelectionSheet('insert', 'rows')), [{
-  id: 'column', difficulty: 2, instruction: 'Select columnB with Ctrl + Space, then insert a blank column before it with Ctrl + Shift + = (+).',
-  keys: [chordStep(['Control', 'Space']), chordStep(['Control', 'Shift', 'Equal'])], sheet: structuralSelectionSheet('insert', 'columns'),
+function singleInsert(axis: 'rows' | 'columns'): GamePrompt {
+  const prepared = structuralSheet('insert', axis);
+  const selectedOption = axis === 'rows' ? 'Entire row' : 'Entire column';
+  const target = axis === 'rows' ? 'row3' : 'columnB';
+  return {
+    ...orderedPrompt('insert-structure', 'insert-structure', `INSERT ONE ${axis === 'rows' ? 'ROW' : 'COLUMN'}`,
+      `Insert one blank ${axis === 'rows' ? 'row above row3' : 'column before columnB'} using the Insert dialog.`,
+      [chordStep(['Control', 'Shift', 'Equal']), key(axis === 'rows' ? 'KeyR' : 'KeyC'), key('Enter')], {
+        ...prepared,
+        formula: `Start in ${axis === 'rows' ? 'B3' : 'B2'} · insert one ${axis === 'rows' ? 'row' : 'column'}`,
+        appearance: { before: { selectionMode: 'cells', selectedColumns: [0] }, after: prepared.appearance!.after },
+        frames: [
+          { afterStep: 1, formula: 'Insert dialog open · choose the entire row or column', selection: prepared.selection },
+          { afterStep: 2, formula: `${selectedOption} chosen · Enter inserts before ${target}`, selection: prepared.selection },
+          { afterStep: 3, formula: prepared.successMessage!, selection: prepared.selection },
+        ],
+      }),
+    dialog: { title: 'Insert', optionsLabel: 'Insert action', afterStep: 1, untilStep: 3,
+      options: ['Shift cells right', 'Shift cells down', 'Entire row', 'Entire column'],
+      initialOption: 'Shift cells down', selectedOption, selectionAfterStep: 2 },
+  };
+}
+const columnInsertion = singleInsert('columns');
+const insertStructure = withVariants(singleInsert('rows'), [{
+  id: 'column', difficulty: 2, title: columnInsertion.title, instruction: columnInsertion.instruction, keys: columnInsertion.keys,
+  sheet: columnInsertion.sheet, dialog: columnInsertion.dialog,
 }]);
+const multipleRowSheet: Sheet = {
+  ...model, selection: [1], formula: 'Start in B3 · select two rows before inserting',
+  appearance: { before: { selectionMode: 'cells', selectedColumns: [0] }, after: { selectionMode: 'rows', rangeAddress: '3:4' } },
+  afterRows: [modelRows[0], { label: 'New blank row', before: '—', after: '—' }, { label: 'New blank row', before: '—', after: '—' }, ...modelRows.slice(1)],
+  frames: [
+    { afterStep: 1, formula: 'Row3 selected · extend to row4', selection: [1], appearance: { selectionMode: 'rows', rangeAddress: '3:3' } },
+    { afterStep: 2, formula: 'Rows3:4 selected · insert two blank rows', selection: [1, 2], appearance: { selectionMode: 'rows', rangeAddress: '3:4' } },
+    { afterStep: 3, formula: 'Two blank rows inserted at rows3:4', selection: [1, 2], appearance: { selectionMode: 'rows', rangeAddress: '3:4' } },
+  ],
+  successMessage: 'Two blank rows inserted at rows3:4 · existing rows shifted down together.',
+};
+const insertManyRows = orderedPrompt('insert-many-rows', 'insert-structure', 'INSERT TWO ROWS',
+  'Select row3, extend the selection to row4, then insert two blank rows above the selection.',
+  [chordStep(['Shift', 'Space']), chordStep(['Shift', 'ArrowDown']), chordStep(['Control', 'Shift', 'Equal'])], multipleRowSheet);
 const rowDeletionKeys = [chordStep(['Shift', 'Space']), chordStep(['Control', 'Minus'])];
 const deleteStructure = withVariants(orderedPrompt('delete-structure', 'delete-structure', 'SELECT & DELETE ROW / COLUMN', 'Select row3 with Shift + Space, then delete it with Ctrl + −.', rowDeletionKeys, structuralSelectionSheet('delete', 'rows')), [{
   id: 'column', difficulty: 2, instruction: 'Select columnB with Ctrl + Space, then delete it with Ctrl + −.',
@@ -259,5 +295,5 @@ export const FINANCE_PROMPTS: GamePrompt[] = [
   ribbonCues(tracePrecedents, 'Trace precedents', ['KEYTIPS · M: Formulas', 'FORMULAS · P: Trace Precedents', 'PRECEDENT ARROWS DRAWN']),
   ribbonCues(traceDependents, 'Trace dependents', ['KEYTIPS · M: Formulas', 'FORMULAS · D: Trace Dependents', 'DEPENDENT ARROWS DRAWN']),
   filter,
-  insertStructure, deleteStructure, referenceCycle, autosum, worksheetNavigation,
+  insertStructure, insertManyRows, deleteStructure, referenceCycle, autosum, worksheetNavigation,
 ];

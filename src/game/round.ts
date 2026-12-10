@@ -29,8 +29,8 @@ function chooseScenario(prompt: GamePrompt, random: () => number, difficulty: 1 
     const available = prompt.variants.filter(variant => variant.difficulty === selectedDifficulty);
     const scenario = available[Math.floor(random() * available.length)];
     return {
-      ...prompt, variantId: scenario.id, instruction: scenario.instruction,
-      keys: scenario.keys, sheet: scenario.sheet, deadlineMs: scenario.deadlineMs ?? prompt.deadlineMs,
+      ...prompt, variantId: scenario.id, title: scenario.title ?? prompt.title, instruction: scenario.instruction,
+      keys: scenario.keys, sheet: scenario.sheet, dialog: scenario.dialog ?? prompt.dialog, deadlineMs: scenario.deadlineMs ?? prompt.deadlineMs,
     };
   }
   if (!prompt.fixtures?.length) return prompt;

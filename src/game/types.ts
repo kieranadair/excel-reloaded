@@ -78,9 +78,11 @@ export interface GamePrompt {
   variants?: {
     id: string;
     difficulty: 1 | 2 | 3;
+    title?: string;
     instruction: string;
     keys: PromptInput[];
     sheet: GamePrompt['sheet'];
+    dialog?: GamePrompt['dialog'];
     deadlineMs?: number;
   }[];
   fixtures?: GamePrompt['sheet'][];
@@ -90,6 +92,7 @@ export interface GamePrompt {
     menu?: { afterStep: number; untilStep: number; label: string; options: string[]; selectedIndex: number };
   };
   dialog?: {
+    optionsLabel?: string;
     afterStep: number;
     untilStep: number;
     title: string;

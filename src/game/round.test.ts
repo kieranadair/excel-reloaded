@@ -274,7 +274,7 @@ it('mixes catalogue entries equally while selecting AutoFit fixtures separately'
     if (state.prompt.id === 'autofit-column') headings.add(state.prompt.sheet.heading);
     state = tick(state, state.prompt.deadlineMs);
   }
-  expect(GAME_PROMPTS.length).toBe(34);
+  expect(GAME_PROMPTS.length).toBe(35);
   for (let index = 0; index < seen.length; index += GAME_PROMPTS.length) {
     expect(new Set(seen.slice(index, index + GAME_PROMPTS.length)).size).toBe(GAME_PROMPTS.length);
   }

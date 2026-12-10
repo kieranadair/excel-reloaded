@@ -97,7 +97,7 @@ function PromptDialog({ state }: { state: RoundState }) {
   return (
     <section className="sheet-dialog" role="dialog" aria-label={dialog.title}>
       <h3>{dialog.title}</h3>
-      <div className="dialog-options" role="radiogroup" aria-label="Paste attribute">
+      <div className="dialog-options" role="radiogroup" aria-label={dialog.optionsLabel ?? 'Paste attribute'}>
         {dialog.options.map(option => <div role="radio" aria-checked={option === selected} className={option === selected ? 'dialog-option-selected' : ''} key={option}><span aria-hidden="true">{option === selected ? '◉' : '○'}</span>{option}</div>)}
       </div>
       <p>Use the displayed option key, then press Enter.</p>

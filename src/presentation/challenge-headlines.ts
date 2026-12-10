@@ -22,6 +22,7 @@ export const challengeHeadlines: Record<string, string> = {
   'trace-precedents': 'Follow the paper trail',
   'trace-dependents': 'A ripple in the figures',
   'toggle-autofilter': 'Separate fact from friction',
+  'insert-many-rows': 'Double-entry bookkeeping',
   'insert-structure': 'Make room on the books',
   'delete-structure': 'Cut your losses',
   'reference-cycle': 'A fixed point of view',
