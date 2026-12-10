@@ -24,7 +24,7 @@
     "build": "passed",
     "diffWhitespace": "passed",
     "browserAutomation": "Not run per user preference; visual/viewport checks delegated to user. Old browser matrix evidence is historical, not current certification.",
-    "reviews": "Initial spec clear; standards optional duplicate scene lookup fixed; patch recheck pending",
+    "reviews": "Spec and standards clear after patch; duplicate scene lookup fixed.",
     "afterPatch": "21targetedtests plus typecheck/build and whitespace passed"
   },
   "userChecks": {
@@ -41,7 +41,12 @@
   "deferredMusicTicket": 22,
   "nextTicket": "19 after layout feedback",
   "deployment": {
-    "status": "pending"
+    "status": "succeeded",
+    "versionNumber": 17,
+    "versionId": "appgprj_6b19ee91adc88191b16ee6b2317f64e2~appgver_4c58f866f2e081919699914f7a0433d6",
+    "deploymentId": "appgdep_6b1aa370effc8191b05a80048d6e2778",
+    "hostingSourceCommit": "f72fd8890e8518717735f244340ce2d13a1f3d31",
+    "url": "https://excel-reloaded-arcade-preview.kieran-adair324288.chatgpt.site"
   },
   "patches": [
     {

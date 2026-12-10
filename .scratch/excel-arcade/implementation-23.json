@@ -10,7 +10,16 @@
     "targetedTests": "21passed",
     "typecheckBuild": "passed",
     "whitespace": "passed",
-    "browser": "Not run; user visual feedback pending"
+    "browser": "Not run; user visual feedback pending",
+    "reviews": "Spec and standards clear after patch; duplicate scene lookup fixed."
   },
-  "userCheck": "Press/release a required key before completing chord: light follows hold, no X; hold all required keys to complete. Try current select/delete compound chord too."
+  "userCheck": "Press/release a required key before completing chord: light follows hold, no X; hold all required keys to complete. Try current select/delete compound chord too.",
+  "deployment": {
+    "status": "succeeded",
+    "versionNumber": 17,
+    "versionId": "appgprj_6b19ee91adc88191b16ee6b2317f64e2~appgver_4c58f866f2e081919699914f7a0433d6",
+    "deploymentId": "appgdep_6b1aa370effc8191b05a80048d6e2778",
+    "hostingSourceCommit": "f72fd8890e8518717735f244340ce2d13a1f3d31",
+    "url": "https://excel-reloaded-arcade-preview.kieran-adair324288.chatgpt.site"
+  }
 }

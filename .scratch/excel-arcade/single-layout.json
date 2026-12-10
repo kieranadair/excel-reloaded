@@ -44,6 +44,8 @@
     "stackBelowOrAt": 900,
     "desktopMinHeight": "clamp(500px, calc(100svh - 220px), 640px)",
     "checks": "99tests/typecheck/build passed; no new browser sweep; focused user criteria in implementation-20.json",
-    "acceptance": "pending user visual feedback"
+    "acceptance": "pending user visual feedback",
+    "publicVersion": 17,
+    "patchSourceCommit": "06da6abd757f884b4956566608fb54f904deb260"
   }
 }

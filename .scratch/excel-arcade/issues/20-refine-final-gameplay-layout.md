@@ -22,3 +22,5 @@ User requested this follow-up on 2026-12-10 after retiring layouts A and C. Sche
 2026-12-10: User inserted ticket21 before this layout pass. Review grouped words, enlarged separators, prefilled formula arguments and select-then-delete alongside the complete presentation. Execution order21 → 20 → 19.
 
 2026-12-10 implemented: af30881. Single Split deck refined; 99tests/typecheck/build passed. Agent reviewed authored structures/layout rules statically; no browser/capture matrix per explicit user verification preference. Focused visual pass criteria and pending checks in implementation-20.json; user acceptance not yet recorded. No gameplay or soundtrack changes. Music follow-up22 saved after19.
+
+2026-12-10: Published existing public Site version17. Spec/standards reviews clear after live-chord patch. User visual feedback remains pending; see implementation record.

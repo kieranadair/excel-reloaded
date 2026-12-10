@@ -17,3 +17,5 @@
 ## Comments
 
 2026-12-10: User requested this patch in the current round. Implemented06da6ab. Cause: hints used historical acceptedKeys instead of live heldCodes; recognition already required overlap. Added one keyboard-boundary regression,21targetedtests/typecheck/build passed. No new browser sweep. Schedule alongside20 before19; deferred music22 remains after19.
+
+2026-12-10: Published existing public Site version17. Spec/standards reviews clear after live-chord patch. User visual feedback remains pending; see implementation record.

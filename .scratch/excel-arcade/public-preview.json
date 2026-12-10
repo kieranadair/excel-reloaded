@@ -1,17 +1,17 @@
 {
   "project_id": "appgprj_6b19ee91adc88191b16ee6b2317f64e2",
-  "version_id": "appgprj_6b19ee91adc88191b16ee6b2317f64e2~appgver_dbe85059b94c8191ab84640fcf015a92",
-  "deployment_id": "appgdep_6b1aa0906eac819183c0f1af09228780",
+  "version_id": "appgprj_6b19ee91adc88191b16ee6b2317f64e2~appgver_4c58f866f2e081919699914f7a0433d6",
+  "deployment_id": "appgdep_6b1aa370effc8191b05a80048d6e2778",
   "url": "https://excel-reloaded-arcade-preview.kieran-adair324288.chatgpt.site",
   "audience": "public",
   "status": "succeeded",
   "published_at": "2026-12-10",
   "hosting_checkout": "/workspace/sites/excel-reloaded-preview",
-  "hosting_source_commit": "397e2788d079ea22c489e8bbdc59e098ab5d188c",
+  "hosting_source_commit": "f72fd8890e8518717735f244340ce2d13a1f3d31",
   "github_repository": "https://github.com/kieranadair/excel-reloaded",
-  "game_source_commit": "dbd66aaec52cbf8f7cd9d0fea028f08d1dffcc5a",
-  "note": "User selected option2 Boxed name; integrated into game. Only function name boxed, arguments outside same font size, colour after final letter. Tester preserved. Await integrated feedback; next20whenasked.",
-  "version_number": 16,
+  "game_source_commit": "06da6abd757f884b4956566608fb54f904deb260",
+  "note": "Ticket20 Split deck refinement plus23 live chord highlighting patch. User visual checks pending. Boxed formula accepted; music follow-up22 after19; no new audio bundled.",
+  "version_number": 17,
   "chosenLayout": "split",
   "formulaEntryExperimentUrl": "https://excel-reloaded-arcade-preview.kieran-adair324288.chatgpt.site/formula-entry-lab.html"
 }
