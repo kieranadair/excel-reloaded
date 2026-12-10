@@ -10,6 +10,11 @@ Build portable static output: npm run build
 Serve the build locally: npm run preview -- --port 3000
 Check the served build: npm run test:browser
 
+For a preview reached through a proxy hostname, set Vite's
+__VITE_ADDITIONAL_SERVER_ALLOWED_HOSTS environment variable to that exact
+hostname before starting the preview server. This is a server-session
+setting; no hosting-specific hostname belongs in the game or static build.
+
 The default build uses relative asset URLs and works at a domain root or
 subdirectory. To choose a deployment prefix explicitly:
 npm run build -- --base=/cellrush/
