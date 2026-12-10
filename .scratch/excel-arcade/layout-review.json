@@ -1,7 +1,7 @@
 {
   "date": "2026-12-10",
   "reason": "First public playtest: excessive eye movement between keys, instructions, ribbon and sheet; giant popups too frequent on every success.",
-  "status": "User chose B \u00b7 Split deck; default production layout",
+  "status": "B Split deck is the sole maintained production layout; A/C retired by user",
   "layouts": [
     {
       "id": "focus",
@@ -18,13 +18,6 @@
       "label": "C \u00b7 Sheet dock",
       "arrangement": "keys and instructions integrated directly beneath the sheet"
     }
-  ],
-  "comparisonRules": [
-    "same gameplay and current prompt across layout switches",
-    "switching pauses active round",
-    "workbook stays visible behind peripheral pause controls",
-    "layout selected in URL, no saved game history",
-    "ribbon remains illustrative; no ribbon-sequence engine in this follow-up"
   ],
   "majorCalloutStreaks": {
     "5": "HOT STREAK!",
@@ -64,5 +57,32 @@
   "chosenLayout": "split",
   "chosenBy": "user",
   "decision": "B definitely feels the best",
-  "selectedAt": "2026-12-10"
+  "selectedAt": "2026-12-10",
+  "activeLayouts": [
+    "split"
+  ],
+  "historicalComparisonRules": [
+    "same gameplay and current prompt across layout switches",
+    "switching pauses active round",
+    "workbook stays visible behind peripheral pause controls",
+    "layout selected in URL, no saved game history",
+    "ribbon remains illustrative; no ribbon-sequence engine in this follow-up"
+  ],
+  "latestFollowup": {
+    "date": "2026-12-10",
+    "reason": "User requested no ongoing A/C maintenance and late layout refinement.",
+    "removed": [
+      "comparison controls",
+      "layout state/query selection",
+      "A/C styles and comparison test matrix"
+    ],
+    "retained": [
+      "single Split deck and responsive adaptation",
+      "historical prototype/screenshots",
+      "input/scoring/timing/callouts"
+    ],
+    "layoutRefinementTicket": 20,
+    "order": "16/17/18 \u2192 20 \u2192 19",
+    "checks": "Build/typecheck and all four browser checks passed."
+  }
 }

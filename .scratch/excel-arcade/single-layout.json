@@ -1,0 +1,33 @@
+{
+  "date": "2026-12-10",
+  "source_commit": "6f693b4fff76644b0aa7f344219357a006bec96d",
+  "active_layout": "Split deck",
+  "removed": [
+    "A Focus stack",
+    "C Sheet dock",
+    "comparison selector",
+    "layout state/query selection",
+    "alternate CSS and test matrix"
+  ],
+  "future_refinement": {
+    "ticket": 20,
+    "blocked_by": [
+      16,
+      17,
+      18
+    ],
+    "precedes": 19,
+    "purpose": "Tune final content/presentation before final verification"
+  },
+  "checks": {
+    "typecheck": "passed",
+    "build": "passed",
+    "browser_formula": "passed",
+    "browser_ribbon": "passed",
+    "browser_round": "passed",
+    "browser_layout": "passed at1440/960/390 incl unobscured pause and milestone-only callouts"
+  },
+  "gameplay": "No recognition/scoring/timing/content changes.",
+  "history": "Original prototype and prior layout screenshots retained.",
+  "public_version": 6
+}

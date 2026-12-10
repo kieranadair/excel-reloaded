@@ -1,16 +1,16 @@
 {
   "project_id": "appgprj_6b19ee91adc88191b16ee6b2317f64e2",
-  "version_id": "appgprj_6b19ee91adc88191b16ee6b2317f64e2~appgver_33e7b451af5c8191826ff7705aedeb56",
-  "deployment_id": "appgdep_6b1a359fd52c8191b81cce2f65c28206",
+  "version_id": "appgprj_6b19ee91adc88191b16ee6b2317f64e2~appgver_6c716a87baa481919398a5d01303e7bc",
+  "deployment_id": "appgdep_6b1a37001ad481918558ada07e54cbbe",
   "url": "https://excel-reloaded-arcade-preview.kieran-adair324288.chatgpt.site",
   "audience": "public",
   "status": "succeeded",
   "published_at": "2026-12-10",
   "hosting_checkout": "/workspace/sites/excel-reloaded-preview",
-  "hosting_source_commit": "90c47df5a4ffdbd2050484d6debd248174cd1f64",
+  "hosting_source_commit": "90204f1dfa35861217553c29f2da326dc9c38125",
   "github_repository": "https://github.com/kieranadair/excel-reloaded",
-  "game_source_commit": "321edbf",
-  "note": "Ticket13: keyboard-built AVERAGE with character hints, keyboard reference/range selection, authored formula text and preset result. B default and milestone callouts retained.",
-  "version_number": 5,
+  "game_source_commit": "6f693b4fff76644b0aa7f344219357a006bec96d",
+  "note": "Split deck is the sole maintained layout; A/C and comparison selector/query handling removed. Layout refinement ticket20 follows16\u201318 and precedes finalverification19.",
+  "version_number": 6,
   "chosenLayout": "split"
 }
