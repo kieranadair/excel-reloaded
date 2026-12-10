@@ -33,3 +33,5 @@ Not accepted (2026-12-10): visuals feel like a boring retro disco rather than a 
 Production remains on public version12 while studies are reviewed. No game changes or deployment in this visual-study turn.
 
 Design feedback: user likes first study options1 (Pressure tunnel) and4 (Broken transmission); likes3 with the eye removed. Requested sound-monitor-like rave lines. New alternatives in `../design/rave-signal-studies.html`; preferences recorded in `../design/rave-study-feedback.json`. Still outside game; no deployment.
+
+Further feedback: user likes signal-study1 Acid rays and3 Phase machine;4 Waveform terrain nearly right but needs more rave/futuristic colours. New colour/perspective options in `../design/rave-terrain-colours.html`; research observations/limits in `../research/rave-terrain-colour-research.json`. Earlier Pressure tunnel/Broken transmission keepers retained.

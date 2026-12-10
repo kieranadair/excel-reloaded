@@ -1,0 +1,22 @@
+{
+  "date": "2026-12-10",
+  "purpose": "Additional electronic-design references for signal/terrain iteration; not a claim every source is1990s acid house",
+  "sources": [
+    {
+      "url": "https://www.mdmarchive.co.uk/exhibition/licktronica-:-a-design-aesthetic-and-an-electronic-music-night",
+      "observed": "Read text identifying Rob Bailey flyers and a night begun2004. Viewed archive thumbnails13137 and13136: parallel mechanical lines, repeated graphic forms, constrained ink palette. Useful for signal-line construction, not a neon-palette precedent. No artwork copied."
+    },
+    {
+      "url": "https://www.designmuseum.org/exhibitions/electronic-from-kraftwerk-to-the-chemical-brothers",
+      "observed": "Re-read text about Smith&Lyall/Chemical Brothers sensory spectacle,1024architecture reactive installation, and Weirdcore/Aphex Twin extreme visuals. Video not watched."
+    },
+    {
+      "url": "https://www.vam.ac.uk/articles/the-designers-republic",
+      "observed": "404; no claims based on this page"
+    }
+  ],
+  "interpretation": "Preserve the liked line geometry; push independently chosen emissive cyan/magenta/UV, laser lime/pink, or infrared/violet against near-black. Add one deeper perspective variation. No third-party graphics/code used.",
+  "study": "design/rave-terrain-colours.html",
+  "verification": "Syntax plus renderer/reaction execution with a minimal canvas adapter; no browser/visual acceptance claimed",
+  "production": "No runtime changes or deployment"
+}

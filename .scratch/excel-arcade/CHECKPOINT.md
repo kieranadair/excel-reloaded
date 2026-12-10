@@ -2,7 +2,11 @@
 
 Updated 2026-12-10 after ticket18 implementation and public version12. Read this before continuing.
 
-## Latest design iteration — signal studies
+## Latest design feedback — terrain colour iteration
+
+User likes signal-study1 **Acid rays** and3 **Phase machine**; keep them alongside earlier **Pressure tunnel** and **Broken transmission**. Signal-study4 **Waveform terrain** is nearly right in form, but needs more rave/futuristic colours. New study `design/rave-terrain-colours.html`: Ultraviolet terrain, Acid voltage, Infrared system (same waveform geometry/new emissive palettes), Spectral canyon (deeper perspective alternative). Each has Play motion/Correct pattern. Latest preferences in `design/rave-study-feedback.json`; extra research/limitations in `research/rave-terrain-colour-research.json`. Production unchanged. Await user response and keep iterating outside game; do not integrate or move to20 yet. Manual switching, automatic20-second active-play rotation and every-completion surface reaction remain required.
+
+## Prior design iteration — signal studies
 
 User likes first study1 **Pressure tunnel** and4 **Broken transmission**. Keep both. First study3 **Psychic signal** should lose the eye. User requested more options with rave lines like a sound monitor. New in-chat study: `design/rave-signal-studies.html` with Acid rays (no eye), Warehouse scope (six traces), Phase machine (XY loops), Waveform terrain (stacked waves). All have Play motion/Correct pattern. Feedback saved in `design/rave-study-feedback.json`. No production integration/deployment yet. Next: get feedback on these choices; do not advance to20 or integrate prematurely. Previous manual+20-second auto-rotation and every-completion reaction requirements remain.
 

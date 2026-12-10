@@ -22,5 +22,23 @@
     "Every completed prompt visibly transforms every active surface",
     "Manual switching and automatic20-second active-play rotation"
   ],
-  "next": "User feedback on signal studies, then integrate chosen set only when directed"
+  "next": "User feedback on terrain palettes; standalone iteration continues; do not integrate yet",
+  "latestUserFeedback": {
+    "keep": [
+      "Acid rays (signal study1)",
+      "Phase machine (signal study3)"
+    ],
+    "near": "Waveform terrain (signal study4): shape nearly right; make colours more rave/futuristic",
+    "earlierKeepers": [
+      "Pressure tunnel",
+      "Broken transmission"
+    ]
+  },
+  "latestStudy": "design/rave-terrain-colours.html",
+  "latestOptions": [
+    "Ultraviolet terrain",
+    "Acid voltage",
+    "Infrared system",
+    "Spectral canyon"
+  ]
 }
