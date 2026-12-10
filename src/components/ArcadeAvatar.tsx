@@ -13,11 +13,9 @@ type ArcadeAvatarProps = {
   paused: boolean;
 };
 
-const actionLabels: Record<AvatarAction, string> = {
-  idle: 'READY TO EXCEL',
+const actionLabels: Partial<Record<AvatarAction, string>> = {
   input: 'LOCKED IN',
   success: 'NICE EXECUTION',
-  miss: 'RESET. REFOCUS.',
   milestone: 'LIMIT BREAK',
 };
 
@@ -65,11 +63,6 @@ export function ArcadeAvatar({ action, actionId, award, streak, reducedEffects, 
       style={style}
       aria-label="Arcade character"
     >
-      <div className="avatar-status">PLAYER 01 <span>{actionLabels[action]}</span></div>
-      <div className="avatar-energy" aria-label={`Clean streak ${streak}`}>
-        <span>STREAK {streak.toString().padStart(2, '0')}</span>
-        <i /><i /><i />
-      </div>
       <div className="avatar-orbit" aria-hidden="true" />
       {/* Only a new presentation event restarts the move. Pause changes play state. */}
       <div className="avatar-actor" data-action={action} key={actionId}>
@@ -79,7 +72,7 @@ export function ArcadeAvatar({ action, actionId, award, streak, reducedEffects, 
         {gainsPoints && <div className="score-flare">+{award.toLocaleString('en-US')}</div>}
         {action === 'milestone' && <div className="avatar-burst" aria-hidden="true">✦</div>}
       </div>
-      <div className="avatar-caption">{actionLabels[action]}</div>
+      {actionLabels[action] && <div className="avatar-caption">{actionLabels[action]}</div>}
     </section>
   );
 }

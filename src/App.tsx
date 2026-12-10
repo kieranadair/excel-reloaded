@@ -48,10 +48,8 @@ function RoundOverlay({ state, onStart, onResume }: {
           <p className="result-score">{state.score.toLocaleString('en-US')}</p>
           <dl className="result-stats">
             <div><dt>COMPLETED</dt><dd>{state.completions}</dd></div>
-            <div><dt>BEST STREAK</dt><dd>{state.bestStreak}</dd></div>
             <div><dt>ERRORS</dt><dd>{state.errors}</dd></div>
             <div><dt>TIMEOUTS</dt><dd>{state.timeouts}</dd></div>
-            <div><dt>CLEAN RUNS</dt><dd>{state.cleanRuns}</dd></div>
           </dl>
           <button className="primary-button" onClick={onStart}>Replay <span aria-hidden="true">↗</span></button>
           <p className="overlay-note">Unfinished prompts earn no points.<br />Unfinished runs earn no bonus.</p>
@@ -139,7 +137,7 @@ export function ScriptedSheet({ state, completed }: { state: RoundState; complet
 
   return (
     <section className="sheet-panel" aria-label="Spreadsheet illustration">
-      <div className="sheet-heading"><span>{sheet.heading}</span><span className="live-tag">LIVE</span></div>
+      <div className="sheet-heading"><span>{sheet.heading}</span></div>
       <WorkbookRibbon state={state} completed={completed} />
       <div className="formula-bar"><span>{selectedAddress} · SELECTED RANGE</span><strong>{frame?.formula ?? sheet.formula}</strong></div>
       <div className={`sheet-table-wrap${appearance.grouped ? ' sheet-grouped' : ''}${dialogOpen ? ' dialog-open' : ''}`}>
@@ -188,11 +186,11 @@ export function ScriptedSheet({ state, completed }: { state: RoundState; complet
         </svg>}
       </div>
       {(appearance.frozen || appearance.trace) && <div className="sheet-state-cue">{appearance.frozen ? 'FROZEN · HEADER ROW + METRIC COLUMN' : appearance.trace === 'precedents' ? 'PRECEDENTS · INPUTS → FORMULA' : 'DEPENDENTS · VALUE → FORMULAS'}</div>}
-      <div className="sheet-change" aria-live="polite">
-        <span className="sheet-change-label">{completed ? 'APPLIED' : 'YOUR NEXT MOVE'}</span>
-        <strong>{completed ? `+${state.lastAward.toLocaleString('en-US')} points` : 'Watch the selected cells'}</strong>
-        <span>{completed ? (sheet.successMessage ?? (sheet.columnWidth ? 'Column widened · values revealed.' : 'Action applied · take in the change.')) : 'The sheet illustrates your keyboard move.'}</span>
-      </div>
+      {completed && <div className="sheet-change" aria-live="polite">
+        <span className="sheet-change-label">APPLIED</span>
+        <strong>+{state.lastAward.toLocaleString('en-US')} points</strong>
+        <span>{sheet.successMessage ?? (sheet.columnWidth ? 'Column widened · values revealed.' : 'Action applied · take in the change.')}</span>
+      </div>}
       <div className="sheet-tabs">{tabs.map(tab => <span key={tab} className={tab === activeTab ? 'sheet-tab-active' : 'sheet-tab'} aria-current={tab === activeTab ? 'page' : undefined}>▦ {tab}</span>)}<span aria-hidden="true">+</span></div>
     </section>
   );
@@ -369,9 +367,6 @@ export default function App() {
   const successfulSheet = state.phase === 'success' || (['paused', 'countdown'].includes(state.phase) && state.successRemainingMs > 0);
   const activeRound = ['playing', 'success', 'countdown'].includes(state.phase);
   const promptTimeFraction = Math.max(0, Math.min(1, state.promptRemainingMs / state.prompt.deadlineMs));
-  const statusMessage = state.phase === 'success'
-    ? `APPLIED · +${state.lastAward.toLocaleString('en-US')}${state.lastRunAward ? ` · RUN BONUS +${state.lastRunAward.toLocaleString('en-US')}` : ''}`
-    : errorVisible ? 'MISS · CORRECT PROGRESS KEPT' : state.phase === 'playing' ? 'MAKE YOUR MOVE' : '90 SECONDS. MAKE THEM COUNT.';
 
   return (
     <div className={`game-shell${reducedEffects ? ' reduced-effects' : ''}${state.phase === 'paused' || state.phase === 'countdown' ? ' presentation-paused' : ''}`}>
@@ -391,7 +386,6 @@ export default function App() {
           <div className="left-column">
             <ScriptedSheet state={state} completed={successfulSheet} />
             <section className="command-panel" aria-label="Current prompt" data-prompt-id={state.prompt.id} data-input-kind={state.prompt.kind} data-family={state.prompt.family} data-variant-id={state.prompt.variantId}>
-              <div className="eyebrow">YOUR MOVE / {state.prompt.kind !== 'chord' ? 'FOLLOW IN ORDER' : 'HOLD TOGETHER'}</div>
               {state.themedRun && <div className="themed-run" role="status" aria-label="Themed run" data-run-id={state.themedRun.theme.id} data-run-step={state.themedRun.index + 1} data-run-size={state.themedRun.entryIds.length} data-flawless={state.themedRun.flawless} data-run-base={state.themedRun.basePoints}>
                 <span>{state.themedRun.theme.label}</span>
                 <strong>{state.themedRun.index + 1} / {state.themedRun.entryIds.length}</strong>
@@ -403,26 +397,23 @@ export default function App() {
               <div className="prompt-deadline" role="progressbar" aria-label="Prompt time remaining" aria-valuemin={0} aria-valuemax={state.prompt.deadlineMs / 1000} aria-valuenow={Math.ceil(state.promptRemainingMs / 1000)}>
                 <div style={{ transform: `scaleX(${promptTimeFraction})` }} />
               </div>
-              <div className="deadline-label"><span>EXECUTION WINDOW · LEVEL {state.difficulty}</span><span>{(state.promptRemainingMs / 1000).toFixed(1)}s</span></div>
+              <div className="deadline-label"><span>EXECUTION WINDOW</span><span>{(state.promptRemainingMs / 1000).toFixed(1)}s</span></div>
             </section>
           </div>
           <div className="right-column">
             <section className="score-panel" aria-label="Round score">
-              <div className="power-line"><span>PLAYER 01</span><div className="power-bars" aria-hidden="true" /></div>
               <div className="score-label">SCORE</div>
               <AnimatedScore score={state.score} reducedEffects={reducedEffects} paused={state.phase === 'paused' || state.phase === 'countdown'} />
               <div className="round-stats">
                 <div><span>STREAK / MULTI</span><strong>{state.streak} / {state.multiplier}×</strong></div>
                 <div><span>ROUND</span><strong className="round-clock">{formatClock(state.roundRemainingMs)}</strong></div>
               </div>
-              <div className="live-stat-row"><span>{state.completions} COMPLETED</span><span>BEST STREAK {state.bestStreak}</span><span>{state.cleanRuns} CLEAN RUNS</span></div>
+              <div className="live-stat-row"><span>{state.completions} COMPLETED</span></div>
             </section>
             <ArcadeAvatar action={avatarFeedback.action} actionId={avatarFeedback.id} award={state.lastAward + state.lastRunAward} streak={state.streak} reducedEffects={reducedEffects} paused={state.phase !== 'playing' && state.phase !== 'success'} />
           </div>
-          <footer className="round-ticker"><span>{statusMessage}</span><span>{successfulSheet ? 'TAKE IN THE MOVE · NEXT PROMPT IN A MOMENT' : `${state.errors} ERRORS / ${state.timeouts} TIMEOUTS`}</span></footer>
           <RoundOverlay state={state} onStart={startRound} onResume={resumeRound} />
         </div>
-        <p className="platform-note"><span>WINDOWS KEYBOARD</span> Chords: hold together. Arrows: press in order. <span>NO SKIP. ALL SPEED.</span></p>
       </main>
       {celebration && state.phase === 'success' && <div key={celebration.completion} className="screen-celebration" data-kind={celebration.kind} aria-hidden="true">{celebration.text}</div>}
       {errorVisible && activeRound && <div key={state.errors + state.timeouts} className="mistake-flash" aria-hidden="true">✕</div>}
