@@ -143,5 +143,22 @@
     "Manual switching",
     "Automatic switching every20 seconds of active play, frozen on pause"
   ],
-  "production": "No integration/deployment in this turn; public version12 remains unchanged"
+  "production": "No integration/deployment in this turn; public version12 remains unchanged",
+  "productionSelection": {
+    "status": "chosen and integrated by request; finalEdgevisualacceptancepending",
+    "patterns": [
+      "Fractal overdose",
+      "Acid xerox",
+      "Seahorse spiral",
+      "Psychotropic ink",
+      "Chrome eclipse",
+      "Sonic engraving",
+      "Hardcore cut-up",
+      "Dreamscape transmission",
+      "Pressure tunnel",
+      "Spectral canyon"
+    ],
+    "palettePolicy": "sevenflyer-inspiredfamilies acrossfixedshapes",
+    "sourceCommit": "f5340789624f2ed169c81fe882d13f12ee3b3b4c"
+  }
 }

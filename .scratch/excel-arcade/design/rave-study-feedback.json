@@ -1,6 +1,6 @@
 {
   "date": "2026-12-10",
-  "status": "standalone design iteration; production unchanged",
+  "status": "10pattern game integration implemented/published; finaluserplaytestpending",
   "userFeedback": {
     "keep": [
       "Pressure tunnel (study1 option1)",
@@ -22,15 +22,15 @@
     "Every completed prompt visibly transforms every active surface",
     "Manual switching and automatic20-second active-play rotation"
   ],
-  "next": "Present master list; do not infer request to integrate",
+  "next": "Focused finalEdgeplaytest of integratedset; layout20whenasked",
   "latestUserFeedback": {
-    "result": "Yes to all5flyer-expansion studies; requests master list of everything liked",
-    "newlyApproved": [
+    "request": "Find common style, choose10around favourites, fixedpatternidentities withrotatingcolours, begin gamechanges",
+    "favourites": [
+      "Fractal overdose",
+      "Acid xerox",
       "Seahorse spiral",
-      "Chrome eclipse",
-      "Hardcore cut-up",
       "Psychotropic ink",
-      "Sonic engraving"
+      "Chrome eclipse with matchingpalette"
     ]
   },
   "latestStudy": "design/rave-flyer-expansion.html",
@@ -89,5 +89,6 @@
     ],
     "retention": "All8explicitly selected by user; latest5confirmed Yes to all"
   },
-  "masterList": "design/pattern-master-list.json"
+  "masterList": "design/pattern-master-list.json",
+  "productionSelection": "design/pattern-master-list.json productionSelection"
 }

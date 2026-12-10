@@ -1,54 +1,62 @@
 {
   "ticket": 18,
   "date": "2026-12-10",
-  "status": "not accepted; standalone visual iteration required",
-  "codeCommit": "6bc4a52be834a3f430c32376c3f60d5e19435103",
-  "presets": [
-    "LIQUID sinusoidal distorted contours",
-    "VECTOR red-white line fans",
-    "ACID yellow shaded tile field",
-    "RASTER neon bands"
+  "status": "reworked and integrated; final user Edge playtest pending",
+  "baseline": "8db62c62534d49cc7e7969ee269e39bf70813b45",
+  "codeCommit": "f5340789624f2ed169c81fe882d13f12ee3b3b4c",
+  "reviewFixCommit": "e907b68b205066a8f6925c23d446821227f1782b",
+  "selectedPatterns": [
+    "Fractal overdose",
+    "Acid xerox",
+    "Seahorse spiral",
+    "Psychotropic ink",
+    "Chrome eclipse",
+    "Sonic engraving",
+    "Hardcore cut-up",
+    "Dreamscape transmission",
+    "Pressure tunnel",
+    "Spectral canyon"
   ],
-  "limits": {
-    "targetMaxFps": 30,
-    "maxPixelRatio": 1.5,
-    "maxPixels": 1500000,
-    "geometry": "fixed bounded loop counts; no image/shader downloads or new dependencies"
+  "selectionReason": "Eight flyer-led designs plus two curved optical/waveform identities; favourites first. Common style: dense fractals/optical fields, fixed identities, rough print, fluorescent contrast, coherent palettes and surreal chrome forms.",
+  "rotation": {
+    "seconds": 20,
+    "clock": "consumed round time, including success hold; frozen pause/countdown; replay resets schedule",
+    "manual": "advance scene/palette; leave20sround schedule intact",
+    "milestone": "stronger reaction, no extra scene switch"
   },
+  "palettes": "Seven shared flyer-inspired palettes, smoothly circulating colour independently of fixed geometry/seeds; Chrome eclipse uses same colour families",
   "agentChecks": {
-    "tests": "97 passed",
+    "tests": "97passed",
     "typecheck": "passed",
-    "build": "passed",
-    "diffCheck": "passed",
-    "reviews": {
-      "standards": "no findings",
-      "spec": "no findings"
-    },
+    "build": "passed incl9.46kBbundledworker",
+    "whitespace": "passed",
     "prototypeHashes": "unchanged",
-    "browser": "Not completed: supported sites-preview service exited on listen EPERM 127.0.0.1:4173. No alternative browser route or broad matrix run. Actual frame cost, responsiveness and visual acceptance pending user."
+    "focusedRendererCheck": "All10react; seven actual raster outputs change >10%pixels on completion and change under alternatepalette; three geometry render command paths change.10scene cycle visits all once and returns with differentpalette. Minimal canvas adapter, not browser acceptance.",
+    "fieldCpuSamplesMs": {
+      "fractalOverdose": 40.5,
+      "acidXerox": 24.9,
+      "seahorse": 18.9,
+      "ink": 8.4,
+      "engraving": 11.6,
+      "cutup": 13.6,
+      "pressure": 9.8
+    },
+    "sampleLimit": "Single Node computation samples, not browserFPS. Heavyworkinworker;1inflight/coalescedlatest state;20requests/sec global cap,1Moutputpixels,320x180raster max.",
+    "standardsReview": "Refresh/ackcap finding fixed in followupcommit; recheckclear",
+    "specReview": "no findings",
+    "browser": "Not run; nativeWindowsEdge worker/CSP/feel acceptance pending, following user lowcostchecks policy",
+    "deployedAsset": "Public background-worker-DuhV3sd5.js HTTP200,text/javascript,9463bytes; confirms asset reachability, not worker execution/CSP/Edge visual acceptance"
   },
   "userChecks": {
-    "status": "rejected: patterns feel boring/disco rather than rave; one surface does not visibly react to completion",
+    "status": "pending",
     "passCriteria": [
-      "Use Scene to cycle LIQUID, VECTOR, ACID and RASTER; four distinct scenes render. Start a round: motion appears behind the unchanged sheet/keys.",
-      "Ordinary success briefly pulses current scene; earned streak/run changes scene. Input timing and major slogan cadence remain unchanged.",
-      "Pause/tab away freezes scene; resume has no large time jump. Reduced FX stops continuous background motion.",
-      "Full and half-monitor windows: sheet/keys stay crisp, no horizontal overflow; scene changes and active typing feel smooth without distracting from instructions."
+      "Scene cycles ten visibly distinct patterns; favourites have the approved flyer feel and Chrome eclipse matches their palette family.",
+      "Every correct completion visibly deforms active scene; streak/run reactions stronger. Sheet,keys and score stay crisp and input remains responsive.",
+      "Scenes auto-change at20/40/60/80 active round seconds; pause freezes that schedule; manual switching works and does not reset it.",
+      "Colours rotate while pattern identity remains consistent; Reduced FX is still between scene changes. Pause/tab away freezes motion; resume/replay does not repeat an old completion burst."
     ]
   },
-  "previousUserCheck": {
-    "ticket": 17,
-    "result": "All pass, user confirmed 2026-12-10"
-  },
-  "nextTicket": 18,
-  "rework": {
-    "workflow": "Approve patterns in chat outside game before integration",
-    "requirements": [
-      "Research90s acid-house/rave flyer and video design",
-      "Every completed prompt visibly transforms the current surface",
-      "Retain manual switching and automatically rotate every20 seconds"
-    ],
-    "study": "design/rave-studies.html",
-    "runtimeChangesThisTurn": "none"
-  }
+  "nextTicket": 20,
+  "priorAttempt": "implementation-18-first-pass.json retains rejectedversion12evidence",
+  "publicVersion": 13
 }

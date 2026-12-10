@@ -1,0 +1,54 @@
+{
+  "ticket": 18,
+  "date": "2026-12-10",
+  "status": "not accepted; standalone visual iteration required",
+  "codeCommit": "6bc4a52be834a3f430c32376c3f60d5e19435103",
+  "presets": [
+    "LIQUID sinusoidal distorted contours",
+    "VECTOR red-white line fans",
+    "ACID yellow shaded tile field",
+    "RASTER neon bands"
+  ],
+  "limits": {
+    "targetMaxFps": 30,
+    "maxPixelRatio": 1.5,
+    "maxPixels": 1500000,
+    "geometry": "fixed bounded loop counts; no image/shader downloads or new dependencies"
+  },
+  "agentChecks": {
+    "tests": "97 passed",
+    "typecheck": "passed",
+    "build": "passed",
+    "diffCheck": "passed",
+    "reviews": {
+      "standards": "no findings",
+      "spec": "no findings"
+    },
+    "prototypeHashes": "unchanged",
+    "browser": "Not completed: supported sites-preview service exited on listen EPERM 127.0.0.1:4173. No alternative browser route or broad matrix run. Actual frame cost, responsiveness and visual acceptance pending user."
+  },
+  "userChecks": {
+    "status": "rejected: patterns feel boring/disco rather than rave; one surface does not visibly react to completion",
+    "passCriteria": [
+      "Use Scene to cycle LIQUID, VECTOR, ACID and RASTER; four distinct scenes render. Start a round: motion appears behind the unchanged sheet/keys.",
+      "Ordinary success briefly pulses current scene; earned streak/run changes scene. Input timing and major slogan cadence remain unchanged.",
+      "Pause/tab away freezes scene; resume has no large time jump. Reduced FX stops continuous background motion.",
+      "Full and half-monitor windows: sheet/keys stay crisp, no horizontal overflow; scene changes and active typing feel smooth without distracting from instructions."
+    ]
+  },
+  "previousUserCheck": {
+    "ticket": 17,
+    "result": "All pass, user confirmed 2026-12-10"
+  },
+  "nextTicket": 18,
+  "rework": {
+    "workflow": "Approve patterns in chat outside game before integration",
+    "requirements": [
+      "Research90s acid-house/rave flyer and video design",
+      "Every completed prompt visibly transforms the current surface",
+      "Retain manual switching and automatically rotate every20 seconds"
+    ],
+    "study": "design/rave-studies.html",
+    "runtimeChangesThisTurn": "none"
+  }
+}

@@ -157,3 +157,7 @@ Supporting sources:
 ### Ticket18 visual rework (latest user correction)
 
 The first background implementation was not accepted. Develop and iterate moving patterns outside the game in chat before integrating a revised set. Aim for researched90s acid-house/rave visual energy; every correct completed prompt must visibly affect every preset. Keep manual switching and automatically switch scenes every20 seconds. Use active-play timing that freezes while paused. Ticket20 remains after accepted background rework.
+
+### Approved ten-pattern integration direction
+
+Latest user instruction authorizes integration. Select10around the favourites Fractal overdose,Acid xerox,Seahorse spiral,Psychotropic ink and Chrome eclipse. Preserve dense flyer-like shapes, coherent fluorescent palettes, rough texture and surreal early-CG forms. Rotate colours independently of each fixed pattern identity. Chrome must use the same palette family. Every completion visibly affects current surface; manual switching and20-second active-play rotation required. Prior standalone-only instruction is superseded; preserved studies remain reference material.

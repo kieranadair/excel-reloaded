@@ -1,8 +1,25 @@
 # Resume here — Excel arcade
 
-Updated 2026-12-10 after ticket18 implementation and public version12. Read this before continuing.
+Updated 2026-12-10 after ten-pattern ticket18 rework and public version13. Read this before continuing.
 
-## Latest approval — master pattern list
+## Latest implementation — ten-pattern flyer set integrated and published
+
+**User explicitly authorized integration**, superseding all earlier standalone-only/no-integration statements below. Requested common visual elements, choose10around favourites Fractal overdose, Acid xerox, Seahorse spiral, Psychotropic ink and Chrome eclipse (recoloured similarly), preserve identities while colours rotate.
+
+Implemented `f534078`; shared-render-cap review fix `e907b68`. Public **Sitesversion13 succeeded**, sameURL below; IDs/sourceSHA in `public-preview.json`. Canonical GitHub branchmain includes runtime plus subsequent checkpoint records. Ticket18reworked/ready-for-human; **final integrated Edge visual acceptance pending**. Next20layout refinement onlywhenasked, then19; don't silently implement.
+
+Selected10, in cycle order: **Fractal overdose, Acid xerox, Seahorse spiral, Psychotropic ink, Chrome eclipse, Sonic engraving, Hardcore cut-up, Dreamscape transmission, Pressure tunnel, Spectral canyon**. Eightflyer-led choices plus2shape variations. Earlier studies/13master selections preserved; productionchoice recorded in `design/pattern-master-list.json`.
+
+- Shared7flyer-inspired palettes in `src/presentation/backgrounds.ts`, slowlycirculating hues independent of fixedfractalseeds/patternidentity. Chromescenes derive allcolour from these samepalettes. Dense highcontrast curves/opticaldetail, roughprint texture, surrealCG, no copiedflyerart.
+- Scene button advances scene+palette. Automaticchanges at20/40/60/80seconds of consumed roundtime (clock1:10/0:50/0:30/0:10); includes successhold, freezes pause/countdown. Manualchoice doesnot resetautomatic schedule; Replay resets schedule but retains current scene. Milestones strengthen pulse, no extra scene switch. Everycompletion deforms currentpattern; monotonicreaction IDs andclear-on-replay prevent oldburst replay.
+- `background-worker.ts` Vite-bundled moduleworker + OffscreenCanvas owns heavyfields/scenes. Component createsfreshcanvas/worker permount (StrictModesafe), oneinflight render, coalescedlatestpending, global20requests/sec gate incl resize/ack/refresh, output1Mpixels/DPR1.5. Fields cap320x180; fixedcomplexity. Failed/unsupportedworker -> lowcostCSSfallback, gamecontinues. Pause/hidden/ReducedFX stopambient loop; ReducedFX staticbetween scenechanges, no latentburst.
+- `background-fields.ts`:7raster identities. `background-scenes.ts`:chrome,dreamscape,canyon. Source notes `background-sources.json`; no addeddependencies or newapplicationMarkdown. Recognition/scoring/content/deadlines unchanged.
+- Agentchecks:97tests/typecheck/build/whitespace pass, workerbundled9.46kB. Focusedrenderer check confirms all10reaction paths;7actual rasterbuffers change >10%pixels oncompletion andchange underalternatepalette.10scene cycle complete andreturns differentpalette. SingleNodeCPUfieldsamples8.4–40.5ms are NOT browserFPS; heavyworkisolatedinworker. Both reviews clear aftercapfix. Prototype/screenshot hashes unchanged. NativepublicworkerHTTP200 JavaScript9463bytes; not workerexecution/CSP certification. No broadbrowsermatrix.
+- **Usercheckpending** (`implementation-18.json`):10distinctscenes withfavouritefeel/sharedchromepalette; visibleevery-completion deformation; colourvariationwithoutidentityloss;20sec/manualswitch + pausefreeze; ReducedFXstatic; sheet/keyreadability andtypingresponsiveness. NativeEdge/CSP/actualvisualsmoothness notclaimed.
+
+Rejectedversion12record preserved as `implementation-18-first-pass.json`. Prior standalone-approved designs remain reference material, not integration acceptance.
+
+## Prior approval — master pattern list
 
 User says **Yes to all**5flyer-expansion patterns. All8flyer-led studies now explicitly selected. Asked for master list of everything liked; **no integration request**. Canonical `design/pattern-master-list.json` records13selected patterns with exact study/scene pointers: Pressure tunnel, Broken transmission, Acid rays(no eye), Phase machine, Spectral canyon, Fractal overdose, Dreamscape transmission, Acid xerox, Seahorse spiral, Chrome eclipse, Hardcore cut-up, Psychotropic ink, Sonic engraving.
 
@@ -62,11 +79,11 @@ Tickets17–18 are implemented, reviewed and published as public version12. User
 
 ## Resume instructions
 
-Planning and all nine implementation tickets are approved. Tickets 11–18 plus the public-playtest follow-ups are implemented, reviewed and published. **B · Split deck is the sole maintained gameplay layout:** “B definitely feels the best.” Do not restart layout exploration or planning. A/C, the comparison selector and layout-query handling are removed from production. Ticket 20 revisits the layout after16–18, before19 final verification. The next sequential implementation slice is **ticket 20, final gameplay layout refinement**, when asked. Layout refinement20 is next, then finalverification19. Do not silently implement the whole graph.
+Planning and all nine implementation tickets are approved. Tickets 11–18 plus the public-playtest follow-ups are implemented, reviewed and published. **B · Split deck is the sole maintained gameplay layout:** “B definitely feels the best.” Do not restart layout exploration or planning. A/C, the comparison selector and layout-query handling are removed from production. Ticket 20 revisits the layout after16–18, before19 final verification. The next sequential implementation slice is **ticket 20, final gameplay layout refinement**, when asked after this integration review. Layout refinement20 is next, then finalverification19. Do not silently implement the whole graph.
 
 **Canonical application checkout:** `/workspace/excel-reloaded`, origin `https://github.com/kieranadair/excel-reloaded`, branch `main`. The `/workspace` root itself has no usable Git repository. Work in the canonical checkout. Ticket16 code commit is `c7b5b17`; inspect Git for subsequent verification/checkpoint records and current state. The working tree was clean and tracking origin/main before this update.
 
-**Live public preview:** https://excel-reloaded-arcade-preview.kieran-adair324288.chatgpt.site . User explicitly approved public hosting after Cloud portal access failures. It is Sites version 12, successfully published. Reuse this Site, never create a duplicate. IDs, source commit and hosting snapshot are in `public-preview.json`.
+**Live public preview:** https://excel-reloaded-arcade-preview.kieran-adair324288.chatgpt.site . User explicitly approved public hosting after Cloud portal access failures. It is Sites version 13, successfully published. Reuse this Site, never create a duplicate. IDs, source commit and hosting snapshot are in `public-preview.json`.
 
 Read next, in order:
 1. This checkpoint.

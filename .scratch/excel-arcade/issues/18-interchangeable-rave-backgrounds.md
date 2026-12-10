@@ -4,7 +4,7 @@
 
 **Blocked by:** 11: Play a complete round with chords.
 
-**Status:** ready-for-agent
+**Status:** ready-for-human
 
 Spec: [Excel arcade — solo first release](../spec.md).
 
@@ -45,3 +45,9 @@ User rejected latest colour/shard studies as still too twee and supplied9collage
 User says all3flyer-led studies are much stronger and wants all retained, plus5more in the same style. Original3remain unchanged. Added `../design/rave-flyer-expansion.html`: Seahorse spiral, Chrome eclipse, Hardcore cut-up, Psychotropic ink, Sonic engraving. Keep all8; original3selected, new5await feedback. Evidence/limits: `../research/rave-flyer-expansion.json`. Production unchanged.
 
 User confirms “Yes to all”5flyer-expansion studies and asks for master list. Canonical list `../design/pattern-master-list.json` contains13selected complete patterns plus3partial likes (Yellow rush/Laser drive motion, Prism storm action spiral) whose later revisions were not accepted. All8flyer-led studies now explicitly selected. No integration request inferred.
+
+## Ten-pattern integration — superseding user instruction
+
+User explicitly asked to select10around Fractal overdose,Acid xerox,Seahorse spiral,Psychotropic ink and Chrome eclipse, expanding the same style with rotating colours and consistent pattern identity. Integrated the8flyer-led choices plus Pressure tunnel and Spectral canyon. Shared7palettes; Chrome uses those same families.20-second active-play automatic rotation plus manual selection; every completion deforms current pattern, milestones intensify without extra switches. Worker isolates heavy raster work; fixed budgets/coalescing/reducedFX/fallback.
+
+Implementation and checks in `../implementation-18.json`; rejectedfirstpass evidence retained in `../implementation-18-first-pass.json`. Prior do-not-integrate instructions superseded by latestexplicitrequest. User acceptance of the integrated set is pending; nextlayout20onlywhenasked.
