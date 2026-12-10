@@ -1,20 +1,20 @@
 # Resume here — Excel arcade
 
-Updated 2026-12-10 for user-requested checkpoint and compaction, after the user selected layout B.
+Updated 2026-12-10 after implementing, reviewing and publishing ticket 12. Read this before continuing.
 
 ## Resume instructions
 
-Planning and all nine implementation tickets are approved. Ticket 11 and its public-playtest follow-ups are implemented, committed, pushed and published. **B · Split deck is the user-selected default:** “B definitely feels the best.” Do not restart layout exploration or planning. Do not implement during this checkpoint/compact turn. Await the user's next instruction; the next sequential implementation slice is **ticket 12, ribbon sequences**. Other independently unblocked slices are 13, 17 and 18. Do not silently implement the whole graph.
+Planning and all nine implementation tickets are approved. Tickets 11 and 12 plus the public-playtest follow-ups are implemented, reviewed and published. **B · Split deck is the user-selected default:** “B definitely feels the best.” Do not restart layout exploration or planning. The next sequential implementation slice is **ticket 13, keyboard-built formulas**, when asked. Other independently unblocked slices are 17 and 18. Do not silently implement the whole graph.
 
-**Canonical application checkout:** `/workspace/excel-reloaded`, origin `https://github.com/kieranadair/excel-reloaded`, branch `main`. The `/workspace` root itself has no usable Git repository. Work in the canonical checkout. Latest commit before this checkpoint was `e4f76a2`; inspect Git for the subsequent checkpoint commit and current state. The working tree was clean and tracking origin/main before this update.
+**Canonical application checkout:** `/workspace/excel-reloaded`, origin `https://github.com/kieranadair/excel-reloaded`, branch `main`. The `/workspace` root itself has no usable Git repository. Work in the canonical checkout. Ticket 12 code commits are `fc89ff7` and review fixes `21f3df7`; inspect Git for subsequent verification/checkpoint records and current state. The working tree was clean and tracking origin/main before this update.
 
-**Live public preview:** https://excel-reloaded-arcade-preview.kieran-adair324288.chatgpt.site . User explicitly approved public hosting after Cloud portal access failures. It is Sites version 3, successfully published. Reuse this Site, never create a duplicate. IDs, source commit and hosting snapshot are in `public-preview.json`.
+**Live public preview:** https://excel-reloaded-arcade-preview.kieran-adair324288.chatgpt.site . User explicitly approved public hosting after Cloud portal access failures. It is Sites version 4, successfully published. Reuse this Site, never create a duplicate. IDs, source commit and hosting snapshot are in `public-preview.json`.
 
 Read next, in order:
 1. This checkpoint.
 2. `architecture.md`, `spec.md`, `implementation-index.md`.
 3. `layout-review.json` for the chosen layout and callout correction.
-4. The next requested individual ticket, normally `issues/12-play-ribbon-sequences.md`.
+4. The next requested individual ticket, normally `issues/13-build-keyboard-formulas.md`.
 5. Actual `src/App.tsx`, `src/styles.css`, `src/game/` and the latest screenshots under `implementation/layouts/`.
 
 The original `/workspace/.scratch/excel-arcade/CHECKPOINT.md` is a synchronized entry point. Its other files are historical copies; the canonical checkout owns future work. Earlier spec/decision statements that production has not started or no public deployment exists are historical and superseded here.
@@ -29,9 +29,9 @@ Portable public browser game for Windows-keyboard Excel power users, especially 
 
 ## Current production game and chosen visual direction
 
-TypeScript + Vite + React, CSS/SVG foreground, procedural SVG background; no server required. `src/game/round.ts` is independent of React. Public API: `createRound(options?)`, `roundReducer(state,event)`; events start/tick(elapsedMs)/keyDown(code,repeat)/keyUp(code)/pause/resume. Types and content are separate. UI synchronizes performance time before input/pause, not just animation frames. Three production prompts: Percentage, Currency, Number formatting. Stable Start/Resume/Replay DOM.
+TypeScript + Vite + React, CSS/SVG foreground, procedural SVG background; no server required. `src/game/round.ts` is independent of React. Public API: `createRound(options?)`, `roundReducer(state,event)`; events start/tick(elapsedMs)/keyDown(code,repeat)/keyUp(code)/pause/resume. Types and content are separate. UI synchronizes performance time before input/pause, not just animation frames. Four equally weighted production entries: Percentage, Currency, Number formatting and AutoFit Column Width (Alt → H → O → I). AutoFit uses 25,000 base / 10s; two authored sheet fixtures are selected after entry sampling. Ordered hints mark accepted/current steps in place, and content-owned milestones/tool metadata drive the ribbon. Incorrect input preserves accepted steps, repeats do not advance, held Alt carry-over is accepted, stale/extra held keys block progress until released. Repeated letters require distinct presses. No formula recognition yet. Stable Start/Resume/Replay DOM.
 
-**B · Split deck:** spreadsheet on the left, instructions/keycaps directly to its right beside the result column; compact score/time/avatar sidebar at the far right. The workbook's Home ribbon is illustrative only: Font/Number tools, General before success and target number format afterward. It does not implement ticket 12 recognition. Avatar remains a placeholder. User chose B after trying A Focus stack and C Sheet dock; alternatives remain available via comparison buttons/query selection as reference. Default without a layout query is `split`.
+**B · Split deck:** spreadsheet on the left, instructions/keycaps directly to its right beside the result column; compact score/time/avatar sidebar at the far right. The workbook Home ribbon illustrates Font/Number tools for chords and ordered KeyTips/Format/AutoFit milestones for AutoFit. Its selected column widens and preset values are revealed on completion. No spreadsheet execution semantics determine correctness. Avatar remains a placeholder. User chose B after trying A Focus stack and C Sheet dock; alternatives remain available via comparison buttons/query selection as reference. Default without a layout query is `split`.
 
 Changing layouts pauses and preserves the current prompt/progress. Ready/paused/countdown controls sit in the peripheral sidebar, keeping the workbook visible. At ≤600px a compact header control keeps the workbook unobscured; results still use an overlay. Reduced FX stays supported. No layout/history persistence.
 
@@ -53,7 +53,7 @@ Target researched 23 finance shortcut families plus six typed functions: AVERAGE
 
 `prototype/play.html` is the old playable primary-source experiment, not production. `prototype/index.html` is an older visual study. Preserve all originals/backups. `prototype/screenshots/08-arcade-reference-pass.png` is the original reference. That prototype's sheet-top-left/keys-below composition is historical: **B now supersedes its layout**, while mechanics/arcade feel remain references. It has chord/ribbon/AVERAGE-MIN-MAX experiments beyond current production. Old unused F4 scaffolding is not a requirement.
 
-Latest production captures: `implementation/layouts/{focus,split,dock}-{1440,960}.png`. Original prototype/screenshot SHA256s are in `implementation-11.json` and remain unchanged. Historical planning is in `checkpoint-planning-history.md`; previous longer implementation checkpoint is `checkpoint-before-b-layout.txt`.
+Ticket 12 capture: `implementation/ribbon-success.png`; verification/reviews: `implementation-12.json`; exact-path corroboration: `research/autofit-verification.json`. Latest layout captures: `implementation/layouts/{focus,split,dock}-{1440,960}.png`. Original prototype/screenshot SHA256s are in `implementation-11.json` and remain unchanged. Both independent ticket 12 review axes have no remaining actionable findings. Prior AutoFit primary-source wording conflict is preserved; Microsoft confirms the menu route and Ablebits independently confirms exact KeyTips, as recorded in the verification JSON. No fresh native Windows execution claimed. Historical planning is in `checkpoint-planning-history.md`; previous longer implementation checkpoint is `checkpoint-before-b-layout.txt`.
 
 Downloaded soundtrack: `assets/audio/acid-breaks-471277.mp3`, user-selected Pixabay Acid Breaks, 8,444,928 bytes, 263.904s. Provenance JSON/license summary/README saved; not wired into production yet. One track/default suitably licensed sounds initially; assets remain replaceable.
 
@@ -63,13 +63,13 @@ User-uploaded Jesus_On_Es.lha contains16 MOD music files only, no visual demo. A
 
 ## Checks and ticket graph
 
-Passed:13 focused input/time gameplay tests; complete Chromium round flow; layout browser checks at1440/960/390, desktop keys+sheet visible together, same prompt across switches, milestone5/10/20 vs ordinary successes, no resume replay, recovered prompt no milestone, unobscured workbook after pause. Default B verified. Typecheck/build pass. Original static build also checked under `/excel-reloaded/`. Standards/spec reviews have no remaining actionable findings; narrow-overlay and typed ribbon-format mapping findings were fixed.
+Passed:18 focused input/time gameplay tests (including ordered paths, recovery, repeated letters, modifier/pause behavior and mixed bag/fixture sampling); targeted ribbon browser check; complete Chromium round flow; layout browser checks at1440/960/390, desktop keys+sheet visible together, same prompt across switches, milestone5/10/20 vs ordinary successes, no resume replay, recovered prompt no milestone, unobscured workbook after pause. Default B verified. Typecheck/build pass. Original static build also checked under `/excel-reloaded/`. Standards/spec reviews have no remaining actionable findings; narrow-overlay and typed ribbon-format mapping findings were fixed.
 
-Commands from canonical checkout: `npm ci`, `npm run dev -- --port 3000`, `npm run typecheck`, `npm test`, `npm run build`, `npm run preview -- --port 3000 --strictPort`, `npm run test:browser`, `npm run test:layouts`. Browser scripts need a serving app; APP_URL overrides localhost3000, CHROMIUM_EXECUTABLE selects browser, default `/usr/bin/chromium`. Dependencies installed and lockfile committed. Default relative deployment base; `npm run build -- --base=/prefix/` supported. No runtime workspace/attachment/Cloud URL dependencies.
+Commands from canonical checkout: `npm ci`, `npm run dev -- --port 3000`, `npm run typecheck`, `npm test`, `npm run build`, `npm run preview -- --port 3000 --strictPort`, `npm run test:browser`, `npm run test:layouts`, `npm run test:ribbon`. Browser scripts need a serving app; APP_URL overrides localhost3000, CHROMIUM_EXECUTABLE selects browser, default `/usr/bin/chromium`. Dependencies installed and lockfile committed. Default relative deployment base; `npm run build -- --base=/prefix/` supported. No runtime workspace/attachment/Cloud URL dependencies.
 
 Trust the user's prior successful12-trial Windows Edge input export broadly (`research/windows-edge-input-check.json`, first-pass readout). Linux Chromium is not native Windows certification. User wants cheap representative checks and short structured native mini-tests only for genuine gaps; no exhaustive recertification or Excel execution tests.
 
-Tickets11–19 are individual approved files; don't republish/renumber. 11 implemented/ready-for-human, remaining ready-for-agent. Dependencies:12→11;13→11;14→12,13;15→13;16→14,15;17→11;18→11;19→14,15,16,17,18. Callout cadence has a follow-up implementation, but full17 avatar/audio is NOT done. Read installed implement skill before the next implementation task: `/home/agent/.codex/plugins/cache/mattpocock/mattpocock-skills/1.3.2/skills/engineering/implement/SKILL.md`.
+Tickets11–19 are individual approved files; don't republish/renumber. 11 and 12 implemented/ready-for-human, remaining ready-for-agent. Dependencies:12→11;13→11;14→12,13;15→13;16→14,15;17→11;18→11;19→14,15,16,17,18. Callout cadence has a follow-up implementation, but full17 avatar/audio is NOT done. Read installed implement skill before the next implementation task: `/home/agent/.codex/plugins/cache/mattpocock/mattpocock-skills/1.3.2/skills/engineering/implement/SKILL.md`.
 
 ## Hosting operations after compaction
 

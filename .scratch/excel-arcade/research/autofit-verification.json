@@ -1,0 +1,14 @@
+{
+  "checked": "2026-12-10",
+  "command": "AutoFit Column Width",
+  "windows_path": [
+    "Alt",
+    "H",
+    "O",
+    "I"
+  ],
+  "exact_path_source": "https://www.ablebits.com/office-addins-blog/autofit-excel-columns-rows/",
+  "excerpt": "ng the other columns or rows. To autofit the entire sheet , press Ctrl + A or click the Select All button. Press one of the following keyboard shortcuts: To AutoFit column width : Alt + H , then O , and then I To AutoFit row height : Alt + H , then O , and then A Please pay attention that you should not hit all the keys together, rather each key/key combination is pressed and released in turn: Alt + H selects the Home tab on the ribbon. O opens the Format menu. I selects the AutoFit Column Width option. A selects the AutoFit Row Height option. If you are not sure you can remember the whole sequence, don't worry, as soon as you press the first key combination ( Alt + H ) Excel will display the keys to access all options on the ribbon, and once you open the Format menu, you will see the keys to select its items: Excel AutoFit not working In most situations, the Excel AutoFit feature works without a",
+  "microsoft_command_route": "https://support.microsoft.com/en-us/office/change-the-column-width-and-row-height-72f5e3cc-994d-43e8-ae58-9774a0905f46",
+  "conclusion": "Microsoft documents Home > Cells > Format > AutoFit Column Width; Ablebits independently documents the exact sequential KeyTips and their menu meanings. This corroborates the practitioner path despite the previously recorded Microsoft screen-reader wording conflict. No new native Windows Excel execution claimed."
+}

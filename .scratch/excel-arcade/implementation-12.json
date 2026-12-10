@@ -1,0 +1,32 @@
+{
+  "ticket": 12,
+  "status": "ready-for-human",
+  "implementation_commit": "fc89ff7",
+  "entry": "autofit-column",
+  "path": [
+    "Alt",
+    "H",
+    "O",
+    "I"
+  ],
+  "base_points": 25000,
+  "deadline_ms": 10000,
+  "fixtures": 2,
+  "checks": {
+    "engine_tests": 18,
+    "typecheck": "passed",
+    "build": "passed",
+    "browser_round": "passed",
+    "browser_layouts": "passed",
+    "browser_ribbon": "passed"
+  },
+  "scope": "Ordered key recognition and authored sheet illustration; no Excel execution. Layout B and existing scoring/hold/callout rules retained.",
+  "native_evidence": "Prior Windows Edge trials reused; current automation is Linux Chromium.",
+  "screenshot": "implementation/ribbon-success.png",
+  "review_fix_commit": "21f3df7",
+  "reviews": {
+    "standards": "No remaining actionable findings after content metadata/shared helper fixes.",
+    "spec": "No unresolved actionable findings after corroborating exact AutoFit keys; see research/autofit-verification.json."
+  },
+  "public_version": 4
+}

@@ -16,4 +16,4 @@ Approved nine-slice breakdown, published 2026-12-09. Each linked file is a separ
 | [18: Deliver interchangeable rave backgrounds](issues/18-interchangeable-rave-backgrounds.md) | 11 |
 | [19: Finish focused compatibility checks and gameplay tuning](issues/19-targeted-checks-and-tuning.md) | 14, 15, 16, 17, 18 |
 
-**Ticket 11 is implemented and ready for human play review.** Next unblocked slices are 12, 13, 17 and 18. After it completes, ribbon, formula, avatar/audio and background slices become available; follow the declared blockers. This index is navigation, not a combined ticket or implementation completion report.
+**Tickets 11 and 12 are implemented and ready for human play review.** Next sequential slice is 13; other unblocked slices are 17 and 18. After it completes, ribbon, formula, avatar/audio and background slices become available; follow the declared blockers. This index is navigation, not a combined ticket or implementation completion report.
