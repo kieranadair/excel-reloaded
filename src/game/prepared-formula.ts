@@ -1,11 +1,10 @@
-import type { GamePrompt } from './types';
+import type { GamePrompt, SheetAppearance } from './types';
 
 export function preparedFormula(
   prompt: Omit<GamePrompt, 'kind' | 'keys' | 'instruction' | 'deadlineMs'>,
   name: string,
   argumentsText: string,
-  referenceRows: number[],
-  referenceColumns: number[],
+  references: { rows: number[]; columns: number[]; cells?: SheetAppearance['referenceCells'] },
 ): GamePrompt {
   const prefix = `=${name}`;
   const formula = prefix + argumentsText;
@@ -27,8 +26,11 @@ export function preparedFormula(
         ...keys.map((_, index) => ({
           afterStep: index + 1,
           formula: index + 1 === keys.length ? formula : prefix.slice(0, index + 1),
-          selection: index + 1 === keys.length ? referenceRows : prompt.sheet.selection,
-          appearance: { selectedColumns: index + 1 === keys.length ? referenceColumns : prompt.sheet.appearance?.before.selectedColumns ?? [0] },
+          selection: index + 1 === keys.length ? references.rows : prompt.sheet.selection,
+          appearance: {
+            selectedColumns: index + 1 === keys.length ? references.columns : prompt.sheet.appearance?.before.selectedColumns ?? [0],
+            referenceCells: index + 1 === keys.length ? references.cells : undefined,
+          },
         })),
         { afterStep: keys.length + 1, formula, selection: prompt.sheet.selection, appearance: prompt.sheet.appearance?.after },
       ],

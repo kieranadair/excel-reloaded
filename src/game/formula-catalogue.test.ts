@@ -22,6 +22,7 @@ describe('prepared formula entry', () => {
     state = text(state, 'p');
     expect(frame().formula).toBe('=XLOOKUP(B6,$B$2:$B$5,$C$2:$C$5)');
     expect(frame().selection).toEqual([0, 1, 2, 3]);
+    expect(frame().appearance?.referenceCells).toEqual([{ row: 4, column: 0 }]);
     expect(state.phase).toBe('playing');
     expect(state.score).toBe(0);
     state = tap(state, 'Enter');

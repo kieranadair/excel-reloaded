@@ -1,15 +1,12 @@
+import { keyLabel } from './key-labels';
 import type { GamePrompt, PromptInput, SheetAppearance, SheetRow } from './types';
 
 type Sheet = GamePrompt['sheet'];
 type Variant = NonNullable<GamePrompt['variants']>[number];
 
-const keyLabels: Record<string, string> = {
-  Control: 'Ctrl', Shift: 'Shift', Alt: 'Alt', Space: 'Space', Equal: '=', Minus: '−',
-  ArrowUp: '↑', ArrowDown: '↓', ArrowLeft: '←', ArrowRight: '→', PageUp: 'Page Up', PageDown: 'Page Down',
-};
 
 function key(code: string): PromptInput {
-  return { code, label: keyLabels[code] ?? code.replace(/^Key|^Digit/, '') };
+  return { code, label: keyLabel(code) };
 }
 
 function chordStep(codes: string[]): PromptInput {

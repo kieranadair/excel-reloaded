@@ -17,7 +17,7 @@ function aggregatePrompt(name: 'AVERAGE' | 'MIN' | 'MAX', result: string): GameP
       ],
     },
     callout: 'MODEL MASTER!',
-  }, name, "(B2:B5)", [0, 1, 2, 3], [0]);
+  }, name, "(B2:B5)", { rows: [0, 1, 2, 3], columns: [0] });
 }
 
 function countifPrompt(): GamePrompt {
@@ -36,7 +36,7 @@ function countifPrompt(): GamePrompt {
       successMessage: 'COUNTIF confirmed in B6 · preset count shown.',
     },
     callout: 'CRITERIA CRUSH!',
-  }, 'COUNTIF', "(B2:B5,\"<0\")", [0, 1, 2, 3], [0]);
+  }, 'COUNTIF', "(B2:B5,\"<0\")", { rows: [0, 1, 2, 3], columns: [0] });
 }
 
 function sumifPrompt(): GamePrompt {
@@ -56,7 +56,7 @@ function sumifPrompt(): GamePrompt {
       successMessage: 'SUMIF confirmed in D5 · preset Debt total shown.',
     },
     callout: 'CRITERIA CRUSH!',
-  }, 'SUMIF', "(B2:B4,\"Debt\",C2:C4)", [0, 1, 2], [0, 1]);
+  }, 'SUMIF', "(B2:B4,\"Debt\",C2:C4)", { rows: [0, 1, 2], columns: [0, 1] });
 }
 
 function xlookupPrompt(): GamePrompt {
@@ -77,7 +77,7 @@ function xlookupPrompt(): GamePrompt {
       successMessage: 'XLOOKUP confirmed in C6 · lookup cell stays relative; arrays fixed.',
     },
     callout: 'LOOKUP LAUNCH!',
-  }, 'XLOOKUP', "(B6,$B$2:$B$5,$C$2:$C$5)", [0, 1, 2, 3], [0, 1]);
+  }, 'XLOOKUP', "(B6,$B$2:$B$5,$C$2:$C$5)", { rows: [0, 1, 2, 3], columns: [0, 1], cells: [{ row: 4, column: 0 }] });
 }
 
 export const FORMULA_PROMPTS: GamePrompt[] = [

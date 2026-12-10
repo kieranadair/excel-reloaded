@@ -161,6 +161,7 @@ function ScriptedSheet({ state, completed }: { state: RoundState; completed: boo
                     const outline = appearance.outline && selected;
                     const className = [
                       selected ? 'selected-cell' : '', changed ? 'changed-cell' : '',
+                      appearance.referenceCells?.some(cell => cell.row === index && cell.column === column) ? 'reference-cell' : '',
                       appearance.bold && selected ? 'sheet-bold' : '',
                       outline && index === Math.min(...selection) ? 'outline-top' : '',
                       outline && index === Math.max(...selection) ? 'outline-bottom' : '',

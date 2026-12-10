@@ -27,6 +27,7 @@ export interface PromptInput {
 }
 
 export interface SheetAppearance {
+  referenceCells?: { row: number; column: number }[];
   bold?: boolean;
   outline?: boolean;
   gridlines?: boolean;

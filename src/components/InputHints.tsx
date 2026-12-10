@@ -1,4 +1,5 @@
 import { Fragment } from 'react';
+import { keyLabel } from '../game/key-labels';
 import type { GamePrompt, PromptInput } from '../game/types';
 
 function Separator({ chord }: { chord: boolean }) {
@@ -33,9 +34,9 @@ export function InputHints({ prompt, acceptedKeys, completed }: {
             <span className="typed-letters">{inputs.map((key, offset) => <span key={offset} data-character={key.character} className={isAccepted(start + offset) ? 'letter-accepted' : ''} aria-current={current && start + offset === acceptedKeys.length ? 'step' : undefined}>{key.label}</span>)}</span>
             {automatic && <span className={`automatic-input${completed || acceptedKeys.length >= automatic.afterStep ? ' automatic-filled' : ''}`} aria-label={`Automatically filled arguments: ${automatic.text}`}>{automatic.text}</span>}
           </kbd> : <span className={`physical-step${isAccepted(start) ? ' step-accepted' : ''}`} aria-current={current ? 'step' : undefined} data-code={input.code} data-chord={input.chord?.join('+')}>
-            {(input.chord ? input.label.split(' + ') : [input.label]).map((label, index) => <Fragment key={index}>
+            {(input.chord ? input.chord.map(keyLabel) : [input.label]).map((label, index) => <Fragment key={index}>
               {index > 0 && <Separator chord />}
-              <kbd className={isAccepted(start) ? 'key-accepted' : ''} aria-current={current ? 'step' : undefined}>{label}</kbd>
+              <kbd data-code={input.chord?.[index] ?? input.code} className={isAccepted(start) ? 'key-accepted' : ''} aria-current={current ? 'step' : undefined}>{label}</kbd>
             </Fragment>)}
           </span>}
         </div>;
