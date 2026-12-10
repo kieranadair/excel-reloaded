@@ -1,4 +1,5 @@
-export interface ChordPrompt {
+export interface GamePrompt {
+  kind: 'chord' | 'ordered';
   id: string;
   title: string;
   instruction: string;
@@ -6,11 +7,14 @@ export interface ChordPrompt {
   basePoints: number;
   deadlineMs: number;
   sheet: {
+    columnWidth?: { before: number; after: number };
     heading: string;
     formula: string;
     rows: { label: string; before: string; after: string }[];
     selection: number[];
   };
+  fixtures?: GamePrompt['sheet'][];
+  milestones?: { afterStep: number; label: string }[];
   callout: string;
 }
 
@@ -19,13 +23,13 @@ export type RoundPhase = 'ready' | 'playing' | 'success' | 'paused' | 'countdown
 export interface RoundOptions {
   random?: () => number;
   durationMs?: number;
-  prompts?: ChordPrompt[];
+  prompts?: GamePrompt[];
 }
 
 export interface RoundState {
   phase: RoundPhase;
   pausedPhase: 'playing' | 'success';
-  prompt: ChordPrompt;
+  prompt: GamePrompt;
   acceptedKeys: string[];
   heldCodes: string[];
   blockedCodes: string[];
@@ -42,7 +46,7 @@ export interface RoundState {
   multiplier: number;
   lastAward: number;
   promptHadError: boolean;
-  remainingBag: ChordPrompt[];
+  remainingBag: GamePrompt[];
   options: RoundOptions;
 }
 

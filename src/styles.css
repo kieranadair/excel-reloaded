@@ -246,3 +246,7 @@ button:disabled { opacity: .35; cursor: default; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
 }
+
+.ribbon-keytips { padding: 7px 10px; color: var(--acid); background: #10271f; font-size: 9px; min-height: 25px; }
+.key-hints kbd[aria-current='step'] { border-color: var(--acid); color: var(--acid); box-shadow: 0 4px #706b20; }
+.sheet-panel thead th.selected-column { color: var(--acid); background: #295a43; box-shadow: inset 0 0 0 1px #b7ed83; }

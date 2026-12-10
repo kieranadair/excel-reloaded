@@ -1,4 +1,4 @@
-import type { ChordPrompt } from './types';
+import type { GamePrompt } from './types';
 
 const margins = [
   { label: 'Q1 margin', before: '0.20', after: '20%' },
@@ -7,8 +7,9 @@ const margins = [
   { label: 'Q4 margin', before: '0.25', after: '25%' },
 ];
 
-export const CHORD_PROMPTS: ChordPrompt[] = [
+export const CHORD_PROMPTS: GamePrompt[] = [
   {
+    kind: 'chord',
     id: 'percentage-format',
     title: 'PERCENTAGE FORMAT',
     instruction: 'Format the selected margins as percentages.',
@@ -19,6 +20,7 @@ export const CHORD_PROMPTS: ChordPrompt[] = [
     callout: 'MARGIN MAGIC!',
   },
   {
+    kind: 'chord',
     id: 'currency-format',
     title: 'CURRENCY FORMAT',
     instruction: 'Format the selected cash flows as currency.',
@@ -38,6 +40,7 @@ export const CHORD_PROMPTS: ChordPrompt[] = [
     callout: 'CASH BLAST!',
   },
   {
+    kind: 'chord',
     id: 'number-format',
     title: 'NUMBER FORMAT',
     instruction: 'Make the selected revenue figures readable.',
@@ -57,3 +60,40 @@ export const CHORD_PROMPTS: ChordPrompt[] = [
     callout: 'MODEL BEHAVIOUR!',
   },
 ];
+
+const autoFitSheet: GamePrompt['sheet'] = {
+  heading: 'FORECAST / SCENARIO VALUES', formula: 'Selected column B · values unchanged',
+  columnWidth: { before: 26, after: 48 }, selection: [0, 1, 2, 3],
+  rows: [
+    { label: 'Base case revenue', before: '########', after: '1,250,000.00' },
+    { label: 'Upside revenue', before: '########', after: '1,425,000.00' },
+    { label: 'Downside revenue', before: '########', after: '1,050,000.00' },
+    { label: 'Opening balance', before: '########', after: '2,180,000.00' },
+  ],
+};
+
+export const RIBBON_PROMPTS: GamePrompt[] = [{
+  kind: 'ordered', id: 'autofit-column', title: 'AUTOFIT COLUMN WIDTH',
+  instruction: 'Column B is selected. Press Alt → H → O → I to reveal its values.',
+  keys: [{ code: 'Alt', label: 'Alt' }, { code: 'KeyH', label: 'H' }, { code: 'KeyO', label: 'O' }, { code: 'KeyI', label: 'I' }],
+  basePoints: 25_000, deadlineMs: 10_000,
+  sheet: autoFitSheet,
+  fixtures: [autoFitSheet, {
+    ...autoFitSheet, heading: 'FORECAST / VALUATION',
+    rows: [
+      { label: 'Enterprise value', before: '########', after: '8,750,000.00' },
+      { label: 'Net debt', before: '########', after: '1,250,000.00' },
+      { label: 'Equity value', before: '########', after: '7,500,000.00' },
+      { label: 'Purchase price', before: '########', after: '7,250,000.00' },
+    ],
+  }],
+  milestones: [
+    { afterStep: 1, label: 'KEYTIPS · H: Home' },
+    { afterStep: 2, label: 'HOME · O: Format' },
+    { afterStep: 3, label: 'FORMAT · I: AutoFit Column Width' },
+    { afterStep: 4, label: 'COLUMN B · WIDTH FITTED' },
+  ],
+  callout: 'ROOM TO GROW!',
+}];
+
+export const GAME_PROMPTS: GamePrompt[] = [...CHORD_PROMPTS, ...RIBBON_PROMPTS];

@@ -19,7 +19,14 @@ async function assertPhase(expected) {
   await page.locator(`[data-phase="${expected}"]`).waitFor();
 }
 
-async function completeDisplayedChord() {
+async function completeDisplayedPrompt() {
+  if (await page.locator('[data-input-kind]').getAttribute('data-input-kind') === 'ordered') {
+    const remaining = await page.locator('kbd[data-code]:not(.key-accepted)').evaluateAll(keys => keys.map(key => key.dataset.code));
+    for (const code of remaining) await page.keyboard.press(code === 'Alt' ? 'AltLeft' : code);
+    await page.locator('[data-phase="success"]').waitFor();
+    await page.clock.runFor(1);
+    return;
+  }
   const codes = await page.locator('[data-code]').evaluateAll(keys => keys.map(key => key.dataset.code));
   assert.ok(codes.length >= 2, 'The prompt must display every required chord key.');
   const physicalCodes = codes.map(code => code === 'Control' ? 'ControlLeft' : code === 'Shift' ? 'ShiftRight' : code);
@@ -41,7 +48,7 @@ try {
   await startButton.click();
   await assertPhase('playing');
   const firstPrompt = await page.locator('[data-prompt-id]').getAttribute('data-prompt-id');
-  await completeDisplayedChord();
+  await completeDisplayedPrompt();
   mkdirSync('test-results', { recursive: true });
   await page.screenshot({ path: 'test-results/chord-success.png', fullPage: true });
   await page.clock.runFor(1_050);
@@ -53,7 +60,7 @@ try {
   await page.keyboard.press('KeyX');
   await assertPhase('playing');
   await page.keyboard.up('ControlLeft');
-  await completeDisplayedChord();
+  await completeDisplayedPrompt();
   await page.getByRole('button', { name: 'Pause', exact: true }).click();
   await assertPhase('paused');
   await page.clock.runFor(15_000);

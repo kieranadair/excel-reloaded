@@ -1,7 +1,7 @@
-import { CHORD_PROMPTS } from './content';
-import type { ChordPrompt, RoundEvent, RoundOptions, RoundState } from './types';
+import { GAME_PROMPTS } from './content';
+import type { GamePrompt, RoundEvent, RoundOptions, RoundState } from './types';
 
-export type { ChordPrompt, RoundEvent, RoundOptions, RoundState } from './types';
+export type { GamePrompt, RoundEvent, RoundOptions, RoundState } from './types';
 
 const SUCCESS_HOLD_MS = 1_100;
 const RESUME_COUNTDOWN_MS = 3_000;
@@ -10,7 +10,7 @@ function canonicalKey(code: string): string {
   return code.replace(/^(Control|Shift|Alt|Meta)(Left|Right)$/, '$1');
 }
 
-function shuffledBag(prompts: ChordPrompt[], random: () => number, previousId?: string): ChordPrompt[] {
+function shuffledBag(prompts: GamePrompt[], random: () => number, previousId?: string): GamePrompt[] {
   const bag = [...prompts];
   for (let index = bag.length - 1; index > 0; index -= 1) {
     const otherIndex = Math.floor(random() * (index + 1));
@@ -22,16 +22,22 @@ function shuffledBag(prompts: ChordPrompt[], random: () => number, previousId?: 
   return bag;
 }
 
+function chooseFixture(prompt: GamePrompt, random: () => number): GamePrompt {
+  if (!prompt.fixtures?.length) return prompt;
+  return { ...prompt, sheet: prompt.fixtures[Math.floor(random() * prompt.fixtures.length)] };
+}
+
 export function createRound(options: RoundOptions = {}): RoundState {
-  const prompts = options.prompts ?? CHORD_PROMPTS;
+  const prompts = options.prompts ?? GAME_PROMPTS;
   const durationMs = options.durationMs ?? 90_000;
   if (prompts.length === 0 || prompts.some((prompt) => prompt.deadlineMs <= 0 || prompt.keys.length === 0)) {
-    throw new Error('A round requires chord prompts with keys and positive deadlines.');
+    throw new Error('A round requires prompts with keys and positive deadlines.');
   }
   if (!Number.isFinite(durationMs) || durationMs <= 0) {
     throw new Error('Round duration must be positive.');
   }
-  const [prompt, ...remainingBag] = shuffledBag(prompts, options.random ?? Math.random);
+  const [entry, ...remainingBag] = shuffledBag(prompts, options.random ?? Math.random);
+  const prompt = chooseFixture(entry, options.random ?? Math.random);
   return {
     phase: 'ready', pausedPhase: 'playing', prompt, acceptedKeys: [], heldCodes: [], blockedCodes: [],
     roundRemainingMs: durationMs, promptRemainingMs: prompt.deadlineMs,
@@ -44,8 +50,9 @@ export function createRound(options: RoundOptions = {}): RoundState {
 function nextPrompt(state: RoundState): RoundState {
   const bag = state.remainingBag.length > 0
     ? state.remainingBag
-    : shuffledBag(state.options.prompts ?? CHORD_PROMPTS, state.options.random ?? Math.random, state.prompt.id);
-  const [prompt, ...remainingBag] = bag;
+    : shuffledBag(state.options.prompts ?? GAME_PROMPTS, state.options.random ?? Math.random, state.prompt.id);
+  const [entry, ...remainingBag] = bag;
+  const prompt = chooseFixture(entry, state.options.random ?? Math.random);
   return {
     ...state, phase: 'playing', prompt, remainingBag, promptRemainingMs: prompt.deadlineMs,
     successRemainingMs: 0, acceptedKeys: [], blockedCodes: [...state.heldCodes], promptHadError: false,
@@ -65,7 +72,7 @@ function completePrompt(state: RoundState): RoundState {
 }
 
 function recogniseChord(state: RoundState): RoundState {
-  if (state.phase !== 'playing') return state;
+  if (state.phase !== 'playing' || state.prompt.kind !== 'chord') return state;
   const freshHeldKeys = state.heldCodes.filter((held) => !state.blockedCodes.includes(held)).map(canonicalKey);
   const hasExtraHeldKey = state.heldCodes.some((held) => !state.prompt.keys.some((required) => required.code === canonicalKey(held)));
   return !hasExtraHeldKey && state.prompt.keys.every((required) => freshHeldKeys.includes(required.code))
@@ -80,6 +87,19 @@ function pressKey(state: RoundState, code: string, repeat = false): RoundState {
   const heldCodes = [...state.heldCodes, code];
   if (state.phase !== 'playing') return { ...state, heldCodes };
   const key = canonicalKey(code);
+  if (state.prompt.kind === 'ordered') {
+    const expected = state.prompt.keys[state.acceptedKeys.length];
+    const hasBlockingKey = state.heldCodes.some(held => {
+      const heldKey = canonicalKey(held);
+      return state.blockedCodes.includes(held) || !state.acceptedKeys.includes(heldKey);
+    });
+    if (key !== expected.code || hasBlockingKey || state.blockedCodes.includes(code)) {
+      return { ...state, heldCodes, errors: state.errors + 1, streak: 0, multiplier: 1, promptHadError: true };
+    }
+    const next = { ...state, heldCodes, acceptedKeys: [...state.acceptedKeys, key] };
+    return next.acceptedKeys.length === state.prompt.keys.length ? completePrompt(next) : next;
+  }
+
   if (!state.prompt.keys.some((required) => required.code === key)) {
     return { ...state, heldCodes, errors: state.errors + 1, streak: 0, multiplier: 1, promptHadError: true };
   }

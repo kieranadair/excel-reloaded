@@ -53,7 +53,7 @@ function RoundOverlay({ state, onStart, onResume }: {
           <h1>READY TO<br /><span>RUSH?</span></h1>
           <p>Make the move. Light up the sheet.<br />90 seconds. Massive points.</p>
           <button className="primary-button" onClick={onStart}>Start Round <span aria-hidden="true">↗</span></button>
-          <p className="overlay-note">Follow the visible keys. Hold chords together.<br />Faster is better. Escape pauses the round.</p>
+          <p className="overlay-note">Hold chords together. Follow arrows in order.<br />Faster is better. Escape pauses the round.</p>
         </>}
         {state.phase === 'paused' && <>
           <p className="eyebrow">TAKE A BREATHER</p>
@@ -92,13 +92,17 @@ const ribbonFormats: Partial<Record<string, { id: RibbonNumberFormat; label: str
   'number-format': { id: 'number', label: 'Number' },
 };
 
-function WorkbookRibbon({ promptId, completed }: { promptId: string; completed: boolean }) {
-  const currentFormat = ribbonFormats[promptId];
+function WorkbookRibbon({ state, completed }: { state: RoundState; completed: boolean }) {
+  const currentFormat = ribbonFormats[state.prompt.id];
+  const milestone = state.prompt.milestones?.filter(cue => cue.afterStep <= state.acceptedKeys.length).at(-1);
+
 
   return (
     <div className={`workbook-ribbon${completed ? ' ribbon-applied' : ''}`} role="region" aria-label="Excel ribbon illustration" data-active-format={currentFormat?.id}>
       <div className="ribbon-tabs"><span>File</span><strong>Home</strong><span>Insert</span><span>Formulas</span><span className="ribbon-caption">WORKBOOK VIEW</span></div>
+      {state.prompt.kind === 'ordered' && <div className="ribbon-keytips" aria-live="polite">{milestone?.label ?? 'COLUMN B SELECTED · Alt: show KeyTips'}</div>}
       <div className="ribbon-groups" aria-hidden="true">
+        {state.prompt.kind === 'ordered' && <div className="ribbon-group"><div className="ribbon-tools"><span className={`ribbon-tool${state.acceptedKeys.length >= 2 ? ' ribbon-target' : ''}`}>Format ⌄</span><span className={`ribbon-tool${state.acceptedKeys.length >= 3 ? ' ribbon-target' : ''}`}>AutoFit</span></div><span className="ribbon-group-label">Cells</span></div>}
         <div className="ribbon-group ribbon-font"><div className="ribbon-tools"><span className="ribbon-font-name">Aptos <span>⌄</span></span><span className="ribbon-font-size">11</span><span className="ribbon-tool ribbon-bold">B</span><span className="ribbon-tool ribbon-italic">I</span><span className="ribbon-tool ribbon-underline">U</span></div><span className="ribbon-group-label">Font</span></div>
         <div className="ribbon-group ribbon-number"><div className="ribbon-tools"><span className="ribbon-format-name">{completed && currentFormat ? currentFormat.label : 'General'} <span>⌄</span></span>{[{ id: 'currency', label: '$' }, { id: 'percentage', label: '%' }, { id: 'number', label: '0.00' }].map(format => <span className={`ribbon-tool${currentFormat?.id === format.id ? ' ribbon-target' : ''}`} key={format.id}>{format.label}</span>)}</div><span className="ribbon-group-label">Number</span></div>
       </div>
@@ -110,15 +114,16 @@ function ScriptedSheet({ state, completed }: { state: RoundState; completed: boo
   const { sheet } = state.prompt;
   const firstSelectedRow = Math.min(...sheet.selection) + 2;
   const lastSelectedRow = Math.max(...sheet.selection) + 2;
-  const selectedAddress = firstSelectedRow === lastSelectedRow ? `B${firstSelectedRow}` : `B${firstSelectedRow}:B${lastSelectedRow}`;
+  const selectedAddress = sheet.columnWidth ? 'B:B' : firstSelectedRow === lastSelectedRow ? `B${firstSelectedRow}` : `B${firstSelectedRow}:B${lastSelectedRow}`;
 
   return (
     <section className="sheet-panel" aria-label="Spreadsheet illustration">
       <div className="sheet-heading"><span>{sheet.heading}</span><span className="live-tag">LIVE</span></div>
-      <WorkbookRibbon promptId={state.prompt.id} completed={completed} />
+      <WorkbookRibbon state={state} completed={completed} />
       <div className="formula-bar"><span>{selectedAddress} · SELECTED RANGE</span><strong>{sheet.formula}</strong></div>
-      <table>
-        <thead><tr><th scope="col">A / METRIC</th><th scope="col">B / FY25</th></tr></thead>
+      <table data-column-fitted={sheet.columnWidth ? completed : undefined}>
+        {sheet.columnWidth && <colgroup><col style={{ width: `${100 - (completed ? sheet.columnWidth.after : sheet.columnWidth.before)}%` }} /><col style={{ width: `${completed ? sheet.columnWidth.after : sheet.columnWidth.before}%` }} /></colgroup>}
+        <thead><tr><th scope="col">A / METRIC</th><th scope="col" className={sheet.columnWidth ? 'selected-column' : ''}>B / FY25</th></tr></thead>
         <tbody>
           {sheet.rows.map((row, index) => {
             const selected = sheet.selection.includes(index);
@@ -138,9 +143,9 @@ function ScriptedSheet({ state, completed }: { state: RoundState; completed: boo
       <div className="sheet-change" aria-live="polite">
         <span className="sheet-change-label">{completed ? 'APPLIED' : 'YOUR NEXT MOVE'}</span>
         <strong>{completed ? `+${state.lastAward.toLocaleString('en-US')} points` : 'Watch the selected cells'}</strong>
-        <span>{completed ? 'Format applied · take in the change.' : 'The sheet illustrates your keyboard move.'}</span>
+        <span>{completed ? (sheet.columnWidth ? 'Column widened · values revealed.' : 'Format applied · take in the change.') : 'The sheet illustrates your keyboard move.'}</span>
       </div>
-      <div className="sheet-tabs"><span>▦ FORECAST</span><span aria-hidden="true">+</span></div>
+      <div className="sheet-tabs"><span>▦ FORECAST</span><span aria-hidden="true">{state.prompt.kind === 'ordered' ? '→' : '+'}</span></div>
     </section>
   );
 }
@@ -298,14 +303,14 @@ export default function App() {
         <div className="arena" data-phase={state.phase} data-layout={layout}>
           <div className="left-column">
             <ScriptedSheet state={state} completed={successfulSheet} />
-            <section className="command-panel" aria-label="Current prompt" data-prompt-id={state.prompt.id}>
-              <div className="eyebrow">YOUR MOVE / HOLD TOGETHER</div>
+            <section className="command-panel" aria-label="Current prompt" data-prompt-id={state.prompt.id} data-input-kind={state.prompt.kind}>
+              <div className="eyebrow">YOUR MOVE / {state.prompt.kind === 'ordered' ? 'FOLLOW IN ORDER' : 'HOLD TOGETHER'}</div>
               <h2>{state.prompt.title}</h2>
               <div className="key-hints" aria-label="Required keys">
                 {state.prompt.keys.map((key, index) => (
-                  <div className="key-group" key={key.code}>
-                    {index > 0 && <span className="key-join" aria-hidden="true">+</span>}
-                    <kbd data-code={key.code} className={successfulSheet || state.acceptedKeys.includes(key.code) ? 'key-accepted' : ''}>{key.label}</kbd>
+                  <div className="key-group" key={`${index}-${key.code}`}>
+                    {index > 0 && <span className="key-join" aria-hidden="true">{state.prompt.kind === 'ordered' ? '→' : '+'}</span>}
+                    <kbd data-code={key.code} aria-current={state.prompt.kind === 'ordered' && index === state.acceptedKeys.length ? 'step' : undefined} className={successfulSheet || (state.prompt.kind === 'ordered' ? index < state.acceptedKeys.length : state.acceptedKeys.includes(key.code)) ? 'key-accepted' : ''}>{key.label}</kbd>
                   </div>
                 ))}
               </div>
@@ -332,7 +337,7 @@ export default function App() {
           <footer className="round-ticker"><span>{statusMessage}</span><span>{successfulSheet ? 'TAKE IN THE MOVE · NEXT PROMPT IN A MOMENT' : `${state.errors} ERRORS / ${state.timeouts} TIMEOUTS`}</span></footer>
           <RoundOverlay state={state} onStart={startRound} onResume={resumeRound} />
         </div>
-        <p className="platform-note"><span>WINDOWS KEYBOARD</span> Keep the required keys held together. Any press order. <span>NO SKIP. ALL SPEED.</span></p>
+        <p className="platform-note"><span>WINDOWS KEYBOARD</span> Chords: hold together. Arrows: press in order. <span>NO SKIP. ALL SPEED.</span></p>
       </main>
       {celebration && state.phase === 'success' && <div key={celebration.completion} className="screen-celebration" aria-hidden="true">{celebration.text}</div>}
       {errorVisible && activeRound && <div key={state.errors} className="mistake-flash" aria-hidden="true">✕</div>}

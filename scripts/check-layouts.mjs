@@ -11,7 +11,14 @@ const errors = [];
 page.on('pageerror', error => errors.push(error.message));
 const start = new Date('2030-01-01T00:00:00Z');
 
-async function completeChord() {
+async function completePrompt() {
+  if (await page.locator('[data-input-kind]').getAttribute('data-input-kind') === 'ordered') {
+    const remaining = await page.locator('kbd[data-code]:not(.key-accepted)').evaluateAll(keys => keys.map(key => key.dataset.code));
+    for (const code of remaining) await page.keyboard.press(code === 'Alt' ? 'AltLeft' : code);
+    await page.locator('[data-phase="success"]').waitFor();
+    await page.clock.runFor(1);
+    return;
+  }
   const codes = await page.locator('[data-code]').evaluateAll(keys => keys.map(key => key.dataset.code));
   const physical = codes.map(code => code === 'Control' ? 'ControlLeft' : code === 'Shift' ? 'ShiftRight' : code);
   for (const code of physical) await page.keyboard.down(code);
@@ -28,7 +35,7 @@ try {
   await page.getByRole('button', { name: 'Start Round', exact: true }).click();
   const expectedMilestones = new Map([[5, 'HOT STREAK!'], [10, 'MODEL MAYHEM!'], [20, 'KEYBOARD OVERDRIVE!']]);
   for (let completion = 1; completion <= 21; completion += 1) {
-    await completeChord();
+    await completePrompt();
     const callout = page.locator('.screen-celebration');
     const displayedCallout = await callout.count() ? await callout.textContent() : null;
     assert.equal(displayedCallout, expectedMilestones.get(completion) ?? null);
@@ -41,7 +48,7 @@ try {
     await page.clock.runFor(1_150);
   }
   await page.keyboard.press('KeyX');
-  await completeChord();
+  await completePrompt();
   assert.equal(await page.locator('.screen-celebration').count(), 0, 'A recovered prompt is not a streak milestone.');
   await page.clock.runFor(1_150);
 

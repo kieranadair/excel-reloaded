@@ -10,6 +10,7 @@ Build portable static output: npm run build
 Serve the build locally: npm run preview -- --port 3000
 Check the served build: npm run test:browser
 Check layout comparisons and milestone callouts: npm run test:layouts
+Check ordered ribbon input and width illustration: npm run test:ribbon
 
 For a preview reached through a proxy hostname, set Vite's
 __VITE_ADDITIONAL_SERVER_ALLOWED_HOSTS environment variable to that exact
@@ -40,13 +41,13 @@ The original Jesus On E's upload and extracted MOD music files remain local
 reference material and are excluded from Git. No reuse license is recorded.
 Their inventory and visual-direction notes remain in the tracked references.
 
-This slice implements ticket 11 only. It deliberately contains chords and
-an avatar placeholder. Ribbon paths, formulas, full content, soundtrack and
-advanced visual presets are subsequent approved tickets.
+Tickets 11 and 12 implement chords and the AutoFit ribbon path, with an
+avatar placeholder. Formulas, full content, soundtrack and advanced visual
+presets are subsequent approved tickets.
 
 B · Split deck is the user-selected default. The three comparison options
 remain available as reference. Use the
 on-screen selector, or ?layout=focus, ?layout=split and ?layout=dock. The
-ribbon is an illustration; ribbon-sequence gameplay is a later ticket.
+ribbon illustrates ordered AutoFit steps; the sheet does not execute Excel.
 Large word callouts mark clean streak milestones. Ordinary successes keep
 their points and cell feedback without a viewport-wide word popup.

@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { createRound, roundReducer } from './round';
-import { CHORD_PROMPTS } from './content';
-import type { RoundState } from './types';
+import { CHORD_PROMPTS, GAME_PROMPTS } from './content';
+import type { GamePrompt, RoundState } from './types';
 
 function startRound(durationMs = 90_000): RoundState {
   return roundReducer(createRound({ durationMs, prompts: [CHORD_PROMPTS[0]], random: () => 0 }), { type: 'start' });
@@ -137,7 +137,7 @@ describe('chord round gameplay', () => {
   });
 
   it('samples each entry once per shuffled bag without repeating across bags', () => {
-    let state = roundReducer(createRound({ random: () => 0 }), { type: 'start' });
+    let state = roundReducer(createRound({ prompts: CHORD_PROMPTS, random: () => 0 }), { type: 'start' });
     const seen: string[] = [];
     for (let index = 0; index < 12; index += 1) {
       seen.push(state.prompt.id);
@@ -199,4 +199,85 @@ describe('chord round gameplay', () => {
     expect(tick(state, 5_000)).toEqual(state);
   });
 
+});
+
+const autoFit: GamePrompt = {
+  ...CHORD_PROMPTS[0], id: 'autofit-column', kind: 'ordered',
+  keys: [{ code: 'Alt', label: 'Alt' }, { code: 'KeyH', label: 'H' }, { code: 'KeyO', label: 'O' }, { code: 'KeyI', label: 'I' }],
+  basePoints: 25_000, deadlineMs: 10_000,
+};
+
+it('follows an ordered ribbon path and awards its own deadline and point tier', () => {
+  let state = roundReducer(createRound({ prompts: [autoFit] }), { type: 'start' });
+  state = tick(state, 2_000);
+  for (const code of ['AltLeft', 'KeyH', 'KeyO']) {
+    state = releaseAll(press(state, code));
+    expect(state.phase).toBe('playing');
+  }
+  state = press(state, 'KeyI');
+  expect(state.phase).toBe('success');
+  expect(state.score).toBe(45_000);
+  expect(state.acceptedKeys).toEqual(['Alt', 'KeyH', 'KeyO', 'KeyI']);
+  state = tick(state, 1_100);
+  expect(state.promptRemainingMs).toBe(10_000);
+});
+
+it('keeps ordered progress after mistakes and blocks incompatible held modifiers', () => {
+  let state = roundReducer(createRound({ prompts: [autoFit] }), { type: 'start' });
+  state = press(state, 'AltLeft', 'KeyO');
+  expect(state.errors).toBe(1);
+  expect(state.acceptedKeys).toEqual(['Alt']);
+  state = releaseAll(state);
+  state = press(state, 'ControlLeft', 'KeyH');
+  expect(state.acceptedKeys).toEqual(['Alt']);
+  state = press(releaseAll(state), 'KeyH', 'KeyX', 'KeyO');
+  expect(state.acceptedKeys).toEqual(['Alt', 'KeyH']);
+  state = press(releaseAll(state), 'KeyO', 'KeyI');
+  expect(state.phase).toBe('success');
+  expect(state.streak).toBe(0);
+});
+
+it('requires distinct presses for repeated ordered letters and ignores auto-repeat', () => {
+  const repeated = { ...autoFit, keys: [autoFit.keys[0], autoFit.keys[1], autoFit.keys[1]] };
+  let state = roundReducer(createRound({ prompts: [repeated] }), { type: 'start' });
+  state = press(state, 'AltLeft', 'KeyH');
+  state = roundReducer(state, { type: 'keyDown', code: 'KeyH', repeat: true });
+  expect(state.acceptedKeys).toEqual(['Alt', 'KeyH']);
+  state = press(state, 'KeyH');
+  expect(state.completions).toBe(0);
+  state = roundReducer(state, { type: 'keyUp', code: 'KeyH' });
+  state = press(state, 'KeyH');
+  expect(state.completions).toBe(1);
+});
+
+it('preserves ordered progress through pause and refuses stale countdown modifiers', () => {
+  let state = roundReducer(createRound({ prompts: [autoFit] }), { type: 'start' });
+  state = press(state, 'AltLeft');
+  state = roundReducer(state, { type: 'pause' });
+  state = roundReducer(state, { type: 'resume' });
+  state = press(state, 'AltLeft');
+  state = tick(state, 3_000);
+  state = press(state, 'KeyH');
+  expect(state.acceptedKeys).toEqual(['Alt']);
+  state = press(releaseAll(state), 'KeyH', 'KeyO', 'KeyI');
+  expect(state.phase).toBe('success');
+});
+
+it('mixes four equally weighted entries while selecting AutoFit fixtures separately', () => {
+  let seed = 42;
+  const random = () => { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; };
+  let state = roundReducer(createRound({ random, durationMs: 300_000 }), { type: 'start' });
+  const seen: string[] = [];
+  const headings = new Set<string>();
+  for (let index = 0; index < 20; index += 1) {
+    seen.push(state.prompt.id);
+    if (state.prompt.id === 'autofit-column') headings.add(state.prompt.sheet.heading);
+    state = tick(state, state.prompt.deadlineMs);
+  }
+  expect(GAME_PROMPTS.length).toBe(4);
+  for (let index = 0; index < seen.length; index += 4) {
+    expect(new Set(seen.slice(index, index + 4)).size).toBe(4);
+  }
+  expect(seen.every((id, index) => index === 0 || id !== seen[index - 1])).toBe(true);
+  expect(headings.size).toBe(2);
 });
