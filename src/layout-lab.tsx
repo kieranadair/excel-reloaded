@@ -129,7 +129,7 @@ function Workshop() {
     <div className="lab-workspace" ref={workspace}>
       <div className="canvas-wrapper" style={{ width: size.width * scale, height: size.height * scale }}>
         <div className="layout-canvas arena" style={{ width: size.width, height: size.height, transform: `scale(${scale})` }}>
-          <div className="lab-brand">CELL<span>RUSH</span><small>LAYOUT STUDY / STATIC SCENE</small></div>
+          <div className="lab-brand">Excel<span>Reloaded</span><small>LAYOUT STUDY / STATIC SCENE</small></div>
           {panels.map(({ id, label }) => <section key={id} className={`lab-piece${selected === id ? ' selected-piece' : ''}`} data-panel={id} style={{ left: layout[id].x, top: layout[id].y, width: layout[id].width, height: layout[id].height }} aria-label={label}>
             <button className="drag-label" onPointerDown={event => beginDrag(event,id,'move')} onPointerMove={moveDrag} onPointerUp={() => { drag.current = null; }} onPointerCancel={() => { drag.current = null; }} onKeyDown={event => {
               const directions: Record<string, number[]> = { ArrowLeft: [-1,0], ArrowRight: [1,0], ArrowUp: [0,-1], ArrowDown: [0,1] };
