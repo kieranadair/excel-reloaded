@@ -2,6 +2,10 @@
 
 Updated 2026-12-10 after ticket18 implementation and public version12. Read this before continuing.
 
+## Latest design iteration — signal studies
+
+User likes first study1 **Pressure tunnel** and4 **Broken transmission**. Keep both. First study3 **Psychic signal** should lose the eye. User requested more options with rave lines like a sound monitor. New in-chat study: `design/rave-signal-studies.html` with Acid rays (no eye), Warehouse scope (six traces), Phase machine (XY loops), Waveform terrain (stacked waves). All have Play motion/Correct pattern. Feedback saved in `design/rave-study-feedback.json`. No production integration/deployment yet. Next: get feedback on these choices; do not advance to20 or integrate prematurely. Previous manual+20-second auto-rotation and every-completion reaction requirements remain.
+
 ## Latest steering — ticket18 NOT accepted
 
 User rejected public version12 backgrounds: boring/disco feel and one surface static on successful completion. **Do not advance to20.** First iterate patterns outside the game in this chat; integrate only after user direction. New requirements: notable surface transformation on EVERY completed prompt, manual switching retained, automatic scene rotation every20 seconds (intended active-play clock freezes on pause).

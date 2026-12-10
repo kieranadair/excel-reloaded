@@ -1,0 +1,26 @@
+{
+  "date": "2026-12-10",
+  "status": "standalone design iteration; production unchanged",
+  "userFeedback": {
+    "keep": [
+      "Pressure tunnel (study1 option1)",
+      "Broken transmission (study1 option4)"
+    ],
+    "revise": "Psychic signal (study1 option3): remove eye",
+    "newRequest": "Rave-style lines resembling a sound monitor"
+  },
+  "newStudy": "design/rave-signal-studies.html",
+  "options": [
+    "Acid rays: previous3 without eye, warped rings/orbital marks",
+    "Warehouse scope: six bright monitor traces and travelling completion impulse",
+    "Phase machine: dense XY-style vector loops, completion expansion/distortion",
+    "Waveform terrain: stacked waveform ridges and sweeping completion peak"
+  ],
+  "validation": "JavaScript parsed and all four renderers/Correct pattern handlers executed with a minimal canvas/DOM adapter; no browser/visual acceptance claimed",
+  "preservedRequirements": [
+    "Approve patterns outside game before integration",
+    "Every completed prompt visibly transforms every active surface",
+    "Manual switching and automatic20-second active-play rotation"
+  ],
+  "next": "User feedback on signal studies, then integrate chosen set only when directed"
+}

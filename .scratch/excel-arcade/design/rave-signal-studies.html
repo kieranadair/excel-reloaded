@@ -1,0 +1,155 @@
+<div id="rave-signals">
+  <div class="viz-carousel" aria-label="Rave signal surface studies">
+    <section data-variant="Acid rays">
+      <div class="study" data-scene="rays" aria-label="Acid rays without the eye">
+        <h3>Acid rays · no eye</h3>
+        <canvas role="img" aria-label="Acid rays and orbital symbols without an eye; correct input twists the entire radial field"></canvas>
+        <div class="study-controls"><button type="button" data-play>Play motion</button><button type="button" data-hit>Correct pattern</button><span role="status" aria-live="polite">Ready</span></div>
+      </div>
+    </section>
+    <section data-variant="Warehouse scope" hidden>
+      <div class="study" data-scene="scope" aria-label="Warehouse oscilloscope">
+        <h3>Warehouse scope</h3>
+        <canvas role="img" aria-label="Six glowing sound-monitor traces; correct input sends a large travelling spike through every trace"></canvas>
+        <div class="study-controls"><button type="button" data-play>Play motion</button><button type="button" data-hit>Correct pattern</button><span role="status" aria-live="polite">Ready</span></div>
+      </div>
+    </section>
+    <section data-variant="Phase machine" hidden>
+      <div class="study" data-scene="phase" aria-label="Vector scope phase machine">
+        <h3>Phase machine</h3>
+        <canvas role="img" aria-label="Dense twisting vector-scope traces; correct input expands and tangles the entire trace"></canvas>
+        <div class="study-controls"><button type="button" data-play>Play motion</button><button type="button" data-hit>Correct pattern</button><span role="status" aria-live="polite">Ready</span></div>
+      </div>
+    </section>
+    <section data-variant="Waveform terrain" hidden>
+      <div class="study" data-scene="terrain" aria-label="Waveform terrain">
+        <h3>Waveform terrain</h3>
+        <canvas role="img" aria-label="Layered waveform ridges form an electronic landscape; correct input drives a new peak across the surface"></canvas>
+        <div class="study-controls"><button type="button" data-play>Play motion</button><button type="button" data-hit>Correct pattern</button><span role="status" aria-live="polite">Ready</span></div>
+      </div>
+    </section>
+  </div>
+</div>
+<style>
+#rave-signals .study { color: #f0f2e5; background: #08090c; padding: 16px; font-family: Arial, sans-serif; }
+#rave-signals h3 { margin: 0 0 14px; font-size: 18px; font-weight: 500; }
+#rave-signals canvas { display: block; width: 100%; aspect-ratio: 16 / 9; background: #08090c; }
+#rave-signals .study-controls { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; padding-top: 14px; }
+#rave-signals button { font: inherit; font-size: 14px; min-height: 44px; padding: 8px 14px; color: #f2f2e5; background: #252832; border: 1px solid #777e85; border-radius: 4px; }
+#rave-signals button[data-hit] { background: #e2ff32; color: #0a0d14; border-color: #e2ff32; }
+#rave-signals [role=status] { font-size: 14px; color: #d2d7ca; }
+</style>
+<script>
+(() => {
+  const root=document.getElementById('rave-signals');
+  const width=960,height=540,tau=Math.PI*2,studies=[];
+  function grid(c) {
+    c.strokeStyle='#153035';c.lineWidth=1;c.beginPath();
+    for(let x=0;x<width;x+=40){c.moveTo(x,0);c.lineTo(x,height);}
+    for(let y=0;y<height;y+=40){c.moveTo(0,y);c.lineTo(width,y);}
+    c.stroke();
+  }
+  function rays(c,t,p) {
+    const centerX=480+Math.sin(t*.35)*50,centerY=270+Math.cos(t*.4)*25;
+    for(let ray=0;ray<90;ray++) {
+      const a=ray*tau/90+t*.045+p*Math.sin(ray*.35)*.12,b=a+tau/90*1.01;
+      c.fillStyle=ray%3===0?'#cfff1c':ray%3===1?'#4f1280':'#090a0f';
+      c.beginPath();c.moveTo(centerX,centerY);c.lineTo(centerX+Math.cos(a)*1000,centerY+Math.sin(a)*1000);c.lineTo(centerX+Math.cos(b)*1000,centerY+Math.sin(b)*1000);c.closePath();c.fill();
+    }
+    for(let orbit=0;orbit<12;orbit++) {
+      const a=orbit*tau/12-t*.15,r=190+Math.sin(t*.5+orbit)*65+p*80;
+      const x=centerX+Math.cos(a)*r*1.6,y=centerY+Math.sin(a)*r;
+      c.strokeStyle='#ece9c4';c.lineWidth=2;c.beginPath();c.arc(x,y,18,0,tau);c.moveTo(x-28,y);c.lineTo(x+28,y);c.moveTo(x,y-28);c.lineTo(x,y+28);c.stroke();
+    }
+    for(let ring=1;ring<7;ring++) {
+      c.strokeStyle=ring%2?'#090a0f':'#ece9c4';c.lineWidth=ring%2?6:2;c.beginPath();
+      for(let i=0;i<=180;i++) {
+        const a=i/180*tau,r=ring*48+Math.sin(a*6+t+ring*.4)*(6+p*18);
+        const x=centerX+Math.cos(a)*r*1.35,y=centerY+Math.sin(a)*r;
+        if(i===0)c.moveTo(x,y);else c.lineTo(x,y);
+      }c.closePath();c.stroke();
+    }
+  }
+  function scope(c,t,p) {
+    grid(c);
+    const sweep=(1-p)*1200-120;
+    for(let trace=0;trace<6;trace++) {
+      const baseline=50+trace*88;
+      const path=new Path2D();
+      for(let x=0;x<=width;x+=3) {
+        const envelope=.35+.65*Math.sin(x/width*Math.PI)**2;
+        const waveform=(Math.sin(x*.026-t*4+trace*.6)*19+Math.sin(x*.061+t*2+trace)*8)*envelope;
+        const impulse=p*105*Math.exp(-Math.pow((x-sweep)/130,2))*Math.sin(x*.05-t*9+trace*.3);
+        const y=baseline+waveform+impulse;
+        if(x===0)path.moveTo(x,y);else path.lineTo(x,y);
+      }
+      c.strokeStyle=trace%2?'#4df5e8':'#cfff28';c.globalAlpha=.12;c.lineWidth=12;c.stroke(path);
+      c.globalAlpha=.35;c.lineWidth=5;c.stroke(path);c.globalAlpha=1;c.lineWidth=1.8;c.stroke(path);
+      c.strokeStyle='#f7ffce';c.lineWidth=.6;c.stroke(path);
+    }
+    c.fillStyle='#ddff6a';c.globalAlpha=.2;
+    const cursor=(t*130)%width;c.fillRect(cursor,0,2,height);c.globalAlpha=1;
+  }
+  function phase(c,t,p) {
+    grid(c);
+    for(let trail=0;trail<17;trail++) {
+      const delay=trail*.023,shift=t*.42-delay,expansion=1+p*.33;
+      const path=new Path2D();
+      for(let sample=0;sample<=700;sample++) {
+        const a=sample/700*tau;
+        const warp=Math.sin(a*7+t*.8)*(.10+p*.13);
+        const x=480+Math.sin(a*3+shift+warp)*(315+Math.sin(a*2+t)*35)*expansion;
+        const y=270+Math.sin(a*4-shift*.8-warp)*185*expansion;
+        if(sample===0)path.moveTo(x,y);else path.lineTo(x,y);
+      }
+      c.strokeStyle=trail<8?'#a5ff25':'#44ecdf';c.lineWidth=trail===0?2:1;c.globalAlpha=(1-trail/18)*.65;c.stroke(path);
+    }
+    c.globalAlpha=1;
+  }
+  function terrain(c,t,p) {
+    const sweep=(1-p)*1300-170;
+    for(let row=0;row<34;row++) {
+      const baseline=60+row*14,depth=.35+row/34*.65;
+      const path=new Path2D();
+      path.moveTo(-10,baseline);
+      for(let x=-10;x<=970;x+=5) {
+        const envelope=Math.exp(-Math.pow((x-420-Math.sin(t*.2)*80)/260,2));
+        const wave=(Math.sin(x*.024+t*2+row*.24)*21+Math.sin(x*.057-t+row*.36)*12+Math.cos(x*.012+t*.4)*40)*envelope*depth;
+        const impulse=p*125*Math.exp(-Math.pow((x-sweep-row*7)/120,2))*depth;
+        path.lineTo(x,baseline-Math.abs(wave)-impulse);
+      }
+      const surface=new Path2D(path);surface.lineTo(970,550);surface.lineTo(-10,550);surface.closePath();c.fillStyle='#08090c';c.fill(surface);
+      c.strokeStyle=row%6===0?'#f5f0d2':row<18?'#45ecdf':'#cfff29';c.lineWidth=row%6===0?2:1.2;c.stroke(path);
+    }
+  }
+  const renderers={rays,scope,phase,terrain};
+  function draw(study,pulse=0) {
+    const c=study.context;c.fillStyle='#08090c';c.fillRect(0,0,width,height);
+    renderers[study.id](c,study.time,pulse*study.options.reactionStrength);
+    c.fillStyle='#000000';c.globalAlpha=.15;for(let y=0;y<height;y+=4)c.fillRect(0,y,width,1);c.globalAlpha=1;
+  }
+  let frameId=0,last=0;
+  function frame(now) {
+    frameId=0;const dt=last?Math.min((now-last)/1000,.08):0;last=now;
+    let needed=false;
+    studies.forEach(study=>{
+      if(study.element.parentElement.hidden)return;
+      const pulse=Math.max(0,1-(now-study.hitAt)/1150);
+      if(study.playing||pulse>0){study.time+=dt*study.options.speed;draw(study,pulse);needed=true;}
+      if(pulse===0&&study.hitAt!==-Infinity){study.hitAt=-Infinity;study.status.textContent='Ready';draw(study);}
+    });
+    if(needed)frameId=requestAnimationFrame(frame);else last=0;
+  }
+  function animate(){if(!frameId)frameId=requestAnimationFrame(frame);}
+  root.querySelectorAll('.study').forEach(element=>{
+    const canvas=element.querySelector('canvas');canvas.width=width;canvas.height=height;
+    const study={element,id:element.dataset.scene,context:canvas.getContext('2d'),playing:false,time:1.2,hitAt:-Infinity,status:element.querySelector('[role=status]'),options:{speed:1,reactionStrength:1}};
+    studies.push(study);draw(study);
+    element.querySelector('[data-play]').addEventListener('click',event=>{study.playing=!study.playing;event.currentTarget.textContent=study.playing?'Pause motion':'Play motion';animate();});
+    element.querySelector('[data-hit]').addEventListener('click',()=>{study.hitAt=performance.now();study.status.textContent='Correct — surface reaction';animate();});
+    if(globalThis.Tweak){const tweak=new Tweak({container:element,onChange:()=>draw(study)});tweak.addSlider(study.options,'speed',{label:'Motion speed',min:.3,max:1.6,step:.1});tweak.addSlider(study.options,'reactionStrength',{label:'Reaction strength',min:.5,max:1.5,step:.1});}
+  });
+  const observer=new MutationObserver(()=>{if(studies.some(study=>!study.element.parentElement.hidden&&study.playing))animate();});
+  observer.observe(root,{subtree:true,attributes:true,attributeFilter:['hidden']});
+})();
+</script>
