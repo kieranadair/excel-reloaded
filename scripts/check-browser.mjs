@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { completeOrderedPrompt } from './complete-ordered-prompt.mjs';
 import { existsSync, mkdirSync } from 'node:fs';
 import { chromium } from 'playwright';
 
@@ -20,13 +21,7 @@ async function assertPhase(expected) {
 }
 
 async function completeDisplayedPrompt() {
-  if (await page.locator('[data-input-kind]').getAttribute('data-input-kind') === 'ordered') {
-    const remaining = await page.locator('kbd[data-code]:not(.key-accepted)').evaluateAll(keys => keys.map(key => key.dataset.code));
-    for (const code of remaining) await page.keyboard.press(code === 'Alt' ? 'AltLeft' : code);
-    await page.locator('[data-phase="success"]').waitFor();
-    await page.clock.runFor(1);
-    return;
-  }
+  if (await completeOrderedPrompt(page)) return;
   const codes = await page.locator('[data-code]').evaluateAll(keys => keys.map(key => key.dataset.code));
   assert.ok(codes.length >= 2, 'The prompt must display every required chord key.');
   const physicalCodes = codes.map(code => code === 'Control' ? 'ControlLeft' : code === 'Shift' ? 'ShiftRight' : code);

@@ -14,6 +14,7 @@ export interface GamePrompt {
     selection: number[];
   };
   fixtures?: GamePrompt['sheet'][];
+  ribbon?: { initialLabel: string; tools: { label: string; afterStep: number }[] };
   milestones?: { afterStep: number; label: string }[];
   callout: string;
 }

@@ -80,6 +80,10 @@ function recogniseChord(state: RoundState): RoundState {
     : state;
 }
 
+function recordMistake(state: RoundState, heldCodes: string[]): RoundState {
+  return { ...state, heldCodes, errors: state.errors + 1, streak: 0, multiplier: 1, promptHadError: true };
+}
+
 function pressKey(state: RoundState, code: string, repeat = false): RoundState {
   if (state.phase === 'ready' || state.phase === 'results' || repeat || state.heldCodes.includes(code)) {
     return state;
@@ -94,14 +98,14 @@ function pressKey(state: RoundState, code: string, repeat = false): RoundState {
       return state.blockedCodes.includes(held) || !state.acceptedKeys.includes(heldKey);
     });
     if (key !== expected.code || hasBlockingKey || state.blockedCodes.includes(code)) {
-      return { ...state, heldCodes, errors: state.errors + 1, streak: 0, multiplier: 1, promptHadError: true };
+      return recordMistake(state, heldCodes);
     }
     const next = { ...state, heldCodes, acceptedKeys: [...state.acceptedKeys, key] };
     return next.acceptedKeys.length === state.prompt.keys.length ? completePrompt(next) : next;
   }
 
   if (!state.prompt.keys.some((required) => required.code === key)) {
-    return { ...state, heldCodes, errors: state.errors + 1, streak: 0, multiplier: 1, promptHadError: true };
+    return recordMistake(state, heldCodes);
   }
   const acceptedKeys = state.acceptedKeys.includes(key) ? state.acceptedKeys : [...state.acceptedKeys, key];
   return recogniseChord({ ...state, heldCodes, acceptedKeys });

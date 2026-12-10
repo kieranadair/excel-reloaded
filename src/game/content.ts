@@ -87,6 +87,7 @@ export const RIBBON_PROMPTS: GamePrompt[] = [{
       { label: 'Purchase price', before: '########', after: '7,250,000.00' },
     ],
   }],
+  ribbon: { initialLabel: 'COLUMN B SELECTED · Alt: show KeyTips', tools: [{ label: 'Format ⌄', afterStep: 2 }, { label: 'AutoFit', afterStep: 3 }] },
   milestones: [
     { afterStep: 1, label: 'KEYTIPS · H: Home' },
     { afterStep: 2, label: 'HOME · O: Format' },

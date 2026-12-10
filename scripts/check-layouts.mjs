@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { completeOrderedPrompt } from './complete-ordered-prompt.mjs';
 import { existsSync, mkdirSync } from 'node:fs';
 import { chromium } from 'playwright';
 
@@ -12,13 +13,7 @@ page.on('pageerror', error => errors.push(error.message));
 const start = new Date('2030-01-01T00:00:00Z');
 
 async function completePrompt() {
-  if (await page.locator('[data-input-kind]').getAttribute('data-input-kind') === 'ordered') {
-    const remaining = await page.locator('kbd[data-code]:not(.key-accepted)').evaluateAll(keys => keys.map(key => key.dataset.code));
-    for (const code of remaining) await page.keyboard.press(code === 'Alt' ? 'AltLeft' : code);
-    await page.locator('[data-phase="success"]').waitFor();
-    await page.clock.runFor(1);
-    return;
-  }
+  if (await completeOrderedPrompt(page)) return;
   const codes = await page.locator('[data-code]').evaluateAll(keys => keys.map(key => key.dataset.code));
   const physical = codes.map(code => code === 'Control' ? 'ControlLeft' : code === 'Shift' ? 'ShiftRight' : code);
   for (const code of physical) await page.keyboard.down(code);
