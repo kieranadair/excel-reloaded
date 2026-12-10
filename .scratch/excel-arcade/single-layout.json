@@ -47,5 +47,19 @@
     "acceptance": "pending user visual feedback",
     "publicVersion": 17,
     "patchSourceCommit": "06da6abd757f884b4956566608fb54f904deb260"
+  },
+  "currentDirectRevision": {
+    "sourceCommit": "2831244a338a26d5050fd8f59b6be6a3341f7bd1",
+    "publicVersion": 19,
+    "width": "calc(100% -64px), cap1760px",
+    "mainHeight": "max(560px,100svh-140px)",
+    "sheetInputRatio": [
+      1,
+      1.08
+    ],
+    "innerGap": "18\u201324px",
+    "sidebarGap": "28\u201338px",
+    "sidebarWidth": "210\u2013260px",
+    "userVisualFeedback": "pending; full-screen only"
   }
 }

@@ -1,7 +1,7 @@
 {
   "date": "2026-12-10",
   "ticket": 20,
-  "status": "user feedback recorded; pending implementation",
+  "status": "implemented and published; user full-screen visual feedback pending",
   "workshop": "User reconsidered need for temporary editor; do not wait for workshop export before applying direct feedback. Preserve workshop as reference.",
   "remove": [
     "90 SECONDS. MAKE THEM COUNT.",
@@ -21,5 +21,28 @@
     "Execution window label and remaining time",
     "Underlying timers, scoring, streak/combo/run logic; request concerns display clutter."
   ],
-  "responseRequested": "confirmed"
+  "responseRequested": "confirmed",
+  "expansion": {
+    "area": "Full-screen widthcalc(100%-64px), cap1760px; main heightmax(560px,100svh-140px)",
+    "ratio": "Sheet1/input1.08",
+    "gaps": "Sheet/input18\u201324px; sidebar28\u201338px",
+    "sidebar": "210\u2013260px wide, score stats horizontal and redundant labels removed to avoid height growth",
+    "type": "Sheet15px; keys22px; typed formula/args24px; instructions16px",
+    "surfaces": "Opaque sheet; translucent input gradient; own1pxyellow border; no outerframe",
+    "avatar": "Responsive210\u2013260pxwide actor instead119px; no idle/miss/streak/player clutter"
+  },
+  "sourceCommit": "2831244a338a26d5050fd8f59b6be6a3341f7bd1",
+  "checks": [
+    "100tests passed",
+    "typecheck/build/whitespace passed",
+    "spec/standards reviews clear",
+    "No browser checks performed"
+  ],
+  "publication": {
+    "versionNumber": 19,
+    "versionId": "appgprj_6b19ee91adc88191b16ee6b2317f64e2~appgver_58179d2be02881918ece27c187fb24dc",
+    "deploymentId": "appgdep_6b1abab8dc1c819198794c79de5f65d4",
+    "hostingSource": "60c95dd5bb5383aa24decde85ed12e28a2d4b5f4",
+    "url": "https://excel-reloaded-arcade-preview.kieran-adair324288.chatgpt.site"
+  }
 }

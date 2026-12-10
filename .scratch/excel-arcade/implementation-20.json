@@ -28,23 +28,22 @@
     "afterPatch": "21targetedtests plus typecheck/build and whitespace passed"
   },
   "userChecks": {
-    "status": "User remains unhappy with use of space; temporary layout workshop awaiting exported arrangement or preference. Ticket20 not accepted.",
+    "status": "pending full-screen feedback on direct expansion/declutter revision; no workshop export required",
     "passCriteria": [
-      "At full-screen laptop or monitor size, the sheet and nearby keys/instructions feel comfortable to follow without excessive eye movement; sidebar has enough separation.",
-      "Try a short chord, long ribbon path, select/delete and XLOOKUP. Keys, unboxed formula arguments, ribbon menus/dialogs and sheet labels stay readable without overlapping or horizontal page scrolling.",
-      "Check Start, Pause/Resume/countdown, success hold and results: controls remain reachable and the workbook/keys stay visible during pause.",
-      "Avatar/point flares stay peripheral; normal success and milestone celebrations retain the accepted feel. Check Reduced FX once.",
-      "Before completing a chord, press and release one required key: its light follows the hold, no X or points. Hold all keys together to complete; try an ordered compound chord too."
+      "Overall laptop/monitor full-screen scale, font readability and near-balanced sheet/input proportions feel right.",
+      "Input slightly wider, gently transparent with thin yellow border; sheet opaque; inner gap smaller than sidebar gap.",
+      "Score wider and compact; avatar visibly larger without intruding on keys.",
+      "Requested extra labels are gone; execution window/time remain; check start/pause/resume normally."
     ]
   },
   "deferredMusicTicket": 22,
   "nextTicket": "19 after layout feedback",
   "deployment": {
     "status": "succeeded",
-    "versionNumber": 17,
-    "versionId": "appgprj_6b19ee91adc88191b16ee6b2317f64e2~appgver_4c58f866f2e081919699914f7a0433d6",
-    "deploymentId": "appgdep_6b1aa370effc8191b05a80048d6e2778",
-    "hostingSourceCommit": "f72fd8890e8518717735f244340ce2d13a1f3d31",
+    "versionNumber": 19,
+    "versionId": "appgprj_6b19ee91adc88191b16ee6b2317f64e2~appgver_58179d2be02881918ece27c187fb24dc",
+    "deploymentId": "appgdep_6b1abab8dc1c819198794c79de5f65d4",
+    "hostingSourceCommit": "60c95dd5bb5383aa24decde85ed12e28a2d4b5f4",
     "url": "https://excel-reloaded-arcade-preview.kieran-adair324288.chatgpt.site"
   },
   "patches": [
@@ -55,5 +54,16 @@
     }
   ],
   "verificationPolicy": "WORKING_RULES.txt: full-screen target only; all browser verification user-owned; agent cheap/fast automated checks only.",
-  "layoutExperiment": "design/layout-workshop.json"
+  "layoutExperiment": "design/layout-workshop.json",
+  "currentRevision": {
+    "sourceCommit": "2831244a338a26d5050fd8f59b6be6a3341f7bd1",
+    "decisionSource": "design/layout-declutter-feedback.json",
+    "changes": [
+      "Expanded full-screen footprint, input slightly wider than sheet",
+      "Larger sheet/input typography, compact wider score and larger avatar",
+      "Translucent input with own yellow outline, opaque sheet, no common boundingframe or divider",
+      "Removed requested redundant text/status/player/streak/cleanrun clutter, preserved execution window and time"
+    ],
+    "checks": "100tests/typecheck/build/whitespace passed, spec+standards clear; no browser"
+  }
 }
