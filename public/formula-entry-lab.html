@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Formula entry lab — CELLRUSH</title>
+<style>
+:root { color-scheme: dark; font-family: Arial, sans-serif; color: #e8ecf8; background: #090d19; }
+* { box-sizing: border-box; }
+body { margin: 0; padding: 32px 24px; }
+main { max-width: 1080px; margin: auto; }
+h1 { font-size: 26px; margin: 0 0 10px; }
+p { color: #b6bfd3; font-size: 16px; line-height: 1.5; }
+.tag { color: #88f7d4; font-size: 13px; letter-spacing: 2px; margin-bottom: 12px; }
+.options { display: flex; flex-wrap: wrap; gap: 8px; border: 0; padding: 0; margin: 26px 0 20px; }
+.options legend { font-size: 14px; color: #b6bfd3; margin-bottom: 10px; }
+.option { cursor: pointer; display: flex; align-items: center; gap: 8px; padding: 12px; background: #141b2c; border: 1px solid #35415b; border-radius: 5px; font-size: 14px; }
+.option:has(input:checked) { border-color: #88f7d4; background: #163131; color: #baffeb; }
+input { accent-color: #88f7d4; }
+.toolbar { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; }
+label, button, select { font-size: 14px; }
+button, select { border: 1px solid #45536c; background: #172034; color: #edf1ff; border-radius: 4px; padding: 10px 12px; }
+button { cursor: pointer; }
+select { margin-left: 6px; }
+button:focus-visible, select:focus-visible, .option:focus-within { outline: 2px solid #88f7d4; outline-offset: 3px; }
+h2 { font-size: 20px; margin: 30px 0 6px; }
+#description { min-height: 48px; margin: 6px 0 18px; }
+.stage { min-height: 225px; padding: 38px 24px; border: 1px solid #35415b; border-radius: 7px; background: #0e1423; cursor: text; }
+.stage:focus { outline: 2px solid #6a9faf; outline-offset: 3px; }
+.formula-line { display: flex; align-items: center; flex-wrap: wrap; gap: 14px; font: 600 clamp(18px, 2.3vw, 26px)/1.6 Consolas, monospace; }
+.expression { display: flex; align-items: baseline; flex-wrap: wrap; max-width: 100%; }
+.name { white-space: nowrap; padding: 5px 0; }
+.letter { color: #a9b5ce; }
+.letter.accepted { color: #c3ffe5; background: #204b40; }
+.letter.current { box-shadow: inset 0 -2px #edff71; color: #edff71; }
+.arguments { color: #8ff0cc; overflow-wrap: anywhere; padding: 5px 0; }
+.arguments.pending { color: #a9b5ce; }
+.arguments.filled { color: #c3ffe5; background: #204b40; }
+.join { color: #7ce9ff; }
+.enter { display: inline-flex; align-items: center; gap: 12px; }
+kbd { font: inherit; color: #a9b5ce; border: 1px solid #63728e; border-bottom-width: 3px; border-radius: 4px; padding: 2px 12px; }
+kbd.ready { color: #edff71; border-color: #edff71; }
+kbd.done { color: #c3ffe5; border-color: #88f7d4; background: #204b40; }
+.style-2 .name { border: 1px solid #78859e; border-bottom-width: 3px; border-radius: 3px; padding: 5px 10px; margin-right: 3px; }
+.style-3 .name { border-bottom: 2px solid #78859e; }
+.style-3 .join { display: none; }
+.style-4 .enter { flex-basis: 100%; margin-top: 12px; }
+.style-4 .join { display: none; }
+.style-5 .name { border-radius: 30px; background: #222e43; padding: 5px 12px; margin-right: 5px; }
+#status { margin: 20px 0 0; min-height: 24px; color: #c1cce0; }
+#status.error { color: #ff91ad; }
+#status.success { color: #88f7d4; }
+.help { font-size: 14px; margin-top: 14px; }
+footer { color: #8998b1; font-size: 14px; line-height: 1.5; margin-top: 28px; }
+@media (max-width: 600px) { body { padding: 24px 14px; } .stage { padding: 28px 14px; } .option { flex: 1 0 42%; } }
+</style>
+</head>
+<body>
+<main>
+<div class="tag">CELLRUSH / TEMPORARY ENTRY LAB</div>
+<h1>Which formula entry feels best?</h1>
+<p>Type the function name, then Enter. Arguments are supplied for you. Same behavior, five formats.</p>
+<fieldset class="options" id="options">
+<legend>Choose a format</legend>
+<label class="option"><input type="radio" name="style" value="1" checked>1 · Floating</label>
+<label class="option"><input type="radio" name="style" value="2">2 · Boxed name</label>
+<label class="option"><input type="radio" name="style" value="3">3 · Underlined</label>
+<label class="option"><input type="radio" name="style" value="4">4 · Enter below</label>
+<label class="option"><input type="radio" name="style" value="5">5 · Soft capsule</label>
+</fieldset>
+<div class="toolbar">
+<label>Formula <select id="formula"><option value="XLOOKUP">XLOOKUP</option><option value="SUMIF">SUMIF</option><option value="MIN">MIN</option></select></label>
+<button id="reset" type="button">Try again</button>
+</div>
+<h2 id="title">1 · Floating</h2>
+<p id="description"></p>
+<section id="stage" class="stage style-1" tabindex="0" role="group" aria-label="Formula typing area" aria-describedby="help">
+<div class="formula-line" id="line"></div>
+<p id="status" role="status" aria-live="polite"></p>
+</section>
+<p class="help" id="help">Click the typing area if needed. Type the displayed name including =. Enter confirms. Backspace undoes a letter; Escape resets.</p>
+<footer>No timer, score or game changes. Tell me your preferred option number and whether the arguments should start coloured or colour in after the last letter.</footer>
+</main>
+<script>
+const examples = { XLOOKUP: '(B6,$B$2:$B$5,$C$2:$C$5)', SUMIF: '(B2:B4,"Debt",C2:C4)', MIN: '(B2:B5)' };
+const styles = [
+  { title: '1 · Floating', description: 'All formula text floats on one baseline. Prepared arguments are coloured from the start; Enter follows the arrow.', prelit: true },
+  { title: '2 · Boxed name', description: 'Only the characters you type sit in a keycap. Unboxed arguments colour in after the last letter.', prelit: false },
+  { title: '3 · Underlined', description: 'An underline marks the typed portion. Prepared arguments start coloured; Enter sits beside the formula without an arrow.', prelit: true },
+  { title: '4 · Enter below', description: 'Floating formula with prepared arguments already coloured. Enter sits below the start of the formula to keep the confirmation close to your typing focus.', prelit: true },
+  { title: '5 · Soft capsule', description: 'A soft background groups the name without a hard keycap border. Unboxed arguments colour in after the last letter.', prelit: false },
+];
+let style = 1;
+let functionName = 'XLOOKUP';
+let state = { progress: 0, complete: false, error: false };
+const stage = document.getElementById('stage');
+const line = document.getElementById('line');
+const status = document.getElementById('status');
+
+function advance(current, event, prefix) {
+  if (event.repeat || event.isComposing || event.ctrlKey || event.altKey || event.metaKey) return current;
+  if (event.key === 'Escape') return { progress: 0, complete: false, error: false };
+  if (event.key === 'Backspace') return { progress: Math.max(0, current.progress - 1), complete: false, error: false };
+  if (event.key === 'Shift' || event.key.length !== 1 && event.key !== 'Enter') return current;
+  if (current.complete) return current;
+  if (event.key === 'Enter') return { ...current, complete: current.progress === prefix.length, error: current.progress !== prefix.length };
+  if (current.progress < prefix.length && event.key.toUpperCase() === prefix[current.progress]) return { progress: current.progress + 1, complete: false, error: false };
+  return { ...current, error: true };
+}
+
+function draw() {
+  const selected = styles[style - 1];
+  const prefix = '=' + functionName;
+  const ready = state.progress === prefix.length;
+  stage.className = 'stage style-' + style;
+  document.getElementById('title').textContent = selected.title;
+  document.getElementById('description').textContent = selected.description;
+  line.replaceChildren();
+  const expression = document.createElement('span');
+  expression.className = 'expression';
+  const name = document.createElement('span');
+  name.className = 'name';
+  for (const [index, character] of [...prefix].entries()) {
+    const letter = document.createElement('span');
+    letter.textContent = character;
+    letter.className = 'letter' + (index < state.progress ? ' accepted' : '') + (index === state.progress ? ' current' : '');
+    name.append(letter);
+  }
+  const args = document.createElement('span');
+  args.textContent = examples[functionName];
+  args.className = 'arguments' + (ready ? ' filled' : selected.prelit ? '' : ' pending');
+  args.setAttribute('aria-label', 'Prepared arguments: ' + examples[functionName]);
+  expression.append(name, args);
+  const enter = document.createElement('span');
+  enter.className = 'enter';
+  const arrow = document.createElement('span');
+  arrow.className = 'join';
+  arrow.textContent = '›';
+  arrow.setAttribute('aria-hidden', 'true');
+  const keycap = document.createElement('kbd');
+  keycap.textContent = 'Enter';
+  keycap.className = state.complete ? 'done' : ready ? 'ready' : '';
+  enter.append(arrow, keycap);
+  line.append(expression, enter);
+  status.className = state.error ? 'error' : state.complete ? 'success' : '';
+  status.textContent = state.error ? 'Wrong key — your progress is kept.' : state.complete ? 'Complete. Try again or choose another format.' : ready ? 'Arguments ready. Press Enter.' : 'Type ' + prefix + ' — arguments are automatic.';
+}
+function reset() {
+  state = { progress: 0, complete: false, error: false };
+  draw();
+  stage.focus({ preventScroll: true });
+}
+stage.addEventListener('keydown', event => {
+  const next = advance(state, event, '=' + functionName);
+  if (next !== state || event.key === 'Enter' || event.key === 'Backspace') event.preventDefault();
+  if (next !== state) { state = next; draw(); }
+});
+document.getElementById('options').addEventListener('change', event => {
+  style = Number(event.target.value);
+  reset();
+});
+document.getElementById('formula').addEventListener('change', event => {
+  functionName = event.target.value;
+  reset();
+});
+document.getElementById('reset').addEventListener('click', reset);
+reset();
+</script>
+</body>
+</html>

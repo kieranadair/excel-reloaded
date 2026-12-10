@@ -1,0 +1,27 @@
+{
+  "date": "2026-12-10",
+  "status": "temporary experiment; awaiting user preference",
+  "path": "public/formula-entry-lab.html",
+  "urlPath": "/formula-entry-lab.html",
+  "options": [
+    "1 Floating: unboxed formula, precoloured arguments, Enter inline",
+    "2 Boxed name: unboxed arguments colour after final letter",
+    "3 Underlined: precoloured arguments, inline Enter without arrow",
+    "4 Enter below: floating formula, precoloured arguments",
+    "5 Soft capsule: unboxed arguments colour after final letter"
+  ],
+  "constraints": [
+    "All formula characters and arguments same font size",
+    "Shared character input across options, no scoring/timing/effects",
+    "Formula choices XLOOKUP/SUMIF/MIN",
+    "Main game source and built assets unchanged"
+  ],
+  "agentChecks": [
+    "Inline JavaScript syntax compiled",
+    "Focused pure input checks passed: lowercase, error retention, ignored repeats/composition, Enter gating, reset/backspace",
+    "Five selectable options verified",
+    "Existing game built assets byte-identical before publishing tester"
+  ],
+  "userChecks": "Try formats and report number plus preference for argument colour timing",
+  "deployment": "pending"
+}
