@@ -2,7 +2,13 @@
 
 Updated 2026-12-10 after ticket18 implementation and public version12. Read this before continuing.
 
-## Latest visual direction — Spectral canyon selected
+## Latest refinement — approved motions, new colours and shards
+
+User likes arcade-study1 **Yellow rush** and2 **Laser drive**: preserve geometry/motion, change colours to futuristic rave. For3 **Prism storm**, user likes action spiral but wants a louder spiral and sharper, more chaotic shapes. New standalone study `design/rave-arcade-refinements.html`: **Ion rush** (same tile wave; cyan/pink/UV on dark violet), **Hyperdrive** (same corridor; electric neon palette), **Shard riot** (jagged elongated shards, seven spiral streams, strong whole-field action twist). JavaScript/three scene action paths executed with minimal canvas adapter, no browser visual acceptance claimed.
+
+Spectral canyon remains chosen; other terrain palette variants discarded. Earlier selected patterns retained. Latest preferences in `design/rave-study-feedback.json`. Production unchanged, no deployment. Next: user feedback on refinements, continue outside-game iteration until integration directed. Every-completion transformation/manual switching/20-second active-play automatic rotation remain required.
+
+## Prior visual direction — Spectral canyon selected
 
 User selected terrain-study4 **Spectral canyon** as clear winner and discarded Ultraviolet terrain/Acid voltage/Infrared system from active consideration. Keep prior selected Pressure tunnel, Broken transmission, Acid rays(no eye), Phase machine. User wants more exciting/flashy DDR energy, animated yellow prototype pattern, and further90s rave/Tetris/rave-game/music-video-informed studies.
 

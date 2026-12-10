@@ -22,7 +22,7 @@
     "Every completed prompt visibly transforms every active surface",
     "Manual switching and automatic20-second active-play rotation"
   ],
-  "next": "Continue standalone visual iteration from user feedback; no production integration yet",
+  "next": "User feedback on palette/shard refinements; still outside game, no integration",
   "latestUserFeedback": {
     "keep": [
       "Acid rays (signal study1)",
@@ -34,11 +34,11 @@
       "Broken transmission"
     ]
   },
-  "latestStudy": "design/rave-arcade-studies.html",
+  "latestStudy": "design/rave-arcade-refinements.html",
   "latestOptions": [
-    "Yellow rush",
-    "Laser drive",
-    "Prism storm"
+    "Ion rush (Yellow rush motion, cyan/pink/UV tiles)",
+    "Hyperdrive (Laser drive motion, electric neon palette)",
+    "Shard riot (reworked Prism storm; strong coherent spiral + sharp jagged shards)"
   ],
   "terrainDecision": {
     "winner": "Spectral canyon (terrain study4)",
@@ -56,5 +56,13 @@
     "Phase machine",
     "Spectral canyon"
   ],
-  "latestUserRequest": "More exciting/flashy DDR energy; animate the yellow prototype pattern; continue90s rave,Tetris Effect,rave-game/music-video research"
+  "latestUserRequest": "More exciting/flashy DDR energy; animate the yellow prototype pattern; continue90s rave,Tetris Effect,rave-game/music-video research",
+  "arcadeFeedback": {
+    "approvedMotion": [
+      "Yellow rush",
+      "Laser drive"
+    ],
+    "requestedColourChange": "More futuristic rave colours for both",
+    "prismRework": "Keep action spiral but make it louder, sharper and more chaotic; replace blunt cube-like fragments with angular splinters"
+  }
 }
