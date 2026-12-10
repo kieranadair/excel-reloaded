@@ -112,21 +112,23 @@ function WorkbookRibbon({ state, completed }: { state: RoundState; completed: bo
 
 function ScriptedSheet({ state, completed }: { state: RoundState; completed: boolean }) {
   const { sheet } = state.prompt;
-  const firstSelectedRow = Math.min(...sheet.selection) + 2;
-  const lastSelectedRow = Math.max(...sheet.selection) + 2;
+  const frame = sheet.frames?.filter(cue => cue.afterStep <= state.acceptedKeys.length).at(-1);
+  const selection = frame?.selection ?? sheet.selection;
+  const firstSelectedRow = Math.min(...selection) + 2;
+  const lastSelectedRow = Math.max(...selection) + 2;
   const selectedAddress = sheet.columnWidth ? 'B:B' : firstSelectedRow === lastSelectedRow ? `B${firstSelectedRow}` : `B${firstSelectedRow}:B${lastSelectedRow}`;
 
   return (
     <section className="sheet-panel" aria-label="Spreadsheet illustration">
       <div className="sheet-heading"><span>{sheet.heading}</span><span className="live-tag">LIVE</span></div>
       <WorkbookRibbon state={state} completed={completed} />
-      <div className="formula-bar"><span>{selectedAddress} · SELECTED RANGE</span><strong>{sheet.formula}</strong></div>
+      <div className="formula-bar"><span>{selectedAddress} · SELECTED RANGE</span><strong>{frame?.formula ?? sheet.formula}</strong></div>
       <table data-column-fitted={sheet.columnWidth ? completed : undefined}>
         {sheet.columnWidth && <colgroup><col style={{ width: `${100 - (completed ? sheet.columnWidth.after : sheet.columnWidth.before)}%` }} /><col style={{ width: `${completed ? sheet.columnWidth.after : sheet.columnWidth.before}%` }} /></colgroup>}
         <thead><tr><th scope="col">A / METRIC</th><th scope="col" className={sheet.columnWidth ? 'selected-column' : ''}>B / FY25</th></tr></thead>
         <tbody>
           {sheet.rows.map((row, index) => {
-            const selected = sheet.selection.includes(index);
+            const selected = selection.includes(index);
             const changed = completed && selected;
             return (
               <tr key={`${state.prompt.id}-${index}`}>
@@ -143,9 +145,9 @@ function ScriptedSheet({ state, completed }: { state: RoundState; completed: boo
       <div className="sheet-change" aria-live="polite">
         <span className="sheet-change-label">{completed ? 'APPLIED' : 'YOUR NEXT MOVE'}</span>
         <strong>{completed ? `+${state.lastAward.toLocaleString('en-US')} points` : 'Watch the selected cells'}</strong>
-        <span>{completed ? (sheet.columnWidth ? 'Column widened · values revealed.' : 'Format applied · take in the change.') : 'The sheet illustrates your keyboard move.'}</span>
+        <span>{completed ? (sheet.successMessage ?? (sheet.columnWidth ? 'Column widened · values revealed.' : 'Format applied · take in the change.')) : 'The sheet illustrates your keyboard move.'}</span>
       </div>
-      <div className="sheet-tabs"><span>▦ FORECAST</span><span aria-hidden="true">{state.prompt.kind === 'ordered' ? '→' : '+'}</span></div>
+      <div className="sheet-tabs"><span>▦ FORECAST</span><span aria-hidden="true">+</span></div>
     </section>
   );
 }
@@ -204,7 +206,7 @@ export default function App() {
       if (!['playing', 'success', 'countdown'].includes(phase)) return;
       event.preventDefault();
       syncTime();
-      dispatch({ type: 'keyDown', code: event.code, repeat: event.repeat });
+      dispatch({ type: 'keyDown', code: event.code, key: event.key, repeat: event.repeat, isComposing: event.isComposing });
     };
     const keyUp = (event: KeyboardEvent) => {
       if (['playing', 'success', 'countdown'].includes(stateRef.current.phase)) event.preventDefault();
@@ -304,13 +306,13 @@ export default function App() {
           <div className="left-column">
             <ScriptedSheet state={state} completed={successfulSheet} />
             <section className="command-panel" aria-label="Current prompt" data-prompt-id={state.prompt.id} data-input-kind={state.prompt.kind}>
-              <div className="eyebrow">YOUR MOVE / {state.prompt.kind === 'ordered' ? 'FOLLOW IN ORDER' : 'HOLD TOGETHER'}</div>
+              <div className="eyebrow">YOUR MOVE / {state.prompt.kind !== 'chord' ? 'FOLLOW IN ORDER' : 'HOLD TOGETHER'}</div>
               <h2>{state.prompt.title}</h2>
-              <div className="key-hints" aria-label="Required keys">
+              <div className={`key-hints${state.prompt.kind === 'formula' ? ' formula-hints' : ''}`} aria-label="Required keys">
                 {state.prompt.keys.map((key, index) => (
-                  <div className="key-group" key={`${index}-${key.code}`}>
-                    {index > 0 && <span className="key-join" aria-hidden="true">{state.prompt.kind === 'ordered' ? '→' : '+'}</span>}
-                    <kbd data-code={key.code} aria-current={state.prompt.kind === 'ordered' && index === state.acceptedKeys.length ? 'step' : undefined} className={successfulSheet || (state.prompt.kind === 'ordered' ? index < state.acceptedKeys.length : state.acceptedKeys.includes(key.code)) ? 'key-accepted' : ''}>{key.label}</kbd>
+                  <div className={`key-group${key.character ? ' character-group' : ''}`} key={`${index}-${key.code}`}>
+                    {index > 0 && !key.character && <span className="key-join" aria-hidden="true">{state.prompt.kind !== 'chord' ? '→' : '+'}</span>}
+                    <kbd data-code={key.code} data-character={key.character} data-chord={key.chord?.join('+')} aria-current={state.prompt.kind !== 'chord' && index === state.acceptedKeys.length ? 'step' : undefined} className={successfulSheet || (state.prompt.kind !== 'chord' ? index < state.acceptedKeys.length : state.acceptedKeys.includes(key.code)) ? 'key-accepted' : ''}>{key.label}</kbd>
                   </div>
                 ))}
               </div>

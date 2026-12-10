@@ -263,7 +263,7 @@ it('preserves ordered progress through pause and refuses stale countdown modifie
   expect(state.phase).toBe('success');
 });
 
-it('mixes four equally weighted entries while selecting AutoFit fixtures separately', () => {
+it('mixes five equally weighted entries while selecting AutoFit fixtures separately', () => {
   let seed = 42;
   const random = () => { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; };
   let state = roundReducer(createRound({ random, durationMs: 300_000 }), { type: 'start' });
@@ -274,9 +274,9 @@ it('mixes four equally weighted entries while selecting AutoFit fixtures separat
     if (state.prompt.id === 'autofit-column') headings.add(state.prompt.sheet.heading);
     state = tick(state, state.prompt.deadlineMs);
   }
-  expect(GAME_PROMPTS.length).toBe(4);
-  for (let index = 0; index < seen.length; index += 4) {
-    expect(new Set(seen.slice(index, index + 4)).size).toBe(4);
+  expect(GAME_PROMPTS.length).toBe(5);
+  for (let index = 0; index < seen.length; index += 5) {
+    expect(new Set(seen.slice(index, index + 5)).size).toBe(5);
   }
   expect(seen.every((id, index) => index === 0 || id !== seen[index - 1])).toBe(true);
   expect(headings.size).toBe(2);

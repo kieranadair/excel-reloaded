@@ -16,9 +16,10 @@ try {
   await page.clock.pauseAt(new Date(start.getTime() + 1000));
   await page.goto(appUrl);
   await page.getByRole('button', { name: 'Start Round', exact: true }).click();
-  for (let index = 0; index < 4; index += 1) {
+  for (let index = 0; index < 5; index += 1) {
     if (await page.locator('[data-prompt-id]').getAttribute('data-prompt-id') === 'autofit-column') break;
-    await page.clock.runFor(5050);
+    const seconds = Number(await page.getByRole('progressbar', { name: 'Prompt time remaining' }).getAttribute('aria-valuemax'));
+    await page.clock.runFor(seconds * 1000);
   }
   await page.locator('[data-prompt-id="autofit-column"]').waitFor();
   const column = page.locator('.sheet-panel tbody td').first();

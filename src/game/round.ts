@@ -1,5 +1,5 @@
 import { GAME_PROMPTS } from './content';
-import type { GamePrompt, RoundEvent, RoundOptions, RoundState } from './types';
+import type { GamePrompt, PromptInput, RoundEvent, RoundOptions, RoundState } from './types';
 
 export type { GamePrompt, RoundEvent, RoundOptions, RoundState } from './types';
 
@@ -39,7 +39,7 @@ export function createRound(options: RoundOptions = {}): RoundState {
   const [entry, ...remainingBag] = shuffledBag(prompts, options.random ?? Math.random);
   const prompt = chooseFixture(entry, options.random ?? Math.random);
   return {
-    phase: 'ready', pausedPhase: 'playing', prompt, acceptedKeys: [], heldCodes: [], blockedCodes: [],
+    phase: 'ready', pausedPhase: 'playing', prompt, acceptedKeys: [], heldCodes: [], blockedCodes: [], previousStepHeldCodes: [],
     roundRemainingMs: durationMs, promptRemainingMs: prompt.deadlineMs,
     successRemainingMs: 0, countdownRemainingMs: 0,
     score: 0, completions: 0, errors: 0, timeouts: 0, streak: 0, bestStreak: 0, multiplier: 1,
@@ -55,7 +55,7 @@ function nextPrompt(state: RoundState): RoundState {
   const prompt = chooseFixture(entry, state.options.random ?? Math.random);
   return {
     ...state, phase: 'playing', prompt, remainingBag, promptRemainingMs: prompt.deadlineMs,
-    successRemainingMs: 0, acceptedKeys: [], blockedCodes: [...state.heldCodes], promptHadError: false,
+    successRemainingMs: 0, acceptedKeys: [], blockedCodes: [...state.heldCodes], previousStepHeldCodes: [], promptHadError: false,
   };
 }
 
@@ -84,25 +84,71 @@ function recordMistake(state: RoundState, heldCodes: string[]): RoundState {
   return { ...state, heldCodes, errors: state.errors + 1, streak: 0, multiplier: 1, promptHadError: true };
 }
 
-function pressKey(state: RoundState, code: string, repeat = false): RoundState {
+function isModifier(code: string): boolean {
+  return ['Control', 'Shift', 'Alt', 'Meta'].includes(canonicalKey(code));
+}
+
+function completeOrderedStep(state: RoundState, heldCodes: string[], expected: PromptInput): RoundState {
+  const next = {
+    ...state, heldCodes, acceptedKeys: [...state.acceptedKeys, expected.code],
+    previousStepHeldCodes: heldCodes.filter(code => !isModifier(code)),
+  };
+  return next.acceptedKeys.length === state.prompt.keys.length ? completePrompt(next) : next;
+}
+
+function compatibleOrderedHeldKeys(state: RoundState, allowedModifiers: string[], requiredCodes: string[] = []): boolean {
+  return state.heldCodes.every(code => {
+    const key = canonicalKey(code);
+    if (state.blockedCodes.includes(code)) return false;
+    if (isModifier(code)) return allowedModifiers.includes(key);
+    if (requiredCodes.includes(key)) return !state.previousStepHeldCodes.includes(code);
+    return state.acceptedKeys.includes(key);
+  });
+}
+
+function recogniseOrderedChord(state: RoundState): RoundState {
+  if (state.phase !== 'playing' || state.prompt.kind === 'chord') return state;
+  const expected = state.prompt.keys[state.acceptedKeys.length];
+  if (!expected.chord || !compatibleOrderedHeldKeys(state, expected.chord.filter(isModifier), expected.chord)) return state;
+  const freshKeys = state.heldCodes.filter(code => !state.blockedCodes.includes(code) && !state.previousStepHeldCodes.includes(code)).map(canonicalKey);
+  return expected.chord.every(code => freshKeys.includes(code))
+    ? completeOrderedStep(state, state.heldCodes, expected)
+    : state;
+}
+
+function pressOrderedKey(state: RoundState, code: string, character: string | undefined): RoundState {
+  const expected = state.prompt.keys[state.acceptedKeys.length];
+  const key = canonicalKey(code);
+  const heldCodes = [...state.heldCodes, code];
+  if (expected.chord) {
+    if (!expected.chord.includes(key) || state.blockedCodes.includes(code)) return recordMistake(state, heldCodes);
+    const next = { ...state, heldCodes };
+    if (!compatibleOrderedHeldKeys(next, expected.chord.filter(isModifier), expected.chord)) return recordMistake(state, heldCodes);
+    return recogniseOrderedChord(next);
+  }
+  const allowedModifiers = expected.character !== undefined ? ['Shift'] : state.acceptedKeys.includes('Alt') ? ['Alt'] : [];
+  if (expected.character !== undefined && key === 'Shift') {
+    return compatibleOrderedHeldKeys(state, allowedModifiers) && !state.blockedCodes.includes(code)
+      ? { ...state, heldCodes }
+      : recordMistake(state, heldCodes);
+  }
+  const matches = expected.character !== undefined
+    ? character?.toLocaleUpperCase() === expected.character.toLocaleUpperCase()
+    : key === expected.code;
+  if (!matches || state.blockedCodes.includes(code) || !compatibleOrderedHeldKeys(state, allowedModifiers)) {
+    return recordMistake(state, heldCodes);
+  }
+  return completeOrderedStep(state, heldCodes, expected);
+}
+
+function pressKey(state: RoundState, code: string, repeat = false, character?: string): RoundState {
   if (state.phase === 'ready' || state.phase === 'results' || repeat || state.heldCodes.includes(code)) {
     return state;
   }
   const heldCodes = [...state.heldCodes, code];
   if (state.phase !== 'playing') return { ...state, heldCodes };
   const key = canonicalKey(code);
-  if (state.prompt.kind === 'ordered') {
-    const expected = state.prompt.keys[state.acceptedKeys.length];
-    const hasBlockingKey = state.heldCodes.some(held => {
-      const heldKey = canonicalKey(held);
-      return state.blockedCodes.includes(held) || !state.acceptedKeys.includes(heldKey);
-    });
-    if (key !== expected.code || hasBlockingKey || state.blockedCodes.includes(code)) {
-      return recordMistake(state, heldCodes);
-    }
-    const next = { ...state, heldCodes, acceptedKeys: [...state.acceptedKeys, key] };
-    return next.acceptedKeys.length === state.prompt.keys.length ? completePrompt(next) : next;
-  }
+  if (state.prompt.kind !== 'chord') return pressOrderedKey(state, code, character);
 
   if (!state.prompt.keys.some((required) => required.code === key)) {
     return recordMistake(state, heldCodes);
@@ -149,17 +195,18 @@ export function roundReducer(state: RoundState, event: RoundEvent): RoundState {
     case 'tick':
       return advanceTime(state, event.elapsedMs);
     case 'keyDown':
-      return pressKey(state, event.code, event.repeat);
+      return event.isComposing ? state : pressKey(state, event.code, event.repeat, event.key);
     case 'keyUp':
-      return recogniseChord({
+      return recogniseOrderedChord(recogniseChord({
         ...state,
         heldCodes: state.heldCodes.filter((code) => code !== event.code),
         blockedCodes: state.blockedCodes.filter((code) => code !== event.code),
-      });
+        previousStepHeldCodes: state.previousStepHeldCodes.filter(code => code !== event.code),
+      }));
     case 'pause':
       if (state.phase !== 'playing' && state.phase !== 'success' && state.phase !== 'countdown') return state;
       return {
-        ...state, phase: 'paused', heldCodes: [], blockedCodes: [], countdownRemainingMs: 0,
+        ...state, phase: 'paused', heldCodes: [], blockedCodes: [], previousStepHeldCodes: [], countdownRemainingMs: 0,
         pausedPhase: state.phase === 'countdown' ? state.pausedPhase : state.phase,
       };
     case 'resume':

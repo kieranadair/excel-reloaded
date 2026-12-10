@@ -1,12 +1,21 @@
+export interface PromptInput {
+  code: string;
+  label: string;
+  character?: string;
+  chord?: string[];
+}
+
 export interface GamePrompt {
-  kind: 'chord' | 'ordered';
+  kind: 'chord' | 'ordered' | 'formula';
   id: string;
   title: string;
   instruction: string;
-  keys: { code: string; label: string }[];
+  keys: PromptInput[];
   basePoints: number;
   deadlineMs: number;
   sheet: {
+    frames?: { afterStep: number; formula: string; selection: number[] }[];
+    successMessage?: string;
     columnWidth?: { before: number; after: number };
     heading: string;
     formula: string;
@@ -34,6 +43,7 @@ export interface RoundState {
   acceptedKeys: string[];
   heldCodes: string[];
   blockedCodes: string[];
+  previousStepHeldCodes: string[];
   roundRemainingMs: number;
   promptRemainingMs: number;
   successRemainingMs: number;
@@ -54,5 +64,5 @@ export interface RoundState {
 export type RoundEvent =
   | { type: 'start' | 'pause' | 'resume' }
   | { type: 'tick'; elapsedMs: number }
-  | { type: 'keyDown'; code: string; repeat?: boolean }
+  | { type: 'keyDown'; code: string; key?: string; repeat?: boolean; isComposing?: boolean }
   | { type: 'keyUp'; code: string };

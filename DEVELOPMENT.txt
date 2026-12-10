@@ -11,6 +11,7 @@ Serve the build locally: npm run preview -- --port 3000
 Check the served build: npm run test:browser
 Check layout comparisons and milestone callouts: npm run test:layouts
 Check ordered ribbon input and width illustration: npm run test:ribbon
+Check formula typing, reference selection and result: npm run test:formula
 
 For a preview reached through a proxy hostname, set Vite's
 __VITE_ADDITIONAL_SERVER_ALLOWED_HOSTS environment variable to that exact
@@ -41,9 +42,15 @@ The original Jesus On E's upload and extracted MOD music files remain local
 reference material and are excluded from Git. No reuse license is recorded.
 Their inventory and visual-direction notes remain in the tracked references.
 
-Tickets 11 and 12 implement chords and the AutoFit ribbon path, with an
-avatar placeholder. Formulas, full content, soundtrack and advanced visual
-presets are subsequent approved tickets.
+Tickets 11 through 13 implement chords, AutoFit and keyboard-built AVERAGE,
+with an avatar placeholder. The full catalogue, soundtrack and advanced
+visual presets are subsequent approved tickets.
+
+Ordered input steps may define a character or a held chord. Character input
+uses KeyboardEvent.key, so punctuation must be typed correctly; function
+letters accept either case. Sheet frames supply authored formula text and
+selection highlights per completed step. Enter reveals the preset result.
+These are illustrations, not workbook execution.
 
 B · Split deck is the user-selected default. The three comparison options
 remain available as reference. Use the
