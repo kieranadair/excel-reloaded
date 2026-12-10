@@ -10,7 +10,7 @@
   "hosting_source_commit": "fef6e01b60b9240c9d5878864a1b08be272048f2",
   "github_repository": "https://github.com/kieranadair/excel-reloaded",
   "game_source_commit": "e907b68b205066a8f6925c23d446821227f1782b",
-  "note": "Ticket18 reworked:10flyer-led patterns including all5favourites, shared7rotating palettes,20-second active-play/manual switching, completion deformation; bounded OffscreenCanvas worker and staticReducedFX/fallback. FinalEdgevisualplaytestpending.",
+  "note": "Ticket18ten-pattern rework accepted by user: This works really well. ALl pass. Shared7palettes,20-second active-play/manual switching, completion response, boundedworker andReducedFX. Next20layoutwhenasked.",
   "version_number": 13,
   "chosenLayout": "split"
 }

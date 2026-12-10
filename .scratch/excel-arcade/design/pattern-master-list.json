@@ -145,7 +145,7 @@
   ],
   "production": "No integration/deployment in this turn; public version12 remains unchanged",
   "productionSelection": {
-    "status": "chosen and integrated by request; finalEdgevisualacceptancepending",
+    "status": "integrated in publicversion13 and accepted by user: all pass",
     "patterns": [
       "Fractal overdose",
       "Acid xerox",

@@ -1,7 +1,7 @@
 {
   "ticket": 18,
   "date": "2026-12-10",
-  "status": "reworked and integrated; final user Edge playtest pending",
+  "status": "implemented, published and user accepted",
   "baseline": "8db62c62534d49cc7e7969ee269e39bf70813b45",
   "codeCommit": "f5340789624f2ed169c81fe882d13f12ee3b3b4c",
   "reviewFixCommit": "e907b68b205066a8f6925c23d446821227f1782b",
@@ -44,17 +44,19 @@
     "sampleLimit": "Single Node computation samples, not browserFPS. Heavyworkinworker;1inflight/coalescedlatest state;20requests/sec global cap,1Moutputpixels,320x180raster max.",
     "standardsReview": "Refresh/ackcap finding fixed in followupcommit; recheckclear",
     "specReview": "no findings",
-    "browser": "Not run; nativeWindowsEdge worker/CSP/feel acceptance pending, following user lowcostchecks policy",
+    "browser": "No agent browser matrix run. User now confirms all requested integrated Edge playtest criteria pass; agent offline checks remain separately scoped.",
     "deployedAsset": "Public background-worker-DuhV3sd5.js HTTP200,text/javascript,9463bytes; confirms asset reachability, not worker execution/CSP/Edge visual acceptance"
   },
   "userChecks": {
-    "status": "pending",
+    "status": "all passed; user confirmed2026-12-10",
     "passCriteria": [
       "Scene cycles ten visibly distinct patterns; favourites have the approved flyer feel and Chrome eclipse matches their palette family.",
       "Every correct completion visibly deforms active scene; streak/run reactions stronger. Sheet,keys and score stay crisp and input remains responsive.",
       "Scenes auto-change at20/40/60/80 active round seconds; pause freezes that schedule; manual switching works and does not reset it.",
       "Colours rotate while pattern identity remains consistent; Reduced FX is still between scene changes. Pause/tab away freezes motion; resume/replay does not repeat an old completion burst."
-    ]
+    ],
+    "feedback": "This works really well. ALl pass.",
+    "acceptedPublicVersion": 13
   },
   "nextTicket": 20,
   "priorAttempt": "implementation-18-first-pass.json retains rejectedversion12evidence",

@@ -14,7 +14,7 @@ Spec: [Excel arcade — solo first release](../spec.md).
 - [x] Keep foreground sheet/keys/score crisp and undistorted, retain compact side spacing and avoid horizontal overflow in narrow windows.
 - [x] If adapting Liquid Shape Distortions, preserve MIT notices and review any separately bundled snippet/dependency licenses; do not import the art editor/export/analytics stack. Use HYPERPOP as aesthetic inspiration without implicitly adopting its AGPL theme code.
 - [x] Reduced FX calms or stops background motion; provide a low-cost fallback and cap render density/complexity so gameplay remains responsive.
-- [ ] User check representative responsiveness/smoothness, reduced FX and static public scene loading. Build and fixed render budgets verified; supported preview service failed socket bind, so live frame cost/visual checks remain pending.
+- [x] User check representative responsiveness/smoothness, reduced FX and static public scene loading. Build and fixed render budgets verified; supported preview service failed socket bind, so live frame cost/visual checks remain pending.
 
 ## Implementation
 
@@ -24,11 +24,11 @@ Four independently authored procedural scenes, replaceable renderer registry and
 
 Not accepted (2026-12-10): visuals feel like a boring retro disco rather than a rave, and one surface appeared static on correct completion. Passing technical reviews did not establish visual acceptance.
 
-- [ ] Iterate on standalone moving pattern studies in chat, informed by90s acid-house/rave design, before game integration. Initial alternatives: `../design/rave-studies.html`.
-- [ ] Obtain user direction on the pattern set before replacing production scenes.
-- [ ] Every correct completed prompt must visibly transform the active surface, including all presets.
-- [ ] Retain manual scene switching and add automatic switching every20 seconds. Intended default: count active play time and freeze with pause; do not tie rotation to music beats.
-- [ ] Repeat focused user visual acceptance before advancing to ticket20.
+- [x] Iterate on standalone moving pattern studies in chat, informed by90s acid-house/rave design, before game integration. Initial alternatives: `../design/rave-studies.html`.
+- [x] Obtain user direction on the pattern set before replacing production scenes.
+- [x] Every correct completed prompt must visibly transform the active surface, including all presets.
+- [x] Retain manual scene switching and add automatic switching every20 seconds. Intended default: count active play time and freeze with pause; do not tie rotation to music beats.
+- [x] Repeat focused user visual acceptance before advancing to ticket20.
 
 Production remains on public version12 while studies are reviewed. No game changes or deployment in this visual-study turn.
 
@@ -51,3 +51,7 @@ User confirms “Yes to all”5flyer-expansion studies and asks for master list.
 User explicitly asked to select10around Fractal overdose,Acid xerox,Seahorse spiral,Psychotropic ink and Chrome eclipse, expanding the same style with rotating colours and consistent pattern identity. Integrated the8flyer-led choices plus Pressure tunnel and Spectral canyon. Shared7palettes; Chrome uses those same families.20-second active-play automatic rotation plus manual selection; every completion deforms current pattern, milestones intensify without extra switches. Worker isolates heavy raster work; fixed budgets/coalescing/reducedFX/fallback.
 
 Implementation and checks in `../implementation-18.json`; rejectedfirstpass evidence retained in `../implementation-18-first-pass.json`. Prior do-not-integrate instructions superseded by latestexplicitrequest. User acceptance of the integrated set is pending; nextlayout20onlywhenasked.
+
+## User acceptance — public version13
+
+2026-12-10: “This works really well. ALl pass.” All listed final integrated playtest criteria passed. Ticket18 implementation and user review complete. Next20layout refinement when requested, then19focused final checks. This supersedes earlier pending/rejected background states, which remain historical evidence.
