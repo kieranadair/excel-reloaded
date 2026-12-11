@@ -50,3 +50,5 @@ User update: “The point of the game is the FX ... its on and there shouldn't b
 Final always-on verification: 125 tests in eleven files; TypeScript, both builds and offline root/prefix pose asset audits pass. Legacy saved FX-off settings are ignored and dropped when audio preferences save. No agent browser checks.
 
 User also removed manual scene switching. Scene button removed; existing active-time automatic 20-second rotation and per-success surface reactions unchanged. Only Music/Sounds and Pause remain in header controls.
+
+User removed the title-screen subtitle “90 seconds. All keys. Maximum damage.” Deleted without replacement.

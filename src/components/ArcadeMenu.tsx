@@ -12,7 +12,6 @@ export function ArcadeMenu({ screen, mode, characterId }: {
     {screen === 'title' ? <>
       <p className="menu-kicker">EXCEL AT FULL THROTTLE</p>
       <h1 className="arcade-title">Excel<span>Reloaded</span></h1>
-      <p className="menu-subtitle">90 seconds. All keys. Maximum damage.</p>
       <h2 className="menu-question">SELECT YOUR MODE</h2>
       <div className="mode-options" role="listbox" aria-label="Game mode">
         <div role="option" aria-selected={mode === 'single'} className={mode === 'single' ? 'menu-option selected' : 'menu-option'}><span aria-hidden="true">▶</span> SINGLE PLAYER</div>

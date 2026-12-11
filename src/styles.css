@@ -302,7 +302,6 @@ button:disabled { opacity: .35; cursor: default; }
 .menu-kicker { color: var(--cyan); font-size: 12px; letter-spacing: 5px; margin: 0 0 20px; }
 .arcade-title { margin: 0; font: 1000 italic clamp(64px, 9vw, 150px)/.95 Arial, sans-serif; letter-spacing: -.065em; transform: rotate(-3deg); text-shadow: 5px 6px #302260, -2px -2px #4ce5d5; }
 .arcade-title span, .selection-title span { color: var(--acid); }
-.menu-subtitle { margin: 28px 0 38px; font-size: 14px; text-shadow: 1px 2px #080b19; }
 .menu-question { font-size: 12px; letter-spacing: 4px; color: var(--cyan); }
 .mode-options { display: grid; gap: 12px; margin: 12px 0 30px; width: min(540px, 100%); }
 .menu-option { border: 1px solid #66738d; background: #0b1026e6; padding: 18px 24px; font: 900 italic 27px Arial, sans-serif; text-align: left; }
