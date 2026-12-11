@@ -4,7 +4,5 @@
 .fallback-impact { display: none; position: absolute; inset: 0; background: var(--fallback-paper); pointer-events: none; }
 .rave-backdrop[data-renderer='fallback'] .fallback-impact { display: block; animation: fallback-hit 1.05s ease-out both; }
 .rave-backdrop[data-paused='true'] .fallback-impact { animation-play-state: paused; }
-.reduced-effects .rave-backdrop canvas { opacity: .5; }
-.reduced-effects .fallback-impact { display: none !important; }
 @keyframes fallback-hit { 0% { opacity: .35; } 100% { opacity: 0; } }
-@media (prefers-reduced-motion: reduce) { .rave-backdrop canvas { opacity: .45; } .fallback-impact { display: none !important; } }
+

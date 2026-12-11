@@ -21,10 +21,9 @@ function formatClock(milliseconds: number) {
   return `${Math.floor(seconds / 60).toString().padStart(2, '0')}:${(seconds % 60).toString().padStart(2, '0')}`;
 }
 
-function RoundOverlay({ state, characterId, reducedEffects, onResume }: {
+function RoundOverlay({ state, characterId, onResume }: {
   state: RoundState;
   characterId: CharacterId;
-  reducedEffects: boolean;
   onResume: () => void;
 }) {
   if (!['paused', 'results'].includes(state.phase)) return null;
@@ -44,7 +43,7 @@ function RoundOverlay({ state, characterId, reducedEffects, onResume }: {
           <h1>TIME<span> UP!</span></h1>
           <p className="result-score">{state.score.toLocaleString('en-US')}</p>
           <div className="results-character">
-            <ArcadeAvatar characterId={characterId} award={0} streak={0} reducedEffects={reducedEffects} paused={false} />
+            <ArcadeAvatar characterId={characterId} award={0} streak={0} paused={false} />
             <strong>{characters[characterId].name}</strong>
           </div>
           <dl className="result-stats">
@@ -203,7 +202,7 @@ export default function App() {
   const state = session.round;
   const [musicTitle, setMusicTitle] = useState('Acid Breaks');
   const [preferences, setPreferences] = useState(loadPreferences);
-  const { reducedEffects, musicEnabled, soundsEnabled } = preferences;
+  const { musicEnabled, soundsEnabled } = preferences;
   const audioRef = useRef<ReturnType<typeof createArcadeAudio> | null>(null);
   const [avatarFeedback, setAvatarFeedback] = useState<CharacterReaction>({ action: 'idle', id: 0 });
   const [characterReactions] = useState(createCharacterReactions);
@@ -364,19 +363,18 @@ export default function App() {
   const promptTimeFraction = Math.max(0, Math.min(1, state.promptRemainingMs / state.prompt.deadlineMs));
 
   return (
-    <div className={`game-shell${reducedEffects ? ' reduced-effects' : ''}${state.phase === 'paused' || state.phase === 'countdown' ? ' presentation-paused' : ''}`}>
-      <ArcadeBackdrop presetId={background.presetId} paletteIndex={background.paletteIndex} reaction={backgroundReaction} reducedEffects={reducedEffects} paused={session.screen === 'round' && state.phase !== 'playing' && state.phase !== 'success'} />
+    <div className={`game-shell${state.phase === 'paused' || state.phase === 'countdown' ? ' presentation-paused' : ''}`}>
+      <ArcadeBackdrop presetId={background.presetId} paletteIndex={background.paletteIndex} reaction={backgroundReaction} paused={session.screen === 'round' && state.phase !== 'playing' && state.phase !== 'success'} />
       <header className="site-header">
         <div className="brand" aria-label="ExcelReloaded">Excel<span>Reloaded</span><small>EXCEL AT FULL THROTTLE</small></div>
         <nav className="header-controls" aria-label="Game controls">
           <button onClick={() => { setBackground(value => advanceBackground(value)); (document.activeElement as HTMLElement | null)?.blur(); }} aria-label="Change background scene" title={selectedSceneLabel}>Scene: {selectedSceneLabel}</button>
-          <button onClick={() => togglePreference('reducedEffects')} aria-pressed={reducedEffects}>FX: {reducedEffects ? 'REDUCED' : 'FULL'}</button>
           <button onClick={() => togglePreference('musicEnabled')} title={`Track: ${musicTitle}`} aria-pressed={musicEnabled}>Music: {musicEnabled ? 'ON' : 'OFF'}</button>
           <button onClick={() => togglePreference('soundsEnabled')} aria-pressed={soundsEnabled}>Sounds: {soundsEnabled ? 'ON' : 'OFF'}</button>
           <button onClick={pause} disabled={!activeRound}>Pause <span className="keyboard-hint" aria-hidden="true">ESC</span></button>
         </nav>
       </header>
-      {session.screen !== 'round' && <ArcadeMenu screen={session.screen} mode={session.mode} characterId={session.characterId} reducedEffects={reducedEffects} />}
+      {session.screen !== 'round' && <ArcadeMenu screen={session.screen} mode={session.mode} characterId={session.characterId} />}
       {session.screen === 'round' && <main className="play-area">
         <div className="arena" data-phase={state.phase} data-prompt-kind={state.prompt.kind} data-difficulty={state.difficulty} data-run-award={state.lastRunAward}>
           <div className="left-column">
@@ -397,16 +395,16 @@ export default function App() {
           <div className="right-column">
             <section className="score-panel" aria-label="Round score">
               <div className="score-label">SCORE</div>
-              <AnimatedScore score={state.score} reducedEffects={reducedEffects} paused={state.phase === 'paused' || state.phase === 'countdown'} />
+              <AnimatedScore score={state.score} paused={state.phase === 'paused' || state.phase === 'countdown'} />
               <div className="round-stats">
                 <div><span>STREAK / MULTI</span><strong>{state.streak} / {state.multiplier}×</strong></div>
                 <div><span>ROUND</span><strong className="round-clock">{formatClock(state.roundRemainingMs)}</strong></div>
               </div>
               <div className="live-stat-row"><span>{state.completions} COMPLETED</span></div>
             </section>
-            <ArcadeAvatar characterId={session.characterId} reaction={avatarFeedback} run={state.themedRun} runBonus={state.lastRunAward} award={state.lastAward + state.lastRunAward} streak={state.streak} reducedEffects={reducedEffects} paused={state.phase === 'paused' || state.phase === 'countdown'} />
+            <ArcadeAvatar characterId={session.characterId} reaction={avatarFeedback} run={state.themedRun} runBonus={state.lastRunAward} award={state.lastAward + state.lastRunAward} streak={state.streak} paused={state.phase === 'paused' || state.phase === 'countdown'} />
           </div>
-          <RoundOverlay state={state} characterId={session.characterId} reducedEffects={reducedEffects} onResume={resumeRound} />
+          <RoundOverlay state={state} characterId={session.characterId} onResume={resumeRound} />
         </div>
       </main>}
       {session.screen === 'round' && (state.phase === 'countdown' || (state.phase === 'playing' && state.roundRemainingMs > (state.options.durationMs ?? 90_000) - GO_DISPLAY_MS)) && <div className="arcade-countdown" role="status" aria-live="assertive">

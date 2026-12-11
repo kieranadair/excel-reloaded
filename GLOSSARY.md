@@ -60,9 +60,9 @@ and prompt deadlines, difficulty bands and automatic background rotation.
 An earned streak or achievement threshold with a major arcade callout.
 Ordinary success feedback is not a milestone.
 
-**Reduced FX**:
-A presentation preference limiting motion while preserving game rules,
-readable progress and scoring. Distinct from Music and Sounds preferences.
+**Full effects**:
+The always-enabled arcade visual presentation. Players can control Music
+and Sounds, but there is no visual-effects reduction setting.
 
 **Character**:
 The player's cosmetic arcade persona, with a name, appearance and movement personality. Character choice never changes challenge difficulty, input requirements or scoring.

@@ -1,5 +1,4 @@
 export interface PresentationPreferences {
-  reducedEffects: boolean;
   musicEnabled: boolean;
   soundsEnabled: boolean;
 }
@@ -14,7 +13,6 @@ export function loadPreferences(): PresentationPreferences {
     saved = {};
   }
   return {
-    reducedEffects: typeof saved.reducedEffects === 'boolean' ? saved.reducedEffects : window.matchMedia('(prefers-reduced-motion: reduce)').matches,
     musicEnabled: typeof saved.musicEnabled === 'boolean' ? saved.musicEnabled : true,
     soundsEnabled: typeof saved.soundsEnabled === 'boolean' ? saved.soundsEnabled : true,
   };

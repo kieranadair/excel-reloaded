@@ -2,11 +2,10 @@ import { characterIds, characters, characterColumns } from '../presentation/char
 import { ArcadeAvatar } from './ArcadeAvatar';
 import type { ArcadeSession } from '../game/session';
 
-export function ArcadeMenu({ screen, mode, characterId, reducedEffects }: {
+export function ArcadeMenu({ screen, mode, characterId }: {
   screen: Exclude<ArcadeSession['screen'], 'round'>;
   mode: ArcadeSession['mode'];
   characterId: ArcadeSession['characterId'];
-  reducedEffects: boolean;
 }) {
   return <main className={`arcade-menu menu-${screen}`}>
     <div className="menu-orbit" aria-hidden="true" />
@@ -24,7 +23,7 @@ export function ArcadeMenu({ screen, mode, characterId, reducedEffects }: {
       <h1 className="selection-title">CHOOSE YOUR <span>PLAYER</span></h1>
       <div className="character-options" role="listbox" aria-label="Character" style={{ gridTemplateColumns: `repeat(${characterColumns}, minmax(0, 1fr))` }}>
         {characterIds.map(id => <div className={`character-option${id === characterId ? ' selected' : ''}`} role="option" aria-selected={id === characterId} aria-label={characters[id].name} key={id}>
-          <ArcadeAvatar characterId={id} award={0} streak={0} reducedEffects={reducedEffects} paused={id !== characterId} />
+          <ArcadeAvatar characterId={id} award={0} streak={0} paused={id !== characterId} />
           <h2>{characters[id].name}</h2>
         </div>)}
       </div>

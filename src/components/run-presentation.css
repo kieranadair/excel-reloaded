@@ -20,6 +20,4 @@
 @keyframes run-badge-arrive { from { opacity: 0; transform: scale(.85); } to { opacity: 1; transform: none; } }
 @keyframes run-halo-win { 35% { filter: drop-shadow(0 0 24px #efff68); stroke-width: 4; } }
 @keyframes run-bonus-burst { 0% { opacity: 0; transform: translateX(-50%) scale(.3); } 30% { opacity: .9; transform: translateX(-50%) scale(1.4) rotate(40deg); } 100% { opacity: 0; transform: translateX(-50%) scale(2) rotate(100deg); } }
-.reduced-effects .run-introduction, .reduced-effects .run-progress * { animation: none !important; transition: none !important; }
-.reduced-effects .run-bonus-burst { display: none; }
-@media (prefers-reduced-motion: reduce) { .run-introduction, .run-progress * { animation: none !important; transition: none !important; } .run-bonus-burst { display: none; } }
+

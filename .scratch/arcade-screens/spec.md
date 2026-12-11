@@ -48,7 +48,7 @@ The existing original avatar remains the default. Character choice affects appea
 28. As a player, I want completed challenges, best streak, Misses and Timed Out totals, so that I can understand my round.
 29. As a player, I want Enter to activate Play Again after the reveal, so that returning to character selection is fast.
 30. As a player, I want held keys prevented from accidentally advancing screens, so that I remain in control.
-31. As a player using Reduced FX, I want gentler presentation with the same timing and rules, so that I can still follow rewards and progress.
+31. As a player, I want full arcade effects always enabled, so the game consistently delivers its intended energy without an FX toggle.
 32. As the owner, I want to approve character images and then their moves before integration, so that the cast matches the intended style.
 33. As the owner, I want cheap automated verification and concise user playtests, so that development avoids expensive agent browser work.
 
@@ -63,7 +63,7 @@ The existing original avatar remains the default. Character choice affects appea
 - Menu progression/character selection are keyboard-only. This does not remove existing presentation-setting controls or browser behaviour. Preserve pause controls; Escape from character selection may return to title, as agreed during the keyboard-control discussion.
 - A fresh Enter press on results activates the default Play Again option and returns to character selection. A second fresh Enter starts its countdown; never jump directly from results to gameplay.
 - Repeated/held Enter, input composition and keys held across screen boundaries must not activate additional screens or complete the first gameplay step. Share the existing fresh-input discipline, without routing menu arrows into challenge recognition.
-- Character selection lives in memory across replay, not in browser storage. Reload/new application session returns to Max Cells. Keep existing Music/Sounds/FX preference persistence unchanged.
+- Character selection lives in memory across replay, not in browser storage. Reload/new application session returns to Max Cells. Keep existing Music/Sounds preference persistence unchanged.
 
 ### Start countdown, music and focus
 
@@ -111,7 +111,7 @@ Recast explicitly approved: “Looks good /implement”. Implementation resumed;
 - Signature randomness is cosmetic and must not consume or influence curriculum sampling randomness. Skins and moves stay replaceable through presentation configuration.
 - Existing linked-run and higher-streak callouts/reactions remain. Those achievements do not independently become new signature-move triggers; a simultaneous multiplier increase still triggers its move once.
 - Animations never delay input, award points, change deadlines or extend the existing success hold. Keep keys and the illustrative sheet readable, including when basic and milestone reactions coincide.
-- Reduced FX reduces motion/intensity while retaining identity and useful feedback. No sampled character voices are required.
+- Full FX is always enabled. Remove the FX toggle, saved Reduced FX preference and automatic system-motion reductions. Pause/hidden-page freezing and unsupported-renderer fallback remain. No sampled character voices are required.
 
 ### Multiplier progress
 
@@ -127,7 +127,7 @@ Recast explicitly approved: “Looks good /implement”. Implementation resumed;
 
 - At zero, end recognition and freeze final score immediately, following existing unfinished-prompt and unfinished-run rules.
 - Show approximately one second of a major explosion, then approximately two seconds of score count-up from zero to the authoritative final total at the top of the screen. Reveal statistics/awards and Play Again afterwards.
-- This approximately three-second reward sequence cannot be skipped by mouse or keyboard. Held keys cannot queue a replay. Reduced FX keeps the same reveal timing with gentler effects.
+- This approximately three-second reward sequence cannot be skipped by mouse or keyboard. Held keys cannot queue a replay.
 - Results show the selected character and retain the game's visual personality. Do not add a performance grade or reinterpret the score through a rating.
 - General statistics: completed challenges, best streak, Misses (incorrect keypress count) and Timed Out (expired challenge count). There is no Skip action or skipped statistic.
 - Retain round-wide records of awarded linked runs and streak milestones rather than relying on the current prompt's transient callouts. Group repeated named achievements with counts; show linked-run bonus totals and milestone counts. Only actually earned flawless-run bonuses are listed as bonus awards. A streak milestone has no extra bonus merely because it appears in results.
@@ -171,3 +171,5 @@ Recast explicitly approved: “Looks good /implement”. Implementation resumed;
 - Next: user reviews the specification, then /to-tickets breaks it into reviewable work with explicit character-appearance and move-approval gates. Do not generate art or integrate characters before those stages.
 - Existing architectural decisions about portable delivery, input/scoring, replaceable visuals/audio and verification ownership continue to apply. This feature adds presentation and an explanatory record; it does not supersede those contracts.
 - At completion, extract current behaviour into the product description and any enduring vocabulary/architectural trade-offs into their established homes, then purge completed scratch work according to the repository lifecycle. Current released-product documentation remains unchanged until implementation.
+
+User update 2026-12-11: remove Reduced FX entirely; effects are always on. This overrides earlier Reduced FX requirements in tickets and move-review notes. Music/Sounds controls and pause/focus protections remain.

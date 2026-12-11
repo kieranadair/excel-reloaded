@@ -15,7 +15,6 @@
   },
   "signature_trigger": "multiplier increase, including re-earned increases; cosmetic random selection; no consecutive repeat per character",
   "duration_intent": "brief nonblocking flourish around the avatar; never cover keys or sheet or extend success hold",
-  "reduced_fx": "retain defining pose and a small static motif; suppress travel, trails, duplicates and shockwaves",
   "characters": {
     "Max Cells": {
       "status": "approved",
@@ -106,5 +105,6 @@
       ]
     }
   },
-  "roster_revision": "2026-12-11 diverse recast. Thematic choreography retained; earlier human appearances superseded. Implementation paused."
+  "roster_revision": "2026-12-11 diverse recast. Thematic choreography retained; earlier human appearances superseded. Implementation paused.",
+  "effects": "Full FX always enabled; user removed Reduced FX mode and toggle 2026-12-11. Pause/focus and fallback remain."
 }

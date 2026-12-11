@@ -46,12 +46,12 @@ Ordinary completions show sheet feedback, avatar reactions and large
 rising points. Viewport-wide callouts celebrate earned streak milestones
 and themed runs. A run introduces itself full-screen, docks near the
 avatar and fills a success counter/halo. A flawless finish has a major
-bonus effect. Reduced FX keeps feedback readable without changing rules.
+bonus effect. Full effects are always enabled; there is no FX toggle.
 
 Fourteen bundled Pixabay tracks play one at a time, randomly selected
 without immediate repeats when character selection starts the countdown.
 Menus remain silent. Pause retains position; results
-fade out over one second. Independent Music/Sounds/FX preferences persist.
+fade out over one second. Independent Music/Sounds preferences persist.
 No score history, personal best storage, accounts, backend, leaderboards
 or multiplayer. Online competition requires a future architecture decision.
 

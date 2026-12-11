@@ -14,7 +14,7 @@
 
 - [ ] Zero Cell, Nia Array, Sheet Racer and 0.08 join the same selection/play/results/replay flow with their approved looks, lines and move sets.
 - [ ] All eight characters are available immediately and have identical gameplay; no unlocks, powers or saved character preference.
-- [ ] Each added character has varied basics and 5–7 approved random signature moves with the same trigger/no-repeat/Reduced FX contract.
+- [ ] Each added character has varied basics and 5–7 approved random signature moves with the same trigger/no-repeat/always-on full FX contract.
 - [ ] Preserve the existing character interface and gameplay random stream; no new scoring or engine design.
 - [ ] Record user appearance/movement checks separately from cheap automated evidence; final cast contains no unapproved placeholders.
 

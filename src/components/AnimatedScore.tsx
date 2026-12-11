@@ -1,11 +1,11 @@
 import { useEffect, useRef, useState } from 'react';
 
-export function AnimatedScore({ score, reducedEffects, paused }: { score: number; reducedEffects: boolean; paused: boolean }) {
+export function AnimatedScore({ score, paused }: { score: number; paused: boolean }) {
   const [displayed, setDisplayed] = useState(score);
   const displayedRef = useRef(score);
 
   useEffect(() => {
-    if (reducedEffects || score === 0) {
+    if (score === 0) {
       displayedRef.current = score;
       setDisplayed(score);
       return;
@@ -23,7 +23,7 @@ export function AnimatedScore({ score, reducedEffects, paused }: { score: number
     };
     frameId = requestAnimationFrame(frame);
     return () => cancelAnimationFrame(frameId);
-  }, [score, reducedEffects, paused]);
+  }, [score, paused]);
 
   return <div className="score-total" aria-label={`Score ${score}`}><span aria-hidden="true">{displayed.toLocaleString('en-US', { minimumIntegerDigits: 6 })}</span></div>;
 }
