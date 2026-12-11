@@ -27,7 +27,8 @@ stale tracked hosting files, preserves .openai/hosting.json, commits the Site
 source, packages the complete static build/manifest, then pushes. It refuses
 nested checkouts, source symlinks, unsafe archive paths and mismatched Site
 credentials. It never rewrites the canonical GitHub origin or force-pushes.
-Its own build ensures the archive matches the returned canonical/source SHA.
+Its own build and HEAD checks keep the archive tied to canonical source.
+Push uses the validated credential URL directly, bypassing origin.pushurl.
 Avoid separate manual copies, commits and tar commands.
 
 For a concrete review without publication, add --prepare-only. This creates

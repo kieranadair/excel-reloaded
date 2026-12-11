@@ -76,3 +76,11 @@ class SiteSourceTests(unittest.TestCase):
                 workflow.push_source(self.site, 'project', credential)
             git.assert_not_called()
 
+
+
+    def test_push_uses_validated_url_instead_of_a_configured_push_url(self):
+        workflow.git('config', 'remote.origin.pushurl', 'https://example.invalid/unexpected.git', directory=self.site)
+        credential = {'remote_url': 'https://git.chatgpt-team.site/example/project.git', 'branch': 'main', 'token': 'secret-fixture'}
+        with patch.object(workflow, 'git', return_value='') as git:
+            workflow.push_source(self.site, 'project', credential)
+            self.assertEqual(git.call_args.args, ('push', credential['remote_url'], 'HEAD:refs/heads/main'))

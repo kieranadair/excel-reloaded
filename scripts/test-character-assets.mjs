@@ -39,3 +39,12 @@ test('rejects changed assets and missing provenance before accepting the atlas d
     assert.throws(() => checkCharacterAssets(directory), /files and provenance/);
   } finally { rmSync(directory, { recursive: true, force: true }); }
 });
+
+
+test('rejects incomplete and duplicate PNG structure even with decodable pixels', () => {
+  const bytes = png(0);
+  assert.throws(() => inspectAtlas(bytes.subarray(0, bytes.length - 12), layout), /end chunk missing/);
+  const duplicateHeader = Buffer.concat([bytes.subarray(0, 33), bytes.subarray(8, 33), bytes.subarray(33)]);
+  assert.throws(() => inspectAtlas(duplicateHeader, layout), /Duplicate PNG header/);
+  assert.throws(() => inspectAtlas(Buffer.concat([bytes, Buffer.from([0])]), layout), /must be terminal/);
+});

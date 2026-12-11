@@ -76,6 +76,9 @@ def prepare_source(source, repository, hosting, archive, message):
     run(['npm', 'run', 'build'], source)
     run(['npm', 'run', 'check:static'], source)
     clean_repository(source)
+    if git('rev-parse', 'HEAD', directory=source) != source_commit:
+        raise ValueError('Canonical HEAD changed during the build.')
+    clean_repository(repository)
     build = safe_path(source, static_directory)
     if not (build / 'index.html').is_file():
         raise ValueError('Built index.html missing.')
@@ -105,6 +108,9 @@ def prepare_source(source, repository, hosting, archive, message):
     if destination_build.exists():
         shutil.rmtree(destination_build)
     shutil.copytree(build, destination_build)
+    clean_repository(source)
+    if git('rev-parse', 'HEAD', directory=source) != source_commit:
+        raise ValueError('Canonical HEAD changed during synchronization.')
     git('add', '-A', directory=repository)
     if git('status', '--porcelain', directory=repository):
         git('commit', '-m', message, directory=repository)
@@ -145,7 +151,7 @@ def push_source(repository, project_id, credential):
             raise ValueError('Invalid source credential.')
         environment.update({'GIT_CONFIG_COUNT': '1', 'GIT_CONFIG_KEY_0': 'http.extraHeader', 'GIT_CONFIG_VALUE_0': 'Authorization: Bearer ' + token})
     git('remote', 'set-url', 'origin', credential['remote_url'], directory=repository)
-    git('push', '-u', 'origin', 'HEAD:refs/heads/' + branch, directory=repository, environment=environment)
+    git('push', credential['remote_url'], 'HEAD:refs/heads/' + branch, directory=repository, environment=environment)
 
 
 def main():
