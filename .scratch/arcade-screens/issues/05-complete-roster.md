@@ -31,3 +31,5 @@ Selection now four columns/two rows. User screenshot exposed content-sized centr
 User checks pending: all eight characters appear/select/play/results/replay; new skins and signatures match approved themes without rectangular matte/clipping/adjacent pose leakage; all cards equal in size even selected; title placement/space feels right. Reload defaults to Max Cells. Agent performs no browser/visual/audio checks.
 
 Automated evidence: npm run check passed: 129 tests across eleven files; TypeScript, production builds and offline asset/URL audits pass at root and subdirectory (seven character atlases included). No browser checks performed.
+
+Static standards/spec reviews clear against23088c6. Published public version30 successfully; runtime b942e5f337232d530b91618fdfd7788efcd7d0ad, hosting c5f199c474d44817dbb853a8c89b65bc16120371. Native deployment succeeded; user appearance/motion/layout checks remain pending. Full release IDs in docs/evidence/release.json.

@@ -1,18 +1,18 @@
 {
   "project_id": "appgprj_6b19ee91adc88191b16ee6b2317f64e2",
-  "version_id": "appgprj_6b19ee91adc88191b16ee6b2317f64e2~appgver_ade53d663da88191937e958d77a74d40",
-  "deployment_id": "appgdep_6b1b9474321481919e7fb0b197fb7d25",
+  "version_id": "appgprj_6b19ee91adc88191b16ee6b2317f64e2~appgver_0339eb7330808191a44b96075a2526c9",
+  "deployment_id": "appgdep_6b1b97e679ec8191aa4c804a10936e5e",
   "url": "https://excel-reloaded-arcade-preview.kieran-adair324288.chatgpt.site",
   "audience": "public",
   "status": "succeeded",
   "published_at": "2026-12-11",
-  "hosting_source_commit": "d6e9668af79d715d5f814c77ed788974b46afc29",
+  "hosting_source_commit": "c5f199c474d44817dbb853a8c89b65bc16120371",
   "github_repository": "https://github.com/kieranadair/excel-reloaded",
-  "game_source_commit": "acbc1020d23162b60befed9fc0a39bc2e544277a",
-  "note": "Ticket04 preview: Max Cells, recast Rhea Decksheet, RoboCopy and recast Luke Cellwalker; varied basics and six signatures each. Full FX always on, scene rotation automatic only, title subtitle removed. Remaining four characters ticket05.",
-  "version_number": 29,
+  "game_source_commit": "b942e5f337232d530b91618fdfd7788efcd7d0ad",
+  "note": "Ticket05: complete eight-character roster, six signatures each, uniform4x2 selection cards, larger title-to-mode gap lifting title/kicker. Always-on FX, auto scenes, no title subtitle preserved.",
+  "version_number": 30,
   "chosenLayout": "split",
-  "currentVersionAcceptance": "pending user appearance/motion/playtest",
+  "currentVersionAcceptance": "pending user appearance/motion/layout checks",
   "previousUserAcceptance": {
     "date": "2026-12-11",
     "quote": "Looks great.",
@@ -82,7 +82,22 @@
         "Correct keys/completions react; multiplier increases and recovery show varied signatures without consecutive repeats; gameplay remains responsive.",
         "Artwork has no rectangular matte, clipping or adjacent pose leakage.",
         "FX/Scene controls and title subtitle absent; effects always on; automatic scene rotation after20active seconds; pause/focus recovery still work."
-      ]
+      ],
+      "userFeedback": {
+        "quote": "One issue that can be fixed in next round alongside next ticket, make all the character boxes the same size.",
+        "additionalRequest": "More title-to-mode space and title/kicker slightly higher; implement with next ticket.",
+        "scope": "User supplied screenshot and authorised progression with these follow-ups; no detailed move pass claimed."
+      }
+    },
+    "completeRoster": {
+      "automated": "129tests across11files; TypeScript, production builds and offline root/prefix audits passed, including7character atlases.",
+      "reviews": "Standards and spec static reviews clear against23088c6; no browser/native/art inspection.",
+      "pendingUserChecks": [
+        "Eight characters available; four new appearances/signature moves match approved themes without matte/clipping/pose leakage.",
+        "All card boxes have equal width/height including selection; title/kicker placement and title-to-mode gap feel right.",
+        "Selected character carries through gameplay/results/replay; reload defaults to Max Cells."
+      ],
+      "browserAutomation": "None per WORKING_RULES.txt"
     }
   },
   "completedTickets": [
