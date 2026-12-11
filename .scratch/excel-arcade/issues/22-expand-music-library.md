@@ -4,7 +4,7 @@
 
 **Blocked by:** 19: Finish focused compatibility checks and gameplay tuning (which follows20).
 
-**Status:** ready-for-agent
+**Status:** ready-for-human
 
 ## Scope and scheduling
 
@@ -30,9 +30,11 @@ The message contained17links and13unique tracks. Classic3/4/5/7 appeared twice; 
 
 ## Acceptance criteria
 
-- [ ] Start only after19; verify sources/licensing and preserve provenance.
-- [ ] Deduplicate and integrate available tracks through the replaceable audio configuration.
-- [ ] Define a simple selection/rotation experience, preserve gesture unlock/pause/replay and independent sound preferences, and keep static hosting portable.
+- [x] Start only after19; verify sources/licensing and preserve provenance.
+- [x] Deduplicate and integrate available tracks through the replaceable audio configuration.
+- [x] Define a simple selection/rotation experience, preserve gesture unlock/pause/replay and independent sound preferences, and keep static hosting portable.
 - [ ] Agent does cheap asset/lifecycle checks; user checks playback, variety and volume balance.
 
 2026-12-10: Ticket19 completed. This follow-up is unblocked and next when requested. Do not infer permission to start from this completion note.13unique source links preserved; current AcidBreaks remains unchanged.
+
+2026-12-11 implemented772112d plus reviewcleanupb508228. All13unique userselectedtracks downloaded/licensed; originalAcidBreaks retained (14total). Newtracks encoded192kbpsMP3 withoriginalhashes/creator/licensemetadata preserved. User-steered policy: randomdifferenttrackonStart/Replay, immediatepause/samepositionresume,1sresultsfade. OneAudio/preloadnone.112tests then7targetedaudio tests aftercleanup, typecheck/root+prefixbuild/assetaudits andbothreviews pass. No browser; playback/loudness usercheckpending. Evidence implementation-22.json.

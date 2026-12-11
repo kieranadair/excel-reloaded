@@ -211,3 +211,7 @@ Choose select-then-insert to mirrordelete: Shift+Space row or Ctrl+Space column,
 ## Both insertion use cases — 2026-12-10 (supersedes previous single-route decision)
 
 User explicitly wants both. Single row/column: Ctrl+Shift+Equal opens visibleInsertdialog, R/C selectsEntireRow/Column, Enter appliesone. Multiple rows: Shift+Space, Shift+Down selectsrows3:4, Ctrl+Shift+Equal inserts2blankrows. Distinctinsert-many-rows entry; originalsingleentry keepsrow/columnvariants.35equal-weightentries (29shortcuts+6formula), same23families. Bothordered25k/10s. Dialogtitle/options/choice and commandtitle can vary by scenario.
+
+## Music library — ticket22, 2026-12-11
+
+14bundledtracks: originalAcidBreaks plus13unique userselectedPixabay recordings. Start/Replay choosesrandomly withoutimmediaterepeat; pause stopsinstantly andresume retainsposition, roundresults fadesover1second thenpauses. OneAudio/preloadnone, onlyselectedfileloads, no songhistorypersistence. Musicbutton tooltip showstracktitle; independentMusic/Sounds/FXcontrols preserved. Newsourcefiles encoded192kbps, rawsource metadata+download/derivedhashes andlicensetextsnapshot retained. Playback/volumebalance browsercheck user-owned.
