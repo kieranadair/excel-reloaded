@@ -85,7 +85,7 @@ Roster recast requested 2026-12-11 before integration. Human appearances in earl
 - Luke Cellwalker: Middle Eastern man, space apprentice.
 - RoboCopy and original Max Cells retained.
 
-Implementation is paused for the recast; do not use the earlier human pose sheets.
+Recast explicitly approved: “Looks good /implement”. Implementation resumed; do not use the earlier human pose sheets.
 
 | Inspiration | Character | Selection line |
 | --- | --- | --- |

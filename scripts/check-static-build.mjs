@@ -51,6 +51,9 @@ for (const file of runtimeFiles) {
         if (match[1].includes('background-worker-')) workers += 1;
       }
     }
+    for (const match of text.matchAll(/["']([^"']*assets\/[^"']+\.(?:png|webp|svg|jpe?g))["']/g)) {
+      verifyReference(match[1], resolve(directory, 'index.html'));
+    }
     for (const match of text.matchAll(/["']([^"']*audio\/[^"']+\.(?:mp3|ogg|wav))["']/g)) {
       verifyReference(match[1], resolve(directory, 'index.html'));
       audio += 1;

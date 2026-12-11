@@ -7,8 +7,8 @@ Music creates energy; input timing is independent of the beat.
 
 Keyboard arcade flow: title selects Single Player; Multiplayer is unavailable
 with Coming Soon. Enter opens character selection, then a fresh Enter starts
-3, 2, 1, GO before the full 90 seconds. Max Cells is the original selectable
-character; the approved expanded roster is planned separately. Menu activation
+3, 2, 1, GO before the full 90 seconds. Max Cells, Rhea Decksheet, RoboCopy and Luke Cellwalker are selectable;
+the remaining four approved characters are planned separately. Menu activation
 is keyboard-only. Results Enter returns to selection before the next round.
 
 Current scope: 35 equally weighted entries covering 23 shortcut families
@@ -36,6 +36,11 @@ seven rotating palettes. Every completion deforms the active surface;
 manual switching and 20-second active-play rotation keep it varied.
 Favourite references: Fractal overdose, Acid xerox, Seahorse spiral,
 Psychotropic ink and Chrome eclipse in the same fluorescent palette family.
+
+Characters share varied small reactions and have six individual signature
+moves triggered by multiplier increases, including rebuilding a streak.
+Signature choices are cosmetic and avoid immediate repeats per character;
+selection lasts for the current session only.
 
 Ordinary completions show sheet feedback, avatar reactions and large
 rising points. Viewport-wide callouts celebrate earned streak milestones

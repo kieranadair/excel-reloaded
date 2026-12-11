@@ -1,15 +1,17 @@
+import { characterIds, characterColumns, type CharacterId } from '../presentation/character';
 import { createRound, roundReducer } from './round';
 import type { RoundEvent, RoundOptions, RoundState } from './types';
 
 export interface ArcadeSession {
   screen: 'title' | 'selection' | 'round';
   mode: 'single' | 'multiplayer';
+  characterId: CharacterId;
   heldCodes: string[];
   round: RoundState;
 }
 
 export function createSession(options: RoundOptions = {}): ArcadeSession {
-  return { screen: 'title', mode: 'single', heldCodes: [], round: createRound(options) };
+  return { screen: 'title', mode: 'single', characterId: 'max-cells', heldCodes: [], round: createRound(options) };
 }
 
 export function sessionReducer(session: ArcadeSession, event: RoundEvent): ArcadeSession {
@@ -28,6 +30,12 @@ export function sessionReducer(session: ArcadeSession, event: RoundEvent): Arcad
     }
     if (session.screen === 'selection') {
       if (event.code === 'Escape') return { ...session, heldCodes, screen: 'title' };
+      const direction = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -characterColumns, ArrowDown: characterColumns }[event.code];
+      if (direction !== undefined) {
+        const index = characterIds.indexOf(session.characterId);
+        const characterId = characterIds[(index + direction + characterIds.length) % characterIds.length];
+        return { ...session, heldCodes, characterId };
+      }
       if (event.code !== 'Enter') return { ...session, heldCodes };
       const round = roundReducer(session.round, { type: 'start', countdown: true });
       return { ...session, heldCodes, screen: 'round', round: { ...round, heldCodes, blockedCodes: heldCodes } };

@@ -5,6 +5,8 @@ import { type RoundEvent, type RoundState } from './game/round';
 import { createSession, sessionReducer, sessionPlayback } from './game/session';
 import { ArcadeMenu } from './components/ArcadeMenu';
 import { InputHints } from './components/InputHints';
+import { characters, type CharacterId } from './presentation/character';
+import { createCharacterReactions, type CharacterReaction } from './presentation/character-reactions';
 import { ArcadeAvatar } from './components/ArcadeAvatar';
 import { ArcadeBackdrop } from './components/ArcadeBackdrop';
 import { backgroundPresets, advanceBackground, backgroundRenderLimits, type BackgroundSelection, type BackgroundReaction } from './presentation/backgrounds';
@@ -19,8 +21,10 @@ function formatClock(milliseconds: number) {
   return `${Math.floor(seconds / 60).toString().padStart(2, '0')}:${(seconds % 60).toString().padStart(2, '0')}`;
 }
 
-function RoundOverlay({ state, onResume }: {
+function RoundOverlay({ state, characterId, reducedEffects, onResume }: {
   state: RoundState;
+  characterId: CharacterId;
+  reducedEffects: boolean;
   onResume: () => void;
 }) {
   if (!['paused', 'results'].includes(state.phase)) return null;
@@ -39,6 +43,10 @@ function RoundOverlay({ state, onResume }: {
           <p className="eyebrow">ROUND COMPLETE</p>
           <h1>TIME<span> UP!</span></h1>
           <p className="result-score">{state.score.toLocaleString('en-US')}</p>
+          <div className="results-character">
+            <ArcadeAvatar characterId={characterId} action="idle" actionId={0} award={0} streak={0} reducedEffects={reducedEffects} paused={false} />
+            <strong>{characters[characterId].name}</strong>
+          </div>
           <dl className="result-stats">
             <div><dt>COMPLETED</dt><dd>{state.completions}</dd></div>
             <div><dt>ERRORS</dt><dd>{state.errors}</dd></div>
@@ -197,7 +205,8 @@ export default function App() {
   const [preferences, setPreferences] = useState(loadPreferences);
   const { reducedEffects, musicEnabled, soundsEnabled } = preferences;
   const audioRef = useRef<ReturnType<typeof createArcadeAudio> | null>(null);
-  const [avatarFeedback, setAvatarFeedback] = useState<{ action: 'idle' | 'input' | 'success' | 'miss' | 'milestone'; id: number }>({ action: 'idle', id: 0 });
+  const [avatarFeedback, setAvatarFeedback] = useState<CharacterReaction>({ action: 'idle', id: 0 });
+  const [characterReactions] = useState(createCharacterReactions);
   const [background, setBackground] = useState<BackgroundSelection>({ presetId: 'fractal-overdose', paletteIndex: 0 });
   const backgroundRotationMsRef = useRef(0);
   const backgroundReactionIdRef = useRef(0);
@@ -223,23 +232,18 @@ export default function App() {
       setErrorVisible(false);
       setCelebration(null);
     }
-    let action: typeof avatarFeedback.action | null = null;
+    const reaction = starting ? characterReactions.reset() : characterReactions.observe(previous, nextState, nextSession.characterId);
     if (nextState.completions > previous.completions) {
       const milestone = nextState.milestones.find(item => item.kind === 'run') ?? nextState.milestones[0];
-      action = milestone ? 'milestone' : 'success';
       backgroundReactionIdRef.current += 1;
       setBackgroundReaction({ id: backgroundReactionIdRef.current, kind: milestone?.kind ?? 'complete' });
       audioRef.current?.play(milestone?.kind ?? 'complete');
     } else if (nextState.errors > previous.errors || nextState.timeouts > previous.timeouts) {
-      action = 'miss';
       audioRef.current?.play('miss');
     } else if (nextState.acceptedKeys.length > previous.acceptedKeys.length) {
-      action = 'input';
       audioRef.current?.play('accepted');
-    } else if (nextState.prompt !== previous.prompt || starting) {
-      action = 'idle';
     }
-    if (action) setAvatarFeedback(value => ({ action, id: value.id + 1 }));
+    if (reaction) setAvatarFeedback(reaction);
     if (starting) {
       backgroundRotationMsRef.current = 0;
       setBackgroundReaction(null);
@@ -253,7 +257,7 @@ export default function App() {
     }
     sessionRef.current = nextSession;
     setSession(nextSession);
-  }, []);
+  }, [characterReactions]);
 
   const syncTime = useCallback(() => {
     const now = performance.now();
@@ -372,7 +376,7 @@ export default function App() {
           <button onClick={pause} disabled={!activeRound}>Pause <span className="keyboard-hint" aria-hidden="true">ESC</span></button>
         </nav>
       </header>
-      {session.screen !== 'round' && <ArcadeMenu screen={session.screen} mode={session.mode} reducedEffects={reducedEffects} />}
+      {session.screen !== 'round' && <ArcadeMenu screen={session.screen} mode={session.mode} characterId={session.characterId} reducedEffects={reducedEffects} />}
       {session.screen === 'round' && <main className="play-area">
         <div className="arena" data-phase={state.phase} data-prompt-kind={state.prompt.kind} data-difficulty={state.difficulty} data-run-award={state.lastRunAward}>
           <div className="left-column">
@@ -400,9 +404,9 @@ export default function App() {
               </div>
               <div className="live-stat-row"><span>{state.completions} COMPLETED</span></div>
             </section>
-            <ArcadeAvatar run={state.themedRun} runBonus={state.lastRunAward} action={avatarFeedback.action} actionId={avatarFeedback.id} award={state.lastAward + state.lastRunAward} streak={state.streak} reducedEffects={reducedEffects} paused={state.phase !== 'playing' && state.phase !== 'success'} />
+            <ArcadeAvatar characterId={session.characterId} reaction={avatarFeedback} run={state.themedRun} runBonus={state.lastRunAward} action={avatarFeedback.action} actionId={avatarFeedback.id} award={state.lastAward + state.lastRunAward} streak={state.streak} reducedEffects={reducedEffects} paused={state.phase === 'paused' || state.phase === 'countdown'} />
           </div>
-          <RoundOverlay state={state} onResume={resumeRound} />
+          <RoundOverlay state={state} characterId={session.characterId} reducedEffects={reducedEffects} onResume={resumeRound} />
         </div>
       </main>}
       {session.screen === 'round' && (state.phase === 'countdown' || (state.phase === 'playing' && state.roundRemainingMs > (state.options.durationMs ?? 90_000) - GO_DISPLAY_MS)) && <div className="arcade-countdown" role="status" aria-live="assertive">

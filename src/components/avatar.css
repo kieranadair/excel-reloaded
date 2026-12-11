@@ -58,3 +58,90 @@
 }
 .expressive-avatar .avatar-actor[data-action="input"] .avatar-figure { animation: fighter-input .22s ease-out both; }
 @keyframes fighter-input { 40% { transform: translateY(-2px) rotate(2deg); } 100% { transform: none; } }
+
+.expressive-avatar { --avatar-accent: var(--character-accent, #ddff59); }
+.avatar-performance { position: relative; width: 100%; height: 100%; transform-origin: 50% 90%; }
+.sprite-figure { image-rendering: pixelated; }
+.signature-effects { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; fill: none; stroke: var(--character-accent, #ddff59); stroke-width: 3; pointer-events: none; filter: drop-shadow(0 0 4px #4ce5d5); }
+.signature-effects > g, .signature-effects > path { transform-origin: 90px 125px; animation: motif-burst 1s ease-out both; }
+.signature-effects[data-motif="arc"] { stroke: #62ffff; stroke-width: 5; }
+.signature-effects[data-motif="trail"] rect { fill: var(--character-accent); stroke: none; }
+.signature-effects[data-motif="crown"] path { fill: #dfff48; stroke: #ef45ae; }
+.signature-effects[data-motif="rain"] g { animation: motif-rain 1s linear both; }
+.signature-effects[data-motif="scan"] g { animation: motif-scan .9s ease-in-out both; }
+.signature-effects[data-motif="orbit"] g { animation: motif-orbit 1s ease-out both; }
+.signature-effects[data-motif="skyline"] g, .signature-effects[data-motif="crown"] path { animation: motif-rise 1s ease-out both; }
+.signature-effects[data-motif="exhaust"] g { stroke: #62ffff; fill: #4ce5d566; animation: motif-exhaust 1s ease-out both; }
+.signature-effects[data-motif="halo"] g { animation: motif-halo 1s ease-out both; transform-origin: 90px 220px; }
+.signature-effects[data-motif="wave"] g { animation: motif-wave 1s ease-out both; }
+.expressive-avatar .avatar-actor[data-action="input"] .avatar-figure,
+.expressive-avatar .avatar-actor[data-action="success"] .avatar-figure,
+.expressive-avatar .avatar-actor[data-action="milestone"] .avatar-figure { animation: none; }
+.avatar-actor[data-action="input"][data-basic="0"] .avatar-performance { animation: reaction-nod .22s ease-out both; }
+.avatar-actor[data-action="input"][data-basic="1"] .avatar-performance { animation: reaction-shoulder .22s ease-out both; }
+.avatar-actor[data-action="input"][data-basic="2"] .avatar-performance { animation: reaction-wrist .22s ease-out both; }
+.avatar-actor:is([data-action="success"], [data-action="milestone"])[data-basic="0"] .avatar-performance { animation: move-pump .6s ease-out both; }
+.avatar-actor:is([data-action="success"], [data-action="milestone"])[data-basic="1"] .avatar-performance { animation: move-slide .6s ease-out both; }
+.avatar-actor:is([data-action="success"], [data-action="milestone"])[data-basic="2"] .avatar-performance { animation: move-turn .6s ease-out both; }
+.avatar-actor:is([data-action="success"], [data-action="milestone"])[data-basic="3"] .avatar-performance { animation: move-hop .6s ease-out both; }
+.avatar-actor[data-travel] .avatar-performance { animation-duration: 1s; animation-timing-function: cubic-bezier(.2,.7,.3,1); animation-fill-mode: both; }
+.avatar-actor[data-travel="uppercut"] .avatar-performance { animation-name: move-uppercut; }
+.avatar-actor[data-travel="spin"] .avatar-performance { animation-name: move-spin; }
+.avatar-actor[data-travel="strum"] .avatar-performance { animation-name: move-strum; }
+.avatar-actor[data-travel="slam"] .avatar-performance { animation-name: move-slam; }
+.avatar-actor[data-travel="slide"] .avatar-performance { animation-name: move-slide; }
+.avatar-actor[data-travel="pump"] .avatar-performance { animation-name: move-pump; }
+.avatar-actor[data-travel="scan"] .avatar-performance { animation-name: move-scan; }
+.avatar-actor[data-travel="flick"] .avatar-performance { animation-name: move-flick; }
+.avatar-actor[data-travel="rise"] .avatar-performance { animation-name: move-rise; }
+.avatar-actor[data-travel="stamp"] .avatar-performance { animation-name: move-stamp; }
+.avatar-actor[data-travel="stomp"] .avatar-performance { animation-name: move-stomp; }
+.avatar-actor[data-travel="copy"] .avatar-performance { animation-name: move-copy; }
+.avatar-actor[data-travel="shield"] .avatar-performance { animation-name: move-shield; }
+.avatar-actor[data-travel="orbit"] .avatar-performance { animation-name: move-orbit; }
+.avatar-actor[data-travel="rocket"] .avatar-performance { animation-name: move-rocket; }
+.avatar-actor[data-travel="sweep"] .avatar-performance { animation-name: move-sweep; }
+.avatar-actor[data-travel="levitate"] .avatar-performance { animation-name: move-levitate; }
+.avatar-actor[data-travel="push"] .avatar-performance { animation-name: move-push; }
+[data-character="max-cells"] .avatar-actor[data-travel="uppercut"] .avatar-arm-left,
+[data-character="max-cells"] .avatar-actor[data-travel="slam"] .avatar-arm-left,
+[data-character="max-cells"] .avatar-actor[data-travel="pump"] .avatar-arm-left { animation: fighter-fist 1s ease-out both; }
+[data-character="max-cells"] .avatar-actor[data-travel="spin"] .avatar-leg-right { animation: max-kick 1s ease-out both; }
+[data-character="max-cells"] .avatar-actor[data-travel="strum"] .avatar-arm-left { animation: max-strum .2s linear 5; }
+[data-character="max-cells"] .avatar-actor[data-travel="pump"] .avatar-arm-right { animation: max-wave 1s ease-out both; }
+.expressive-avatar .avatar-caption { text-transform: uppercase; max-width: 100%; font-size: 10px; letter-spacing: 1px; }
+.expressive-avatar[data-reduced="true"] .signature-effects { width: 40%; height: 40%; inset: 0 auto auto 30%; opacity: .6; filter: none; }
+@keyframes reaction-nod { 45% { transform: translateY(3px) rotate(1deg); } }
+@keyframes reaction-shoulder { 45% { transform: translateY(-3px) scaleX(1.04); } }
+@keyframes reaction-wrist { 45% { transform: rotate(-3deg) translateX(2px); } }
+@keyframes move-pump { 20% { transform: translateY(4px); } 45%, 65% { transform: translateY(-12px) rotate(-5deg); } }
+@keyframes move-slide { 20% { transform: translateX(-10px) rotate(-8deg); } 60% { transform: translateX(22px) rotate(8deg); } }
+@keyframes move-turn { 50% { transform: rotateY(65deg) rotate(-8deg); } }
+@keyframes move-hop { 40% { transform: translateY(-25px) rotate(5deg); } 80% { transform: scaleY(.95); } }
+@keyframes move-uppercut { 15% { transform: translateY(8px) rotate(-8deg); } 45% { transform: translateY(-40px) rotate(8deg); } }
+@keyframes move-spin { 15% { transform: scale(.92) rotate(-10deg); } 70% { transform: translateY(-16px) rotate(360deg); } 100% { transform: rotate(360deg); } }
+@keyframes move-strum { 20%, 60% { transform: rotate(-9deg); } 40%, 80% { transform: rotate(6deg) translateY(-4px); } }
+@keyframes move-slam { 35% { transform: translateY(-40px) scale(1.04); } 70% { transform: scaleY(.84) scaleX(1.1); } }
+@keyframes move-scan { 30% { transform: rotate(-7deg); } 70% { transform: rotate(7deg); } }
+@keyframes move-flick { 20% { transform: translateX(-7px) rotate(-6deg); } 45% { transform: translateX(10px) rotate(5deg); } }
+@keyframes move-rise { 50% { transform: translateY(-12px) scale(1.04); } }
+@keyframes move-stamp { 25% { transform: translateY(-15px); } 55% { transform: translateY(5px) scaleY(.9); } }
+@keyframes move-stomp { 25% { transform: translateY(-12px) rotate(-4deg); } 55% { transform: scaleY(.85) scaleX(1.12); } 75% { transform: translateY(-4px); } }
+@keyframes move-copy { 25% { transform: translateX(-10px); } 55% { transform: translateX(10px); } }
+@keyframes move-shield { 30%, 65% { transform: translateX(-7px) scale(1.04); } }
+@keyframes move-orbit { 30% { transform: rotate(-10deg); } 70% { transform: rotate(10deg); } }
+@keyframes move-rocket { 20% { transform: scaleY(.92); } 55% { transform: translateY(-60px) rotate(6deg); } }
+@keyframes move-sweep { 20% { transform: rotate(-12deg); } 60% { transform: rotate(12deg) translateX(8px); } }
+@keyframes move-levitate { 30%, 70% { transform: translateY(-16px); } }
+@keyframes move-push { 20% { transform: translateX(-12px) rotate(-4deg); } 55% { transform: translateX(15px) rotate(6deg); } }
+@keyframes max-kick { 35%, 65% { transform: rotate(-90deg); } }
+@keyframes max-strum { 50% { transform: rotate(30deg); } }
+@keyframes max-wave { 35%, 65% { transform: rotate(-70deg); } }
+@keyframes motif-burst { 0% { opacity: 0; transform: scale(.5); } 35% { opacity: .9; transform: scale(1.1); } 100% { opacity: 0; transform: scale(1.35); } }
+@keyframes motif-rain { 0% { opacity: 0; transform: translateY(-20px); } 25%, 75% { opacity: 1; } 100% { opacity: 0; transform: translateY(50px); } }
+@keyframes motif-scan { 0% { opacity: 0; transform: rotate(-25deg); } 35%, 65% { opacity: .8; } 100% { opacity: 0; transform: rotate(25deg); } }
+@keyframes motif-orbit { 0% { opacity: 0; transform: rotate(-90deg); } 30%, 70% { opacity: 1; } 100% { opacity: 0; transform: rotate(90deg); } }
+@keyframes motif-rise { 0% { opacity: 0; transform: translateY(40px); } 40%, 75% { opacity: 1; } 100% { opacity: 0; transform: translateY(-25px); } }
+@keyframes motif-exhaust { 0% { opacity: 0; transform: scaleY(.2); } 30%, 65% { opacity: .8; } 100% { opacity: 0; transform: translateY(30px); } }
+@keyframes motif-halo { 0%, 40% { opacity: 0; transform: scale(.3); } 65% { opacity: 1; } 100% { opacity: 0; transform: scale(1.4); } }
+@keyframes motif-wave { 0% { opacity: 0; transform: translateX(-30px) scale(.5); } 40% { opacity: 1; } 100% { opacity: 0; transform: translateX(35px) scale(1.2); } }

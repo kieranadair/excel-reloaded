@@ -119,4 +119,22 @@ describe('arcade session journey', () => {
     expect(session.round.phase).toBe('ready');
   });
 
+  it('selects characters with arrows, retains the choice across replay, and defaults on a new session', () => {
+    let session = sessionReducer(createSession(), press('Enter'));
+    expect(session.characterId).toBe('max-cells');
+    session = sessionReducer(session, press('ArrowRight'));
+    expect(session.characterId).toBe('rhea-decksheet');
+    session = sessionReducer(session, press('ArrowDown'));
+    expect(session.characterId).toBe('luke-cellwalker');
+    session = sessionReducer(session, release('Enter'));
+    session = sessionReducer(session, press('Enter'));
+    session = sessionReducer(session, release('Enter'));
+    session = sessionReducer(session, { type: 'tick', elapsedMs: 93000 });
+    expect(session.characterId).toBe('luke-cellwalker');
+    session = sessionReducer(session, press('Enter'));
+    expect(session.screen).toBe('selection');
+    expect(session.characterId).toBe('luke-cellwalker');
+    expect(createSession().characterId).toBe('max-cells');
+  });
+
 });

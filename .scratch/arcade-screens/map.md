@@ -14,6 +14,6 @@ Specification: [spec.md](spec.md). Ticket approval does not approve character lo
 | 07 | [Celebrate results and explain earned awards](issues/07-results-awards.md) | 03 |
 | 08 | [Accept and release the complete arcade journey](issues/08-accept-release.md) | 05, 06, 07 |
 
-Implementation paused by user for diverse roster recast. Ticket 03 accepted (version26: “Looks great”). Ticket 01 reopened: revised seven-character sheet delivered in references/recast-roster.png; Max Cells unchanged. Earlier human sheets superseded. Thematic move concepts retained under revised names. Resume integration only after the recast review.
+Recast approved and ticket03 accepted (version26). Ticket04 implemented with Max Cells, Rhea Decksheet, RoboCopy and revised Luke Cellwalker; user appearance/motion acceptance pending. Thematic signatures retain prior approval. Next after acceptance: ticket05, remaining four recast characters.
 
 Agent checks: cheap automated only. User owns all browser/visual/audio checks. Preserve existing scoring and recovered-prompt rules. Two approved concept sheets saved under references/. No runtime work has started.

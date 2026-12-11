@@ -1,10 +1,11 @@
-import { arcadeCharacter } from '../presentation/character';
+import { characterIds, characters, characterColumns } from '../presentation/character';
 import { ArcadeAvatar } from './ArcadeAvatar';
 import type { ArcadeSession } from '../game/session';
 
-export function ArcadeMenu({ screen, mode, reducedEffects }: {
+export function ArcadeMenu({ screen, mode, characterId, reducedEffects }: {
   screen: Exclude<ArcadeSession['screen'], 'round'>;
   mode: ArcadeSession['mode'];
+  characterId: ArcadeSession['characterId'];
   reducedEffects: boolean;
 }) {
   return <main className={`arcade-menu menu-${screen}`}>
@@ -21,13 +22,13 @@ export function ArcadeMenu({ screen, mode, reducedEffects }: {
     </> : <>
       <p className="menu-kicker">SOLO SCORE ATTACK</p>
       <h1 className="selection-title">CHOOSE YOUR <span>PLAYER</span></h1>
-      <div className="character-options" role="listbox" aria-label="Character">
-        <div className="character-option selected" role="option" aria-selected="true" aria-label={arcadeCharacter.name}>
-          <ArcadeAvatar action="idle" actionId={0} award={0} streak={0} reducedEffects={reducedEffects} paused={false} />
-          <h2>{arcadeCharacter.name}</h2>
-          <p>{arcadeCharacter.tagline}</p>
-        </div>
+      <div className="character-options" role="listbox" aria-label="Character" style={{ gridTemplateColumns: `repeat(${characterColumns}, minmax(0, 1fr))` }}>
+        {characterIds.map(id => <div className={`character-option${id === characterId ? ' selected' : ''}`} role="option" aria-selected={id === characterId} aria-label={characters[id].name} key={id}>
+          <ArcadeAvatar characterId={id} action="idle" actionId={0} award={0} streak={0} reducedEffects={reducedEffects} paused={id !== characterId} />
+          <h2>{characters[id].name}</h2>
+        </div>)}
       </div>
+      <p className="character-tagline">{characters[characterId].tagline}</p>
       <p className="character-select-prompt">ENTER THE ARENA <kbd>Enter</kbd></p>
     </>}
     <p className="menu-keyboard-hint">Arrows to choose. Enter to start. Mouse? Wrong department.</p>

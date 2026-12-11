@@ -13,6 +13,12 @@ Ten pattern identities rotate colour independently; automatic scene changes
 use 20 seconds of active time, with manual switching available. Every
 completion transforms every pattern; milestones intensify the response.
 
+Keep character selection in session memory only. Character-specific signature
+poses and moves trigger on multiplier increases, never changing gameplay.
+Use an independently seeded cosmetic RNG and retain each character's last
+signature across rounds to avoid immediate repeats. Pose atlases are bundled
+original artwork with source records/hashes; preserve the original fighter.
+
 Use a bounded 20fps OffscreenCanvas worker, one frame in flight/latest-only
 coalescing, 1M output pixels, DPR cap 1.5 and 320×180 raster fields. Pause,
 hidden state and ReducedFX stop ambient motion; failed/unsupported workers

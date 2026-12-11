@@ -1,12 +1,17 @@
 import { RunProgress } from './RunPresentation';
 import type { ThemedRun } from '../game/types';
 import type { CSSProperties } from 'react';
-import { arcadeCharacter } from '../presentation/character';
+import { CharacterFigure } from './CharacterFigure';
+import { SignatureEffects } from './SignatureEffects';
+import type { CharacterReaction, AvatarAction } from '../presentation/character-reactions';
+import { arcadeCharacter, characters, type CharacterId } from '../presentation/character';
 import './avatar.css';
 
-export type AvatarAction = 'idle' | 'input' | 'success' | 'miss' | 'milestone';
+export type { AvatarAction } from '../presentation/character-reactions';
 
 type ArcadeAvatarProps = {
+  characterId?: CharacterId;
+  reaction?: CharacterReaction;
   action: AvatarAction;
   actionId: number;
   award: number;
@@ -53,31 +58,36 @@ function PixelFighter() {
   );
 }
 
-export function ArcadeAvatar({ action, actionId, award, streak, reducedEffects, paused, run, runBonus = 0 }: ArcadeAvatarProps) {
+export function ArcadeAvatar({ characterId = 'max-cells', reaction, action, actionId, award, streak, reducedEffects, paused, run, runBonus = 0 }: ArcadeAvatarProps) {
   const energy = arcadeCharacter.energyThresholds.filter((threshold) => streak >= threshold).length;
-  const style = { '--avatar-energy': energy } as CSSProperties;
+  const character = characters[characterId];
+  const signature = reaction?.signatureIndex !== undefined ? character.signatures[reaction.signatureIndex] : undefined;
+  const frame = signature ? reaction!.signatureIndex! + 1 : action === 'success' || action === 'milestone' ? 7 : 0;
+  const style = { '--avatar-energy': energy, '--character-accent': character.accent } as CSSProperties;
   const gainsPoints = (action === 'success' || action === 'milestone') && award > 0;
 
   return (
     <section
       className="avatar-zone expressive-avatar"
+      data-character={characterId}
       data-energy={energy}
       data-reduced={reducedEffects}
       data-paused={paused}
       style={style}
-      aria-label="Arcade character"
+      aria-label={character.name}
     >
       {run && <RunProgress run={run} bonus={runBonus} />}
       <div className="avatar-orbit" aria-hidden="true" />
       {/* Only a new presentation event restarts the move. Pause changes play state. */}
-      <div className="avatar-actor" data-action={action} key={actionId}>
-        {arcadeCharacter.imageUrl ? (
-          <img className="arcade-avatar avatar-figure" src={arcadeCharacter.imageUrl} alt={arcadeCharacter.name} />
-        ) : <PixelFighter />}
+      <div className="avatar-actor" data-action={action} data-travel={signature?.travel} data-basic={reaction?.basicIndex} key={actionId}>
+        <div className="avatar-performance">
+          {characterId === 'max-cells' ? <PixelFighter /> : <CharacterFigure characterId={characterId} frame={frame} />}
+          {signature && <SignatureEffects move={signature} />}
+        </div>
         {gainsPoints && <div className="score-flare">+{award.toLocaleString('en-US')}</div>}
         {action === 'milestone' && <div className="avatar-burst" aria-hidden="true">✦</div>}
       </div>
-      {actionLabels[action] && <div className="avatar-caption">{actionLabels[action]}</div>}
+      {(signature || actionLabels[action]) && <div className="avatar-caption">{signature?.name ?? actionLabels[action]}</div>}
     </section>
   );
 }

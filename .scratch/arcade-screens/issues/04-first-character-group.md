@@ -4,9 +4,9 @@
 
 **Blocked by:** 02: Approve shared and signature moves; 03: Play from the arcade title through the countdown.
 
-**Status:** ready-for-agent
+**Status:** ready-for-human
 
-**Completion:** paused for diverse roster recast; no runtime integration
+**Completion:** implemented; user appearance/motion acceptance pending
 
 **User acceptance:** pending; required appearance/move gates are never implied by ticket approval.
 
@@ -26,3 +26,19 @@ Follow the agreed specification and existing working rules. Self-explanatory cod
 ## Paused — 2026-12-11
 
 User requested a diverse recast before integration. Preliminary pose copies and the unimplemented selection test were removed from application source; generated originals remain outside the repository. Revised appearances are in ticket 01 and references/recast-roster.png. Do not integrate superseded human designs.
+
+## Implementation — 2026-12-11
+
+Recast approved: “Looks good /implement”. Max Cells, Rhea Decksheet, RoboCopy and revised Luke Cellwalker now select through a two-by-two keyboard grid and carry through play/results/replay in memory. New sessions default to Max Cells. Revised human pose atlases and retained RoboCopy design; provenance/hashes bundled beside source assets. No superseded human artwork integrated.
+
+Varied shared basics; six signature poses/movements per character with local motifs. Signatures only on multiplier increases, including recovery; per-character last signature retained across replay to suppress immediate repeats. A separate seeded cosmetic generator never consumes gameplay Math.random. Reduced FX removes movement; existing run/streak callouts and points retained.
+
+Focused event/controller tests verify selection/replay, triggers, no-repeat, random-source isolation and identical gameplay/scoring/deadlines/success holds across cosmetic choices. Browser/appearance/audio checks belong to user.
+
+User checks pending:
+- Arrows choose each of the four characters; Enter plays that character; results/replay retain them, reload defaults to Max Cells.
+- Appearances match the approved recast; sprite poses have no visible rectangular background, clipping or neighbouring pose leakage.
+- Correct keys/completions vary small reactions; reaching 2x/3x/4x gives distinct signatures. Lose/rebuild a streak to see another signature; ordinary success remains smaller.
+- Existing point/run/streak effects stay readable, pause freezes motion, Reduced FX is gentle, and inputs/timers remain responsive.
+
+Automated verification: npm run check passed, 124 tests in ten files; TypeScript and both deployment builds passed. Offline audits also cover bundled pose image URLs at root and subdirectory. No agent browser/visual/audio checks performed.

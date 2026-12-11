@@ -1,0 +1,32 @@
+{
+  "assets": [
+    {
+      "file": "rhea-decksheet.png",
+      "sha256": "b401b167de29128ca8fb198c01e9ee2b4bbf81c43c5fe434e37056cc69070994",
+      "creator": "OpenAI image generation for ExcelReloaded",
+      "date": "2026-12-11",
+      "source": "Approved recast-roster.png; RoboCopy retained original approved appearance",
+      "layout": "1536x1024, four columns by two rows; idle, six signatures, completion",
+      "externalArtworkIncorporated": false
+    },
+    {
+      "file": "luke-cellwalker.png",
+      "sha256": "8ff45d9ca929d1c72d33ec1044127bc12eb930d984077639000e64f1e80dc5c0",
+      "creator": "OpenAI image generation for ExcelReloaded",
+      "date": "2026-12-11",
+      "source": "Approved recast-roster.png; RoboCopy retained original approved appearance",
+      "layout": "1536x1024, four columns by two rows; idle, six signatures, completion",
+      "externalArtworkIncorporated": false
+    },
+    {
+      "file": "robocopy.png",
+      "sha256": "06f5f89edad083c5e96c73a354da0a11512712e3621d62134685235a3fb6aef9",
+      "creator": "OpenAI image generation for ExcelReloaded",
+      "date": "2026-12-11",
+      "source": "Approved recast-roster.png; RoboCopy retained original approved appearance",
+      "layout": "1536x1024, four columns by two rows; idle, six signatures, completion",
+      "externalArtworkIncorporated": false
+    }
+  ],
+  "approval": "Recast approved: Looks good /implement. Thematic move pool approved: Approved for all. Runtime appearance/motion acceptance pending."
+}

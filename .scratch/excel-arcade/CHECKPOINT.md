@@ -1,9 +1,9 @@
 # ExcelReloaded resume
 
-Updated 2026-12-11. Public version26 accepted by user: “Looks great.” Release details in docs/evidence/release.json. Runtime source through 94189a2; deployment checkpoint 394dd93.
+Updated 2026-12-11. Public version26 accepted: “Looks great.” Exact deployment evidence: docs/evidence/release.json. Current feature: .scratch/arcade-screens/spec.md and map.md.
 
-Implementation PAUSED by user before ticket04 integration for diverse character recast. Ticket01 reopened. Canonical revised art: .scratch/arcade-screens/references/recast-roster.png. Rhea Decksheet (Black woman), Zero Cell (East Asian nonbinary), Nia Array (South Asian woman), Sheet Racer (Latino man), 0.08 (East Asian woman spy), Luke Cellwalker (Middle Eastern man). RoboCopy and original Max Cells retained. Prior human appearance approvals/sheets superseded. User requested a one-pass redesign and trusted agent judgment; revised sheet delivered in chat, no new approval claimed.
+Diverse recast explicitly approved: “Looks good /implement”. Reference references/recast-roster.png in active feature. Rhea Decksheet (Black woman), Zero Cell (East Asian nonbinary), Nia Array (South Asian woman), Sheet Racer (Latino man), 0.08 (East Asian woman spy), Luke Cellwalker (Middle Eastern man). RoboCopy and Max Cells retained. Earlier human art superseded.
 
-Active spec/index: .scratch/arcade-screens/spec.md and map.md. Thematic signature concepts retained in references/move-proposal.json under revised names. Earlier pose atlases must not be integrated. Preliminary source asset copies and unimplemented selection test removed; no character runtime changes published. Next: recast review before resuming ticket04. Ticket03 complete; remaining gameplay/scoring decisions unchanged.
+Tickets01/02/03 complete. Ticket04 implemented: four-character selection/play/results/replay, revised Rhea/Luke atlases and retained RoboCopy, varied basics and six signatures each. Cosmetic RNG isolated from gameplay; no repeat per character across replay. Verification/publication in progress; user appearance/motion checks pending in ticket04. Next after acceptance: ticket05, remaining four characters. No implementation of ticket05 or results redesign yet.
 
 Read WORKING_RULES.txt and DEVELOPMENT.txt. Product DESCRIPTION.txt; terms GLOSSARY.md; reasons docs/adr/. Prototype docs/reference/. All browser/visual/audio checks belong to user. Canonical checkout /workspace/excel-reloaded.

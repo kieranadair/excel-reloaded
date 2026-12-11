@@ -6,9 +6,9 @@
 
 **Status:** ready-for-human
 
-**Completion:** reopened for diverse recast; revised full cast delivered in chat
+**Completion:** complete; diverse recast approved
 
-**User acceptance:** previous human appearance approvals superseded by recast request; revised sheet delivered for review. Max Cells/RoboCopy retained.
+**User acceptance:** revised cast explicitly approved: “Looks good /implement”. Max Cells/RoboCopy retained.
 
 ## Acceptance criteria
 
@@ -32,3 +32,5 @@ User approved the second group with “Yes”: Zero Cell, Thomas Arraynderson, S
 ## Recast — 2026-12-11
 
 User stopped implementation to diversify gender/ethnicity while preserving thematic references. Agent selected the revised ensemble in one pass as requested; reference `../references/recast-roster.png`, generated with OpenAI image generation from previous concept sheets. New identities are recorded in the spec. Previous human concept/pose sheets are superseded and must not be integrated. No runtime character changes published.
+
+Recast approved by user: “Looks good /implement”. The revised appearances supersede the earlier human concepts. Integration resumed with the new designs.
