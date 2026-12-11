@@ -1,23 +1,23 @@
 {
   "project_id": "appgprj_6b19ee91adc88191b16ee6b2317f64e2",
-  "version_id": "appgprj_6b19ee91adc88191b16ee6b2317f64e2~appgver_5baaf64c7b208191a82f41b0fafc6d4d",
-  "deployment_id": "appgdep_6b1b9df9cbec8191a2487e80c3ba5dd9",
+  "version_id": "appgprj_6b19ee91adc88191b16ee6b2317f64e2~appgver_c43f3269691c8191a9035f7b2b5613f6",
+  "deployment_id": "appgdep_6b1ba6e701b481919035f92ad392de23",
   "url": "https://excel-reloaded-arcade-preview.kieran-adair324288.chatgpt.site",
   "audience": "public",
   "status": "succeeded",
   "published_at": "2026-12-11",
-  "hosting_source_commit": "2ba26054a49033dece23bbb54e80976dc3d7c24c",
+  "hosting_source_commit": "bc031c146bc4d05c087de1c4c326986cab056d3e",
   "github_repository": "https://github.com/kieranadair/excel-reloaded",
-  "game_source_commit": "2f703107533ae246305db0f094b6f88ee9c8499a",
-  "note": "Ticket07:1s results explosion,2s score count-up, selected avatar, stats/grouped earned awards, fresh Enter replay-to-selection. Focus loss suspends reveal. No scoring change.",
-  "version_number": 32,
+  "game_source_commit": "3fd60646f9094b6ad613e54a2f2aba8e576be2e2",
+  "note": "Arcade polish tickets01\u201304: EXCELRELOADED branding, five-challenge themed rings with immediate failure collapse, occasional character catchphrases and cosmetic ranked/varied announcer callouts.",
+  "version_number": 33,
   "chosenLayout": "split",
-  "currentVersionAcceptance": "accepted",
+  "currentVersionAcceptance": "pending-user",
   "previousUserAcceptance": {
     "date": "2026-12-11",
-    "quote": "Looks great.",
-    "appliesToVersion": 31,
-    "scope": "Overall multiplier release acceptance; no additional detailed browser outcomes claimed."
+    "quote": "Looks good.",
+    "appliesToVersion": 32,
+    "scope": "Overall results release acceptance; no additional detailed browser outcomes claimed."
   },
   "verification": {
     "ticket19": {
@@ -131,6 +131,18 @@
         "Enter during reveal cannot skip/queue replay; fresh Enter afterwards returns to selected character; another fresh Enter starts countdown.",
         "Switch away during reveal and return: remaining reveal continues; existing music fade still works."
       ]
+    },
+    "arcadePolish": {
+      "automated": "144 tests across12files;3 asset-guard cases,7 real atlas inspections,5 helper cases, TypeScript, root/prefix builds and offline audits passed. Both audits:43files,4runtime textfiles,50references,1worker,14audio.",
+      "reviews": "Independent Standards and Spec reviews against10761bc clear after documentation-only timeout and branding-evidence corrections in3fd6064. Timeout continues to advance normally; misses remain recoverable.",
+      "browserChecks": "None performed by agents. Native Site deployment succeeded; appearance and feel unverified.",
+      "tickets": ".scratch/arcade-polish/issues/01\u201304; implementation complete",
+      "pendingUserChecks": [
+        "EXCELRELOADED appears capitalised with existing white/yellow split in title and gameplay header.",
+        "Rings have five related challenges; each success fills one fifth. A miss or timeout collapses the ring, gives no ring bonus, and preserves earned points. Missed prompt remains recoverable; timeout advances.",
+        "Occasional themed character catchphrases replace generic success captions; no line on every completion or individual key.",
+        "Major callouts remain milestone-only. XL/CELL ranks escalate, themed ring rewards vary and simultaneous rank/ring earns one combined popup; wording remains readable."
+      ]
     }
   },
   "completedTickets": [
@@ -149,12 +161,7 @@
     23
   ],
   "historyCommit": "8e5f43008ed2e122d1fa2d6774c471e8e6a86826",
-  "userAcceptance": {
-    "date": "2026-12-11",
-    "quote": "Looks good.",
-    "appliesToVersion": 32,
-    "scope": "Overall results release acceptance; no additional detailed browser outcomes claimed."
-  },
+  "userAcceptance": null,
   "arcadeFeatureCompletion": {
     "date": "2026-12-11",
     "tickets": [
@@ -182,7 +189,7 @@
       "Consolidated safe source preparation/package/push helper",
       "Updated navigation and completed active-feature purge"
     ],
-    "livePublication": "Accepted version32 remains unchanged; repository/tooling closeout needs no redeploy."
+    "livePublication": "Version32 was accepted at arcade-feature closeout; the current release fields above track subsequent polish."
   },
   "repositoryCloseout": {
     "date": "2026-12-11",
@@ -190,7 +197,7 @@
     "automated": "143 game/presentation tests, three asset-guard cases, seven real atlas inspections, five publishing-helper cases, TypeScript, root/prefix builds and offline audits passed.",
     "preserved": "Original prototype/reference and audio/PNG asset bytes unchanged; approval/choreography/reference history retained in character provenance.",
     "scratch": "Only permanent checkpoint remains; completed arcade-screens feature purged after durable capture.",
-    "publication": "No new deployment required for repository/tooling closeout. Public version32 stays accepted.",
+    "publication": "Repository/tooling closeout itself needed no redeploy; version32 stayed accepted then. Current release fields above track subsequent changes.",
     "browserChecks": "None performed by agent.",
     "review": "Standards/spec reviews against5909229 clear after PNG structure and validated-push-URL follow-up; no agent browser/network review checks.",
     "implementationCommit": "b37526261852954e811539ddd30258feeae82b20"
