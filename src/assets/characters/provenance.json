@@ -5,7 +5,7 @@
       "sha256": "b401b167de29128ca8fb198c01e9ee2b4bbf81c43c5fe434e37056cc69070994",
       "creator": "OpenAI image generation for ExcelReloaded",
       "date": "2026-12-11",
-      "source": "Approved recast-roster.png; RoboCopy retained original approved appearance",
+      "source": "Approved diverse ensemble; see approval.cast.reference",
       "layout": "1536x1024, four columns by two rows; idle, six signatures, completion",
       "externalArtworkIncorporated": false
     },
@@ -14,7 +14,7 @@
       "sha256": "8ff45d9ca929d1c72d33ec1044127bc12eb930d984077639000e64f1e80dc5c0",
       "creator": "OpenAI image generation for ExcelReloaded",
       "date": "2026-12-11",
-      "source": "Approved recast-roster.png; RoboCopy retained original approved appearance",
+      "source": "Approved diverse ensemble; see approval.cast.reference",
       "layout": "1536x1024, four columns by two rows; idle, six signatures, completion",
       "externalArtworkIncorporated": false
     },
@@ -23,7 +23,7 @@
       "sha256": "06f5f89edad083c5e96c73a354da0a11512712e3621d62134685235a3fb6aef9",
       "creator": "OpenAI image generation for ExcelReloaded",
       "date": "2026-12-11",
-      "source": "Approved recast-roster.png; RoboCopy retained original approved appearance",
+      "source": "Original approved RoboCopy design, retained in diverse ensemble",
       "layout": "1536x1024, four columns by two rows; idle, six signatures, completion",
       "externalArtworkIncorporated": false
     },
@@ -32,7 +32,7 @@
       "sha256": "adefe8f481972af4847b2a98d56a4fe0563a7ef8e3e7a5ad9ec3391974dd788d",
       "creator": "OpenAI image generation for ExcelReloaded",
       "date": "2026-12-11",
-      "source": "Approved diverse recast-roster.png",
+      "source": "Approved diverse ensemble; see approval.cast.reference",
       "layout": "1536x1024, four columns by two rows; idle, six signatures, completion",
       "externalArtworkIncorporated": false
     },
@@ -41,7 +41,7 @@
       "sha256": "c8c920c48bd2df41a08776b6960fc81d4c103b62b67487b8ee5579b72bf3ea6d",
       "creator": "OpenAI image generation for ExcelReloaded",
       "date": "2026-12-11",
-      "source": "Approved diverse recast-roster.png",
+      "source": "Approved diverse ensemble; see approval.cast.reference",
       "layout": "1536x1024, four columns by two rows; idle, six signatures, completion",
       "externalArtworkIncorporated": false
     },
@@ -50,7 +50,7 @@
       "sha256": "78e483359887bfcad0a966566c093e4e028cb8e4584694a2860dd03c82f444cd",
       "creator": "OpenAI image generation for ExcelReloaded",
       "date": "2026-12-11",
-      "source": "Approved diverse recast-roster.png",
+      "source": "Approved diverse ensemble; see approval.cast.reference",
       "layout": "1536x1024, four columns by two rows; idle, six signatures, completion",
       "externalArtworkIncorporated": false
     },
@@ -59,10 +59,182 @@
       "sha256": "f5dcde3d1f21faff8fd75000c2a3b2d62390436eebbfd66e500a145687eb60a8",
       "creator": "OpenAI image generation for ExcelReloaded",
       "date": "2026-12-11",
-      "source": "Approved diverse recast-roster.png",
+      "source": "Approved diverse ensemble; see approval.cast.reference",
       "layout": "1536x1024, four columns by two rows; idle, six signatures, completion",
       "externalArtworkIncorporated": false
     }
   ],
-  "approval": "Recast approved: Looks good /implement. Thematic moves approved for all. Runtime appearance/motion acceptance pending; full FX always enabled."
+  "approval": {
+    "cast": {
+      "date": "2026-12-11",
+      "quote": "Looks good /implement",
+      "reference": {
+        "commit": "6f14a39cc9a86cfeba455c7a1fc49da270b2005f",
+        "path": ".scratch/arcade-screens/references/recast-roster.png",
+        "sha256": "3154f949670e1c73ae925f13bacbc624124704fc59e81c97bf3f005568a369ad"
+      }
+    },
+    "moves": {
+      "quote": "Approved for all",
+      "concepts": {
+        "Max Cells": {
+          "status": "approved",
+          "moves": [
+            "Uppercut through a floating cell block",
+            "Spin kick with a pixel crescent",
+            "Air guitar on a neon keyboard",
+            "Jump and smash an overhead cell",
+            "Heel slide leaving a checker trail",
+            "Double fist pump with a rising pixel crown"
+          ]
+        },
+        "Rhea Decksheet": {
+          "status": "approved",
+          "moves": [
+            "Coat-whip turn with cyan afterimages",
+            "Scan the air with a sweeping data slate",
+            "Flick a cell-card into a neon burst",
+            "Slide sideways through holographic rain",
+            "Raise a collar as a wireframe skyline rises",
+            "Stamp a glowing case file shut"
+          ]
+        },
+        "RoboCopy": {
+          "status": "approved",
+          "moves": [
+            "Heavy stomp with square shockwaves",
+            "Duplicate into three offset robot silhouettes",
+            "Deploy and retract a spreadsheet shield",
+            "Mechanical arm spin with orbiting cells",
+            "Lock visor onto a floating grid and stamp it",
+            "Rocket hop with cyan boot exhaust"
+          ]
+        },
+        "Luke Cellwalker": {
+          "status": "approved",
+          "moves": [
+            "Sweep the data-blade in a luminous arc",
+            "Levitate and stack three cell blocks",
+            "Spin the blade around the body",
+            "Leap and land inside a pixel halo",
+            "Push both palms forward through a cell wave",
+            "Lift the blade as spreadsheet glyphs orbit"
+          ]
+        },
+        "Zero Cell": {
+          "status": "approved",
+          "moves": [
+            "Rapid air typing erupts into glyphs",
+            "Kickflip a floating keyboard",
+            "Spin headphones into a neon ring",
+            "Jack a cable into the floor and send a pulse",
+            "Shuffle step between bouncing equal signs",
+            "Toss a data device and catch it behind the back"
+          ]
+        },
+        "Nia Array": {
+          "status": "approved",
+          "moves": [
+            "Lean back through suspended cell tiles",
+            "Palm stop freezes a ring of glyphs",
+            "Coat spin leaves green afterimages",
+            "Vertical leap trails falling spreadsheet symbols",
+            "Split into delayed digital echoes and rejoin",
+            "Raise one hand to lift a wireframe grid"
+          ]
+        },
+        "Sheet Racer": {
+          "status": "approved",
+          "moves": [
+            "Sprint in place with speed streaks",
+            "Drift sideways on a checker trail",
+            "Spin the helmet and snap it back underarm",
+            "Jump through a neon finish ribbon",
+            "Rev an imaginary engine with exhaust puffs",
+            "Victory skid with scarf streaming overhead"
+          ]
+        },
+        "0.08": {
+          "status": "approved",
+          "moves": [
+            "Adjust a cufflink that emits a neon ring",
+            "Turn sharply as a circular spotlight closes in",
+            "Flick a cell-card into six orbiting copies",
+            "Straighten the bow tie as a diamond grid fans out",
+            "Slide into a pose behind a holographic shield",
+            "Check a watch that projects a rising column chart"
+          ]
+        }
+      },
+      "shared": {
+        "correct_key": [
+          "head nod",
+          "shoulder pop",
+          "small wrist snap"
+        ],
+        "clean_completion": [
+          "fist pump",
+          "heel slide",
+          "quarter turn",
+          "small hop"
+        ]
+      },
+      "trigger": "multiplier increase, including re-earned increases; cosmetic random selection; no consecutive repeat per character",
+      "durationIntent": "brief nonblocking flourish around the avatar; never cover keys or sheet or extend success hold"
+    },
+    "runtime": {
+      "version": 30,
+      "quote": "Looks great."
+    }
+  },
+  "atlasLayout": {
+    "width": 1536,
+    "height": 1024,
+    "columns": 4,
+    "rows": 2,
+    "idleFrame": 0,
+    "completionFrame": 7
+  },
+  "cast": [
+    {
+      "id": "max-cells",
+      "theme": "Original pixel fighter",
+      "identity": "Stylised original; gender and ethnicity unspecified"
+    },
+    {
+      "id": "rhea-decksheet",
+      "theme": "Blade Runner",
+      "identity": "Black woman"
+    },
+    {
+      "id": "robocopy",
+      "theme": "RoboCop",
+      "identity": "Robot"
+    },
+    {
+      "id": "luke-cellwalker",
+      "theme": "Star Wars",
+      "identity": "Middle Eastern man"
+    },
+    {
+      "id": "zero-cell",
+      "theme": "Hackers",
+      "identity": "East Asian nonbinary person"
+    },
+    {
+      "id": "nia-array",
+      "theme": "The Matrix",
+      "identity": "South Asian woman"
+    },
+    {
+      "id": "sheet-racer",
+      "theme": "Speed Racer",
+      "identity": "Latino man"
+    },
+    {
+      "id": "0-08",
+      "theme": "James Bond",
+      "identity": "East Asian woman"
+    }
+  ]
 }

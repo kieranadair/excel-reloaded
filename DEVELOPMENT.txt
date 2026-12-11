@@ -7,13 +7,15 @@ Current release and acceptance: docs/evidence/release.json.
 Active work: .scratch/excel-arcade/CHECKPOINT.md.
 
 SETUP
-Node >=22.12 and npm. Run npm ci, then npm run dev -- --port 3000.
+Node >=22.12, Python >=3.9 and npm. Run npm ci, then npm run dev -- --port 3000.
 Use an HTTP server, not file://. Canonical source:
 https://github.com/kieranadair/excel-reloaded
 
 CHECKS
-npm run check             repository hygiene, tests, root/prefix build audits
-npm test                  fast unit tests
+npm run check             hygiene, assets/tools, tests, root/prefix build audits
+npm test                  fast game/presentation unit tests
+npm run check:assets      atlas format/alpha/hash and provenance checks
+npm run check:tools       local publishing-helper regression tests
 npm run typecheck         TypeScript only
 npm run check:release     build and audit both deployment bases
 npm run scratch:report    current tracked scratch inventory
@@ -23,14 +25,23 @@ questions for changed behaviour. No agent browser scripts are maintained.
 Offline audits resolve generated asset URLs; they do not execute the game.
 
 NAVIGATION
-src/game/round.ts owns progression, recognition, timing and awards.
+src/game/round.ts owns progression, recognition, timing and grouped awards.
+src/game/session.ts owns menus, selection, reveal clock and replay gating.
+src/game/results.ts configures score reveal phases; multiplier.ts owns the
+shared scoring/progress stages. character-selection.ts owns roster IDs/grid.
 src/game/content.ts, finance-content.ts and formula-content.ts own curriculum.
 src/game/prepared-formula.ts supplies assisted formula steps.
 src/game/round-config.ts and run-themes.ts configure milestones and runs.
 src/components/ owns visual components; src/styles.css owns the main layout.
 src/presentation/challenge-headlines.ts holds one headline per entry.
 src/presentation/background* owns patterns, palettes, worker and provenance.
-src/presentation/character.ts configures the replaceable procedural fighter.
+src/presentation/character.ts owns names, lines and signature configuration.
+character-reactions.ts owns independent cosmetic RNG and per-character
+repeat history. src/components/CharacterFigure.tsx maps required atlases;
+src/assets/characters/provenance.json owns atlas layout and adopted-art
+evidence. Original Max Cells remains procedural in ArcadeAvatar.tsx.
+ResultsScreen.tsx/results.css own the results presentation.
+Character art changes start with the full-cast preflight in docs/WORKFLOW.txt.
 src/presentation/audio.ts owns playback lifecycle; audio-assets.ts and
 music-library.json configure tracks/cues. public/audio retains bundled files
 and source/license records. Keep these records with their assets.
@@ -39,5 +50,6 @@ HOSTING AND SESSION HYGIENE
 Publish dist/ to any static HTTP host; all runtime assets are bundled.
 Default Vite base ./ supports relative placement; explicit --base must match
 the deployment prefix. No application server, secrets or database required.
-Provider workflow and source push limits: docs/PUBLISHING.txt.
+Provider workflow, single preparation helper and source push limits:
+docs/PUBLISHING.txt.
 Capturing decisions and purging temporary work: docs/WORKFLOW.txt.

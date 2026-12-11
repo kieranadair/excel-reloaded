@@ -154,5 +154,43 @@
     "quote": "Looks good.",
     "appliesToVersion": 32,
     "scope": "Overall results release acceptance; no additional detailed browser outcomes claimed."
+  },
+  "arcadeFeatureCompletion": {
+    "date": "2026-12-11",
+    "tickets": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "acceptedVersions": [
+      26,
+      30,
+      31,
+      32
+    ],
+    "acceptanceScope": "Overall release feedback; no detailed unperformed browser outcomes claimed.",
+    "implementationHistory": "5909229",
+    "closeout": "Durable product/domain/asset approval records captured; completed scratch purged. Retro decisions authorised: Implement all decisions.",
+    "retroImprovements": [
+      "Complete cast/theme/identity preflight before poses",
+      "Required atlas mapping plus dimensions/transparency/checksum/provenance CI guards",
+      "Consolidated safe source preparation/package/push helper",
+      "Updated navigation and completed active-feature purge"
+    ],
+    "livePublication": "Accepted version32 remains unchanged; repository/tooling closeout needs no redeploy."
+  },
+  "repositoryCloseout": {
+    "date": "2026-12-11",
+    "authorisation": "Implement all decisions.",
+    "automated": "143 game/presentation tests, two asset-guard cases, seven real atlas inspections, four publishing-helper cases, TypeScript, root/prefix builds and offline audits passed.",
+    "preserved": "Original prototype/reference and audio/PNG asset bytes unchanged; approval/choreography/reference history retained in character provenance.",
+    "scratch": "Only permanent checkpoint remains; completed arcade-screens feature purged after durable capture.",
+    "publication": "No new deployment required for repository/tooling closeout. Public version32 stays accepted.",
+    "browserChecks": "None performed by agent."
   }
 }

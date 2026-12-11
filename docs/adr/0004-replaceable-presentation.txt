@@ -18,6 +18,9 @@ poses and moves trigger on multiplier increases, never changing gameplay.
 Use an independently seeded cosmetic RNG and retain each character's last
 signature across rounds to avoid immediate repeats. Pose atlases are bundled
 original artwork with source records/hashes; preserve the original fighter.
+Review a complete cast/theme/identity matrix and one ensemble image before
+pose production, then approve move concepts. Keep technical atlas guards
+in the existing automated pipeline and artistic acceptance with the user.
 
 Use a bounded 20fps OffscreenCanvas worker, one frame in flight/latest-only
 coalescing, 1M output pixels, DPR cap 1.5 and 320×180 raster fields. Pause

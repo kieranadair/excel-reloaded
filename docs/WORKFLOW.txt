@@ -25,6 +25,21 @@ app can be separately served/published for user feedback. Never bundle it
 into the production game. Commit a necessary active experiment in its scratch
 feature only with a session.json; purge it after extracting the outcome.
 
+CHARACTER ART PREFLIGHT
+Before generating character poses, list the complete proposed cast together:
+name, cultural/theme cues, intended gender/ethnicity where relevant, and
+one-line personality. Keep original abstract/robot characters explicit.
+Review the ensemble for range, readable silhouettes and theme fidelity;
+do not infer a required actor likeness from an inspiration. Show one full
+cast sheet and resolve appearance approval before producing pose atlases.
+Then approve move concepts before integration. For additions, review the
+new character alongside the existing cast rather than in isolation.
+Retain adopted asset approval/source references, hashes and choreography
+in src/assets/characters/provenance.json before purging studies. Runtime
+configuration and PNGs describe the accepted implementation. The cheap
+asset checker verifies technical format, not identity, appearance or taste;
+those remain user checks. Do not add browser automation.
+
 CLOSE A SESSION
 1. Extract accepted behaviour into DESCRIPTION.txt, terms into GLOSSARY.md,
    and architectural/tradeoff decisions into ADRs before deleting sources.

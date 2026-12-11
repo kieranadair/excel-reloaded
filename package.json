@@ -16,8 +16,10 @@
     "check:static": "node scripts/check-static-build.mjs",
     "check:repo": "node scripts/check-repository.mjs",
     "check:release": "npm run build && npm run check:static && npm run build -- --base=/excel-reloaded/ --outDir=dist-subdir && npm run check:static -- dist-subdir /excel-reloaded/",
-    "check": "npm run check:repo && npm test && npm run check:release",
-    "scratch:report": "node scripts/check-repository.mjs --scratch-report"
+    "check": "npm run check:repo && npm run check:assets && npm run check:tools && npm test && npm run check:release",
+    "scratch:report": "node scripts/check-repository.mjs --scratch-report",
+    "check:assets": "node scripts/test-character-assets.mjs && node scripts/check-character-assets.mjs",
+    "check:tools": "python3 -m unittest discover -s scripts -p 'test_*.py'"
   },
   "dependencies": {
     "react": "^19.2.0",

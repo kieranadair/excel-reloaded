@@ -1,42 +1,72 @@
 Portable publishing
 
-Run npm run check. Publish every file in dist/ to a static host preserving
-assets/ and audio/. Serve normal MIME types for HTML/JS/CSS/MP3. An explicit
-Vite base must match the host route. Builds need no credentials or services.
+Publish dist/ as a conventional static site preserving assets/ and audio/.
+Use normal MIME types and an explicit Vite base matching any mount prefix.
+No application server, credentials or Cloud services are needed at runtime.
 
-CURRENT SITE (PROVIDER-SPECIFIC)
-Read docs/evidence/release.json for project, current source SHA/version,
-public URL/audience and user acceptance. GitHub remains canonical source.
-The site source repository is a separate checkout. Read the available Sites
-skill before publishing; use native source/version/deploy tools where offered.
-Offer/open previews only on request. Use the public Site URL, not the Cloud
-portal that previously denied the user's account.
+CURRENT SITE
+Read docs/evidence/release.json for project, source SHA, public URL/audience
+and actual acceptance. GitHub remains canonical; the Site checkout is
+separate. Read the Sites skill before publishing. Prefer its official source
+helper when installed; otherwise use the consolidated fallback below.
+Offer/open previews only on request. Do not use the denied Cloud portal URL.
 
-If the official source helper is unavailable, scripts/push-site-source.py
-is the credential-safe fallback for the separate hosting checkout. Run it
-with --help for requirements. It requires .openai/hosting.json, refuses a
-GitHub origin, validates the fresh credential's remote and branch, and
-receives credential JSON on hidden terminal stdin. Credentials are never
-written to disk, printed or placed in command arguments. Use a newly issued
-native source-write credential; do not store its result in docs or logs.
+PREPARE, PACKAGE AND PUSH
+Commit canonical source first. During implementation run focused checks;
+run the integrated npm run check once at completion. Do not rebuild or
+publish for documentation/evidence/cleanup-only changes.
 
-1. Build the canonical tree. Copy intended source/config/public/dist into
-   the separate hosting checkout, preserving .git and .openai/hosting.json.
-   Never replace the canonical GitHub origin or copy credentials.
-2. Review/commit the hosting diff. Push via native helper or the fallback.
-   Hosting limits each Git push to 64 MiB. For large media additions, stage
-   and push smaller asset commits sequentially, then push the complete source.
-   Prior music batches packed around 38/36 MiB. MP3s compress poorly; allow
-   headroom. Do not force-push published history or publish partial builds.
-3. Archive the complete dist with the required hosting manifest; save a Site
-   version referencing the full pushed source SHA and archive. Deploy that
-   version to the same project, preserving its public audience.
-4. Check native deployment status; record exact SHA, version/deployment IDs
-   and URL in docs/evidence/release.json. Native succeeded status is deployment
-   evidence, not browser verification. Give the user concise changed-feature
-   checks and record their actual reply when received.
+From the clean, separate Site checkout run:
+python3 /workspace/excel-reloaded/scripts/push-site-source.py --source /workspace/excel-reloaded --archive /tmp/excel-reloaded-release.tar.gz --message 'Update ExcelReloaded'
 
-The current release includes ~86 MB of MP3s, but one selected track loads
-per round. Preserve licence/source files and audio quality. No deployment is
-needed for repository cleanup, evidence updates or check scripts. Removing
-retired lab entries takes effect on the next application deployment.
+Paths above are this workspace's example; pass the selected canonical source
+and separate hosting checkout on other machines. The helper validates both
+origins and clean trees, builds/audits the root artifact from canonical HEAD,
+syncs tracked source while excluding scratch/CI/hosting identity, removes
+stale tracked hosting files, preserves .openai/hosting.json, commits the Site
+source, packages the complete static build/manifest, then pushes. It refuses
+nested checkouts, source symlinks, unsafe archive paths and mismatched Site
+credentials. It never rewrites the canonical GitHub origin or force-pushes.
+Its own build ensures the archive matches the returned canonical/source SHA.
+Avoid separate manual copies, commits and tar commands.
+
+For a concrete review without publication, add --prepare-only. This creates
+the local hosting commit/archive and returns pushed:false; it does not ask
+for credentials or contact the remote. After review, run the helper without
+--source/--archive to push that prepared HEAD without rebuilding. Keep the
+archive unchanged. If a push fails, retry this push-only form using a fresh
+credential rather than repeating preparation.
+
+Obtain a fresh create_source_repository_write_credential for the SAME Site.
+At the hidden-stdin prompt send the credential JSON through write_stdin.
+Never put it in shell arguments, files, logs or evidence. work_proxy and
+codex_auth use external authentication; token credentials stay only in
+process memory. Git/build output is captured; failures are sanitized.
+Inspect build failures by running the normal local check command separately.
+
+The final JSON contains project_id, commit_sha and pushed; preparation also
+returns source_commit, archive and build_files. Only pushed:true confirms
+source synchronization. For a later push-only result use the unchanged
+archive path returned by preparation and its matching commit_sha.
+
+NATIVE SAVE AND DEPLOY
+1. Confirm the existing Site audience with get_site; preserve it. Check the
+   credential's automatic publish-on-push window before explicit publication;
+   reconcile any automatic deployment instead of duplicating it.
+2. For the current public Site, pass project_id, the pushed commit_sha and
+   archive directly to save_site_version, then deploy_site_version. For
+   owner-private Sites use the native private flow specified by the skill.
+3. Poll get_deployment_status only for pending/building/publishing. A native
+   succeeded result verifies deployment without a browser visit.
+4. Record exact source/version/deployment IDs and URL in release.json.
+   Actual user acceptance is separate; never claim unperformed browser QA.
+
+LIMITS AND RECOVERY
+Hosting limits each Git push to 64 MiB; the archive limit is separate. For
+large media additions, stage/push smaller asset commits sequentially before
+the complete source commit. Do not publish partial builds or lower audio
+quality to fit a source push. The playlist is about 86 MB but only one selected
+track loads per round. Keep creator/source/license records and hashes.
+The fallback prepares this game's static dist build only; use the official
+helper for other framework/server templates. It creates a fresh build each
+preparation, so package only when a release is actually ready.
