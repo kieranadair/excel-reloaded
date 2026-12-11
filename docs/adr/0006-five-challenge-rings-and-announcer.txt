@@ -12,8 +12,8 @@ sheet structure, navigation/references, copying/pasting and formulas.
 Reorder only compatible remaining bag entries; never add weight, repeat an
 entry to pad a ring, or create a shorter fallback. Keep the existing five
 ordinary prompt gap and 25% eligible chance. A miss or timeout immediately
-ends the run and collapses its visual ring. The current prompt remains
-recoverable for ordinary points. A full ring awards the combined bases
+ends the run and collapses its visual ring. After a miss the current prompt
+remains recoverable for ordinary points; timeout advances normally. A full ring awards the combined bases
 once, unmultiplied; no unfinished bonus at round end.
 
 Character-specific catchphrases use isolated cosmetic randomness, a 35%

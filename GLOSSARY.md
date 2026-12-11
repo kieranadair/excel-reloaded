@@ -47,7 +47,8 @@ streak multiplier; a recovered mistaken prompt earns points but is not clean.
 **Themed run**:
 A sequence of five distinct prompts of one basic theme taken from the remaining bag.
 Clean completions fill its ring; a mistake or timeout collapses the ring and
-ends the run without its bonus. The current prompt remains recoverable.
+ends the run without its bonus. A missed prompt remains recoverable;
+a timed-out prompt advances normally.
 
 **Success hold**:
 The 1.1-second display of the completed sheet before the next prompt.

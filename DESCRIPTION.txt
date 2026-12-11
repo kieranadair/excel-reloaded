@@ -60,7 +60,8 @@ A run introduces itself full-screen, docks near the avatar and fills a
 success counter/halo across five distinct challenges of one basic theme:
 formatting, sheet structure, navigation/references, copying/pasting or formulas.
 A miss or timeout collapses the ring immediately and ends that run; the
-current challenge can still be completed for ordinary points. A flawless
+current challenge can still be completed for ordinary points after a miss;
+timeout advances as usual. A flawless
 finish earns the combined unmultiplied base points once and a major bonus effect. Full effects are always enabled; there is no FX toggle.
 
 Fourteen bundled Pixabay tracks play one at a time, randomly selected
