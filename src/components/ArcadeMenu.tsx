@@ -1,3 +1,4 @@
+import { arcadeCharacter } from '../presentation/character';
 import { ArcadeAvatar } from './ArcadeAvatar';
 import type { ArcadeSession } from '../game/session';
 
@@ -21,10 +22,10 @@ export function ArcadeMenu({ screen, mode, reducedEffects }: {
       <p className="menu-kicker">SOLO SCORE ATTACK</p>
       <h1 className="selection-title">CHOOSE YOUR <span>PLAYER</span></h1>
       <div className="character-options" role="listbox" aria-label="Character">
-        <div className="character-option selected" role="option" aria-selected="true" aria-label="Max Cells">
+        <div className="character-option selected" role="option" aria-selected="true" aria-label={arcadeCharacter.name}>
           <ArcadeAvatar action="idle" actionId={0} award={0} streak={0} reducedEffects={reducedEffects} paused={false} />
-          <h2>MAX CELLS</h2>
-          <p>All sheet. No surrender.</p>
+          <h2>{arcadeCharacter.name}</h2>
+          <p>{arcadeCharacter.tagline}</p>
         </div>
       </div>
       <p className="character-select-prompt">ENTER THE ARENA <kbd>Enter</kbd></p>

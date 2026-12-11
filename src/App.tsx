@@ -12,6 +12,8 @@ import { AnimatedScore } from './components/AnimatedScore';
 import { createArcadeAudio } from './presentation/audio';
 import { loadPreferences, savePreferences } from './presentation/preferences';
 
+const GO_DISPLAY_MS = 350;
+
 function formatClock(milliseconds: number) {
   const seconds = Math.ceil(milliseconds / 1000);
   return `${Math.floor(seconds / 60).toString().padStart(2, '0')}:${(seconds % 60).toString().padStart(2, '0')}`;
@@ -403,7 +405,7 @@ export default function App() {
           <RoundOverlay state={state} onResume={resumeRound} />
         </div>
       </main>}
-      {session.screen === 'round' && (state.phase === 'countdown' || (state.phase === 'playing' && state.roundRemainingMs > 89_650)) && <div className="arcade-countdown" role="status" aria-live="assertive">
+      {session.screen === 'round' && (state.phase === 'countdown' || (state.phase === 'playing' && state.roundRemainingMs > (state.options.durationMs ?? 90_000) - GO_DISPLAY_MS)) && <div className="arcade-countdown" role="status" aria-live="assertive">
         <span>{state.phase === 'countdown' ? Math.max(1, Math.ceil(state.countdownRemainingMs / 1000)) : 'GO!'}</span>
       </div>}
       {session.screen === 'round' && <RunIntroduction suppressed={Boolean(celebration)} run={state.themedRun} phase={state.phase} bonus={state.lastRunAward} />}

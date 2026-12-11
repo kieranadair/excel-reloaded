@@ -2,6 +2,7 @@
 // The default fighter is original procedural SVG from this project's first prototype.
 export const arcadeCharacter = {
   name: 'Max Cells',
+  tagline: 'All sheet. No surrender.',
   imageUrl: null as string | null,
   palette: {
     body: '#ddff59',

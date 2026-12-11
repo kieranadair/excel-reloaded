@@ -326,7 +326,7 @@ button:disabled { opacity: .35; cursor: default; }
 .character-option { width: 300px; padding: 12px 22px 20px; background: #0b1026df; border: 2px solid var(--acid); box-shadow: 7px 7px #ef45ae80; }
 .character-option .avatar-zone { display: grid; min-height: 0; height: 250px; }
 .character-option .avatar-actor, .character-option .avatar-figure { width: 160px; height: 218px; }
-.character-option h2 { margin: 8px 0; color: var(--acid); font: 1000 italic 26px Arial, sans-serif; }
+.character-option h2 { text-transform: uppercase; margin: 8px 0; color: var(--acid); font: 1000 italic 26px Arial, sans-serif; }
 .character-option p { font-size: 12px; }
 .character-select-prompt, .replay-prompt { color: var(--acid); font-weight: bold; letter-spacing: 2px; }
 .character-select-prompt kbd, .replay-prompt kbd { display: inline-block; margin-left: 10px; padding: 6px 10px; border: 1px solid var(--cyan); color: #fff; letter-spacing: 0; }

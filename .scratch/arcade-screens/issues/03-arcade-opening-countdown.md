@@ -36,3 +36,5 @@ User checks pending (full-screen Windows Edge/Chrome as practical):
 4. At round end music fades; Enter returns to silent selection. Another fresh Enter starts a new track/countdown. Escape on selection returns to title.
 
 Appearance/motion/audio acceptance is pending actual user feedback. Existing results card is intermediate; the new results reveal belongs to ticket 07.
+
+Static reviews against 528d3b0: no blocking standards or spec findings. Two maintainability suggestions addressed: derive GO display from configured duration and share the character name/tagline configuration. No browser checks performed.
