@@ -1,0 +1,84 @@
+{
+  "project_id": "appgprj_6b19ee91adc88191b16ee6b2317f64e2",
+  "version_id": "appgprj_6b19ee91adc88191b16ee6b2317f64e2~appgver_320bfdddd7408191b7ef6332049e18c6",
+  "deployment_id": "appgdep_6b1b40170ac88191a57078de7fbaf0b8",
+  "url": "https://excel-reloaded-arcade-preview.kieran-adair324288.chatgpt.site",
+  "audience": "public",
+  "status": "succeeded",
+  "published_at": "2026-12-11",
+  "hosting_source_commit": "bd441a7b83d463e0e6e506f5269fc635449f05a9",
+  "github_repository": "https://github.com/kieranadair/excel-reloaded",
+  "game_source_commit": "b5082280de66a2c34e93732541f8a12df5ed4b55",
+  "note": "Ticket22 music library accepted: 14 tracks, random/no-repeat per round, pause/resume same position, one-second results fade. All planned implementation tickets complete.",
+  "version_number": 25,
+  "chosenLayout": "split",
+  "userAcceptance": {
+    "date": "2026-12-11",
+    "quote": "Looks great",
+    "appliesToVersion": 25
+  },
+  "currentVersionAcceptance": "accepted",
+  "previousUserAcceptance": {
+    "date": "2026-12-10",
+    "quote": "All looking good. Finish this ticket.",
+    "appliesToVersion": 24
+  },
+  "verification": {
+    "ticket19": {
+      "status": "passed",
+      "date": "2026-12-10",
+      "question": "Replay after a round, switch away and back then resume, reload to confirm Music/Sounds/FX settings persist; Windows Edge plus Chrome if available.",
+      "reply": "Passed in Edge and Chrome",
+      "versions": "Not supplied for this final report",
+      "priorAcceptance": "Publicversion24 accepted: All looking good. Finish this ticket.",
+      "keyboardBaseline": {
+        "path": "docs/evidence/windows-edge-input-check.json",
+        "trials": 12,
+        "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0",
+        "date": "2026-12-09T04:13:15.132Z"
+      },
+      "scope": "Records actual user feedback and earlier research; no exhaustive OS/locale/native Excel certification."
+    },
+    "music": {
+      "status": "accepted",
+      "criteria": [
+        "Start plays a selected track; hover Music for title.",
+        "Pause stops immediately; resume continues same track and position.",
+        "Round end fades for about one second, then stops. Replay chooses a different track.",
+        "Music/Sounds switches remain independent; compare loudness across a few random selections."
+      ],
+      "questionAsked": "Playback/volume feedback requested after publication; user accepted the release.",
+      "acceptance": {
+        "date": "2026-12-11",
+        "quote": "Looks great",
+        "appliesToVersion": 25,
+        "scope": "Overall release acceptance; no additional detailed browser results claimed."
+      }
+    },
+    "automatedMusicChecks": {
+      "fullSuite": "112 passed before review cleanup",
+      "afterReview": "7 audio lifecycle tests passed",
+      "typecheckBuild": "passed",
+      "rootAndSubdirectoryAudits": "41files,9runtime textfiles,50references,1worker,14audio; passed both",
+      "assets": "13new source pages/licenseURLs verified, all13derivatives ffprobe-decode metadata checked, per-file SHA256matches",
+      "reviews": "Spec and standards clear after cleanup",
+      "browserAutomation": "None per WORKING_RULES.txt"
+    }
+  },
+  "completedTickets": [
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23
+  ],
+  "historyCommit": "8e5f43008ed2e122d1fa2d6774c471e8e6a86826"
+}

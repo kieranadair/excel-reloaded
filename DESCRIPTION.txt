@@ -1,0 +1,48 @@
+ExcelReloaded
+
+A browser arcade game for Windows Excel power users, especially finance
+professionals. Solo 90-second rounds teach speed and muscle memory with
+visible keys, an animated fighter, huge scores and an illustrative sheet.
+Music creates energy; input timing is independent of the beat.
+
+Current scope: 35 equally weighted entries covering 23 shortcut families
+and six formulas: AVERAGE, MIN, MAX, SUMIF, COUNTIF and XLOOKUP. AutoSum
+covers SUM; INDEX/MATCH is omitted because XLOOKUP earns the lookup slot.
+Variants provide variety without adding sampling weight. There is no Skip.
+
+One full-screen Split deck: solid sheet on the left, nearby translucent
+input panel with its own thin yellow outline, compact score and enlarged
+avatar on the right. Input sits in the upper third. The sheet and input
+are closer together than the score area. Keep instructions concise:
+authored yellow headline, action, keys, use case, then Complete! on success.
+Excel is white and Reloaded yellow. Focus on eye travel and readability;
+half-screen and mobile layouts are outside the verification target.
+
+Typed function names use one box with progressive letter highlights.
+Prepared arguments remain outside it at the same font size and colour in
+when the name is complete; Enter confirms. This is deliberate assistance,
+not native Excel autocomplete. The formula also appears above the sheet.
+
+Art direction: 1990s acid-house flyers and demoscene imagery, Jet Set Radio,
+DDR, Tetris Effect and Wipeout. Dense fractals, warped checks, fluorescent
+ink, rough texture and surreal early-CG shapes. Ten fixed patterns share
+seven rotating palettes. Every completion deforms the active surface;
+manual switching and 20-second active-play rotation keep it varied.
+Favourite references: Fractal overdose, Acid xerox, Seahorse spiral,
+Psychotropic ink and Chrome eclipse in the same fluorescent palette family.
+
+Ordinary completions show sheet feedback, avatar reactions and large
+rising points. Viewport-wide callouts celebrate earned streak milestones
+and themed runs. A run introduces itself full-screen, docks near the
+avatar and fills a success counter/halo. A flawless finish has a major
+bonus effect. Reduced FX keeps feedback readable without changing rules.
+
+Fourteen bundled Pixabay tracks play one at a time, randomly selected
+without immediate repeats on Start/Replay. Pause retains position; results
+fade out over one second. Independent Music/Sounds/FX preferences persist.
+No score history, personal best storage, accounts, backend, leaderboards
+or multiplayer. Online competition requires a future architecture decision.
+
+Implementation navigation and commands: DEVELOPMENT.txt.
+Terminology: GLOSSARY.md. Reasons and constraints: docs/adr/.
+Current deployment and acceptance: docs/evidence/release.json.

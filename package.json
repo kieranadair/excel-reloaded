@@ -11,17 +11,13 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "test:watch": "vitest",
-    "test:browser": "node scripts/check-browser.mjs",
-    "test:layouts": "node scripts/check-layouts.mjs",
     "build": "npm run typecheck && vite build",
     "preview": "vite preview --host 0.0.0.0",
-    "test:ribbon": "node scripts/check-ribbon.mjs",
-    "test:formula": "node scripts/check-formula.mjs",
-    "test:catalogue": "node scripts/check-catalogue.mjs",
-    "test:paste": "node scripts/check-paste.mjs",
-    "test:formulas": "node scripts/check-formulas.mjs",
-    "test:runs": "node scripts/check-runs.mjs",
-    "check:static": "node scripts/check-static-build.mjs"
+    "check:static": "node scripts/check-static-build.mjs",
+    "check:repo": "node scripts/check-repository.mjs",
+    "check:release": "npm run build && npm run check:static && npm run build -- --base=/excel-reloaded/ --outDir=dist-subdir && npm run check:static -- dist-subdir /excel-reloaded/",
+    "check": "npm run check:repo && npm test && npm run check:release",
+    "scratch:report": "node scripts/check-repository.mjs --scratch-report"
   },
   "dependencies": {
     "react": "^19.2.0",
@@ -31,7 +27,6 @@
     "@types/react": "^19.2.0",
     "@types/react-dom": "^19.2.0",
     "@vitejs/plugin-react": "^5.1.0",
-    "playwright": "^1.56.0",
     "typescript": "^5.9.3",
     "vite": "^7.2.0",
     "vitest": "^4.0.0"

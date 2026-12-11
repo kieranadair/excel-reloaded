@@ -1,0 +1,382 @@
+{
+  "scope": "Historical bounded source evidence. ADR0003 records final paths and supersedes earlier proposals embedded in these records. Paths inside original records refer to the pre-cleanup tree.",
+  "records": {
+    "accounting-user-check.json": {
+      "date": "2026-12-10",
+      "source": "User reports direct Windows desktop Excel check in this conversation; exact Excel version not supplied.",
+      "comma_style": {
+        "path": [
+          "Alt",
+          "H",
+          "K"
+        ],
+        "observed": "9999 \u2192 9,999.00"
+      },
+      "accounting": {
+        "path": [
+          "Alt",
+          "H",
+          "A",
+          "N",
+          "Enter"
+        ],
+        "N": "Opens currency dropdown; does not apply format.",
+        "Enter": "Chooses system-default currency; user default is Australian dollars.",
+        "observed": "9999 \u2192 $ 9,999.00"
+      },
+      "approved_simulation": "Use United States as default in the authored menu; selectedUS dollar result$ 9,999.00.",
+      "supersedes": "Earlier practitioner Alt,H,K Accounting shorthand and unconfirmed four-step Alt,H,A,N candidate.",
+      "limits": "Native Excel command check reported by user; not a new structured browser-event capture or a claim of all-catalogue Windows certification."
+    },
+    "autofit-verification.json": {
+      "checked": "2026-12-10",
+      "command": "AutoFit Column Width",
+      "windows_path": [
+        "Alt",
+        "H",
+        "O",
+        "I"
+      ],
+      "exact_path_source": "https://www.ablebits.com/office-addins-blog/autofit-excel-columns-rows/",
+      "excerpt": "ng the other columns or rows. To autofit the entire sheet , press Ctrl + A or click the Select All button. Press one of the following keyboard shortcuts: To AutoFit column width : Alt + H , then O , and then I To AutoFit row height : Alt + H , then O , and then A Please pay attention that you should not hit all the keys together, rather each key/key combination is pressed and released in turn: Alt + H selects the Home tab on the ribbon. O opens the Format menu. I selects the AutoFit Column Width option. A selects the AutoFit Row Height option. If you are not sure you can remember the whole sequence, don't worry, as soon as you press the first key combination ( Alt + H ) Excel will display the keys to access all options on the ribbon, and once you open the Format menu, you will see the keys to select its items: Excel AutoFit not working In most situations, the Excel AutoFit feature works without a",
+      "microsoft_command_route": "https://support.microsoft.com/en-us/office/change-the-column-width-and-row-height-72f5e3cc-994d-43e8-ae58-9774a0905f46",
+      "conclusion": "Microsoft documents Home > Cells > Format > AutoFit Column Width; Ablebits independently documents the exact sequential KeyTips and their menu meanings. This corroborates the practitioner path despite the previously recorded Microsoft screen-reader wording conflict. No new native Windows Excel execution claimed."
+    },
+    "catalogue-paths-14.json": {
+      "checked_at": "2026-12-10",
+      "scope": "Bounded documentation check for ticket14; English Windows desktop Excel paths. No native Excel or Windows browser execution performed.",
+      "baseline": "Reuse research/finance-shortcuts.md, finance-practitioner-followup.md, windows-edge-first-pass.md and the earlier user input export. This record supplements rather than recertifies those sources.",
+      "verified": [
+        {
+          "command": "Paste Special values/formats/formulas",
+          "path": [
+            "Ctrl+Alt+V",
+            "V / T / F",
+            "Enter"
+          ],
+          "sources": [
+            {
+              "url": "https://support.microsoft.com/en-us/office/keyboard-shortcuts-in-excel-1798d9d5-842a-42b8-9c99-9b7213f0040f",
+              "excerpt": "After you have copied the data, press Ctrl+Alt+V, or Alt+E+S to open the Paste Special dialog box. Paste only the formulas as entered in the formula bar. F; Paste only the values (not the formulas). V; Paste only the copied formatting. T."
+            },
+            {
+              "url": "https://www.ablebits.com/office-addins-blog/excel-paste-special-shortcuts-features/",
+              "excerpt": "Select the desired paste option, and click OK or press the Enter key. ... Press Excel's paste values shortcut: Ctrl + Alt + V, then V. Press Enter. Done! The formulas are replaced with calculated values."
+            }
+          ],
+          "context": "Seed an internal copied source and selected destination. T is Formats, not Transpose. No real clipboard required."
+        },
+        {
+          "command": "Contextual F4 reference cycling",
+          "path": [
+            "F4",
+            "F4",
+            "F4",
+            "F4"
+          ],
+          "sources": [
+            {
+              "url": "https://support.microsoft.com/en-us/excel/switch-between-relative-absolute-and-mixed-references",
+              "excerpt": "In the formula bar, select the reference that you want to change. Press F4 to switch between the reference types."
+            },
+            {
+              "url": "https://www.ablebits.com/office-addins-blog/relative-absolute-reference-excel/",
+              "excerpt": "If you've selected a relative cell reference with no $ sign, like A1, repeatedly hitting the F4 key toggles between an absolute reference with both dollar signs like $A$1, absolute row A$1, absolute column $A1, and then back to the relative reference A1."
+            }
+          ],
+          "context": "Already in formula edit mode with the relevant reference selected. Ordinary AVERAGE/MIN/MAX must not force anchoring. Outside formula reference context F4 repeats last action, so context must stay visible."
+        },
+        {
+          "command": "AutoSum",
+          "path": [
+            "Alt+=",
+            "Enter"
+          ],
+          "sources": [
+            {
+              "url": "https://support.microsoft.com/en-us/office/keyboard-shortcuts-in-excel-1798d9d5-842a-42b8-9c99-9b7213f0040f",
+              "excerpt": "Insert the Sum formula Alt+Equal sign (=)"
+            }
+          ],
+          "context": "Stage an empty total cell adjacent to a contiguous numeric range. Insertion proposes SUM; Enter accepts the proposal. Enter semantics are standard formula confirmation, not a calculated sheet test."
+        },
+        {
+          "command": "Insert rows",
+          "path": [
+            "Ctrl+Shift+="
+          ],
+          "sources": [
+            {
+              "url": "https://support.microsoft.com/en-us/office/keyboard-shortcuts-in-excel-1798d9d5-842a-42b8-9c99-9b7213f0040f",
+              "excerpt": "Open the Insert dialog box to insert blank cells. Ctrl+Shift+Plus sign (+)"
+            },
+            {
+              "url": "https://www.ablebits.com/office-addins-blog/excel-insert-row-shortcut/",
+              "excerpt": "Use one of these keyboard shortcuts to insert new rows: Ctrl + Shift + Plus on the main pad; Ctrl + Plus on the numerical pad. ... the new blank rows will be inserted above the selected position."
+            }
+          ],
+          "context": "Preselect full rows to teach insertion rather than a cell-shift choice. US main keyboard physical Equal with Ctrl+Shift produces the plus shortcut."
+        },
+        {
+          "command": "Delete rows/columns",
+          "path": [
+            "Ctrl+-"
+          ],
+          "sources": [
+            {
+              "url": "https://support.microsoft.com/en-us/office/keyboard-shortcuts-in-excel-1798d9d5-842a-42b8-9c99-9b7213f0040f",
+              "excerpt": "Open the Delete dialog box to delete selected cells. Ctrl+Minus sign (-)"
+            }
+          ],
+          "context": "Preselect entire rows or columns. The fully selected structure determines the deletion endpoint; interior cell selection requires an extra choice. Existing research remains basis for this established context."
+        },
+        {
+          "command": "Group / Ungroup rows",
+          "path": [
+            "Alt+Shift+Right",
+            "Alt+Shift+Left"
+          ],
+          "sources": [
+            {
+              "url": "https://www.ablebits.com/office-addins-blog/excel-group-rows/",
+              "excerpt": "To create a new group faster, press the Shift + Alt + Right Arrow shortcut instead of clicking the Group button on the ribbon. ... Select the rows you want to ungroup. ... Or press Shift + Alt + Left Arrow which is the Ungroup shortcut in Excel. In the Ungroup dialog box, select Rows and click OK."
+            }
+          ],
+          "context": "Use full-row preselection; partial cells can require Rows/Columns dialog choice. Grouping creates an outline; it does not itself collapse details. Do not illustrate automatic collapse as the grouping command."
+        },
+        {
+          "command": "Worksheet navigation",
+          "path": [
+            "Ctrl+PageDown",
+            "Ctrl+PageUp"
+          ],
+          "sources": [
+            {
+              "url": "https://support.microsoft.com/en-us/office/keyboard-shortcuts-in-excel-1798d9d5-842a-42b8-9c99-9b7213f0040f",
+              "excerpt": "Move to the next sheet in a workbook. Ctrl+Page down. ... Move to the previous sheet in a workbook. Ctrl+Page up."
+            }
+          ],
+          "context": "Seed multiple worksheet tabs, show actual active-tab transition. Prior browser capture evidence is reused; browser interception is not newly native-certified."
+        }
+      ],
+      "semantics_confirmed_exact_keytips_not_newly_verified": [
+        {
+          "command": "Accounting",
+          "proposed_path": [
+            "Alt",
+            "H",
+            "A",
+            "N"
+          ],
+          "rejected_unverified_practitioner_path": [
+            "Alt",
+            "H",
+            "K"
+          ],
+          "source": "https://support.microsoft.com/en-us/excel/format-numbers-as-currency-in-excel",
+          "excerpt": "You can display a number with the default currency symbol by selecting the cell or range of cells, and then selecting Accounting Number Format in the Number group on the Home tab. (If you want to apply the Currency format instead, select the cells, and press Ctrl+Shift+$.)",
+          "note": "Primary source confirms distinct Accounting action, not KeyTips. Alt,H,K suspected to be Comma Style by parent and researcher; this bounded fetch did not prove it. Do not certify it as Accounting. Alt,H,A,N remains to corroborate separately or targeted native check."
+        },
+        {
+          "command": "Freeze panes",
+          "path": [
+            "Alt",
+            "W",
+            "F",
+            "F"
+          ],
+          "source": "https://support.microsoft.com/en-us/excel/get-started/freeze-panes-to-lock-rows-and-columns",
+          "context": "Start unfrozen; selected cell determines rows above/columns left. Show divider and retained headings during authored scroll, not calculated workbook behavior. Exact repeated-F path is reused practitioner knowledge, not newly printed by fetched source."
+        },
+        {
+          "command": "Toggle gridlines",
+          "path": [
+            "Alt",
+            "W",
+            "V",
+            "G"
+          ],
+          "source": "https://support.microsoft.com/en-us/excel/show-or-hide-gridlines-on-a-worksheet",
+          "context": "Toggle worksheet gridline display, not cell borders. Exact KeyTips not printed in fetched article."
+        },
+        {
+          "command": "Trace precedents/dependents",
+          "path": [
+            "Alt",
+            "M",
+            "P / D"
+          ],
+          "source": "https://support.microsoft.com/en-us/excel/display-the-relationships-between-formulas-and-cells",
+          "excerpt": "On the Formulas tab, in the Formula Auditing group, click Trace Precedents. ... To display a tracer arrow to each cell that is dependent on the active cell ... click Trace Dependents.",
+          "context": "Arrows show relationships; no actual selection/navigation. Precedents point toward active formula; dependents point away from active input. Exact letters not printed in fetched article."
+        }
+      ],
+      "fetch_limitations": {
+        "primary_pages_fetched": true,
+        "blocked_secondary_hosts": [
+          "exceljet.net (403)",
+          "automateexcel.com (403)",
+          "wallstreetprep.com (403)",
+          "excelcampus.com (403)"
+        ],
+        "missing_guessed_articles": "Several guessed Ablebits/Exceldemy paths returned404; no claims attributed to them.",
+        "search_results": "Raw Bing results were irrelevant/incomplete and were not used as evidence."
+      },
+      "native_followup": "Only unresolved paths merit a short targeted user mini-test if remaining uncertainty affects release; do not run an exhaustive whole-catalogue recertification.",
+      "subsequent_accounting_resolution": {
+        "evidence": "accounting-user-check.json",
+        "path": [
+          "Alt",
+          "H",
+          "A",
+          "N",
+          "Enter"
+        ],
+        "outcome": "User directly checked WindowsExcel. N opens currency dropdown; Enter applies default. Game defaultsUS dollars by userinstruction. AltHK isCommaStyle."
+      }
+    },
+    "paste-workflow-decision.json": {
+      "checked": "2026-12-10",
+      "question": "Compare Ctrl+V, then standaloneCtrl, then V/F post-paste menu against direct Paste Special for finance practice.",
+      "finding": "User sequence is a valid post-paste-options workflow, distinct from opening Paste Special before applying the paste. No evidence establishes a measured finance-wide popularity ranking.",
+      "decision": "User explicitly selected an Alt-menu path. Use Alt,E,S to open the visible Paste Special popup; V values/F formulas/T formats selects the attribute; Enter applies it. Ctrl+Alt+V remains a valid documented alternative but is not the displayed teaching path.",
+      "sources": [
+        {
+          "url": "https://support.microsoft.com/en-us/office/paste-options-8ea795b0-87cd-46af-9b59-ed4d8b1669ad",
+          "fetched": true,
+          "excerpt": "This is what happens when you press CTRL+V to paste. ... Paste Special ... Keyboard Shortcut: Press Ctrl+Alt+V."
+        },
+        {
+          "url": "https://support.microsoft.com/en-us/office/keyboard-shortcuts-in-excel-1798d9d5-842a-42b8-9c99-9b7213f0040f",
+          "evidence": "Existing fetched Windows reference: Ctrl+Alt+V or Alt+E+S opens dialog; V values, F formulas, T formatting."
+        },
+        {
+          "url": "https://www.ablebits.com/office-addins-blog/excel-paste-special-shortcuts-features/",
+          "fetched": true,
+          "excerpt": "Article teaches Ctrl+Alt+V and Alt+E,S; select option and Enter. Reader comment from2020-07-21 independently describes Ctrl+V thenCtrl thenV. The comment is practitioner evidence, not official documentation or prevalence data."
+        }
+      ],
+      "finance_source_limits": "Direct Macabacus, Breaking Into Wall Street, Wall Street Prep, A Simple Model, Financial Edge, WallStreetMojo and EDUCBA fetches returned403; CFI PDF451; guessedStreetOfWalls articles404. No claims about their teaching or finance popularity are attributed to blocked pages.",
+      "change": "All three paste prompts now show the actual stylised popup after S, selected option after V/F/T, sheet result only after Enter.",
+      "previous_decision": "Retain Ctrl+Alt+V, then V(values)/F(formulas)/T(formats), thenEnter as the game teaching path. It is directly documented by Microsoft, consistent across the three taught attributes and already verified in the engine/browser. Recognise the user workflow as valid; do not label it incorrect. Legacy Alt,E,S is another documented way to open the same dialog, including the initial finance-practitioner submission.",
+      "user_direction": "Choose between Alt,E,S popup or Alt,H,V dropdown; actually seeing the interface is important. Selected Alt,E,S because its dialog and option keys are already documented."
+    },
+    "insert-workflow-decision.json": {
+      "date": "2026-12-10",
+      "source": "User explicitly requested BOTH use cases after earlier single-route choice",
+      "decision": "One row/column uses Insert dialog; multiple rows uses selection then insert. Supersedes previous decision.",
+      "singleRow": [
+        "Ctrl+Shift+Equal",
+        "R in visible Insert dialog",
+        "Enter"
+      ],
+      "singleColumn": [
+        "Ctrl+Shift+Equal",
+        "C in visible Insert dialog",
+        "Enter"
+      ],
+      "multipleRows": [
+        "Shift+Space selects row3",
+        "Shift+Down extends to rows3:4",
+        "Ctrl+Shift+Equal inserts2blankrows"
+      ],
+      "content": "Single entry insert-structure retains row/column variants with matching title/dialog; new distinct insert-many-rows entry, samefamily.35total entries,29shortcut/6formula.Headline Double-entry bookkeeping.",
+      "dialog": "Starts from a cell; Shiftcellsdown initiallyselected; R/C visiblyselect Entire row/column, Enter applies. Optional varianttitle/dialog capabilities added to authoredscenario selection.",
+      "balance": "Both ordered25k/10s; equalweight across35entries.",
+      "checks": [
+        "108tests/typecheck/build/whitespace pass",
+        "Keyboard-boundary tests cover dialogoption/Enter gating/recovery/pause,2-rowselectionmodifierrollover, scenario title/dialog sampler",
+        "Spec and standards clear; no browser"
+      ],
+      "sourceCommit": "36d4a94b060fe442c0533d994b5dc7ffa756639f",
+      "publicVersion": 24,
+      "userFeedback": "Accepted in currentrelease: All looking good. Finish this ticket. (2026-12-10)",
+      "previousDecision": {
+        "date": "2026-12-10",
+        "source": "User WindowsExcelworkflow correction",
+        "decision": "Select whole row/column before Ctrl+Shift+Equal; no Insert dialog path.",
+        "rationale": [
+          "Mirrors the selected deletion workflow",
+          "Builds selection muscle memory and supports future multiple-axis selection scenarios",
+          "Authored cell-to-whole-axis frame and action cue make target visible before mutation"
+        ],
+        "row": [
+          "Shift+Space",
+          "Ctrl+Shift+Equal"
+        ],
+        "column": [
+          "Ctrl+Space",
+          "Ctrl+Shift+Equal"
+        ],
+        "display": "Equal is physical=key; Shift produces+.",
+        "scope": "One row/column examples retained; no new multiple-insert scenarios or added samplingweight. Generic structural selection helper reused fordelete.",
+        "balance": "Insertion nowexisting orderedtier25000points/10000ms insteadchord10000/5000ms.",
+        "checks": [
+          "4new keyboard-boundary tests red then green, including rollover/recovery/pause",
+          "105fulltests/typecheck/build/whitespace pass",
+          "spec+standards clear; no browser"
+        ],
+        "sourceCommit": "8998dd57301c97c9ec24d2ce89796de0eea23e5c",
+        "publicVersion": 23,
+        "userFeedback": "pending insertion path check"
+      }
+    }
+  },
+  "bibliography": {
+    "practitioner-input.md": [],
+    "finance-practitioner-followup.md": [
+      "https://support.microsoft.com/en-us/accessibility/excel/keyboard-shortcuts-in-excel",
+      "https://support.microsoft.com/en-us/accessibility/excel/use-a-screen-reader-to-sort-or-filter-a-table-in-excel",
+      "https://support.microsoft.com/en-us/excel/change-the-column-width-and-row-height",
+      "https://support.microsoft.com/en-us/excel/display-the-relationships-between-formulas-and-cells",
+      "https://support.microsoft.com/en-us/excel/fill-a-formula-down-into-adjacent-cells",
+      "https://support.microsoft.com/en-us/excel/get-started/freeze-panes-to-lock-rows-and-columns",
+      "https://support.microsoft.com/en-us/excel/get-started/group-or-ungroup-data-in-a-pivottable",
+      "https://support.microsoft.com/en-us/excel/show-or-hide-gridlines-on-a-worksheet",
+      "https://support.microsoft.com/en-us/office/find-and-select-cells-that-meet-specific-conditions-2d686424-37df-4515-a063-8b8145088869`"
+    ],
+    "windows-edge-first-pass.md": [],
+    "browser-and-sheet.md": [
+      "https://developer.chrome.com/blog/keyboard-lock-pointer-lock-permission",
+      "https://developer.chrome.com/docs/capabilities/web-apis/keyboard-lock",
+      "https://fullscreen.spec.whatwg.org/",
+      "https://github.com/Comcast/react-data-grid/blob/main/LICENSE",
+      "https://github.com/Comcast/react-data-grid/blob/main/README.md",
+      "https://github.com/glideapps/glide-data-grid/blob/main/LICENSE",
+      "https://github.com/glideapps/glide-data-grid/blob/main/README.md",
+      "https://github.com/handsontable/handsontable/blob/master/LICENSE.txt",
+      "https://github.com/handsontable/handsontable/blob/master/README.md",
+      "https://github.com/mdn/browser-compat-data/blob/main/api/Keyboard.json",
+      "https://support.microsoft.com/en-us/microsoft-edge/keyboard-shortcuts-in-microsoft-edge-50d3edab-30d9-c7e4-21ce-37fe2713cfad",
+      "https://support.microsoft.com/en-us/office/keyboard-shortcuts-in-excel-1798d9d5-842a-42b8-9c99-9b7213f0040f",
+      "https://support.microsoft.com/en-us/windows/keyboard-shortcuts-in-windows-dcc61a57-8ff0-cffe-9796-cb9706c75eec",
+      "https://w3c.github.io/uievents/",
+      "https://wicg.github.io/keyboard-lock/"
+    ],
+    "finance-shortcuts.md": [
+      "https://support.microsoft.com/en-us/excel/get-started/filter-data-in-a-range-or-table-in-excel",
+      "https://support.microsoft.com/en-us/excel/paste-options",
+      "https://support.microsoft.com/en-us/excel/use-autosum-to-sum-numbers-in-excel",
+      "https://support.microsoft.com/en-us/office/keyboard-shortcuts-in-excel-1798d9d5-842a-42b8-9c99-9b7213f0040f",
+      "https://support.microsoft.com/en-us/office/keyboard-shortcuts-in-excel-1798d9d5-842a-42b8-9c99-9b7213f0040f#bkmk_datawin",
+      "https://support.microsoft.com/en-us/office/keyboard-shortcuts-in-excel-1798d9d5-842a-42b8-9c99-9b7213f0040f#bkmk_fnwin",
+      "https://support.microsoft.com/en-us/office/keyboard-shortcuts-in-excel-1798d9d5-842a-42b8-9c99-9b7213f0040f#bkmk_formatwin",
+      "https://support.microsoft.com/en-us/office/keyboard-shortcuts-in-excel-1798d9d5-842a-42b8-9c99-9b7213f0040f#bkmk_freqwin",
+      "https://support.microsoft.com/en-us/office/keyboard-shortcuts-in-excel-1798d9d5-842a-42b8-9c99-9b7213f0040f#bkmk_navigatecellswin",
+      "https://support.microsoft.com/en-us/office/keyboard-shortcuts-in-excel-1798d9d5-842a-42b8-9c99-9b7213f0040f#bkmk_pastewin",
+      "https://support.microsoft.com/en-us/office/keyboard-shortcuts-in-excel-1798d9d5-842a-42b8-9c99-9b7213f0040f#bkmk_ribbonwin",
+      "https://support.microsoft.com/en-us/office/keyboard-shortcuts-in-excel-1798d9d5-842a-42b8-9c99-9b7213f0040f#bkmk_selectwin"
+    ],
+    "trippy-visual-references.md": [
+      "https://collidingscopes.github.io/liquid-shape-distortions/",
+      "https://github.com/brennanbrown/hyperpop",
+      "https://github.com/brennanbrown/hyperpop/blob/main/LICENSE",
+      "https://github.com/collidingScopes/liquid-shape-distortions",
+      "https://github.com/collidingScopes/liquid-shape-distortions/blob/main/LICENSE.txt",
+      "https://hyperpop-demo.netlify.app/posts/css-tricks-vaporwave/",
+      "https://www.exotica.org.uk/wiki/Jesus_On_E%27s",
+      "https://www.reddit.com/r/oldskoolrave/comments/1oziuaa/question_i_love_oldskool_rave_music_videos_like/",
+      "https://www.youtube.com/watch?v=0MjNsNW8DvM"
+    ]
+  }
+}

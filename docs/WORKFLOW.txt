@@ -1,0 +1,50 @@
+Session capture and purge
+
+DURABLE HOMES
+DESCRIPTION.txt: current product behaviour and aesthetic, without history.
+GLOSSARY.md: agreed domain terms, without implementation detail.
+docs/adr/: numbered TXT decisions with context, decision and consequences.
+Record a replacement ADR when a consequential decision changes; mark the
+old decision superseded. Small corrections update the existing document.
+docs/evidence/: bounded native input evidence, research and current release.
+docs/reference/: original accepted prototype and its visual reference only.
+public/audio and presentation source JSON: permanent asset provenance.
+WORKING_RULES.txt: user constraints. DEVELOPMENT.txt: navigation and commands.
+
+ACTIVE WORK
+Use local Markdown tickets/specs under .scratch/<feature>/ per docs/agents/.
+Create session.json with {"status":"active","purpose":"short objective"}
+when committing a new scratch feature. It allows the repository checker to
+distinguish live work from accumulated history. Keep ticket triage labels
+separate from completion/acceptance. No active feature is required at idle.
+The short .scratch/excel-arcade/CHECKPOINT.md is the permanent resume pointer.
+
+Uncommitted logs, exports, screenshots and temporary apps belong in ignored
+.tmp/<feature>/, outside src/, public/ and production Vite entries. A temporary
+app can be separately served/published for user feedback. Never bundle it
+into the production game. Commit a necessary active experiment in its scratch
+feature only with a session.json; purge it after extracting the outcome.
+
+CLOSE A SESSION
+1. Extract accepted behaviour into DESCRIPTION.txt, terms into GLOSSARY.md,
+   and architectural/tradeoff decisions into ADRs before deleting sources.
+2. Retain irreplaceable evidence and adopted-asset source/license records.
+   Separate automated results, exact user feedback and pending checks.
+   Update docs/evidence/release.json only when publication/acceptance changes.
+3. Update the short checkpoint with current status, next action and pointers.
+   Keep old release IDs, implementation narratives and machine workarounds
+   out of the checkpoint; use the focused reference or Git history.
+4. Remove completed scratch feature files/session.json, redundant screenshots,
+   abandoned apps, scripts and dependencies. Keep only the resume checkpoint.
+   Empty directories are not tracked. Git history is the archive.
+5. Run npm run scratch:report and npm run check:repo. For build/dependency
+   changes also run npm run check. Commit/push source changes. Documentation
+   changes do not require deployment or browser checks.
+
+RECOVERY
+Pre-cleanup history: 8e5f43008ed2e122d1fa2d6774c471e8e6a86826.
+It includes all original issues 01–23, approved spec, maps, research, visual
+studies and earlier checkpoints under .scratch/excel-arcade/; layout-lab.html,
+src/layout-lab.* and public/formula-entry-lab.html hold the retired mini-apps.
+Use git show COMMIT:path to inspect a specific old artifact. Restore into
+.tmp/ when comparing; promote facts rather than reviving whole scratch trees.

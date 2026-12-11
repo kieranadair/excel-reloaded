@@ -1,0 +1,34 @@
+ADR 0003 — Authored English Windows Excel teaching paths
+Accepted: 2026-12-10.
+
+Context
+Multiple valid Excel workflows exist. Display one useful path for each
+scenario, with visible menus rather than claiming any path is universal.
+
+Decision
+Reuse the initial native keyboard trial and research. Ask the user only
+about genuinely uncertain paths; native user corrections supersede drafts.
+Accounting is Alt,H,A,N,Enter: N opens currency selection, Enter applies it.
+Use US dollars in the illustration; user's observed default was Australian.
+Alt,H,K is Comma Style, not Accounting.
+
+Paste Special is Alt,E,S then V (values), F (formulas) or T (formats), then
+Enter. Show the popup. Ctrl+V,Ctrl,V is a valid post-paste alternative;
+Ctrl+Alt+V is also valid. No measured finance-wide popularity was established.
+
+Teach both insertion cases: Ctrl+Shift+Equal opens Insert, R/C chooses the
+whole row/column and Enter confirms one. Insert two rows uses Shift+Space,
+Shift+Down,Ctrl+Shift+Equal. Delete row/column first selects the entire axis
+with Shift+Space/Ctrl+Space, then Ctrl+Minus. Physical Equal plus Shift is +.
+Keep standalone selection exercises and row/column scenario variants.
+
+AutoFit uses Alt,H,O,I. AutoSum uses Alt+Equal then Enter. F4 cycles selected
+formula references only in a visible edit context. Grouping creates an
+outline, not automatic collapse. Precedent arrows point toward a formula;
+dependent arrows point away from an input. Gridlines are distinct from
+borders. Preserve plausible authored context for every action.
+
+Evidence
+Original native event export: docs/evidence/windows-edge-input-check.json.
+Documentation and user checks: docs/evidence/shortcut-research.json.
+These are bounded observations, not exhaustive locale/OS/Excel certification.

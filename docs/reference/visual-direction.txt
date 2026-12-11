@@ -1,0 +1,39 @@
+Visual research reference — consolidated 2026-12-11
+
+The accepted game and DESCRIPTION.txt own the current direction. The original
+prototype.html and accepted-prototype.png remain primary-source references,
+not production architecture. Earlier studies are recoverable at commit
+8e5f43008ed2e122d1fa2d6774c471e8e6a86826 under .scratch/excel-arcade/design.
+
+Direct evidence: user-provided rave-flyer collages and four demo photographs.
+Key references: dense Equinox/Energy fractals; Telepathy/Dreamscape/Fantazia
+CG grids, spheres and portals; warped checks; fluorescent green/black print;
+jagged hardcore graphics. Demo stills showed blue overlapping trails,
+red/white wireframe fans, shaded polygons on acid yellow, and neon raster
+columns. Still images establish appearance, not observed animation.
+
+Read research pages:
+https://www.mdmarchive.co.uk/exhibition/rave-in-greater-manchester,-1985-1995
+https://www.mdmarchive.co.uk/exhibition/licktronica-:-a-design-aesthetic-and-an-electronic-music-night
+https://www.designmuseum.org/exhibitions/electronic-from-kraftwerk-to-the-chemical-brothers
+https://www.tetriseffect.game/
+https://enhance-experience.com/games/tetris-effect-connected/
+The Licktronica material dates from 2004, not a 1990s palette precedent.
+No research-page videos were watched or artwork copied into runtime.
+
+Additional user inspiration, not incorporated code:
+https://collidingscopes.github.io/liquid-shape-distortions/ (MIT source)
+https://hyperpop-demo.netlify.app/posts/css-tricks-vaporwave/ (AGPL theme)
+Source rights must be reviewed again before future code adoption.
+
+User-supplied inaccessible references:
+https://www.reddit.com/r/oldskoolrave/comments/1oziuaa/question_i_love_oldskool_rave_music_videos_like/
+https://www.youtube.com/watch?v=0MjNsNW8DvM
+https://www.exotica.org.uk/wiki/Jesus_On_E%27s
+No claim to viewing linked videos or reading blocked pages. Jesus On E's
+archive held 16 MOD modules only, no visual executable or reuse license;
+no archive content is bundled. User stills supplied the visual evidence.
+
+Preserved prototype SHA256:
+prototype.html d6a5d7ed62a4f3cc41e6202883a44b653028cbbe3fa6bd6d51790d1bd1d11b2a
+accepted-prototype.png 3420b2767ba948aa4bcc7e77585c36d23b122b273b0702774c078594227e4553

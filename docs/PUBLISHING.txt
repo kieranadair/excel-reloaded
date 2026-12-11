@@ -1,0 +1,42 @@
+Portable publishing
+
+Run npm run check. Publish every file in dist/ to a static host preserving
+assets/ and audio/. Serve normal MIME types for HTML/JS/CSS/MP3. An explicit
+Vite base must match the host route. Builds need no credentials or services.
+
+CURRENT SITE (PROVIDER-SPECIFIC)
+Read docs/evidence/release.json for project, current source SHA/version,
+public URL/audience and user acceptance. GitHub remains canonical source.
+The site source repository is a separate checkout. Read the available Sites
+skill before publishing; use native source/version/deploy tools where offered.
+Offer/open previews only on request. Use the public Site URL, not the Cloud
+portal that previously denied the user's account.
+
+If the official source helper is unavailable, scripts/push-site-source.py
+is the credential-safe fallback for the separate hosting checkout. Run it
+with --help for requirements. It requires .openai/hosting.json, refuses a
+GitHub origin, validates the fresh credential's remote and branch, and
+receives credential JSON on hidden terminal stdin. Credentials are never
+written to disk, printed or placed in command arguments. Use a newly issued
+native source-write credential; do not store its result in docs or logs.
+
+1. Build the canonical tree. Copy intended source/config/public/dist into
+   the separate hosting checkout, preserving .git and .openai/hosting.json.
+   Never replace the canonical GitHub origin or copy credentials.
+2. Review/commit the hosting diff. Push via native helper or the fallback.
+   Hosting limits each Git push to 64 MiB. For large media additions, stage
+   and push smaller asset commits sequentially, then push the complete source.
+   Prior music batches packed around 38/36 MiB. MP3s compress poorly; allow
+   headroom. Do not force-push published history or publish partial builds.
+3. Archive the complete dist with the required hosting manifest; save a Site
+   version referencing the full pushed source SHA and archive. Deploy that
+   version to the same project, preserving its public audience.
+4. Check native deployment status; record exact SHA, version/deployment IDs
+   and URL in docs/evidence/release.json. Native succeeded status is deployment
+   evidence, not browser verification. Give the user concise changed-feature
+   checks and record their actual reply when received.
+
+The current release includes ~86 MB of MP3s, but one selected track loads
+per round. Preserve licence/source files and audio quality. No deployment is
+needed for repository cleanup, evidence updates or check scripts. Removing
+retired lab entries takes effect on the next application deployment.

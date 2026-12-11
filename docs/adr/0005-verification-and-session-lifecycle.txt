@@ -1,0 +1,31 @@
+ADR 0005 — Cheap checks, user playtests and disposable session material
+Accepted: working rules 2026-12-10; cleanup authorized 2026-12-11.
+
+Context
+Repeated browser sweeps and accumulated scratch material increased token
+cost and context pressure. Accepted facts were mixed with superseded drafts.
+
+Decision
+Agents run fast automated tests, typecheck, builds and offline artifact
+checks. All browser/native Excel/visual/audio checks belong to the user.
+Target full-screen Windows laptop/monitor play. Use concise pass criteria
+or minimal temporary experiments and optional structured exports. Record
+agent evidence, actual user feedback and pending checks separately.
+
+Keep enduring meaning in DESCRIPTION.txt, terms in GLOSSARY.md, and decision
+rationale in ADRs. Source code and configuration own implementation details.
+Current release evidence has one canonical record. Scratch holds only active
+work, with a short checkpoint pointing to relevant documents. At completion,
+extract durable facts/evidence first, then purge redundant scratch artifacts.
+Git history retains superseded drafts and experiments; copying them into a
+second archive directory would preserve the clutter.
+
+Temporary apps stay outside production entries/public assets. Browser check
+scripts are retired rather than carried as an apparent required matrix.
+CI enforces repository hygiene, unit tests and root/subdirectory build audits.
+Reviewers own judgement about cross-file clarity and consistency; mechanical
+repository rules belong in scripts/check-repository.mjs.
+
+Consequences
+Use docs/WORKFLOW.txt for capture/purge and scratch conventions. Keep steering
+files short pointers, with working constraints authoritative in WORKING_RULES.txt.

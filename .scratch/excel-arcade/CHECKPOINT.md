@@ -1,40 +1,18 @@
-# Resume here — ExcelReloaded music library accepted, public version25
+# ExcelReloaded resume
 
-Updated 2026-12-11. **All planned implementation tickets are complete and accepted.** Read WORKING_RULES.txt. Canonical repo /workspace/excel-reloaded, main, origin https://github.com/kieranadair/excel-reloaded. Root .scratch/excel-arcade/CHECKPOINT.md is the synchronized entrypoint. Prior checkpoints, decisions, prototype and assets remain preserved.
+Updated 2026-12-11. All planned implementation tickets 11–23 are complete
+and accepted. No next feature is scheduled. Music library accepted with
+“Looks great”; public version25 remains current. Cleanup does not redeploy it.
 
-## Current outcome / next action
+- Read WORKING_RULES.txt, then DEVELOPMENT.txt for commands and navigation.
+- Product: DESCRIPTION.txt. Terms: GLOSSARY.md. Decisions: docs/adr/.
+- Release URL, IDs and acceptance: docs/evidence/release.json.
+- Original prototype/reference: docs/reference/.
+- Session capture/purge and historical recovery: docs/WORKFLOW.txt.
+- Publishing: docs/PUBLISHING.txt.
 
-User accepted the published music update with **“Looks great”**. Ticket22 is completed and accepted; public version25 remains current at https://excel-reloaded-arcade-preview.kieran-adair324288.chatgpt.site . Exact deployment IDs are in public-preview.json. Runtime source b5082280de66a2c34e93732541f8a12df5ed4b55; hosting source bd441a7b83d463e0e6e506f5269fc635449f05a9. Acceptance is recorded in implementation-22.json and issue22. No further ticket is scheduled: wait for the user's next objective. This close-out changes records only; no runtime change, repeated tests or redeployment needed.
-
-## Music22 implementation
-
--13unique userPixabay URLs fromissue22 allHTTPdownloaded successfully (no browser), JSONLDtitle/author/license verified. OriginalAcidBreaks retained =>14tracks. New13files re-encoded192kbpsMP3 toreducehostingweight; originaldownloadhash/bytes+fullJSONLD andderivedhash/bytes/duration stored individually. All13ffprobeMP3/durations checked andSHA256verified. Newaudio77,398,844bytes; all14MP385,843,772bytes (~86MB). Durations >90s. No need useruploads.
--Data: public/audio/music-library.json tracks13new/provenance; src/presentation/music-library.json compact14trackconfig; eachpixabay-ID.mp3/.source.json. Currentlicensetext snapshot pixabay-license-summary-current.txt; originalAcidlicenseHTML preserved. Pixabayallowsadaptations; gameembedsmusic, no standalone downloadUI. SourceURLs/creatorrecords retained.
--audio-assets.ts exposes musicTracks/defaultmusic/playlist withViteBASE_URL URLs andvolume.35,5soundcuesunchanged. OneAudioelement withpreloadnone setBEFOREsrc; no playlistprefetch. RandomtrackonStart/Replay excludespreviousURL ifalternatives; sessiononly, no trackhistorysaved. Musicbutton tooltiptitle selectedtrack; no newvisiblecontrols.
--audio.ts startRound selects/resetssource/time/volume andgestureprimes; revisionguards ignoreoldpromises. Pause instant; Resume samefile/time aftercountdown. App passesending=true atresults: linear1s fade tozero thenpause. Replay/off/dispose cancelsfade; oldtimer/primecannotpause/fadenewtrack. Soundcontrolsindependent. Removedobsolete restartMusic (AppusesstartRound). Existingpreferences3booleans unchanged underlegacycellrush.preferences, scoresnotpersisted.
-
-## Checks / review / acceptance
-
-112fulltests passed beforeminorreviewcleanup;7targetedaudio tests aftercleanup pass. Typecheck/root+prefixbuilds pass. Offlineaudits both:41files,9runtimetextfiles,50refs,1worker,14audio; source/licensesnapshots andbytesverified. No agentbrowser. Bothfreshspec/standardsreviews clear aftercleanup. Lifecycle tests include randomno-repeat/lazyoneelement, immediatepause/retainedposition,1sresultsfade,Replayduringfade,staleprimepromise,existingreject/unlock/sounds. Source/renders/score/gameplay rulesunchanged.
-
-Evidence implementation-22.json. Issue22 retains the canonical ready-for-human triage label with Completion recorded as completed and accepted. All criteria checked; user accepted version25 with “Looks great” on2026-12-11. Overall acceptance does not imply additional detailed browser results. Prior ticket19 checks passed Edge and Chrome; do not repeat broad checks. Allbrowseruser-owned/full-screenonly.
-
-## Publishing important update
-
-Sourcehost rejects EACHGitpush>64MiB. Initialfullmusicpush73.5MiBrejected; resolved retaining192kbpsquality by preservinglocalbackupbranchmusic-library-unsplit, softresettingUNPUSHEDhostingcommit topreviouspublishedorigin/main, staging7MP3first(37.8MiBpack) thenremainingfiles/code(35.7MiB), pushingsequentially. No forcepush, liveSiteunchangeduntilcompletefinaldeploy. Finalsourcecommits158ca12f4f827e2a2dfeb39a54692afb5ff4e9dc thenbd441a7b83d463e0e6e506f5269fc635449f05a9. Nativearchive86,364,160bytes/42files saved/deployed successfully. Forfuturelargeassetupdates split sourcepushbatches below64MiB; do notneedlesslyreducequality orrewritepublishedremotehistory.
-
-Sameprojectappgprj_6b19ee91adc88191b16ee6b2317f64e2, publicaudiencepreserved. Separatehostingcheckout /workspace/sites/excel-reloaded-preview; canonicalGithuboriginneverreplace. Read Sites skill beforepublish. Officialhelper unavailablehistorically; /tmp/push-excel-preview.py hiddenTTYstdin handlesfreshnativecredential, headerchildenvonly, no tokenfiles/logs/args. Toolmemorycredentialclearedafteruse. Copy src/scripts/public/dist androotbuilddocs/config preservinghosting.git/.openai/hosting.json; commit/push; tar manifest+dist; native save matchingfullSHA then deploy. Native succeeded+URL sufficient, no browser. No redeployforfinalmetadataonly. GitHubacceptedfullmusicpush withoutlimit. Currenthostingclean; localunpublishedbackupbranchharmless, neverpushbackup.
-
-## Mandatory rules / prior accepted game
-
-WORKING_RULES.txt andrepoAGENTS.md authoritative. Full-screenlaptop/monitoronly; NO half-screenchecks. ALLbrowserverificationbelongsuser: noagentbrowserautomation/inspection/screenshots/viewport/cataloguewalks, evencheapwiringexceptions inoldskills. Agentcheaptests/typecheck/build/offlineassetchecks only. Ask shortquestions/passcriteria; temporarymockups/user-returnedJSON permitted. Selfexplanatorycode/noMarkdownapplicationcode; newdocsTXT/evidenceJSON; existingtracker/controlMarkdownpreserved. Passrules toreview/codingagents. Reloadfullvisualize skill beforein-chatviz. Implement skill installed under/home/agent/.codex/plugins/cache/mattpocock/mattpocock-skills/1.3.2/skills/engineering/implement/SKILL.md; pretaskHEADreviewbaseline, freshstandards/specagents, fixes separatecommits. No pendingdelegatedwork.
-
-PortablestaticTypeScript/Vite/React WindowsExcelarcade. Solo90s speed/correctness, notbeattiming; keysalwaysvisible,noSkip. Sheet authoredillusion, neverExcel/workbook/parser/evaluator. Noaccounts/backend/DB/multiplayer/leaderboard/savedscorehistory.35equalweightentries=29shortcuts across23families+6formulas(AVERAGE/MIN/MAX/SUMIF/COUNTIF/XLOOKUP). Bagnoimmediaterepeats, variantweightindependent. Difficulty30/60snewpromptonly. Runs2–3relatedunusedentries/25%eligiblechance/5ordinarybetween; flawlesscombinedbasebonus. Chordsrequireheldoverlap,livekeylightsreleasewithoutmiss; orderedcorrectprogressretainedaftermiss; repeat/compositionignored; pauseclearsphysicalstate,3scountdown,1.1ssuccessholdconsumesroundclock, no unfinishedawardatzero.
-
-Currentacceptedlayout: Splitdeckonly, widthcalc100%-64 cap1760, mainheightmax560/100svh-140. Sheet/input1:.98, sidebar260–350px, inner18–24gap<sidebar28–38. Opaquesheet/translucentinputownyellowoutline, no sharedframe/divider. Instructiongroupupperthird via1fr/auto/3fr, sheet15px/keys22/formulaargs24. Compactwiderscore/enlargedavatar, whiteExcel/yellowReloadedbrand. Removedgenericclutter; executionwindow/timekept.35editorialyellowheadlines, Complete! success. Bigpointgains risetowardscore beforefading using sharedavatarvariables. ReducedFX/pausepreserved.
-
-Formulas type=FUNCTION boxedprogress, unboxedpreparedargs samefontsize automatic afterlastletter, Enterconfirms; usecaseinstructions. No manualargs/navigation/F4; standaloneF4remains.15s/base60k. AccountingAlt,H,A,N,Enter USdefault,Alt,H,KCommaStyle. PasteAlt,E,S thenV/F/T,Enter. BOTHinsertionpaths: oneaxisCtrlShiftEqual→InsertdialogR/C→Enter; twoRowsShiftSpace→ShiftDown→CtrlShiftEqual. optionalvarianttitle/dialog forcolumnscenario. DeleteShiftSpace/CtrlSpace thenCtrlMinus. Ordered25k/10s. Researchdecisionhistorypreserved.
-
-RunPresentation full-screenintro docksnearavatar thencompactcounter/SVGhalo, success-onlycompleted(not timeout), mistakesforfeitbonusbutretainprogress, finalcleanrun viewportbonuscaption/halo burst. Intro dismissedpause/results/suppressedothercelebrations,noreplay. Tenacceptedravepatterns share7palettes,20sactive/manualrotation, percompletiondeformation,20fpsboundedworker1M/DPR1.5/raster320x180/fallbackCSS. Do not reopenaesthetics. Prototype/studies/screenshots/licenserecords preserved. Temporaryformula-entry-lab/layout-lab remainreferences, notmainmodes; no needwaitingforexports. Priorcomplete details/hashes in checkpoint-before-music22.txt andearlierarchives.
-
-Environmentccarenv_b64_Y2NhcmVudl83OTBjMjBjMDQ2OTg4MTkxYjI1NjJkM2QwMTY0ZWRhNA waitwhenstarting, toolrefreshcanresolvetemporaryunavailable. Workspace/tmpwritable; /workspace managedrootgitunusable. No serverassumedalive; priorpreviewbindEPERM neverbypass. NevergiveuserCloudportaldeniedaccountlink; usepublicSite. npmtest/typecheck/build/check:static; optionalignored dist-subdirbuild. Usercompacts; nocompacttool.
+Canonical checkout: /workspace/excel-reloaded.
+Canonical source: https://github.com/kieranadair/excel-reloaded.
+Runtime is unchanged by repository cleanup; retired experiment entries and
+browser scripts were removed. CI runs the cheap automated check pipeline.
+All browser/native Excel/visual/audio checks belong to the user.

@@ -26,3 +26,40 @@ _Avoid_: Sequence (when referring to a simultaneous combination)
 **Ordered prompt**:
 A **Prompt** whose required actions must be completed in a specific order, such as a ribbon path or formula construction. A step may itself require a **Chord**.
 _Avoid_: Chord (when referring to the whole ordered challenge)
+
+
+**Catalogue entry**:
+An independently sampled challenge identity. Each gets equal bag weight;
+its scenario variants do not add weight. A family groups related entries.
+
+**Scenario variant**:
+An authored context, difficulty, fixture and visual outcome selected after
+its catalogue entry. A fixture is illustrative starting sheet state.
+
+**Prepared arguments**:
+Formula arguments supplied by the game after the player types =FUNCTION.
+They are displayed outside the typed-name box and are not input requirements.
+
+**Clean completion / streak**:
+A prompt finished without mistakes. Consecutive clean completions build the
+streak multiplier; a recovered mistaken prompt earns points but is not clean.
+
+**Themed run**:
+A sequence of 2–3 related distinct prompts taken from the remaining bag.
+Successes fill its counter; a mistake or timeout forfeits its flawless bonus.
+
+**Success hold**:
+The 1.1-second display of the completed sheet before the next prompt.
+Round time continues; the next prompt's own deadline has not started.
+
+**Active time**:
+Elapsed gameplay time excluding pause and resume countdown. Drives round
+and prompt deadlines, difficulty bands and automatic background rotation.
+
+**Milestone**:
+An earned streak or achievement threshold with a major arcade callout.
+Ordinary success feedback is not a milestone.
+
+**Reduced FX**:
+A presentation preference limiting motion while preserving game rules,
+readable progress and scoring. Distinct from Music and Sounds preferences.

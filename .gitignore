@@ -5,3 +5,5 @@ test-results/
 .scratch/excel-arcade/research/jesus-on-es/Jesus_On_Es.lha
 .scratch/excel-arcade/research/jesus-on-es/extracted/
 dist-subdir/
+.tmp/
+__pycache__/

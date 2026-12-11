@@ -1,0 +1,31 @@
+ADR 0001 — Portable static client and illustrative sheet
+Accepted: 2026-12-09; consolidated 2026-12-11.
+
+Context
+The public game must move between hosts and grow its curriculum without
+recreating Excel or coupling game rules to graphics.
+
+Decision
+Use TypeScript, Vite and React. Keyboard recognition, progression, elapsed
+time and awards live in src/game, independently of React and presentation.
+Content defines steps, fixtures, variants, deadlines and visual milestones.
+New challenges using existing interactions are content additions; genuinely
+new interactions extend reusable recognition steps.
+
+The sheet is an authored illusion: preset selections, menu states, formats,
+formula text and results illustrate accepted input. It never executes
+Excel, evaluates formulas, models workbook dependencies or checks results.
+
+Build a conventional static site supporting root and explicit subdirectory
+hosting. Keep runtime assets local and deploy-safe; no workspace paths,
+preview origins, server credentials or Cloud services in runtime code.
+GitHub is canonical source; the publishing checkout is separate.
+
+Scores and rounds stay in memory. Persist only Music/Sounds/FX booleans.
+Keep the legacy cellrush.preferences key to preserve existing preferences.
+Backend, accounts, durable scores and multiplayer remain deferred.
+
+Consequences
+Tests exercise keyboard events and elapsed time, observing progress and
+awards. Presentation cannot decide correctness or manufacture bonuses.
+Replaceable audio and visuals remain separate from the round engine.

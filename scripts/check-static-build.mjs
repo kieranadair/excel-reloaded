@@ -75,7 +75,6 @@ if (existsSync(catalogPath)) {
   audio += 1;
 }
 assert.ok(existsSync(resolve(directory, 'index.html')), 'Missing game entry');
-assert.ok(existsSync(resolve(directory, 'layout-lab.html')), 'Missing preserved layout study');
 assert.ok(workers > 0, 'Background worker reference was not audited');
 assert.ok(audio > 0, 'Music reference was not audited');
 assert.ok(statSync(resolve(directory, 'audio/acid-breaks-471277.mp3')).size > 0, 'Empty music asset');

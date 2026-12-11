@@ -1,0 +1,37 @@
+ADR 0004 — Replaceable rave visuals and lazy round music
+Accepted: visuals 2026-12-10; music 2026-12-11.
+
+Context
+The presentation must feel excessive and reactive while leaving keys and
+sheet readable. A static public site should not prefetch an entire playlist.
+
+Decision
+Keep authored fighter, backgrounds, palettes, cues and audio replaceable
+through presentation configuration. Ordinary successes react immediately;
+major callouts belong to earned streaks/runs. Run intros dock near the avatar.
+Ten pattern identities rotate colour independently; automatic scene changes
+use 20 seconds of active time, with manual switching available. Every
+completion transforms every pattern; milestones intensify the response.
+
+Use a bounded 20fps OffscreenCanvas worker, one frame in flight/latest-only
+coalescing, 1M output pixels, DPR cap 1.5 and 320×180 raster fields. Pause,
+hidden state and ReducedFX stop ambient motion; failed/unsupported workers
+have a static CSS fallback. ReducedFX never changes awards or timing.
+
+Music starts from the Start/Replay gesture, selects randomly excluding the
+previous track, pauses immediately and resumes the same position after the
+game countdown. Results fade linearly over one second then pause. Cancel old
+fades and ignore stale play/prime promises when a new round starts. Use one
+Audio element with preload none before src; load only the selected track.
+Store preferences only, not track history. Music title is in its tooltip.
+
+Keep bundled asset creator/source/license records and hashes. Thirteen new
+tracks use 192kbps MP3; original download provenance remains recorded.
+Procedural sound cues and visual code are original. Flyers, stills and demo
+references are inspiration, not licensed shipped assets. No Liquid Shape
+Distortions MIT or HYPERPOP AGPL code was incorporated. Jesus On E's upload
+contained MOD music only, no reusable visuals or recorded reuse license.
+
+Consequences
+Source-rights records in public/audio and presentation JSON are permanent.
+Visual research sources and limitations: docs/reference/visual-direction.txt.

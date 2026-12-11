@@ -1,9 +1,26 @@
 {
-  "implementation": "Ten independently authored flyer-led backgrounds. Raster fields and early-CG scenes adapted from the original in-chat studies under .scratch/excel-arcade/design. No third-party graphics, shaders or code incorporated.",
+  "implementation": "Ten independently authored flyer-led backgrounds. Procedural fields and early-CG scenes developed in original studies, now retained in Git history at 8e5f430. No third-party graphics, shaders or code incorporated.",
   "commonDirection": "Dense fractal/optical detail, curved distortion, high dark-to-fluorescent contrast, rough print texture and surreal early-CG form. Shared flyer-inspired palettes circulate independently of fixed pattern identity.",
-  "priorityReferences": ["Fractal overdose", "Acid xerox", "Seahorse spiral", "Psychotropic ink", "Chrome eclipse recoloured into the same palette family"],
-  "selected": ["Fractal overdose", "Acid xerox", "Seahorse spiral", "Psychotropic ink", "Chrome eclipse", "Sonic engraving", "Hardcore cut-up", "Dreamscape transmission", "Pressure tunnel", "Spectral canyon"],
-  "sourceRights": "User-supplied flyer collages are visual references only; no poster artwork, logos or scans bundled. Prior research notices retained. Liquid Shape Distortions MIT and HYPERPOP AGPL source were not incorporated.",
+  "priorityReferences": [
+    "Fractal overdose",
+    "Acid xerox",
+    "Seahorse spiral",
+    "Psychotropic ink",
+    "Chrome eclipse recoloured into the same palette family"
+  ],
+  "selected": [
+    "Fractal overdose",
+    "Acid xerox",
+    "Seahorse spiral",
+    "Psychotropic ink",
+    "Chrome eclipse",
+    "Sonic engraving",
+    "Hardcore cut-up",
+    "Dreamscape transmission",
+    "Pressure tunnel",
+    "Spectral canyon"
+  ],
+  "sourceRights": "User-supplied flyer collages are visual references only; no poster artwork, logos or scans bundled. Research sources and limitations: docs/reference/visual-direction.txt. Liquid Shape Distortions MIT and HYPERPOP AGPL source were not incorporated.",
   "configuration": "backgrounds.ts registers patterns and seven palettes. background-fields.ts owns bounded raster fields; background-scenes.ts owns geometric scenes. background-worker.ts renders off the UI thread. No new dependencies.",
   "controls": "Manual scene change advances scene and palette. Automatic rotation every20 seconds of active round time; manual choice does not reset that schedule. Completion pulses geometry; milestones intensify the pulse without adding extra scene changes."
 }

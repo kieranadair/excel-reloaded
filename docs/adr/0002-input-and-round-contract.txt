@@ -1,0 +1,43 @@
+ADR 0002 — Visible input and speed-driven rounds
+Accepted during planning; final input revisions 2026-12-10.
+
+Context
+Practice should build execution fluency while remaining fast and readable.
+
+Decision
+Use solo 90-second score attacks with required keys always visible and no
+Skip. Chords require all constituent keys held simultaneously; their press
+order is free. Releases unlight keys without a miss. Stale/extra held keys
+cannot complete a chord. Ordered prompts retain accepted steps after a
+mistake. Wrong keys show X and break the clean streak; repeated and
+composition key events do not count as fresh input.
+
+All six formulas teach typing =FUNCTION, then reveal prepared arguments;
+Enter confirms. Manual arguments, range navigation and F4 were tested and
+superseded because they felt clunky. Standalone reference-cycling F4 stays.
+Use KeyboardEvent.key for letters and physical codes for shifted shortcut
+keys. Cleared physical state after pause requires fresh input.
+
+Pause/focus loss freezes timers and preserves logical progress. Resume has
+three seconds of countdown. Success holds the changed sheet for 1.1 seconds
+while the round clock continues; the next prompt gets its full allowance.
+Zero ends input immediately: unfinished prompts and runs earn no new award.
+
+Sampling uses a shuffled entry bag without immediate repeats; select a
+scenario afterward. Higher tiers become eligible at 30/60 active seconds,
+only when a new prompt starts; the same scenario's timer never shrinks.
+Themed runs reorder 2–3 compatible distinct remaining entries, maintaining
+entry weight. They require five ordinary prompts between runs and have a
+25% eligible chance. Mistakes/timeouts forfeit only the flawless run bonus.
+Success counters count completions, not the timeout-advanced run index.
+
+Starting scoring: quick 10,000/5 seconds, ordered 25,000/10 seconds,
+formula 60,000/15 seconds. Rounded base × (1 + remaining-time fraction) ×
+multiplier, fraction clamped 0–1. Clean streak thresholds 5/10/20 yield
+2×/3×/4×; threshold completion uses the new multiplier. A recovered mistaken
+prompt earns reset-multiplier points but is not clean. A flawless run adds
+its combined base points without multiplier. Constants remain tunable.
+
+Consequences
+Preserve meaningful boundary tests rather than mirroring implementation.
+Music and visual animations never gate correctness or stop the round clock.
