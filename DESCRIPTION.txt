@@ -33,7 +33,7 @@ Art direction: 1990s acid-house flyers and demoscene imagery, Jet Set Radio,
 DDR, Tetris Effect and Wipeout. Dense fractals, warped checks, fluorescent
 ink, rough texture and surreal early-CG shapes. Ten fixed patterns share
 seven rotating palettes. Every completion deforms the active surface;
-manual switching and 20-second active-play rotation keep it varied.
+automatic 20-second active-play rotation keeps it varied.
 Favourite references: Fractal overdose, Acid xerox, Seahorse spiral,
 Psychotropic ink and Chrome eclipse in the same fluorescent palette family.
 

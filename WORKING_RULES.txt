@@ -11,3 +11,5 @@ These instructions supersede older layout and verification guidance.
 4. For user verification, provide concise questions/pass criteria. Open-ended feedback and A/B/C/D comparisons are welcome. Build minimal temporary mockup sites when a quick experiment will resolve uncertainty. Sites may offer structured/downloadable results the user can return when useful. Do not require structured output when simple feedback suffices.
 
 5. Carry these rules into delegated coding/review instructions. Separate fast automated evidence, user feedback and pending user checks; never claim browser verification the agent did not perform.
+
+6. Full visual effects are always enabled. Do not add an FX toggle, saved reduction preference or automatic system-motion reduction. Scene/palette switching is automatic every 20 seconds of active play; no player scene toggle. Keep Music/Sounds controls, pause/focus freezing, renderer limits and failure fallback.

@@ -9,7 +9,7 @@ import { characters, type CharacterId } from './presentation/character';
 import { createCharacterReactions, type CharacterReaction } from './presentation/character-reactions';
 import { ArcadeAvatar } from './components/ArcadeAvatar';
 import { ArcadeBackdrop } from './components/ArcadeBackdrop';
-import { backgroundPresets, advanceBackground, backgroundRenderLimits, type BackgroundSelection, type BackgroundReaction } from './presentation/backgrounds';
+import { advanceBackground, backgroundRenderLimits, type BackgroundSelection, type BackgroundReaction } from './presentation/backgrounds';
 import { AnimatedScore } from './components/AnimatedScore';
 import { createArcadeAudio } from './presentation/audio';
 import { loadPreferences, savePreferences } from './presentation/preferences';
@@ -216,7 +216,6 @@ export default function App() {
   const seenMissesRef = useRef(0);
   const seenCompletionRef = useRef(0);
 
-  const selectedSceneLabel = backgroundPresets.find(preset => preset.id === background.presetId)?.label;
 
   const dispatch = useCallback((event: RoundEvent) => {
     const previous = sessionRef.current.round;
@@ -368,7 +367,6 @@ export default function App() {
       <header className="site-header">
         <div className="brand" aria-label="ExcelReloaded">Excel<span>Reloaded</span><small>EXCEL AT FULL THROTTLE</small></div>
         <nav className="header-controls" aria-label="Game controls">
-          <button onClick={() => { setBackground(value => advanceBackground(value)); (document.activeElement as HTMLElement | null)?.blur(); }} aria-label="Change background scene" title={selectedSceneLabel}>Scene: {selectedSceneLabel}</button>
           <button onClick={() => togglePreference('musicEnabled')} title={`Track: ${musicTitle}`} aria-pressed={musicEnabled}>Music: {musicEnabled ? 'ON' : 'OFF'}</button>
           <button onClick={() => togglePreference('soundsEnabled')} aria-pressed={soundsEnabled}>Sounds: {soundsEnabled ? 'ON' : 'OFF'}</button>
           <button onClick={pause} disabled={!activeRound}>Pause <span className="keyboard-hint" aria-hidden="true">ESC</span></button>

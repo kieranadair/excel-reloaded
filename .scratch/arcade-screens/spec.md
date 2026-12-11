@@ -173,3 +173,5 @@ Recast explicitly approved: “Looks good /implement”. Implementation resumed;
 - At completion, extract current behaviour into the product description and any enduring vocabulary/architectural trade-offs into their established homes, then purge completed scratch work according to the repository lifecycle. Current released-product documentation remains unchanged until implementation.
 
 User update 2026-12-11: remove Reduced FX entirely; effects are always on. This overrides earlier Reduced FX requirements in tickets and move-review notes. Music/Sounds controls and pause/focus protections remain.
+
+User update 2026-12-11: remove manual Scene control too. Automatic 20-second active-play scene/palette rotation remains; players do not manage visuals.

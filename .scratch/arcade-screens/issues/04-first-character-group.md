@@ -48,3 +48,5 @@ Review follow-up: Reduced FX now substitutes a single static glyph for trail/cop
 User update: “The point of the game is the FX ... its on and there shouldn't be a way to turn it off.” Removed FX UI, preference, OS-motion reduction and all reduced presentation branches. Prior review requirement about Reduced FX is superseded. Music/Sounds controls, pause/focus protection, frame limits and fallback retained. Check full character movement and that FX toggle is absent; no Reduced FX check needed.
 
 Final always-on verification: 125 tests in eleven files; TypeScript, both builds and offline root/prefix pose asset audits pass. Legacy saved FX-off settings are ignored and dropped when audio preferences save. No agent browser checks.
+
+User also removed manual scene switching. Scene button removed; existing active-time automatic 20-second rotation and per-success surface reactions unchanged. Only Music/Sounds and Pause remain in header controls.

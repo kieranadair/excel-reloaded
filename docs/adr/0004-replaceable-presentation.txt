@@ -10,7 +10,7 @@ Keep authored fighter, backgrounds, palettes, cues and audio replaceable
 through presentation configuration. Ordinary successes react immediately;
 major callouts belong to earned streaks/runs. Run intros dock near the avatar.
 Ten pattern identities rotate colour independently; automatic scene changes
-use 20 seconds of active time, with manual switching available. Every
+use 20 seconds of active time; scene selection is automatic with no toggle. Every
 completion transforms every pattern; milestones intensify the response.
 
 Keep character selection in session memory only. Character-specific signature
