@@ -4,9 +4,9 @@
 
 **Blocked by:** None (can start immediately).
 
-**Status:** ready-for-agent
+**Status:** ready-for-human
 
-**Completion:** not started
+**Completion:** implemented; user visual/behaviour check pending
 
 **User acceptance:** pending; required appearance/move gates are never implied by ticket approval.
 
@@ -21,3 +21,13 @@
 ## Working constraints
 
 Follow the agreed specification and existing working rules. Self-explanatory code, no application Markdown; supporting evidence TXT/JSON. Cheap automated behavioural checks only. All browser/visual/audio checks belong to the user. Preserve full-screen gameplay, prototype and asset provenance. Record automated evidence, actual feedback and pending checks separately.
+
+## Implementation — 2026-12-11
+
+Added slash segments and readable stage count/next multiplier directly under streak/multiplier. Derives progress from authoritative clean streak; shared multiplier-stage logic now serves both scoring and UI, preserving original thresholds. No separate progress counter, scoring changes or new timers. MAX stays full beyond20 while normal higher-streak milestones continue.
+
+Focused round-event checks cover 4/5,9/10,19/20,30, unchanged threshold awards, partial input, immediate miss reset, recovered-prompt points without progress, next clean completion, and timeout reset/full next deadline. No browser checks performed.
+
+User checks pending: slash bar readable under streak/multiplier; one segment per clean completion; stage clears on reaching2x/3x, expands to10segments at3x, stays full MAX at4x; miss/timeout clears immediately and recovered prompt does not fill it. Check score panel/avatar spacing remains comfortable.
+
+Automated evidence: npm run check passed with138 tests across eleven files; TypeScript, both production builds and offline root/subdirectory asset audits passed. No agent browser checks.

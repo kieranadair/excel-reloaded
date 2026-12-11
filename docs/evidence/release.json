@@ -12,7 +12,7 @@
   "note": "Ticket05: complete eight-character roster, six signatures each, uniform4x2 selection cards, larger title-to-mode gap lifting title/kicker. Always-on FX, auto scenes, no title subtitle preserved.",
   "version_number": 30,
   "chosenLayout": "split",
-  "currentVersionAcceptance": "pending user appearance/motion/layout checks",
+  "currentVersionAcceptance": "accepted",
   "previousUserAcceptance": {
     "date": "2026-12-11",
     "quote": "Looks great.",
@@ -115,5 +115,11 @@
     22,
     23
   ],
-  "historyCommit": "8e5f43008ed2e122d1fa2d6774c471e8e6a86826"
+  "historyCommit": "8e5f43008ed2e122d1fa2d6774c471e8e6a86826",
+  "userAcceptance": {
+    "date": "2026-12-11",
+    "quote": "Looks great.",
+    "appliesToVersion": 30,
+    "scope": "Overall roster/layout release acceptance; no additional detailed browser results claimed."
+  }
 }

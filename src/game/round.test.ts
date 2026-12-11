@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { createRound, roundReducer } from './round';
+import { multiplierProgress } from './multiplier';
 import { CHORD_PROMPTS, GAME_PROMPTS } from './content';
 import type { GamePrompt, RoundState } from './types';
 
@@ -296,4 +297,51 @@ it('does not miss or complete when correct chord keys are tapped separately, and
   expect(state.phase).toBe('success');
   expect(state.errors).toBe(0);
   expect(state.streak).toBe(1);
+});
+
+it.each([
+  [4, 1, 4, 5, 2, 20000],
+  [5, 2, 0, 5, 3, 40000],
+  [9, 2, 4, 5, 3, 40000],
+  [10, 3, 0, 10, 4, 60000],
+  [19, 3, 9, 10, 4, 60000],
+  [20, 4, 10, 10, null, 80000],
+  [30, 4, 10, 10, null, 80000],
+] as const)('shows correct multiplier progress after %i clean completions', (streak, multiplier, filled, total, nextMultiplier, award) => {
+  let state = startRound();
+  for (let i = 0; i < streak; i++) {
+    state = press(state, 'ControlLeft', 'ShiftLeft', 'Digit5');
+    if (i < streak - 1) state = tick(releaseAll(state), 1100);
+  }
+  expect(state.multiplier).toBe(multiplier);
+  expect(state.lastAward).toBe(award);
+  expect(multiplierProgress(state.streak)).toEqual({ multiplier, filled, total, nextMultiplier });
+});
+
+it('fills progress only on clean completion; a miss resets immediately and a recovered prompt does not rebuild', () => {
+  let state = press(startRound(), 'ControlLeft');
+  expect(multiplierProgress(state.streak).filled).toBe(0);
+  state = press(state, 'ShiftLeft');
+  expect(multiplierProgress(state.streak).filled).toBe(0);
+  state = press(state, 'Digit5');
+  expect(multiplierProgress(state.streak).filled).toBe(1);
+  state = tick(releaseAll(state), 1100);
+  state = press(state, 'KeyX');
+  expect(multiplierProgress(state.streak)).toEqual({ multiplier: 1, filled: 0, total: 5, nextMultiplier: 2 });
+  state = roundReducer(state, { type: 'keyUp', code: 'KeyX' });
+  state = press(state, 'ControlLeft', 'ShiftLeft', 'Digit5');
+  expect(state.lastAward).toBe(20000);
+  expect(multiplierProgress(state.streak).filled).toBe(0);
+  state = tick(releaseAll(state), 1100);
+  state = press(state, 'ControlLeft', 'ShiftLeft', 'Digit5');
+  expect(multiplierProgress(state.streak).filled).toBe(1);
+});
+
+it('empties progress on timeout without changing the next prompt allowance', () => {
+  let state = press(startRound(), 'ControlLeft', 'ShiftLeft', 'Digit5');
+  state = tick(releaseAll(state), 1100);
+  state = tick(state, 5000);
+  expect(state.timeouts).toBe(1);
+  expect(multiplierProgress(state.streak)).toEqual({ multiplier: 1, filled: 0, total: 5, nextMultiplier: 2 });
+  expect(state.promptRemainingMs).toBe(5000);
 });

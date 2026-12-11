@@ -10,6 +10,7 @@ import { createCharacterReactions, type CharacterReaction } from './presentation
 import { ArcadeAvatar } from './components/ArcadeAvatar';
 import { ArcadeBackdrop } from './components/ArcadeBackdrop';
 import { advanceBackground, backgroundRenderLimits, type BackgroundSelection, type BackgroundReaction } from './presentation/backgrounds';
+import { MultiplierProgress } from './components/MultiplierProgress';
 import { AnimatedScore } from './components/AnimatedScore';
 import { createArcadeAudio } from './presentation/audio';
 import { loadPreferences, savePreferences } from './presentation/preferences';
@@ -395,7 +396,7 @@ export default function App() {
               <div className="score-label">SCORE</div>
               <AnimatedScore score={state.score} paused={state.phase === 'paused' || state.phase === 'countdown'} />
               <div className="round-stats">
-                <div><span>STREAK / MULTI</span><strong>{state.streak} / {state.multiplier}×</strong></div>
+                <div><span>STREAK / MULTI</span><strong>{state.streak} / {state.multiplier}×</strong><MultiplierProgress streak={state.streak} /></div>
                 <div><span>ROUND</span><strong className="round-clock">{formatClock(state.roundRemainingMs)}</strong></div>
               </div>
               <div className="live-stat-row"><span>{state.completions} COMPLETED</span></div>

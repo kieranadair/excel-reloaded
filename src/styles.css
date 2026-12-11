@@ -341,3 +341,11 @@ button:disabled { opacity: .35; cursor: default; }
 .results-character strong { color: var(--cyan); text-transform: uppercase; font-size: 13px; }
 
 .menu-title .arcade-title { margin-bottom: clamp(48px, 7vh, 80px); }
+
+.multiplier-progress { width: 100%; margin-top: 4px; }
+.multiplier-segments { display: grid; grid-template-columns: repeat(var(--segment-count), minmax(0, 1fr)); gap: 4px; padding: 0 2px; }
+.multiplier-segments i { display: block; height: 11px; background: #29354b; border: 1px solid #58637b; transform: skewX(-20deg); }
+.multiplier-segments i.filled { background: var(--acid); border-color: #f1ffac; box-shadow: 0 0 7px #dfff4866; }
+.multiplier-progress-label { display: flex; justify-content: space-between; gap: 6px; margin-top: 5px; }
+.multiplier-progress .multiplier-progress-label span { font-size: 9px; letter-spacing: .5px; color: var(--cyan); }
+.multiplier-progress[data-max="true"] .multiplier-progress-label span { color: var(--acid); }

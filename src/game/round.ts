@@ -1,3 +1,4 @@
+import { multiplierProgress } from './multiplier';
 import { canonicalKey } from './key-labels';
 import { GAME_PROMPTS } from './content';
 import { DEFAULT_THEMED_RUN_CHANCE, ORDINARY_PROMPTS_BETWEEN_RUNS, STREAK_CALLOUTS } from './round-config';
@@ -105,7 +106,7 @@ function nextPrompt(state: RoundState): RoundState {
 
 function completePrompt(state: RoundState): RoundState {
   const streak = state.promptHadError ? 0 : state.streak + 1;
-  const multiplier = streak >= 20 ? 4 : streak >= 10 ? 3 : streak >= 5 ? 2 : 1;
+  const { multiplier } = multiplierProgress(streak);
   const remainingFraction = Math.min(1, Math.max(0, state.promptRemainingMs / state.prompt.deadlineMs));
   const lastAward = Math.round(state.prompt.basePoints * (1 + remainingFraction) * multiplier);
   const completions = state.completions + 1;

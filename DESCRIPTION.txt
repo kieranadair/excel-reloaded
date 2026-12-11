@@ -38,6 +38,11 @@ automatic 20-second active-play rotation keeps it varied.
 Favourite references: Fractal overdose, Acid xerox, Seahorse spiral,
 Psychotropic ink and Chrome eclipse in the same fluorescent palette family.
 
+A slash-segment bar under streak/multiplier fills once per clean challenge.
+Stages require five, five and ten clean completions toward 2x, 3x and 4x;
+4x remains full MAX. Miss/timeout empties it; recovered mistaken prompts
+earn points without rebuilding.
+
 Characters share varied small reactions and have six individual signature
 moves triggered by multiplier increases, including rebuilding a streak.
 Signature choices are cosmetic and avoid immediate repeats per character;
