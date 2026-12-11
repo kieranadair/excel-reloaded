@@ -191,6 +191,8 @@
     "preserved": "Original prototype/reference and audio/PNG asset bytes unchanged; approval/choreography/reference history retained in character provenance.",
     "scratch": "Only permanent checkpoint remains; completed arcade-screens feature purged after durable capture.",
     "publication": "No new deployment required for repository/tooling closeout. Public version32 stays accepted.",
-    "browserChecks": "None performed by agent."
+    "browserChecks": "None performed by agent.",
+    "review": "Standards/spec reviews against5909229 clear after PNG structure and validated-push-URL follow-up; no agent browser/network review checks.",
+    "implementationCommit": "b37526261852954e811539ddd30258feeae82b20"
   }
 }
