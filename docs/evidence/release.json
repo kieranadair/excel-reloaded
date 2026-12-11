@@ -1,22 +1,23 @@
 {
   "project_id": "appgprj_6b19ee91adc88191b16ee6b2317f64e2",
-  "version_id": "appgprj_6b19ee91adc88191b16ee6b2317f64e2~appgver_1ba3ca88a12481919d38fc68d5b34608",
-  "deployment_id": "appgdep_6b1b8b9d30bc819189c311d433868b61",
+  "version_id": "appgprj_6b19ee91adc88191b16ee6b2317f64e2~appgver_ade53d663da88191937e958d77a74d40",
+  "deployment_id": "appgdep_6b1b9474321481919e7fb0b197fb7d25",
   "url": "https://excel-reloaded-arcade-preview.kieran-adair324288.chatgpt.site",
   "audience": "public",
   "status": "succeeded",
   "published_at": "2026-12-11",
-  "hosting_source_commit": "aee697d4fd7f8f980aa5cb3c650f70fdd230b6ea",
+  "hosting_source_commit": "d6e9668af79d715d5f814c77ed788974b46afc29",
   "github_repository": "https://github.com/kieranadair/excel-reloaded",
-  "game_source_commit": "94189a2",
-  "note": "Arcade screens ticket03: keyboard title, original Max Cells selection, initial countdown/music and replay-to-selection. Expanded roster and results reveal remain future tickets.",
-  "version_number": 26,
+  "game_source_commit": "acbc1020d23162b60befed9fc0a39bc2e544277a",
+  "note": "Ticket04 preview: Max Cells, recast Rhea Decksheet, RoboCopy and recast Luke Cellwalker; varied basics and six signatures each. Full FX always on, scene rotation automatic only, title subtitle removed. Remaining four characters ticket05.",
+  "version_number": 29,
   "chosenLayout": "split",
-  "currentVersionAcceptance": "accepted",
+  "currentVersionAcceptance": "pending user appearance/motion/playtest",
   "previousUserAcceptance": {
     "date": "2026-12-11",
-    "quote": "Looks great",
-    "appliesToVersion": 25
+    "quote": "Looks great.",
+    "appliesToVersion": 26,
+    "scope": "Overall version26 acceptance; no additional detailed browser results claimed."
   },
   "verification": {
     "ticket19": {
@@ -70,6 +71,18 @@
         "Results fade music; Enter returns to silent selection; fresh Enter starts new track/countdown; Esc returns selection to title."
       ],
       "userAcceptance": "Looks great. Overall release acceptance; detailed individual pass results not supplied."
+    },
+    "firstCharacterGroup": {
+      "automated": "125 tests across11files passed; TypeScript, builds and offline root/prefix asset audits passed. Final subtitle-only change rebuilt/audited at root; prefix build passed immediately before it.",
+      "review": "Standards and spec static reviews; reduced-mode finding addressed then superseded by explicit user removal of Reduced FX. Always-on removal reviewed; no dangling reduced behavior.",
+      "browserAutomation": "None per WORKING_RULES.txt",
+      "artApproval": "Recast approved by user: Looks good /implement. Thematic moves previously approved for all. Runtime motion acceptance pending.",
+      "pendingUserChecks": [
+        "Arrows choose all four; chosen character appears in gameplay/results and remains on replay; reload defaults to Max Cells.",
+        "Correct keys/completions react; multiplier increases and recovery show varied signatures without consecutive repeats; gameplay remains responsive.",
+        "Artwork has no rectangular matte, clipping or adjacent pose leakage.",
+        "FX/Scene controls and title subtitle absent; effects always on; automatic scene rotation after20active seconds; pause/focus recovery still work."
+      ]
     }
   },
   "completedTickets": [
@@ -87,11 +100,5 @@
     22,
     23
   ],
-  "historyCommit": "8e5f43008ed2e122d1fa2d6774c471e8e6a86826",
-  "userAcceptance": {
-    "date": "2026-12-11",
-    "quote": "Looks great.",
-    "appliesToVersion": 26,
-    "scope": "Overall version26 acceptance; no additional detailed browser results claimed."
-  }
+  "historyCommit": "8e5f43008ed2e122d1fa2d6774c471e8e6a86826"
 }

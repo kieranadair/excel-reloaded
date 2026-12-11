@@ -52,3 +52,5 @@ Final always-on verification: 125 tests in eleven files; TypeScript, both builds
 User also removed manual scene switching. Scene button removed; existing active-time automatic 20-second rotation and per-success surface reactions unchanged. Only Music/Sounds and Pause remain in header controls.
 
 User removed the title-screen subtitle “90 seconds. All keys. Maximum damage.” Deleted without replacement.
+
+Published public version29 successfully. Runtime source acbc102; hosting source d6e9668af79d715d5f814c77ed788974b46afc29. Native deployment succeeded; actual user appearance/motion/playtest pending. Saved intermediate versions27/28 were not deployed. Exact release IDs in docs/evidence/release.json.
