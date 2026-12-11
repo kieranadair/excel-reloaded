@@ -1,7 +1,7 @@
 {
   "ticket": 22,
   "date": "2026-12-11",
-  "status": "implemented; publication and user playback feedback pending",
+  "status": "implemented and published; user playback feedback pending",
   "codeCommits": [
     "772112d",
     "b508228"
@@ -55,9 +55,18 @@
       "Pause stops immediately; resume continues same track and position.",
       "Round end fades for about one second, then stops. Replay chooses a different track.",
       "Music/Sounds switches remain independent; compare loudness across a few random selections."
-    ]
+    ],
+    "questionAsked": "Async user playback/volume check requested after publication; no reply yet."
   },
   "deployment": {
-    "status": "pending"
+    "status": "succeeded",
+    "versionNumber": 25,
+    "versionId": "appgprj_6b19ee91adc88191b16ee6b2317f64e2~appgver_320bfdddd7408191b7ef6332049e18c6",
+    "deploymentId": "appgdep_6b1b40170ac88191a57078de7fbaf0b8",
+    "hostingSourceCommit": "bd441a7b83d463e0e6e506f5269fc635449f05a9",
+    "url": "https://excel-reloaded-arcade-preview.kieran-adair324288.chatgpt.site",
+    "archiveBytes": 86364160,
+    "archiveFiles": 42,
+    "sourcePushLimit": "Initial73.5MiBpush rejected at64MiB limit; safely restaged hosting-only commit into two batches37.8/35.7MiB and pushed sequentially. No force-push or quality reduction; final complete source published."
   }
 }
