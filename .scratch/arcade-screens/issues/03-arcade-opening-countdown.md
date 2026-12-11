@@ -6,9 +6,9 @@
 
 **Status:** ready-for-human
 
-**Completion:** implemented; pending user keyboard/audio/appearance acceptance
+**Completion:** complete
 
-**User acceptance:** pending; required appearance/move gates are never implied by ticket approval.
+**User acceptance:** overall version26 accepted: “Looks great.” No additional detailed browser outcomes claimed.
 
 ## Acceptance criteria
 

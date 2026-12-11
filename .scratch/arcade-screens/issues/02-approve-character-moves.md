@@ -27,4 +27,4 @@ See `../references/move-proposal.json`: compact shared reactions and six signatu
 
 ## Approval — 2026-12-11
 
-User: “Approved for all”. Shared basic reactions and all six signatures for Max Cells, Rick Decksheet, RoboCopy, Luke Cellwalker, Zero Cell, Thomas Arraynderson, Sheet Racer and 0.07 are approved, including trigger/randomisation and Reduced FX intent. Choreography is retained in `../references/move-proposal.json`. No animation or runtime implementation has started; implementation appearance and motion checks remain with the user.
+User: “Approved for all”. Shared basic reactions and all six signatures for Max Cells, Rhea Decksheet, RoboCopy, Luke Cellwalker, Zero Cell, Nia Array, Sheet Racer and 0.08 are approved, including trigger/randomisation and Reduced FX intent. Choreography is retained in `../references/move-proposal.json`. No animation or runtime implementation has started; implementation appearance and motion checks remain with the user.

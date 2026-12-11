@@ -28,7 +28,7 @@
         "Double fist pump with a rising pixel crown"
       ]
     },
-    "Rick Decksheet": {
+    "Rhea Decksheet": {
       "status": "approved",
       "moves": [
         "Coat-whip turn with cyan afterimages",
@@ -72,7 +72,7 @@
         "Toss a data device and catch it behind the back"
       ]
     },
-    "Thomas Arraynderson": {
+    "Nia Array": {
       "status": "approved",
       "moves": [
         "Lean back through suspended cell tiles",
@@ -94,7 +94,7 @@
         "Victory skid with scarf streaming overhead"
       ]
     },
-    "0.07": {
+    "0.08": {
       "status": "approved",
       "moves": [
         "Adjust a cufflink that emits a neon ring",
@@ -105,5 +105,6 @@
         "Check a watch that projects a rising column chart"
       ]
     }
-  }
+  },
+  "roster_revision": "2026-12-11 diverse recast. Thematic choreography retained; earlier human appearances superseded. Implementation paused."
 }

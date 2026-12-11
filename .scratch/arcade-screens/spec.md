@@ -75,20 +75,32 @@ The existing original avatar remains the default. Character choice affects appea
 
 ### Roster and visual approval
 
+Roster recast requested 2026-12-11 before integration. Human appearances in earlier sheets are superseded. New canonical reference: references/recast-roster.png. Keep the same thematic move concepts; names and representation change as below.
+
+- Rhea Decksheet: Black woman, cyberpunk-noir detective.
+- Zero Cell: East Asian nonbinary hacker.
+- Nia Array: South Asian woman, Matrix-inspired rebel.
+- Sheet Racer: Latino man, retro-future racing driver.
+- 0.08: East Asian woman, Bond-inspired tuxedo spy.
+- Luke Cellwalker: Middle Eastern man, space apprentice.
+- RoboCopy and original Max Cells retained.
+
+Implementation is paused for the recast; do not use the earlier human pose sheets.
+
 | Inspiration | Character | Selection line |
 | --- | --- | --- |
 | Original pixel avatar | Max Cells | All sheet. No surrender. |
-| Blade Runner | Rick Decksheet | I've seen spreadsheets you people wouldn't believe. |
+| Blade Runner | Rhea Decksheet | I've seen spreadsheets you people wouldn't believe. |
 | Hackers | Zero Cell | Hack the workbook! |
-| The Matrix | Thomas Arraynderson | There is no mouse. |
+| The Matrix | Nia Array | There is no mouse. |
 | Speed Racer | Sheet Racer | Go, formula, go! |
-| James Bond | 0.07 | Licensed to fill. |
+| James Bond | 0.08 | Licensed to fill. |
 | RoboCop | RoboCopy | Your move, spreadsheet. |
 | Star Wars | Luke Cellwalker | You must feel the formulas flow around you. |
 
 - Keep the original avatar, adding seven distinct themed pixel skins with readable silhouettes and personalities. Use the game's fluorescent rave palette; do not move towards realism. Produce original assets rather than extracting film/game artwork.
 - All eight characters have identical input requirements, challenge sampling, timing, points and multipliers. No abilities, stats, unlocks or character progression.
-- Approval order: specification and tickets first; character images in chat next; moves approved after appearances; integration only after both approvals. Begin image review with Rick Decksheet, RoboCopy and Luke Cellwalker, then resolve the remaining cast. No temporary showcase app during the initial image stage. Use compact grouped comparisons to minimise token cost.
+- Approval order: specification and tickets first; character images in chat next; moves approved after appearances; integration only after both approvals. Begin image review with Rhea Decksheet, RoboCopy and Luke Cellwalker, then resolve the remaining cast. No temporary showcase app during the initial image stage. Use compact grouped comparisons to minimise token cost.
 - Exact silhouettes, individual special choreography and final asset technique are deliberately left to those design tickets. They are not grounds to silently invent approval or block specification publication.
 
 ### Reactions and signature moves

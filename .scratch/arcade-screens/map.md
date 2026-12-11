@@ -14,6 +14,6 @@ Specification: [spec.md](spec.md). Ticket approval does not approve character lo
 | 07 | [Celebrate results and explain earned awards](issues/07-results-awards.md) | 03 |
 | 08 | [Accept and release the complete arcade journey](issues/08-accept-release.md) | 05, 06, 07 |
 
-Ticket 01 complete: appearances approved. Ticket 02 complete: shared reactions and six signatures per character approved. Ticket 03 implemented; user keyboard/audio/appearance checks pending. Next after acceptance: ticket 04, first character group. Tickets 03 and 06 are also unblocked, but do not bypass the agreed character review sequence when working on the roster. Each blocker requires recorded completion. Appearances must be approved before move review, and both before character integration.
+Implementation paused by user for diverse roster recast. Ticket 03 accepted (version26: “Looks great”). Ticket 01 reopened: revised seven-character sheet delivered in references/recast-roster.png; Max Cells unchanged. Earlier human sheets superseded. Thematic move concepts retained under revised names. Resume integration only after the recast review.
 
 Agent checks: cheap automated only. User owns all browser/visual/audio checks. Preserve existing scoring and recovered-prompt rules. Two approved concept sheets saved under references/. No runtime work has started.

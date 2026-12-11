@@ -1,12 +1,9 @@
 # ExcelReloaded resume
 
-Updated 2026-12-11. Implementation tickets 11–23 are accepted; public version26 is deployed; ticket03 user checks pending. Repository cleanup was pushed in 528d3b0.
+Updated 2026-12-11. Public version26 accepted by user: “Looks great.” Release details in docs/evidence/release.json. Runtime source through 94189a2; deployment checkpoint 394dd93.
 
-Active feature: .scratch/arcade-screens/spec.md. Eight-ticket breakdown approved and published locally; index: .scratch/arcade-screens/map.md. Ticket 01 complete: all appearances approved; Max Cells retained unchanged. Concept sheets: .scratch/arcade-screens/references/. Ticket 02 complete: shared reactions and all six signatures for every character explicitly approved (“Approved for all”); choreography in references/move-proposal.json. Ticket 03 implemented: keyboard title/Max Cells selection/start countdown/replay; 119 tests and root/prefix audits pass; code 94189a2 pushed. User keyboard/audio/appearance checks pending; criteria in ticket 03. Next after acceptance: ticket 04. Tickets 03/06 are independently unblocked. No new character production assets integrated. Bond-inspired character is 0.07.
+Implementation PAUSED by user before ticket04 integration for diverse character recast. Ticket01 reopened. Canonical revised art: .scratch/arcade-screens/references/recast-roster.png. Rhea Decksheet (Black woman), Zero Cell (East Asian nonbinary), Nia Array (South Asian woman), Sheet Racer (Latino man), 0.08 (East Asian woman spy), Luke Cellwalker (Middle Eastern man). RoboCopy and original Max Cells retained. Prior human appearance approvals/sheets superseded. User requested a one-pass redesign and trusted agent judgment; revised sheet delivered in chat, no new approval claimed.
 
-Scope: keyboard title/character selection/countdown/results/replay; eight cosmetic pixel characters; multiplier progress bar; random signature moves on multiplier increases. Existing scoring/recovery rules preserved. Detailed decisions and roster are in the active design file.
+Active spec/index: .scratch/arcade-screens/spec.md and map.md. Thematic signature concepts retained in references/move-proposal.json under revised names. Earlier pose atlases must not be integrated. Preliminary source asset copies and unimplemented selection test removed; no character runtime changes published. Next: recast review before resuming ticket04. Ticket03 complete; remaining gameplay/scoring decisions unchanged.
 
-Read WORKING_RULES.txt then DEVELOPMENT.txt. Product: DESCRIPTION.txt; terms: GLOSSARY.md; reasons: docs/adr/. Session lifecycle: docs/WORKFLOW.txt. Release/evidence: docs/evidence/release.json. Original prototype: docs/reference/. Publishing: docs/PUBLISHING.txt.
-
-Canonical checkout: /workspace/excel-reloaded.
-All browser/native Excel/visual/audio checks belong to the user.
+Read WORKING_RULES.txt and DEVELOPMENT.txt. Product DESCRIPTION.txt; terms GLOSSARY.md; reasons docs/adr/. Prototype docs/reference/. All browser/visual/audio checks belong to user. Canonical checkout /workspace/excel-reloaded.

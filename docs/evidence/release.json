@@ -12,7 +12,7 @@
   "note": "Arcade screens ticket03: keyboard title, original Max Cells selection, initial countdown/music and replay-to-selection. Expanded roster and results reveal remain future tickets.",
   "version_number": 26,
   "chosenLayout": "split",
-  "currentVersionAcceptance": "pending user keyboard/audio/appearance checks",
+  "currentVersionAcceptance": "accepted",
   "previousUserAcceptance": {
     "date": "2026-12-11",
     "quote": "Looks great",
@@ -68,7 +68,8 @@
         "Fresh Enter selects Max Cells then starts music and 3,2,1,GO before full90seconds; held Enter does not advance twice.",
         "Focus loss during startup preserves time; gameplay pause stops music and resume continues same position after countdown.",
         "Results fade music; Enter returns to silent selection; fresh Enter starts new track/countdown; Esc returns selection to title."
-      ]
+      ],
+      "userAcceptance": "Looks great. Overall release acceptance; detailed individual pass results not supplied."
     }
   },
   "completedTickets": [
@@ -86,5 +87,11 @@
     22,
     23
   ],
-  "historyCommit": "8e5f43008ed2e122d1fa2d6774c471e8e6a86826"
+  "historyCommit": "8e5f43008ed2e122d1fa2d6774c471e8e6a86826",
+  "userAcceptance": {
+    "date": "2026-12-11",
+    "quote": "Looks great.",
+    "appliesToVersion": 26,
+    "scope": "Overall version26 acceptance; no additional detailed browser results claimed."
+  }
 }
