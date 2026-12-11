@@ -173,5 +173,5 @@
     }
   ],
   "failures": [],
-  "playback": "Random track per round, no immediate repeat; starts onGo, pauses withgame, fades atresults."
+  "playback": "Random track per round, no immediate repeat; starts on Go, pauses with the game, fades at results."
 }

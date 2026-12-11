@@ -67,6 +67,8 @@ if (existsSync(catalogPath)) {
     verifyReference(`./audio/${track.file}`, resolve(directory, 'index.html'));
     verifyReference(`./audio/${track.sourceRecord}`, resolve(directory, 'index.html'));
     assert.equal(statSync(resolve(directory, 'audio', track.file)).size, track.bytes, 'Music size differs from source record');
+    const sourceRecord = JSON.parse(readFileSync(resolve(directory, 'audio', track.sourceRecord), 'utf8'));
+    verifyReference(`./audio/${sourceRecord.licenseSnapshot}`, resolve(directory, 'index.html'));
     audio += 1;
   }
   verifyReference('./audio/acid-breaks-471277.mp3', resolve(directory, 'index.html'));

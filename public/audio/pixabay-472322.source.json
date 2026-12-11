@@ -81,7 +81,7 @@
   "usage": "Embedded music in ExcelReloaded game; no standalone download UI.",
   "downloadBytes": 7390464,
   "downloadSha256": "bd87807fb379225617264ede0a5522770b62b4418073e5a2f3553ad7896634b4",
-  "derivation": "Re-encoded as192kbpsMP3 to reduce static download size; source/license metadata retained.",
+  "derivation": "Re-encoded as 192 kbps MP3 to reduce static download size; source and license metadata retained.",
   "durationSeconds": 230.976,
   "licenseSnapshot": "pixabay-license-summary-current.txt"
 }

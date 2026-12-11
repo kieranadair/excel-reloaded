@@ -10,8 +10,8 @@
     "usage": "Embedded background music within the game; not offered as a standalone download.",
     "libraryManifest": "music-library.json",
     "trackCount": 14,
-    "playback": "Random no-immediate-repeat track onStart/Replay; pause/resume retains position; results fade1second; one Audio element/preloadnone.",
-    "newTrackEncoding": "13selectedtracks re-encoded192kbpsMP3; originaldownloadhashes and creator/license metadata preserved in individual source records.",
+    "playback": "Random track without immediate repeat on Start/Replay; pause/resume retains position; results fade over one second. One Audio element, preload none.",
+    "newTrackEncoding": "13 selected tracks re-encoded as 192 kbps MP3; original download hashes and creator/license metadata preserved in individual source records.",
     "libraryLicenseSnapshot": "pixabay-license-summary-current.txt"
   },
   "sounds": {

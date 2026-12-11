@@ -65,9 +65,6 @@ describe('arcade audio lifecycle', () => {
     await vi.waitFor(() => expect(music.muted).toBe(false));
     expect(music.play).toHaveBeenCalledOnce();
     expect(music.pause).toHaveBeenCalled();
-    music.currentTime = 30;
-    audio.restartMusic();
-    expect(music.currentTime).toBe(0);
     audio.dispose();
   });
 

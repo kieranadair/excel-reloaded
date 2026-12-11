@@ -8,9 +8,10 @@ export type AudioPlayback = {
 };
 
 export function createArcadeAudio(assets: ArcadeAudioAssets = arcadeAudioAssets, random = Math.random) {
-  const music = new Audio(assets.music.url);
+  const music = new Audio();
   music.loop = true;
   music.preload = 'none';
+  music.src = assets.music.url;
   music.volume = assets.music.volume;
   let track = assets.music;
   let lastTrackUrl: string | undefined;
@@ -134,10 +135,6 @@ export function createArcadeAudio(assets: ArcadeAudioAssets = arcadeAudioAssets,
       if (!next.running) { cancelFade(); music.pause(); return; }
       cancelFade();
       syncMusic();
-    },
-
-    restartMusic() {
-      music.currentTime = 0;
     },
 
     play(cue: SoundCue) {
