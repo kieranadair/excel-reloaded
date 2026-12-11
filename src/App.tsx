@@ -1,8 +1,8 @@
 import { RunIntroduction } from './components/RunPresentation';
 import { challengeHeadlines } from './presentation/challenge-headlines';
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { type RoundEvent, type RoundState } from './game/round';
-import { createSession, sessionReducer, sessionPlayback } from './game/session';
+import { type RoundState } from './game/round';
+import { createSession, sessionReducer, sessionPlayback, type SessionEvent } from './game/session';
 import { ArcadeMenu } from './components/ArcadeMenu';
 import { InputHints } from './components/InputHints';
 import { ResultsScreen } from './components/ResultsScreen';
@@ -201,7 +201,7 @@ export default function App() {
   const seenCompletionRef = useRef(0);
 
 
-  const dispatch = useCallback((event: RoundEvent) => {
+  const dispatch = useCallback((event: SessionEvent) => {
     const previous = sessionRef.current.round;
     const previousSession = sessionRef.current;
     const nextSession = sessionReducer(previousSession, event);
@@ -283,17 +283,25 @@ export default function App() {
       syncTime();
       dispatch({ type: 'keyUp', code: event.code });
     };
+    const focusReturned = () => {
+      if (document.hidden || !document.hasFocus()) return;
+      lastTimeRef.current = performance.now();
+      dispatch({ type: 'focus' });
+    };
     const visibilityChanged = () => {
       if (document.hidden) pause();
+      else focusReturned();
     };
     window.addEventListener('keydown', keyDown);
     window.addEventListener('keyup', keyUp);
     window.addEventListener('blur', pause);
+    window.addEventListener('focus', focusReturned);
     document.addEventListener('visibilitychange', visibilityChanged);
     return () => {
       window.removeEventListener('keydown', keyDown);
       window.removeEventListener('keyup', keyUp);
       window.removeEventListener('blur', pause);
+      window.removeEventListener('focus', focusReturned);
       document.removeEventListener('visibilitychange', visibilityChanged);
     };
   }, [dispatch, pause, syncTime]);
@@ -392,7 +400,7 @@ export default function App() {
           <RoundOverlay state={state} onResume={resumeRound} />
         </div>
       </main>}
-      {session.screen === 'round' && state.phase === 'results' && <ResultsScreen state={state} characterId={session.characterId} elapsedMs={session.resultsElapsedMs} />}
+      {session.screen === 'round' && state.phase === 'results' && <ResultsScreen state={state} characterId={session.characterId} elapsedMs={session.resultsElapsedMs} paused={session.resultsSuspended} />}
       {session.screen === 'round' && (state.phase === 'countdown' || (state.phase === 'playing' && state.roundRemainingMs > (state.options.durationMs ?? 90_000) - GO_DISPLAY_MS)) && <div className="arcade-countdown" role="status" aria-live="assertive">
         <span>{state.phase === 'countdown' ? Math.max(1, Math.ceil(state.countdownRemainingMs / 1000)) : 'GO!'}</span>
       </div>}

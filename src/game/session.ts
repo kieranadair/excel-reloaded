@@ -3,20 +3,25 @@ import { RESULTS_REVEAL_MS } from './results';
 import { createRound, roundReducer } from './round';
 import type { RoundEvent, RoundOptions, RoundState } from './types';
 
+export type SessionEvent = RoundEvent | { type: 'focus' };
+
 export interface ArcadeSession {
   screen: 'title' | 'selection' | 'round';
   mode: 'single' | 'multiplayer';
   characterId: CharacterId;
   heldCodes: string[];
   resultsElapsedMs: number;
+  resultsSuspended: boolean;
   round: RoundState;
 }
 
 export function createSession(options: RoundOptions = {}): ArcadeSession {
-  return { screen: 'title', mode: 'single', characterId: 'max-cells', resultsElapsedMs: 0, heldCodes: [], round: createRound(options) };
+  return { screen: 'title', mode: 'single', characterId: 'max-cells', resultsElapsedMs: 0, resultsSuspended: false, heldCodes: [], round: createRound(options) };
 }
 
-export function sessionReducer(session: ArcadeSession, event: RoundEvent): ArcadeSession {
+export function sessionReducer(session: ArcadeSession, event: SessionEvent): ArcadeSession {
+  if (event.type === 'focus') return session.resultsSuspended ? { ...session, resultsSuspended: false } : session;
+  if (event.type === 'pause' && session.screen === 'round' && session.round.phase === 'results') return { ...session, heldCodes: [], resultsSuspended: true };
   if (event.type === 'keyUp') {
     return { ...session, heldCodes: session.heldCodes.filter(code => code !== event.code),
       round: roundReducer(session.round, event) };
@@ -40,10 +45,10 @@ export function sessionReducer(session: ArcadeSession, event: RoundEvent): Arcad
       }
       if (event.code !== 'Enter') return { ...session, heldCodes };
       const round = roundReducer(session.round, { type: 'start', countdown: true });
-      return { ...session, heldCodes, resultsElapsedMs: 0, screen: 'round', round: { ...round, heldCodes, blockedCodes: heldCodes } };
+      return { ...session, heldCodes, resultsElapsedMs: 0, resultsSuspended: false, screen: 'round', round: { ...round, heldCodes, blockedCodes: heldCodes } };
     }
     if (session.round.phase === 'results') {
-      return { ...session, heldCodes, screen: event.code === 'Enter' && session.resultsElapsedMs >= RESULTS_REVEAL_MS ? 'selection' : 'round' };
+      return { ...session, heldCodes, screen: event.code === 'Enter' && !session.resultsSuspended && session.resultsElapsedMs >= RESULTS_REVEAL_MS ? 'selection' : 'round' };
     }
     if (event.code === 'Escape') return sessionReducer({ ...session, heldCodes }, { type: 'pause' });
     if (session.round.phase === 'paused' && event.code === 'Enter') {
@@ -53,6 +58,7 @@ export function sessionReducer(session: ArcadeSession, event: RoundEvent): Arcad
   }
   if (session.screen !== 'round') return event.type === 'pause' ? { ...session, heldCodes: [] } : session;
   if (event.type === 'tick') {
+    if (session.resultsSuspended && session.round.phase === 'results') return session;
     const round = roundReducer(session.round, event);
     let resultsElapsedMs = session.resultsElapsedMs;
     if (round.phase === 'results' && Number.isFinite(event.elapsedMs) && event.elapsedMs > 0) {

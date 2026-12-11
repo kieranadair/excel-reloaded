@@ -61,10 +61,6 @@ fade out over one second. Independent Music/Sounds preferences persist.
 No score history, personal best storage, accounts, backend, leaderboards
 or multiplayer. Online competition requires a future architecture decision.
 
-Implementation navigation and commands: DEVELOPMENT.txt.
-Terminology: GLOSSARY.md. Reasons and constraints: docs/adr/.
-Current deployment and acceptance: docs/evidence/release.json.
-
 Round end freezes scoring, shows a one-second explosion and a two-second
 count-up from zero to the final score. Statistics and named awards then
 appear with Play Again. Completed challenges, best streak, Misses and
@@ -73,3 +69,8 @@ counts and bonus totals already included in the score. Streak milestones
 show earned counts without extra bonuses. Award history lasts one round.
 The reveal cannot be skipped; fresh Enter afterwards returns to character
 selection, and another fresh Enter starts the next countdown.
+
+
+Implementation navigation and commands: DEVELOPMENT.txt.
+Terminology: GLOSSARY.md. Reasons and constraints: docs/adr/.
+Current deployment and acceptance: docs/evidence/release.json.

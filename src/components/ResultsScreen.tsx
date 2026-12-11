@@ -1,14 +1,14 @@
 import type { CSSProperties } from 'react';
 import type { CharacterId } from '../game/character-selection';
 import type { RoundState } from '../game/types';
-import { resultsPresentation } from '../game/results';
+import { resultsPresentation, RESULTS_EXPLOSION_MS } from '../game/results';
 import { characters } from '../presentation/character';
 import { ArcadeAvatar } from './ArcadeAvatar';
 import './results.css';
 
-export function ResultsScreen({ state, characterId, elapsedMs }: { state: RoundState; characterId: CharacterId; elapsedMs: number }) {
+export function ResultsScreen({ state, characterId, elapsedMs, paused }: { state: RoundState; characterId: CharacterId; elapsedMs: number; paused: boolean }) {
   const { phase, displayedScore } = resultsPresentation(state.score, elapsedMs);
-  return <main className={`results-screen results-${phase}`} aria-label="Round results">
+  return <main className={`results-screen results-${phase}`} aria-label="Round results" data-paused={paused} style={{ '--results-explosion-duration': `${RESULTS_EXPLOSION_MS}ms` } as CSSProperties}>
     {phase === 'explosion' ? <div className="results-explosion" aria-hidden="true">
       <div className="results-shockwave" />
       <div className="results-shockwave second-wave" />
@@ -22,7 +22,7 @@ export function ResultsScreen({ state, characterId, elapsedMs }: { state: RoundS
       </header>
       <div className="results-body">
         <section className="results-player" aria-label="Your character">
-          <ArcadeAvatar characterId={characterId} award={0} streak={0} paused={false} />
+          <ArcadeAvatar characterId={characterId} award={0} streak={0} paused={paused} />
           <h2>{characters[characterId].name}</h2>
           <p>{characters[characterId].tagline}</p>
         </section>

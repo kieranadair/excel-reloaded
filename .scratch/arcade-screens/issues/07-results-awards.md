@@ -35,3 +35,7 @@ Focused event/clock/audio checks cover reveal boundaries/count-up/frozen score, 
 User checks pending: explosion/count-up feels exciting and lasts about3seconds before Play Again; score finishes at the gameplay total; stats/awards readable and plausible, bonuses already included; no grade/Skip; Enter during reveal does nothing and fresh Enter after reveal returns to character selection; selected character carries through; music fades as before. Empty-award round should show no invented awards.
 
 Automated evidence: npm run check passed: 142 tests across eleven files; TypeScript, both production builds and offline root/subdirectory asset audits passed. No agent browser/visual/audio checks.
+
+Review follow-up: reveal and CSS animations now freeze on focus loss and resume their remaining time on focus return; gameplay pause remains manual-resume as before. Session event test covers focus suspension, remaining reveal, and no early replay. Explosion duration shared with CSS through one presentation variable.
+
+Focused static follow-up cleared the focus-suspension and shared-duration fixes. Actual focus-return animation continuity remains a user check.

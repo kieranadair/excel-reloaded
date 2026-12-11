@@ -84,3 +84,4 @@ only run awards carry bonus points, already included in the final score.
 **Results reveal**:
 The unskippable end-of-round explosion and score count-up before statistics,
 awards and Play Again become available. It cannot change the final score.
+Focus loss suspends it; returning continues the remaining reveal.

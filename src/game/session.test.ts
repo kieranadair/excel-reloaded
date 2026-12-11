@@ -205,3 +205,21 @@ it('shows a one-second explosion and two-second count-up while freezing earned s
   expect(session.round.score).toBe(20000);
   expect(session.round.completions).toBe(1);
 });
+
+it('freezes the results reveal on focus loss and continues the remaining reward on focus return', () => {
+  let session = sessionReducer(choosePlayer(), { type: 'tick', elapsedMs: 93500 });
+  expect(session.resultsElapsedMs).toBe(500);
+  session = sessionReducer(session, { type: 'pause' });
+  session = sessionReducer(session, { type: 'tick', elapsedMs: 60000 });
+  expect(session.resultsElapsedMs).toBe(500);
+  session = sessionReducer(session, { type: 'focus' });
+  session = sessionReducer(session, { type: 'tick', elapsedMs: 2499 });
+  expect(session.resultsElapsedMs).toBe(2999);
+  session = sessionReducer(session, release('Enter'));
+  session = sessionReducer(session, press('Enter'));
+  expect(session.screen).toBe('round');
+  session = sessionReducer(session, { type: 'tick', elapsedMs: 1 });
+  session = sessionReducer(session, release('Enter'));
+  session = sessionReducer(session, press('Enter'));
+  expect(session.screen).toBe('selection');
+});
