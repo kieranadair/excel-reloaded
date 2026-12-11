@@ -21,3 +21,12 @@
 ## Working constraints
 
 Follow the agreed specification and existing working rules. Self-explanatory code, no application Markdown; supporting evidence TXT/JSON. Cheap automated behavioural checks only. All browser/visual/audio checks belong to the user. Preserve full-screen gameplay, prototype and asset provenance. Record automated evidence, actual feedback and pending checks separately.
+
+## Retro candidates — proposed, not implemented
+
+1. Review one complete cast sheet and identity/theme matrix before generating pose atlases. The earlier separated approvals missed a homogeneous ensemble and caused discarded human art.
+2. Extend cheap asset checks/type contracts: every non-procedural character needs an atlas; validate atlas dimensions, real transparency and provenance hashes through the existing check pipeline. Current build audits already cover root/prefix URLs; CI already runs the full pipeline.
+3. Consolidate Site source sync, packaging and source SHA output into one supported helper path, retaining hidden-stdin credentials, separate checkouts, public audience and native save/deploy/status tools. Current publication repeats substantial orchestration per release.
+4. Complete the planned capture/purge: update DEVELOPMENT navigation for session/results/multiplier/roster modules; preserve adopted asset approval/source references before removing active scratch; retire superseded human sheets/notes. Keep AGENTS short and use existing TXT docs, not a new application Markdown standard.
+
+Keep the successful split: cheap agent event/clock/asset checks; user visual/keyboard/audio feedback. Source is at accepted public version32; 143 tests and root/prefix audits last passed. Do not rerun unchanged runtime builds for documentation-only closeout.

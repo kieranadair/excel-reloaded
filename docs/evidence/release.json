@@ -12,7 +12,7 @@
   "note": "Ticket07:1s results explosion,2s score count-up, selected avatar, stats/grouped earned awards, fresh Enter replay-to-selection. Focus loss suspends reveal. No scoring change.",
   "version_number": 32,
   "chosenLayout": "split",
-  "currentVersionAcceptance": "pending user results pacing/readability/playtest",
+  "currentVersionAcceptance": "accepted",
   "previousUserAcceptance": {
     "date": "2026-12-11",
     "quote": "Looks great.",
@@ -148,5 +148,11 @@
     22,
     23
   ],
-  "historyCommit": "8e5f43008ed2e122d1fa2d6774c471e8e6a86826"
+  "historyCommit": "8e5f43008ed2e122d1fa2d6774c471e8e6a86826",
+  "userAcceptance": {
+    "date": "2026-12-11",
+    "quote": "Looks good.",
+    "appliesToVersion": 32,
+    "scope": "Overall results release acceptance; no additional detailed browser outcomes claimed."
+  }
 }

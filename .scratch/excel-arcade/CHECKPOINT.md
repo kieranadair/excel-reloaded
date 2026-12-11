@@ -1,11 +1,11 @@
 # ExcelReloaded resume
 
-Updated 2026-12-11. Public version32 deployed; ticket07 user results check pending. Version31 accepted: “Looks great.” Version26 was accepted: “Looks great.” Exact deployment evidence: docs/evidence/release.json. Current feature: .scratch/arcade-screens/spec.md and map.md.
+Updated 2026-12-11. Public version32 accepted: “Looks good.” Exact release IDs/source and user evidence: docs/evidence/release.json. Runtime source2f70310; acceptance follows8def3d8. Canonical checkout /workspace/excel-reloaded.
 
-Diverse recast explicitly approved: “Looks good /implement”. Reference references/recast-roster.png in active feature. Rhea Decksheet (Black woman), Zero Cell (East Asian nonbinary), Nia Array (South Asian woman), Sheet Racer (Latino man), 0.08 (East Asian woman spy), Luke Cellwalker (Middle Eastern man). RoboCopy and Max Cells retained. Earlier human art superseded.
+Arcade feature tickets01–07 complete and accepted. Eight diverse cosmetic characters, six signatures each, equal4x2 cards/title spacing, shared multiplier progress, keyboard title/selection/countdown, results1s explosion+2s count-up, grouped round awards and fresh-Enter replay. Reveal suspends on focus loss. Scoring unchanged. Last automated checks:143 tests, TypeScript, root/prefix builds/offline audits; static reviews clear. User acceptance is overall, not invented detailed test reports.
 
-Tickets01–06 complete, accepted through version31. Ticket07 implemented: full-screen1s explosion +2s score count-up, grouped round-local run/streak awards and completed/best streak/Misses/Timed Out stats, selected character, then fresh Enter Play Again to selection. Reveal unskippable; score frozen; no grade/Skip/new bonuses. Existing audio fade retained. 143 tests and root/prefix audits pass; static reviews clear; source2f70310 pushed; version32 published successfully. User pacing/readability checks pending in ticket07. Next after acceptance: ticket08 final acceptance/release and durable capture/purge.
+Next when requested: ticket08 final release/capture/purge in .scratch/arcade-screens/. User invoked /retro: proposed cast-wide art preflight, cheap atlas/type/provenance checks, consolidated publish orchestration, and planned navigation/capture/purge. Details in ticket08; recommendations not implemented yet.
 
-Scenes auto-only (20 active seconds); full FX always on. No FX/Scene toggles, saved reduction preference, system-motion reduction or removed title subtitle. Keep pause/focus protection. Current deployment version32; exact release evidence in docs/evidence/release.json.
+Full FX always on, scenes automatic every20 active seconds. No FX/Scene toggles, OS-motion reduction or deleted title subtitle. Character selection session-only; Music/Sounds preferences persist. Prototype and asset provenance must be preserved.
 
-Read WORKING_RULES.txt and DEVELOPMENT.txt. Product DESCRIPTION.txt; terms GLOSSARY.md; reasons docs/adr/. Prototype docs/reference/. All browser/visual/audio checks belong to user. Canonical checkout /workspace/excel-reloaded.
+Read WORKING_RULES.txt and DEVELOPMENT.txt. Product DESCRIPTION.txt; terms GLOSSARY.md; reasons docs/adr/. All browser/visual/audio checks belong to user.
