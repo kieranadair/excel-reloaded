@@ -1,4 +1,4 @@
-# ExcelReloaded
+# EXCELRELOADED
 
 A speed-driven arcade game for practising Windows Excel shortcuts, especially those used in finance.
 
@@ -45,8 +45,9 @@ A prompt finished without mistakes. Consecutive clean completions build the
 streak multiplier; a recovered mistaken prompt earns points but is not clean.
 
 **Themed run**:
-A sequence of 2–3 related distinct prompts taken from the remaining bag.
-Successes fill its counter; a mistake or timeout forfeits its flawless bonus.
+A sequence of five distinct prompts of one basic theme taken from the remaining bag.
+Clean completions fill its ring; a mistake or timeout collapses the ring and
+ends the run without its bonus. The current prompt remains recoverable.
 
 **Success hold**:
 The 1.1-second display of the completed sheet before the next prompt.

@@ -1,6 +1,8 @@
 import type { RoundState } from '../game/types';
 import { canonicalKey } from '../game/key-labels';
 import { characters, type CharacterId } from './character';
+import { createCosmeticRandom } from './cosmetic-random';
+import { catchphraseChance, catchphraseMinimumCompletions, characterCatchphrases } from './character-catchphrases';
 
 export type AvatarAction = 'idle' | 'input' | 'success' | 'miss' | 'milestone';
 export interface CharacterReaction {
@@ -8,20 +10,13 @@ export interface CharacterReaction {
   id: number;
   basicIndex?: number;
   signatureIndex?: number;
-}
-
-function createCosmeticRandom() {
-  let seed = globalThis.crypto?.getRandomValues(new Uint32Array(1))[0] || Date.now() || 1;
-  return () => {
-    seed ^= seed << 13;
-    seed ^= seed >>> 17;
-    seed ^= seed << 5;
-    return (seed >>> 0) / 4_294_967_296;
-  };
+  catchphrase?: string;
 }
 
 export function createCharacterReactions(random = createCosmeticRandom()) {
   let id = 0;
+  let completionsSinceCatchphrase = 0;
+  const previousCatchphrase = new Map<CharacterId, number>();
   const previousSignature = new Map<CharacterId, number>();
   const previousBasic = new Map<string, number>();
   function choose(count: number, previous?: number) {
@@ -29,12 +24,17 @@ export function createCharacterReactions(random = createCosmeticRandom()) {
     return choices[Math.min(choices.length - 1, Math.max(0, Math.floor(random() * choices.length)))];
   }
   return {
-    reset(): CharacterReaction { return { action: 'idle', id: ++id }; },
+    reset(): CharacterReaction {
+      completionsSinceCatchphrase = 0;
+      return { action: 'idle', id: ++id };
+    },
     observe(previous: RoundState, next: RoundState, characterId: CharacterId): CharacterReaction | null {
       let action: AvatarAction;
       let basicIndex: number | undefined;
       let signatureIndex: number | undefined;
+      let catchphrase: string | undefined;
       if (next.completions > previous.completions) {
+        completionsSinceCatchphrase += next.completions - previous.completions;
         action = next.milestones.length ? 'milestone' : 'success';
         if (next.multiplier > previous.multiplier) {
           signatureIndex = choose(characters[characterId].signatures.length, previousSignature.get(characterId));
@@ -42,6 +42,13 @@ export function createCharacterReactions(random = createCosmeticRandom()) {
         } else {
           basicIndex = choose(4, previousBasic.get(`${characterId}-complete`));
           previousBasic.set(`${characterId}-complete`, basicIndex);
+          if (completionsSinceCatchphrase >= catchphraseMinimumCompletions && random() < catchphraseChance) {
+            const lines = characterCatchphrases[characterId];
+            const phraseIndex = choose(lines.length, previousCatchphrase.get(characterId));
+            catchphrase = lines[phraseIndex];
+            previousCatchphrase.set(characterId, phraseIndex);
+            completionsSinceCatchphrase = 0;
+          }
         }
       } else if (next.errors > previous.errors || next.timeouts > previous.timeouts) action = 'miss';
       else if (next.acceptedKeys.length > previous.acceptedKeys.length || (previous.phase === 'playing' && next.phase === 'playing' && next.heldCodes.some(code => !previous.heldCodes.includes(code) && next.prompt.keys.some(key => key.code === canonicalKey(code))))) {
@@ -50,7 +57,7 @@ export function createCharacterReactions(random = createCosmeticRandom()) {
         previousBasic.set(`${characterId}-input`, basicIndex);
       } else if (next.prompt !== previous.prompt || (previous.phase === 'success' && next.phase === 'playing')) action = 'idle';
       else return null;
-      return { action, id: ++id, basicIndex, signatureIndex };
+      return { action, id: ++id, basicIndex, signatureIndex, catchphrase };
     },
   };
 }

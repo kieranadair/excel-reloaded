@@ -1,11 +1,7 @@
-# ExcelReloaded resume
+# EXCELRELOADED resume
 
-Updated 2026-12-11. Arcade feature tickets01–08 complete. Public version32 accepted: “Looks good.” Exact deployed source/version/URL and actual feedback: docs/evidence/release.json. Canonical checkout /workspace/excel-reloaded. No active feature queue.
+Updated 2026-12-11. Canonical checkout /workspace/excel-reloaded. Active polish work: .scratch/arcade-polish/spec.md and issues01–04. All implemented: capitalised branding, five-challenge same-theme rings that collapse/end on miss or timeout, occasional per-character catchphrases and ranked/varied announcer callouts. User visual/cadence acceptance pending. All144 unit tests, assets/helper checks, TypeScript and root/prefix build audits passed. Reviews and publication follow implementation commit; exact live source/version/acceptance always docs/evidence/release.json.
 
-Eight diverse cosmetic characters, six signatures each, equal4x2 cards, keyboard menus/countdown/replay, multiplier progress and explosive scored results are complete. Full FX always on; scenes automatic every20 active seconds. No FX/Scene toggles or deleted subtitle. Selection session-only; Music/Sounds persist; gameplay/scoring unchanged.
+Original arcade tickets01–08 complete; public version32 accepted before polish. Eight diverse characters, equal4x2 cards, six signatures each, keyboard menus/countdown/replay, multiplier progress and scored results remain. Full FX always on; automatic scenes every20 active seconds. Selection session-only; Music/Sounds persist. No FX/Scene toggles, Skip, backend or saved scores.
 
-Retro improvements implemented: full-cast art preflight (docs/WORKFLOW.txt), strict atlas mapping and offline PNG/provenance checks, consolidated publication helper (docs/PUBLISHING.txt), navigation refreshed and completed scratch purged. Adopted art/layout/approval/choreography evidence: src/assets/characters/provenance.json. Original prototype remains docs/reference/. Completed feature history: git show 5909229:.scratch/arcade-screens/map.md.
-
-Current accepted runtime remains version32; closeout changes only repository tooling/type/configuration contracts, with no intended UI/gameplay changes or new deployment. Final automated evidence is recorded in release.json. No new browser checks claimed.
-
-Read WORKING_RULES.txt and DEVELOPMENT.txt. Product DESCRIPTION.txt; terms GLOSSARY.md; reasons docs/adr/. All browser/visual/audio checks belong to user.
+Read WORKING_RULES.txt and DEVELOPMENT.txt first. Product DESCRIPTION.txt; glossary GLOSSARY.md; decisions docs/adr/ including0006 for changed ring/callout contract. Character art/provenance unchanged; original prototype in docs/reference/. All browser/visual/audio checks belong to user. Session capture/purge docs/WORKFLOW.txt.

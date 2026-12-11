@@ -3,7 +3,7 @@ import type { ThemedRun } from '../game/types';
 import type { CSSProperties } from 'react';
 import { CharacterFigure, characterAtlasLayout } from './CharacterFigure';
 import { SignatureEffects } from './SignatureEffects';
-import type { CharacterReaction, AvatarAction } from '../presentation/character-reactions';
+import type { CharacterReaction } from '../presentation/character-reactions';
 import { arcadeCharacter, characters, type CharacterId } from '../presentation/character';
 import './avatar.css';
 
@@ -17,12 +17,6 @@ type ArcadeAvatarProps = {
   paused: boolean;
   run?: ThemedRun | null;
   runBonus?: number;
-};
-
-const actionLabels: Partial<Record<AvatarAction, string>> = {
-  input: 'LOCKED IN',
-  success: 'NICE EXECUTION',
-  milestone: 'LIMIT BREAK',
 };
 
 function PixelFighter() {
@@ -73,7 +67,7 @@ export function ArcadeAvatar({ characterId = 'max-cells', reaction = { action: '
       style={style}
       aria-label={character.name}
     >
-      {run && <RunProgress run={run} bonus={runBonus} />}
+      <RunProgress run={run} bonus={runBonus} />
       <div className="avatar-orbit" aria-hidden="true" />
       {/* Only a new presentation event restarts the move. Pause changes play state. */}
       <div className="avatar-actor" data-action={action} data-travel={signature?.travel} data-basic={reaction?.basicIndex} key={actionId}>
@@ -84,7 +78,7 @@ export function ArcadeAvatar({ characterId = 'max-cells', reaction = { action: '
         {gainsPoints && <div className="score-flare">+{award.toLocaleString('en-US')}</div>}
         {action === 'milestone' && <div className="avatar-burst" aria-hidden="true">✦</div>}
       </div>
-      {(signature || actionLabels[action]) && <div className="avatar-caption">{signature?.name ?? actionLabels[action]}</div>}
+      {(signature || reaction.catchphrase) && <div className="avatar-caption">{signature?.name ?? reaction.catchphrase}</div>}
     </section>
   );
 }

@@ -77,3 +77,35 @@ it('keeps actual prompt order, scoring, timing and success holds identical acros
   expect(simulate('zero-cell', () => .4)).toBe(simulate('nia-array', () => .9));
   expect(simulate('sheet-racer', () => .1)).toBe(simulate('0-08', () => .8));
 });
+
+it('occasionally delivers distinct character catchphrases with at least three completions between lines', () => {
+  for (const characterId of characterIds) {
+    const reactions = createCharacterReactions(() => 0);
+    const base = playing();
+    const spoken: { completion: number; line: string }[] = [];
+    for (let completion = 1; completion <= 12; completion++) {
+      const reaction = reactions.observe({ ...base, completions: completion - 1 }, { ...base, completions: completion }, characterId)!;
+      if (reaction.catchphrase) spoken.push({ completion, line: reaction.catchphrase });
+    }
+    expect(spoken).toHaveLength(4);
+    expect(spoken[0].completion).toBe(3);
+    expect(spoken.every((line, index) => index === 0 || line.completion - spoken[index - 1].completion >= 3)).toBe(true);
+    expect(spoken.every((line, index) => index === 0 || line.line !== spoken[index - 1].line)).toBe(true);
+  }
+});
+
+it('keeps speech optional, absent on individual keys and misses, and subordinate to signature moves', () => {
+  const quiet = createCharacterReactions(() => .99);
+  const base = playing();
+  for (let completion = 1; completion <= 12; completion++) {
+    expect(quiet.observe({ ...base, completions: completion - 1 }, { ...base, completions: completion }, 'nia-array')!.catchphrase).toBeUndefined();
+  }
+  const eager = createCharacterReactions(() => 0);
+  expect(eager.observe(base, { ...base, acceptedKeys: ['Control'] }, 'nia-array')!.catchphrase).toBeUndefined();
+  expect(eager.observe(base, { ...base, errors: 1 }, 'nia-array')!.catchphrase).toBeUndefined();
+  const signature = eager.observe({ ...base, completions: 4, streak: 4 }, { ...base, completions: 5, streak: 5, multiplier: 2 }, 'nia-array')!;
+  expect(signature.signatureIndex).toBeDefined();
+  expect(signature.catchphrase).toBeUndefined();
+  eager.reset();
+  expect(eager.observe(base, { ...base, completions: 1 }, 'nia-array')!.catchphrase).toBeUndefined();
+});

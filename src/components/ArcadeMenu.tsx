@@ -11,7 +11,7 @@ export function ArcadeMenu({ screen, mode, characterId }: {
     <div className="menu-orbit" aria-hidden="true" />
     {screen === 'title' ? <>
       <p className="menu-kicker">EXCEL AT FULL THROTTLE</p>
-      <h1 className="arcade-title">Excel<span>Reloaded</span></h1>
+      <h1 className="arcade-title">EXCEL<span>RELOADED</span></h1>
       <h2 className="menu-question">SELECT YOUR MODE</h2>
       <div className="mode-options" role="listbox" aria-label="Game mode">
         <div role="option" aria-selected={mode === 'single'} className={mode === 'single' ? 'menu-option selected' : 'menu-option'}><span aria-hidden="true">▶</span> SINGLE PLAYER</div>

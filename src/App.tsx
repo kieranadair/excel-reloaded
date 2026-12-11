@@ -7,6 +7,7 @@ import { ArcadeMenu } from './components/ArcadeMenu';
 import { InputHints } from './components/InputHints';
 import { ResultsScreen } from './components/ResultsScreen';
 import { createCharacterReactions, type CharacterReaction } from './presentation/character-reactions';
+import { createAnnouncer, type AnnouncerCallout } from './presentation/announcer';
 import { ArcadeAvatar } from './components/ArcadeAvatar';
 import { ArcadeBackdrop } from './components/ArcadeBackdrop';
 import { advanceBackground, backgroundRenderLimits, type BackgroundSelection, type BackgroundReaction } from './presentation/backgrounds';
@@ -190,15 +191,15 @@ export default function App() {
   const audioRef = useRef<ReturnType<typeof createArcadeAudio> | null>(null);
   const [avatarFeedback, setAvatarFeedback] = useState<CharacterReaction>({ action: 'idle', id: 0 });
   const [characterReactions] = useState(createCharacterReactions);
+  const [announcer] = useState(createAnnouncer);
   const [background, setBackground] = useState<BackgroundSelection>({ presetId: 'fractal-overdose', paletteIndex: 0 });
   const backgroundRotationMsRef = useRef(0);
   const backgroundReactionIdRef = useRef(0);
   const [backgroundReaction, setBackgroundReaction] = useState<BackgroundReaction | null>(null);
   const [errorVisible, setErrorVisible] = useState(false);
-  const [celebration, setCelebration] = useState<{ text: string; completion: number; kind: 'streak' | 'run'; bonus: number } | null>(null);
+  const [celebration, setCelebration] = useState<AnnouncerCallout | null>(null);
   const lastTimeRef = useRef(performance.now());
   const seenMissesRef = useRef(0);
-  const seenCompletionRef = useRef(0);
 
 
   const dispatch = useCallback((event: SessionEvent) => {
@@ -208,6 +209,7 @@ export default function App() {
     const nextState = nextSession.round;
     const starting = previousSession.screen === 'selection' && nextSession.screen === 'round';
     if (starting) {
+      announcer.startRound();
       const track = audioRef.current?.startRound();
       if (track) setMusicTitle(track.title ?? 'Music');
       lastTimeRef.current = performance.now();
@@ -216,6 +218,7 @@ export default function App() {
     }
     const reaction = starting ? characterReactions.reset() : characterReactions.observe(previous, nextState, nextSession.characterId);
     if (nextState.completions > previous.completions) {
+      setCelebration(announcer.callout(nextState));
       const milestone = nextState.milestones.find(item => item.kind === 'run') ?? nextState.milestones[0];
       backgroundReactionIdRef.current += 1;
       setBackgroundReaction({ id: backgroundReactionIdRef.current, kind: milestone?.kind ?? 'complete' });
@@ -239,7 +242,7 @@ export default function App() {
     }
     sessionRef.current = nextSession;
     setSession(nextSession);
-  }, [characterReactions]);
+  }, [announcer, characterReactions]);
 
   const syncTime = useCallback(() => {
     const now = performance.now();
@@ -317,17 +320,10 @@ export default function App() {
   }, [state.errors, state.timeouts]);
 
   useEffect(() => {
-    if (state.completions === seenCompletionRef.current) return;
-    seenCompletionRef.current = state.completions;
-    const milestone = state.milestones.find(event => event.kind === 'run') ?? state.milestones[0];
-    if (state.completions === 0 || !milestone) {
-      setCelebration(null);
-      return;
-    }
-    setCelebration({ text: milestone.text, kind: milestone.kind, completion: state.completions, bonus: milestone.bonus });
+    if (!celebration) return;
     const timeout = window.setTimeout(() => setCelebration(null), 1_050);
     return () => window.clearTimeout(timeout);
-  }, [state.completions, state.milestones]);
+  }, [celebration]);
 
   useEffect(() => {
     const audio = createArcadeAudio();
@@ -360,7 +356,7 @@ export default function App() {
     <div className={`game-shell${state.phase === 'paused' || state.phase === 'countdown' ? ' presentation-paused' : ''}`}>
       <ArcadeBackdrop presetId={background.presetId} paletteIndex={background.paletteIndex} reaction={backgroundReaction} paused={session.screen === 'round' && state.phase !== 'playing' && state.phase !== 'success'} />
       <header className="site-header">
-        <div className="brand" aria-label="ExcelReloaded">Excel<span>Reloaded</span><small>EXCEL AT FULL THROTTLE</small></div>
+        <div className="brand" aria-label="EXCELRELOADED">EXCEL<span>RELOADED</span><small>EXCEL AT FULL THROTTLE</small></div>
         <nav className="header-controls" aria-label="Game controls">
           <button onClick={() => togglePreference('musicEnabled')} title={`Track: ${musicTitle}`} aria-pressed={musicEnabled}>Music: {musicEnabled ? 'ON' : 'OFF'}</button>
           <button onClick={() => togglePreference('soundsEnabled')} aria-pressed={soundsEnabled}>Sounds: {soundsEnabled ? 'ON' : 'OFF'}</button>
@@ -405,7 +401,7 @@ export default function App() {
         <span>{state.phase === 'countdown' ? Math.max(1, Math.ceil(state.countdownRemainingMs / 1000)) : 'GO!'}</span>
       </div>}
       {session.screen === 'round' && <RunIntroduction suppressed={Boolean(celebration)} run={state.themedRun} phase={state.phase} bonus={state.lastRunAward} />}
-      {session.screen === 'round' && celebration && state.phase === 'success' && <div key={celebration.completion} className="screen-celebration" data-kind={celebration.kind} aria-hidden="true">{celebration.text}{celebration.kind === 'run' && <small>FLAWLESS RUN · +{celebration.bonus.toLocaleString('en-US')} BONUS</small>}</div>}
+      {session.screen === 'round' && celebration && state.phase === 'success' && <div key={celebration.completion} className="screen-celebration" data-kind={celebration.kind} aria-hidden="true">{celebration.text}{celebration.detail && <span className="announcer-detail">{celebration.detail}</span>}{celebration.kind === 'run' && <small>FLAWLESS RUN · +{celebration.bonus.toLocaleString('en-US')} BONUS</small>}</div>}
       {errorVisible && activeRound && <div key={state.errors + state.timeouts} className="mistake-flash" aria-hidden="true">✕</div>}
     </div>
   );

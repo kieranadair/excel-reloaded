@@ -336,3 +336,5 @@ button:disabled { opacity: .35; cursor: default; }
 .multiplier-progress-label { display: flex; justify-content: space-between; gap: 6px; margin-top: 5px; }
 .multiplier-progress .multiplier-progress-label span { font-size: 9px; letter-spacing: .5px; color: var(--cyan); }
 .multiplier-progress[data-max="true"] .multiplier-progress-label span { color: var(--acid); }
+
+.screen-celebration .announcer-detail { display: block; margin-top: 12px; color: #6bfff2; font: 1000 italic clamp(22px, 3vw, 52px)/1.1 Arial, sans-serif; letter-spacing: 1px; -webkit-text-stroke: 1px #0a1325; text-shadow: 3px 3px #ed39b8, 0 0 20px #34efd0; }

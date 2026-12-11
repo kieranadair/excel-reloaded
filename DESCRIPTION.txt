@@ -1,4 +1,4 @@
-ExcelReloaded
+EXCELRELOADED
 
 A browser arcade game for Windows Excel power users, especially finance
 professionals. Solo 90-second rounds teach speed and muscle memory with
@@ -22,7 +22,7 @@ input panel with its own thin yellow outline, compact score and enlarged
 avatar on the right. Input sits in the upper third. The sheet and input
 are closer together than the score area. Keep instructions concise:
 authored yellow headline, action, keys, use case, then Complete! on success.
-Excel is white and Reloaded yellow. Focus on eye travel and readability;
+EXCEL is white and RELOADED yellow. Focus on eye travel and readability;
 half-screen and mobile layouts are outside the verification target.
 
 Typed function names use one box with progressive letter highlights.
@@ -49,10 +49,19 @@ Signature choices are cosmetic and avoid immediate repeats per character;
 selection lasts for the current session only.
 
 Ordinary completions show sheet feedback, avatar reactions and large
-rising points. Viewport-wide callouts celebrate earned streak milestones
-and themed runs. A run introduces itself full-screen, docks near the
-avatar and fills a success counter/halo. A flawless finish has a major
-bonus effect. Full effects are always enabled; there is no FX toggle.
+rising points. Eight character-specific pools supply occasional catchphrases,
+with at least three completions between lines and no immediate phrase repeat.
+Viewport-wide announcer callouts celebrate earned streak milestones and
+five-challenge themed runs. A per-round XL or CELL ladder escalates at
+5/10/20/30 clean completions, with higher ranks at 50/75. Random thematic
+run wording and occasional streak subtitles add variety without extra points.
+Canonical CELL ranks remain stable in results awards.
+A run introduces itself full-screen, docks near the avatar and fills a
+success counter/halo across five distinct challenges of one basic theme:
+formatting, sheet structure, navigation/references, copying/pasting or formulas.
+A miss or timeout collapses the ring immediately and ends that run; the
+current challenge can still be completed for ordinary points. A flawless
+finish earns the combined unmultiplied base points once and a major bonus effect. Full effects are always enabled; there is no FX toggle.
 
 Fourteen bundled Pixabay tracks play one at a time, randomly selected
 without immediate repeats when character selection starts the countdown.

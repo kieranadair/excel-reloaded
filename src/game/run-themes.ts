@@ -1,29 +1,23 @@
 import type { GamePrompt, RunTheme } from './types';
 
 const formatting: RunTheme = { id: 'formatting', label: 'FORMAT FRENZY', callout: 'FORMAT FRENZY!' };
-const presentation: RunTheme = { id: 'presentation', label: 'SHEET SHOWTIME', callout: 'SHEET SHOWTIME!' };
-const filling: RunTheme = { id: 'filling', label: 'FILL THE MODEL', callout: 'MODEL BUILDER!' };
-const pasting: RunTheme = { id: 'pasting', label: 'PASTE MASTER', callout: 'PASTE MASTER!' };
-const navigation: RunTheme = { id: 'navigation', label: 'MODEL NAVIGATOR', callout: 'GRID GLIDER!' };
-const structure: RunTheme = { id: 'structure', label: 'SHEET SHAPER', callout: 'SHEET SHAPER!' };
-const auditing: RunTheme = { id: 'auditing', label: 'AUDIT TRAIL', callout: 'AUDIT ACE!' };
-const margins: RunTheme = { id: 'margins', label: 'MARGIN MASTERY', callout: 'MARGIN MASTERY!' };
-const criteria: RunTheme = { id: 'criteria', label: 'CRITERIA CRUSH', callout: 'CRITERIA CRUSH!' };
+const structure: RunTheme = { id: 'structure', label: 'GRIDQUAKE', callout: 'GRIDQUAKE!' };
+const navigation: RunTheme = { id: 'navigation', label: 'REFERENCE RAMPAGE', callout: 'REFERENCE RAMPAGE!' };
+const pasting: RunTheme = { id: 'pasting', label: 'MASTERPASTER', callout: 'MASTERPASTER!' };
+const formulas: RunTheme = { id: 'formulas', label: 'FORMULA FRENZY', callout: 'FORMULA FRENZY!' };
 
 const familyThemes: Record<string, RunTheme> = {
-  'number-format': formatting, 'percentage-format': formatting, 'currency-format': formatting, 'accounting-format': formatting,
-  bold: presentation, 'outline-border': presentation, autofit: presentation, gridlines: presentation, 'freeze-panes': presentation,
-  'fill-down': filling, 'fill-right': filling, 'paste-special': pasting,
-  'jump-data-edge': navigation, 'select-data-edge': navigation, 'select-structure': navigation, 'worksheet-navigation': navigation,
+  'number-format': formatting, 'percentage-format': formatting, 'currency-format': formatting,
+  'accounting-format': formatting, bold: formatting, 'outline-border': formatting,
+  autofit: structure, gridlines: structure, 'freeze-panes': structure, autofilter: structure,
   'insert-structure': structure, 'delete-structure': structure, 'group-details': structure,
-  'trace-references': auditing, 'reference-cycle': auditing,
-};
-const formulaThemes: Record<string, RunTheme> = {
-  'average-margin': margins, 'min-margin': margins, 'max-margin': margins,
-  'sumif-debt': criteria, 'countif-negative': criteria,
+  'fill-down': pasting, 'fill-right': pasting, 'paste-special': pasting,
+  'jump-data-edge': navigation, 'select-data-edge': navigation, 'select-structure': navigation,
+  'worksheet-navigation': navigation, 'trace-references': navigation, 'reference-cycle': navigation,
+  autosum: formulas,
 };
 
 export function withRunTheme(prompt: GamePrompt): GamePrompt {
-  const theme = prompt.family ? familyThemes[prompt.family] : formulaThemes[prompt.id];
+  const theme = prompt.kind === 'formula' ? formulas : prompt.family ? familyThemes[prompt.family] : undefined;
   return theme ? { ...prompt, theme } : prompt;
 }

@@ -1,0 +1,37 @@
+ADR 0006 — Five-challenge rings and cosmetic announcer variety
+Accepted: user change request 2026-12-11; supersedes ADR 0002 run length/failure handling.
+
+Context
+Two-challenge rings felt insignificant and continued after their bonus was
+lost. Generic captions and weak repeated callouts diluted arcade rewards.
+
+Decision
+A ring requires five distinct entries sharing one basic theme, matching
+the first streak threshold. Consolidate the catalogue into formatting,
+sheet structure, navigation/references, copying/pasting and formulas.
+Reorder only compatible remaining bag entries; never add weight, repeat an
+entry to pad a ring, or create a shorter fallback. Keep the existing five
+ordinary prompt gap and 25% eligible chance. A miss or timeout immediately
+ends the run and collapses its visual ring. The current prompt remains
+recoverable for ordinary points. A full ring awards the combined bases
+once, unmultiplied; no unfinished bonus at round end.
+
+Character-specific catchphrases use isolated cosmetic randomness, a 35%
+chance once eligible, at least three completions spacing, no immediate
+per-character repeat and no per-key lines. Signature labels take priority.
+Names, assets, movement and gameplay identity stay unchanged.
+
+Choose a cosmetic XL or CELL streak ladder per round at the existing
+5/10/20/30 thresholds; extend at 50/75. Keep stable canonical CELL award
+names in results. Themed run wording varies without immediate repeats;
+streak extras are occasional. Concurrent streak/run rewards show both
+without two competing popups. Ordinary completions have no major callout.
+All display randomness is independent of authoritative sampling/scoring.
+No voice recordings or speech synthesis are part of this change.
+
+Display the brand as EXCELRELOADED, retaining its white/yellow colour split.
+Historical references, repository addresses and preference keys stay intact.
+
+Consequences
+Product decisions captured here; appearance and cadence acceptance remain
+user checks. Fast event/clock/unit and offline build audits belong to agents.

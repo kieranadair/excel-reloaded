@@ -36,8 +36,10 @@ src/components/ owns visual components; src/styles.css owns the main layout.
 src/presentation/challenge-headlines.ts holds one headline per entry.
 src/presentation/background* owns patterns, palettes, worker and provenance.
 src/presentation/character.ts owns names, lines and signature configuration.
-character-reactions.ts owns independent cosmetic RNG and per-character
-repeat history. src/components/CharacterFigure.tsx maps required atlases;
+character-reactions.ts owns character reaction/catchphrase cadence and repeat
+history; character-catchphrases.ts owns authored lines. announcer.ts owns
+ranked display ladders and themed popup variation. cosmetic-random.ts keeps
+these choices independent of gameplay sampling. src/components/CharacterFigure.tsx maps required atlases;
 src/assets/characters/provenance.json owns atlas layout and adopted-art
 evidence. Original Max Cells remains procedural in ArcadeAvatar.tsx.
 ResultsScreen.tsx/results.css own the results presentation.

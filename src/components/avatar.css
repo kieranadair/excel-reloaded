@@ -98,7 +98,7 @@
 [data-character="max-cells"] .avatar-actor[data-travel="spin"] .avatar-leg-right { animation: max-kick 1s ease-out both; }
 [data-character="max-cells"] .avatar-actor[data-travel="strum"] .avatar-arm-left { animation: max-strum .2s linear 5; }
 [data-character="max-cells"] .avatar-actor[data-travel="pump"] .avatar-arm-right { animation: max-wave 1s ease-out both; }
-.expressive-avatar .avatar-caption { text-transform: uppercase; max-width: 100%; font-size: 10px; letter-spacing: 1px; }
+.expressive-avatar .avatar-caption { text-transform: uppercase; max-width: 100%; padding: 3px 7px; text-align: center; font: 800 14px/1.2 Arial, sans-serif; letter-spacing: .6px; text-shadow: 1px 1px 3px #030711; background: #081122c9; }
 @keyframes reaction-nod { 45% { transform: translateY(3px) rotate(1deg); } }
 @keyframes reaction-shoulder { 45% { transform: translateY(-3px) scaleX(1.04); } }
 @keyframes reaction-wrist { 45% { transform: rotate(-3deg) translateX(2px); } }

@@ -8,6 +8,7 @@ export type { GamePrompt, RoundEvent, RoundOptions, RoundState } from './types';
 
 const SUCCESS_HOLD_MS = 1_100;
 const RESUME_COUNTDOWN_MS = 3_000;
+const THEMED_RUN_LENGTH = 5;
 
 function shuffledBag(prompts: GamePrompt[], random: () => number, previousId?: string): GamePrompt[] {
   const bag = [...prompts];
@@ -65,12 +66,12 @@ function planThemedRun(bag: GamePrompt[], previousId: string, random: () => numb
   for (const entry of bag) {
     if (entry.theme) groups.set(entry.theme.id, [...(groups.get(entry.theme.id) ?? []), entry]);
   }
-  const compatible = [...groups.values()].filter(entries => entries.length >= 2 && entries.some(entry => entry.id !== previousId));
+  const compatible = [...groups.values()].filter(entries => entries.length >= THEMED_RUN_LENGTH && entries.some(entry => entry.id !== previousId));
   if (compatible.length === 0 || chance === 0 || random() >= chance) return { bag, themedRun: null };
   const candidates = compatible[Math.floor(random() * compatible.length)];
   const first = candidates.find(entry => entry.id !== previousId)!;
   const ordered = [first, ...candidates.filter(entry => entry.id !== first.id)];
-  const entries = ordered.slice(0, random() < 0.5 ? 2 : 3);
+  const entries = ordered.slice(0, THEMED_RUN_LENGTH);
   const entryIds = entries.map(entry => entry.id);
   return {
     bag: [...entries, ...bag.filter(entry => !entryIds.includes(entry.id))],
@@ -148,7 +149,7 @@ function recogniseChord(state: RoundState): RoundState {
 function recordMistake(state: RoundState, heldCodes: string[]): RoundState {
   return {
     ...state, heldCodes, errors: state.errors + 1, streak: 0, multiplier: 1, promptHadError: true,
-    themedRun: state.themedRun ? { ...state.themedRun, flawless: false } : null,
+    themedRun: null, ordinaryPromptsSinceRun: state.themedRun ? 0 : state.ordinaryPromptsSinceRun,
   };
 }
 
@@ -252,7 +253,7 @@ function advanceTime(state: RoundState, elapsedMs: number): RoundState {
     else if (next.phase === 'playing' && next.promptRemainingMs === 0) {
       next = nextPrompt({ ...next, timeouts: next.timeouts + 1, streak: 0, multiplier: 1,
         ordinaryPromptsSinceRun: next.themedRun ? 0 : next.ordinaryPromptsSinceRun + 1,
-        themedRun: next.themedRun ? { ...next.themedRun, flawless: false } : null });
+        themedRun: null });
     }
   }
   return next;

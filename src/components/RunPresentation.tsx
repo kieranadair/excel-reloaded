@@ -25,17 +25,27 @@ export function RunIntroduction({ run, phase, bonus, suppressed }: { run: Themed
   </div>;
 }
 
-export function RunProgress({ run, bonus }: { run: ThemedRun; bonus: number }) {
-  const total = run.entryIds.length;
-  const completed = run.completed;
-  const awarded = bonus > 0;
-  return <div className={`run-progress${awarded ? ' run-awarded' : ''}${run.flawless ? '' : ' run-broken'}`} role="status" aria-label="Themed run" data-run-id={run.theme.id} data-run-step={run.index + 1} data-run-size={total} data-flawless={run.flawless} data-run-base={run.basePoints}>
+export function RunProgress({ run, bonus }: { run: ThemedRun | null | undefined; bonus: number }) {
+  const previousRun = useRef(run);
+  const [collapsedRun, setCollapsedRun] = useState<ThemedRun | null>(null);
+  useEffect(() => {
+    const previous = previousRun.current;
+    previousRun.current = run;
+    if (run) setCollapsedRun(null);
+    else if (previous && previous.completed < previous.entryIds.length) setCollapsedRun({ ...previous, flawless: false });
+  }, [run]);
+  const displayedRun = run ?? collapsedRun;
+  if (!displayedRun) return null;
+  const total = displayedRun.entryIds.length;
+  const completed = displayedRun.flawless ? displayedRun.completed : 0;
+  const awarded = Boolean(run) && bonus > 0;
+  return <div className={`run-progress${awarded ? ' run-awarded' : ''}${displayedRun.flawless ? '' : ' run-broken'}`} role="status" aria-label="Themed run" data-run-id={displayedRun.theme.id} data-run-step={displayedRun.index + 1} data-run-size={total} data-flawless={displayedRun.flawless} data-run-base={displayedRun.basePoints}>
     <div className="run-badge">
-      <span>{run.theme.label}</span>
+      <span>{displayedRun.theme.label}</span>
       <strong>{completed} / {total}</strong>
-      <small>{awarded ? `BONUS HIT! +${bonus.toLocaleString('en-US')}` : run.flawless ? `CLEAN RUN · +${run.basePoints.toLocaleString('en-US')} BONUS` : 'BONUS LOST · KEEP GOING'}</small>
+      <small>{awarded ? `BONUS HIT! +${bonus.toLocaleString('en-US')}` : displayedRun.flawless ? `CLEAN RUN · +${displayedRun.basePoints.toLocaleString('en-US')} BONUS` : 'RING BROKEN'}</small>
     </div>
-    <svg className="run-halo" viewBox="0 0 120 120" role="progressbar" aria-label="Successful moves in themed run" aria-valuemin={0} aria-valuemax={total} aria-valuenow={completed}>
+    <svg className="run-halo" onAnimationEnd={event => { if (event.animationName === 'run-halo-collapse') setCollapsedRun(null); }} viewBox="0 0 120 120" role="progressbar" aria-label="Successful moves in themed run" aria-valuemin={0} aria-valuemax={total} aria-valuenow={completed}>
       <circle className="run-halo-track" cx="60" cy="60" r="55" />
       <circle className="run-halo-fill" cx="60" cy="60" r="55" pathLength="100" strokeDasharray={`${completed / total * 100} 100`} />
     </svg>
