@@ -1,7 +1,7 @@
 {
   "ticket": 22,
   "date": "2026-12-11",
-  "status": "implemented and published; user playback feedback pending",
+  "status": "completed and accepted",
   "codeCommits": [
     "772112d",
     "b508228"
@@ -49,14 +49,20 @@
     "browserAutomation": "None per WORKING_RULES.txt"
   },
   "userChecks": {
-    "status": "pending",
+    "status": "accepted",
     "criteria": [
       "Start plays a selected track; hover Music for title.",
       "Pause stops immediately; resume continues same track and position.",
       "Round end fades for about one second, then stops. Replay chooses a different track.",
       "Music/Sounds switches remain independent; compare loudness across a few random selections."
     ],
-    "questionAsked": "Async user playback/volume check requested after publication; no reply yet."
+    "questionAsked": "Playback/volume feedback requested after publication; user accepted the release.",
+    "acceptance": {
+      "date": "2026-12-11",
+      "quote": "Looks great",
+      "appliesToVersion": 25,
+      "scope": "Overall release acceptance; no additional detailed browser results claimed."
+    }
   },
   "deployment": {
     "status": "succeeded",

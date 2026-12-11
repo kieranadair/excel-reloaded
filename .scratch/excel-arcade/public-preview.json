@@ -10,15 +10,20 @@
   "hosting_source_commit": "bd441a7b83d463e0e6e506f5269fc635449f05a9",
   "github_repository": "https://github.com/kieranadair/excel-reloaded",
   "game_source_commit": "b5082280de66a2c34e93732541f8a12df5ed4b55",
-  "note": "Ticket22 musiclibrary live:14tracks, random/no-repeat perround, pause/resume sameposition,1secondresultsfade. Newlibrary playback/volume usercheckpending; priorversion24release accepted.",
+  "note": "Ticket22 music library accepted: 14 tracks, random/no-repeat per round, pause/resume same position, one-second results fade. All planned implementation tickets complete.",
   "version_number": 25,
   "chosenLayout": "split",
   "formulaEntryExperimentUrl": "https://excel-reloaded-arcade-preview.kieran-adair324288.chatgpt.site/formula-entry-lab.html",
   "layoutWorkshopUrl": "https://excel-reloaded-arcade-preview.kieran-adair324288.chatgpt.site/layout-lab.html",
   "userAcceptance": {
+    "date": "2026-12-11",
+    "quote": "Looks great",
+    "appliesToVersion": 25
+  },
+  "currentVersionAcceptance": "accepted",
+  "previousUserAcceptance": {
     "date": "2026-12-10",
     "quote": "All looking good. Finish this ticket.",
     "appliesToVersion": 24
-  },
-  "currentVersionAcceptance": "pending music playback/volume feedback"
+  }
 }

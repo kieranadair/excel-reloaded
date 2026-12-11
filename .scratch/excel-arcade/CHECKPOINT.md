@@ -1,10 +1,10 @@
-# Resume here — ExcelReloaded music library, public version25
+# Resume here — ExcelReloaded music library accepted, public version25
 
-Updated2026-12-11. **Ticket22 implemented and published, user playback/volume acceptance pending.** Read WORKING_RULES.txt. Canonical repo /workspace/excel-reloaded, main, origin https://github.com/kieranadair/excel-reloaded. Root .scratch/excel-arcade/CHECKPOINT.md synchronized entrypoint. Prior complete checkpoint archived checkpoint-before-music22.txt, all earlier decisions/prototype/assets preserved.
+Updated 2026-12-11. **All planned implementation tickets are complete and accepted.** Read WORKING_RULES.txt. Canonical repo /workspace/excel-reloaded, main, origin https://github.com/kieranadair/excel-reloaded. Root .scratch/excel-arcade/CHECKPOINT.md is the synchronized entrypoint. Prior checkpoints, decisions, prototype and assets remain preserved.
 
 ## Current outcome / next action
 
-User invoked /implement for22, then steered: music startsGo, pauseswithgame, fadesatroundend, randomnewtracknextRound. Implemented772112d + reviewcleanupb5082280de66a2c34e93732541f8a12df5ed4b55. Published samepublicSite **version25** https://excel-reloaded-arcade-preview.kieran-adair324288.chatgpt.site . ExactIDs public-preview.json; hostingbd441a7b83d463e0e6e506f5269fc635449f05a9. Code/assets alreadypushedGitHub through7cf81dd; finalmetadatafollow. **Asyncuserquestionpending** asks Go/pause/resume/endfade/Replaydifferenttrack (hoverMusicfortitle)/loudness. No userreply yet. Do notmark22accepted untilfeedback. Tickets11–19/20/21/23 completedaccepted beforethis; no other scheduled feature after22. Do not invent/start follow-up work.
+User accepted the published music update with **“Looks great”**. Ticket22 is completed and accepted; public version25 remains current at https://excel-reloaded-arcade-preview.kieran-adair324288.chatgpt.site . Exact deployment IDs are in public-preview.json. Runtime source b5082280de66a2c34e93732541f8a12df5ed4b55; hosting source bd441a7b83d463e0e6e506f5269fc635449f05a9. Acceptance is recorded in implementation-22.json and issue22. No further ticket is scheduled: wait for the user's next objective. This close-out changes records only; no runtime change, repeated tests or redeployment needed.
 
 ## Music22 implementation
 
@@ -17,7 +17,7 @@ User invoked /implement for22, then steered: music startsGo, pauseswithgame, fad
 
 112fulltests passed beforeminorreviewcleanup;7targetedaudio tests aftercleanup pass. Typecheck/root+prefixbuilds pass. Offlineaudits both:41files,9runtimetextfiles,50refs,1worker,14audio; source/licensesnapshots andbytesverified. No agentbrowser. Bothfreshspec/standardsreviews clear aftercleanup. Lifecycle tests include randomno-repeat/lazyoneelement, immediatepause/retainedposition,1sresultsfade,Replayduringfade,staleprimepromise,existingreject/unlock/sounds. Source/renders/score/gameplay rulesunchanged.
 
-Evidence implementation-22.json. Issue22ready-for-human, first3criteria checked; finaluserplayback/volumecheck pending. Priorversion24useracceptance explicitlyappliestov24, notnewv25music. User finalticket19 checks previouslypassedEdgeANDChrome; do notrepeatoldbroadchecks orclaimnewmusicacceptance. Allbrowseruser-owned/full-screenonly.
+Evidence implementation-22.json. Issue22 retains the canonical ready-for-human triage label with Completion recorded as completed and accepted. All criteria checked; user accepted version25 with “Looks great” on2026-12-11. Overall acceptance does not imply additional detailed browser results. Prior ticket19 checks passed Edge and Chrome; do not repeat broad checks. Allbrowseruser-owned/full-screenonly.
 
 ## Publishing important update
 

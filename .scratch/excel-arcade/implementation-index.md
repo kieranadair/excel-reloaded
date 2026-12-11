@@ -19,12 +19,12 @@ Approved nine-slice breakdown, published 2026-12-09; user-requested layout follo
 | [23: Make chord highlights follow held keys](issues/23-live-chord-key-highlights.md) | 11 |
 | [19: Finish focused compatibility checks and gameplay tuning](issues/19-targeted-checks-and-tuning.md) | 14, 15, 16, 17, 18, 20, 23 |
 
-**Tickets11–19 and the input/layout follow-ups21,20,23 are implemented and accepted. Ticket19 final checks are complete:108automatedtests/root+subdirectorybuild audits passed, and user reports Replay/focus/resume/preferences passed in Edge and Chrome. Ticket22 music library is now implemented and published as version25, with user playback/volume feedback pending.** Browser ownership and full-screen scope remain in WORKING_RULES.txt.
+**Tickets11–19 and the input/layout follow-ups21,20,23 are implemented and accepted. Ticket19 final checks are complete:108automatedtests/root+subdirectorybuild audits passed, and user reports Replay/focus/resume/preferences passed in Edge and Chrome. Ticket22 music library is now implemented and published as version25, and accepted by the user (“Looks great”, 2026-12-11). All planned implementation tickets are complete.** Browser ownership and full-screen scope remain in WORKING_RULES.txt.
 
 Only the chosen Split deck is maintained during implementation. Layout refinement is scheduled as 20 after 16–18 and21, then final verification 19. Historical A/C screenshots remain reference material.
 
 ## Deferred follow-up
 
-[22: Expand music library with13unique user-selected tracks](issues/22-expand-music-library.md), after completed19; implemented/published, pending user audio acceptance.
+[22: Expand music library with13unique user-selected tracks](issues/22-expand-music-library.md), after completed19; completed and accepted on2026-12-11. No further implementation ticket is scheduled.
 
 Ticket23 was added as a user-reported patch during20 and is implemented alongside it; both are accepted by the user;19 final checks are now complete.
