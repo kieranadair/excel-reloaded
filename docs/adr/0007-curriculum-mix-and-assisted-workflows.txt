@@ -1,0 +1,36 @@
+ADR 0007 — Curriculum mix and assisted workflows
+Accepted and implemented: 2026-12-11. User play-through pending.
+
+Context
+Expanding formula coverage under equal-entry sampling would increase the
+frequency of formula typing and dilute shortcut practice. Some useful
+finance tasks also require configuration that is awkward in a speed game.
+
+Decision
+For ordinary selection, target roughly four shortcut prompts per formula
+prompt over time and randomise within each group. Five-challenge same-theme
+rings may temporarily deviate; preserve coherent rings rather than breaking
+them to enforce the ordinary ratio. This replaces the equal weight across
+all entry types described in ADR0002. Shuffled four-shortcut/one-formula category cycles
+include the initial draw; each category refills its own shared inventory.
+Ring draws consume entries without advancing ordinary quota. Existing run
+spacing/chance remain. Single-category test catalogues use that category.
+
+Retain boxed function-name entry, prepared arguments and Enter. For
+PivotTables, teach the creation shortcut and source/destination confirmation,
+then automatically arrange fields into an illustrative summary. Visually
+distinguish assisted steps from required keys. Do not imply that Excel
+normally chooses those fields automatically. Keep the sheet illustrative;
+no Excel calculation engine is required. Goal Seek is outside this round.
+
+Consequences
+Catalogue growth can add variety without changing the intended ordinary
+shortcut/formula mix. Individual entries across groups no longer have equal
+frequency. Assistance sacrifices full workflow practice for ergonomic,
+readable arcade challenges; explanatory sheet graphics must make that
+boundary clear. Sampling and assistance need explicit spec/test coverage.
+
+Evidence
+Discovery answers Q2, Q4 and Q5; Q8 confirmed with “Yes to all”.
+Approved candidate scope is recorded in the active curriculum-expansion
+scratch feature until specification and durable capture are complete.

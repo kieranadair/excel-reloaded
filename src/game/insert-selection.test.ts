@@ -47,22 +47,26 @@ for (const column of [false, true]) describe(column ? 'insert one column through
   });
 });
 
-it('selects two entire rows, extends visibly, and inserts two blanks with modifier rollover', () => {
-  let state = start(false, true);
-  expect(state.prompt.sheet.appearance?.before.selectionMode).toBe('cells');
-  state = press(press(state, 'ShiftLeft'), 'Space');
-  state = release(state, 'Space');
-  expect(state.prompt.sheet.frames?.[0].appearance?.rangeAddress).toBe('3:3');
-  state = press(state, 'ArrowDown');
-  state = release(state, 'ArrowDown');
+for (const column of [false, true]) it(`inserts two ${column ? 'columns' : 'rows'} with separate presses after selecting once`, () => {
+  let state = start(column, true);
+  state = press(press(state, column ? 'ControlLeft' : 'ShiftLeft'), 'Space');
+  state = releaseAll(state);
+  expect(state.acceptedKeys).toHaveLength(1);
+  state = press(press(press(state, 'ControlLeft'), 'ShiftLeft'), 'Equal');
   expect(state.acceptedKeys).toHaveLength(2);
-  expect(state.prompt.sheet.frames?.[1].appearance?.rangeAddress).toBe('3:4');
+  expect(state.phase).toBe('playing');
   expect(state.score).toBe(0);
-  state = press(press(state, 'ControlRight'), 'Equal');
+  const firstFrame = state.prompt.sheet.frames![1];
+  if (column) expect(firstFrame.rows![0].extraCells![0].before).toBe('1,250');
+  else expect(firstFrame.rows).toHaveLength(state.prompt.sheet.rows.length + 1);
+  state = roundReducer(state, { type: 'keyDown', code: 'Equal', repeat: true });
+  expect(state.acceptedKeys).toHaveLength(2);
+  state = release(state, 'Equal');
+  state = press(state, 'Equal');
   expect(state.phase).toBe('success');
   expect(state.errors).toBe(0);
-  expect(state.prompt.sheet.afterRows?.slice(1, 3).map(row => row.before)).toEqual(['—', '—']);
-  expect(state.prompt.sheet.afterRows).toHaveLength(state.prompt.sheet.rows.length + 2);
+  if (column) expect(state.prompt.sheet.afterRows![0].extraCells!.map(cell => cell.before)).toEqual(['—', '1,250']);
+  else expect(state.prompt.sheet.afterRows).toHaveLength(state.prompt.sheet.rows.length + 2);
 });
 
 it('selects the matching column title and dialog options through the scenario sampler', () => {

@@ -1,0 +1,96 @@
+{
+  "date": "2026-12-11",
+  "scope": "Authored English Windows curriculum; existing input/sheet system trusted per user. No new native or browser certification.",
+  "sources": [
+    "User-supplied BIWS, CFI native Excel, BojanFin and Nicolas Boucher cheat-sheet screenshots; Macabacus add-in-only mappings excluded",
+    "Existing shortcut-research.json and Windows Edge event trial"
+  ],
+  "paths": {
+    "insertTwoRows": [
+      "Shift+Space",
+      "Ctrl+Shift+Equal",
+      "Ctrl+Shift+Equal"
+    ],
+    "insertTwoColumns": [
+      "Ctrl+Space",
+      "Ctrl+Shift+Equal",
+      "Ctrl+Shift+Equal"
+    ],
+    "editFormula": [
+      "F2",
+      "Enter"
+    ],
+    "showFormulas": [
+      "Ctrl+Backquote"
+    ],
+    "visibleCells": [
+      "Alt+Semicolon"
+    ],
+    "constants": [
+      "F5",
+      "Alt+S",
+      "O",
+      "Enter"
+    ],
+    "formulas": [
+      "F5",
+      "Alt+S",
+      "F",
+      "Enter"
+    ],
+    "clearTraceArrows": [
+      "Alt",
+      "M",
+      "A",
+      "A"
+    ],
+    "renameWorksheet": [
+      "Alt",
+      "H",
+      "O",
+      "R",
+      "D",
+      "A",
+      "T",
+      "A",
+      "Enter"
+    ],
+    "insertWorksheet": [
+      "Shift+F11"
+    ],
+    "increaseDecimals": [
+      "Alt",
+      "H",
+      "0"
+    ],
+    "decreaseDecimals": [
+      "Alt",
+      "H",
+      "9"
+    ],
+    "sortAscending": [
+      "Alt",
+      "A",
+      "S",
+      "A"
+    ],
+    "sortDescending": [
+      "Alt",
+      "A",
+      "S",
+      "D"
+    ],
+    "createPivot": [
+      "Alt",
+      "N",
+      "V",
+      "T",
+      "Enter"
+    ]
+  },
+  "limits": [
+    "Screenshot paths are contextual and some legacy. The PivotTable T step represents the modern From Table/Range submenu. A primary-source fetch attempt was unavailable; no live/native verification claimed.",
+    "Prepared PivotTable source and New Worksheet default are confirmed by Enter; field arrangement is game-assisted.",
+    "No up-front manual verification gate requested; user will give a light post-implementation play-through."
+  ]
+}

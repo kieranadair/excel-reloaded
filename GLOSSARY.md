@@ -29,8 +29,9 @@ _Avoid_: Chord (when referring to the whole ordered challenge)
 
 
 **Catalogue entry**:
-An independently sampled challenge identity. Each gets equal bag weight;
-its scenario variants do not add weight. A family groups related entries.
+An independently sampled challenge identity. Each gets equal bag weight
+within its shortcut or formula group; its scenario variants do not add weight.
+A family groups related entries.
 
 **Scenario variant**:
 An authored context, difficulty, fixture and visual outcome selected after
@@ -39,6 +40,11 @@ its catalogue entry. A fixture is illustrative starting sheet state.
 **Prepared arguments**:
 Formula arguments supplied by the game after the player types =FUNCTION.
 They are displayed outside the typed-name box and are not input requirements.
+
+**Assisted step**:
+An action the game demonstrates automatically within a challenge, visually
+distinguished from the keyboard input required of the player. It does not
+imply that Excel would perform that action automatically.
 
 **Clean completion / streak**:
 A prompt finished without mistakes. Consecutive clean completions build the

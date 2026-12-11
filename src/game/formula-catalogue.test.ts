@@ -31,7 +31,16 @@ describe('prepared formula entry', () => {
   });
 });
 
-for (const [id, prefix, expected] of [
+for (const [id, prefix, expected, result] of [
+  ['iferror-margin', '=iferror', '=IFERROR(B3/B2,0)', '0%'],
+  ['sumifs-income', '=sumifs', '=SUMIFS(D2:D5,B2:B5,"Debt",C2:C5,"North")', '200'],
+  ['countifs-investments', '=countifs', '=COUNTIFS(B2:B5,"Debt",C2:C5,"North")', '2'],
+  ['sumproduct-revenue', '=sumproduct', '=SUMPRODUCT(B2:B4,C2:C4)', '3,800'],
+  ['aggregate-revenue', '=aggregate', '=AGGREGATE(9,6,B2:B5)', '2,500'],
+  ['xnpv-cashflows', '=xnpv', '=XNPV(10%,B2:B4,C2:C4)', '0.00'],
+  ['xirr-cashflows', '=xirr', '=XIRR(B2:B4,C2:C4)', '10.00%'],
+  ['eomonth-reporting', '=eomonth', '=EOMONTH(B2,B3)', '28 Feb 2026'],
+  ['if-coverage', '=if', '=IF(B2>=B3,"COVERED","SHORTFALL")', 'COVERED'],
   ['average-margin', '=average', '=AVERAGE(B2:B5)'],
   ['min-margin', '=min', '=MIN(B2:B5)'],
   ['max-margin', '=max', '=MAX(B2:B5)'],
@@ -44,6 +53,11 @@ for (const [id, prefix, expected] of [
   state = tap(state, 'Enter');
   expect(state.phase).toBe('success');
   expect(state.errors).toBe(0);
+  expect(state.completions).toBe(1);
+  if (result !== undefined) {
+    const destination = state.prompt.sheet.rows.at(-1)!;
+    expect(destination.extraCells?.at(-1)?.after ?? destination.after).toBe(result);
+  }
 });
 
 it('keeps word progress after a mistake and pause, ignores repeats, and gives no unfinished award', () => {

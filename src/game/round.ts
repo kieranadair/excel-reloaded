@@ -22,6 +22,48 @@ function shuffledBag(prompts: GamePrompt[], random: () => number, previousId?: s
   return bag;
 }
 
+type PromptCategory = RoundState['ordinaryCategories'][number];
+
+function promptCategory(prompt: GamePrompt): PromptCategory {
+  return prompt.kind === 'formula' ? 'formula' : 'shortcut';
+}
+
+function categoryCycle(prompts: GamePrompt[], random: () => number): PromptCategory[] {
+  const hasShortcut = prompts.some(prompt => promptCategory(prompt) === 'shortcut');
+  const hasFormula = prompts.some(prompt => promptCategory(prompt) === 'formula');
+  const categories: PromptCategory[] = hasShortcut && hasFormula
+    ? ['shortcut', 'shortcut', 'shortcut', 'shortcut', 'formula']
+    : [hasFormula ? 'formula' : 'shortcut'];
+  for (let index = categories.length - 1; index > 0; index--) {
+    const otherIndex = Math.floor(random() * (index + 1));
+    [categories[index], categories[otherIndex]] = [categories[otherIndex], categories[index]];
+  }
+  return categories;
+}
+
+function drawOrdinary(
+  prompts: GamePrompt[], remaining: GamePrompt[], quota: PromptCategory[], random: () => number, previousId?: string,
+): { entry: GamePrompt; remainingBag: GamePrompt[]; ordinaryCategories: PromptCategory[] } {
+  const categories = quota.length > 0 ? [...quota] : categoryCycle(prompts, random);
+  const firstCategory = categories[0];
+  if (!prompts.some(prompt => promptCategory(prompt) === firstCategory && prompt.id !== previousId)) {
+    let alternative = categories.findIndex(category => prompts.some(prompt => promptCategory(prompt) === category && prompt.id !== previousId));
+    if (alternative < 0 && prompts.some(prompt => prompt.id !== previousId)) {
+      categories.push(...categoryCycle(prompts, random));
+      alternative = categories.findIndex(category => prompts.some(prompt => promptCategory(prompt) === category && prompt.id !== previousId));
+    }
+    if (alternative > 0) [categories[0], categories[alternative]] = [categories[alternative], categories[0]];
+  }
+  const category = categories.shift()!;
+  let bag = remaining;
+  if (!bag.some(prompt => promptCategory(prompt) === category)) {
+    bag = [...bag, ...shuffledBag(prompts.filter(prompt => promptCategory(prompt) === category), random, previousId)];
+  }
+  const entry = bag.find(prompt => promptCategory(prompt) === category && prompt.id !== previousId)
+    ?? bag.find(prompt => promptCategory(prompt) === category)!;
+  return { entry, remainingBag: bag.filter(prompt => prompt.id !== entry.id), ordinaryCategories: categories };
+}
+
 function chooseScenario(prompt: GamePrompt, random: () => number, difficulty: 1 | 2 | 3): GamePrompt {
   if (prompt.variants?.length) {
     const eligible = prompt.variants.filter(variant => variant.difficulty <= difficulty);
@@ -48,8 +90,9 @@ export function createRound(options: RoundOptions = {}): RoundState {
   if (!Number.isFinite(durationMs) || durationMs <= 0) {
     throw new Error('Round duration must be positive.');
   }
-  const [entry, ...remainingBag] = shuffledBag(prompts, options.random ?? Math.random);
-  const prompt = chooseScenario(entry, options.random ?? Math.random, 1);
+  const random = options.random ?? Math.random;
+  const { entry, remainingBag, ordinaryCategories } = drawOrdinary(prompts, shuffledBag(prompts, random), [], random);
+  const prompt = chooseScenario(entry, random, 1);
   return {
     phase: 'ready', pausedPhase: 'playing', difficulty: 1,
     themedRun: null, cleanRuns: 0, lastRunAward: 0, ordinaryPromptsSinceRun: 0, milestones: [], awards: [],
@@ -57,7 +100,7 @@ export function createRound(options: RoundOptions = {}): RoundState {
     roundRemainingMs: durationMs, promptRemainingMs: prompt.deadlineMs,
     successRemainingMs: 0, countdownRemainingMs: 0, countdownKind: 'resume',
     score: 0, completions: 0, errors: 0, timeouts: 0, streak: 0, bestStreak: 0, multiplier: 1,
-    lastAward: 0, promptHadError: false, remainingBag, options,
+    lastAward: 0, promptHadError: false, remainingBag, ordinaryCategories, options,
   };
 }
 
@@ -74,15 +117,16 @@ function planThemedRun(bag: GamePrompt[], previousId: string, random: () => numb
   const entries = ordered.slice(0, THEMED_RUN_LENGTH);
   const entryIds = entries.map(entry => entry.id);
   return {
-    bag: [...entries, ...bag.filter(entry => !entryIds.includes(entry.id))],
+    bag,
     themedRun: { theme: first.theme!, entryIds, completed: 0, index: 0, flawless: true, basePoints: entries.reduce((total, entry) => total + entry.basePoints, 0) },
   };
 }
 
 function nextPrompt(state: RoundState): RoundState {
-  let bag = state.remainingBag.length > 0
-    ? state.remainingBag
-    : shuffledBag(state.options.prompts ?? GAME_PROMPTS, state.options.random ?? Math.random, state.prompt.id);
+  const prompts = state.options.prompts ?? GAME_PROMPTS;
+  const random = state.options.random ?? Math.random;
+  let bag = state.remainingBag;
+  let ordinaryCategories = state.ordinaryCategories;
   let themedRun = state.themedRun && state.themedRun.index < state.themedRun.entryIds.length - 1
     ? { ...state.themedRun, index: state.themedRun.index + 1 }
     : null;
@@ -93,13 +137,20 @@ function nextPrompt(state: RoundState): RoundState {
     themedRun = plan.themedRun;
     if (themedRun) ordinaryPromptsSinceRun = 0;
   }
-  const [entry, ...remainingBag] = bag;
+  let entry: GamePrompt;
+  let remainingBag: GamePrompt[];
+  if (themedRun) {
+    entry = bag.find(prompt => prompt.id === themedRun.entryIds[themedRun.index])!;
+    remainingBag = bag.filter(prompt => prompt.id !== entry.id);
+  } else {
+    ({ entry, remainingBag, ordinaryCategories } = drawOrdinary(prompts, bag, ordinaryCategories, random, state.prompt.id));
+  }
   const elapsedMs = (state.options.durationMs ?? 90_000) - state.roundRemainingMs;
   const difficulty = elapsedMs >= 60_000 ? 3 : elapsedMs >= 30_000 ? 2 : 1;
   const prompt = chooseScenario(entry, state.options.random ?? Math.random, difficulty);
   return {
     ...state, phase: 'playing', difficulty, themedRun, ordinaryPromptsSinceRun,
-    prompt, remainingBag, promptRemainingMs: prompt.deadlineMs,
+    prompt, remainingBag, ordinaryCategories, promptRemainingMs: prompt.deadlineMs,
     successRemainingMs: 0, acceptedKeys: [], blockedCodes: [...state.heldCodes], previousStepHeldCodes: [], promptHadError: false,
     lastRunAward: 0, milestones: [],
   };

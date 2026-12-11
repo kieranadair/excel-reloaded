@@ -12,10 +12,26 @@ Decksheet, RoboCopy, Luke Cellwalker, Zero Cell, Nia Array, Sheet Racer and
 0.08. Selection uses an equal-card four-column/two-row keyboard grid. Menu activation
 is keyboard-only. Results Enter returns to selection before the next round.
 
-Current scope: 35 equally weighted entries covering 23 shortcut families
-and six formulas: AVERAGE, MIN, MAX, SUMIF, COUNTIF and XLOOKUP. AutoSum
-covers SUM; INDEX/MATCH is omitted because XLOOKUP earns the lookup slot.
-Variants provide variety without adding sampling weight. There is no Skip.
+Current scope: 55 entries: 40 shortcut entries covering 28 families, plus
+15 formulas: AVERAGE, MIN, MAX, SUMIF, COUNTIF, XLOOKUP, IF, IFERROR, SUMIFS,
+COUNTIFS, SUMPRODUCT, AGGREGATE, XNPV, XIRR and EOMONTH. AutoSum covers SUM;
+INDEX/MATCH remains omitted because XLOOKUP earns the lookup slot.
+Ordinary selection uses shuffled four-shortcut/one-formula cycles, with fair
+entry bags within each group. Variants add variety without sampling weight.
+Five-challenge rings consume those same inventories and pause the ordinary
+quota; no compensating prompts are forced afterward. There is no Skip.
+
+New shortcut practice includes whole-record ascending/descending sorting,
+formula editing/view, visible/constant/formula selections, clearing trace
+arrows, worksheet naming/insertion and decimal precision. Repeated insertion
+selects one row/column and uses Ctrl+Shift+Equal twice with separate presses;
+the sheet shows each insertion. Single insertion retains its dialog path.
+
+PivotTable practice opens creation and confirms a prepared source and new
+worksheet. Clearly labelled game-assisted field setup then places Region in
+Rows and Revenue in Values and reveals the summary. It does not claim Excel
+normally chooses fields automatically. Assistance adds no extra score or
+completion; it reveals within the existing success hold.
 
 One full-screen Split deck: solid sheet on the left, nearby translucent
 input panel with its own thin yellow outline, compact score and enlarged

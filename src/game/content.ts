@@ -1,3 +1,6 @@
+import { AUDIT_PROMPTS } from './audit-content';
+import { WORKBOOK_PROMPTS } from './workbook-content';
+import { PIVOT_PROMPTS } from './pivot-content';
 import { withRunTheme } from './run-themes';
 import { FINANCE_PROMPTS } from './finance-content';
 import { FORMULA_PROMPTS } from './formula-content';
@@ -101,4 +104,4 @@ export const RIBBON_PROMPTS: GamePrompt[] = [{
   callout: 'ROOM TO GROW!',
 }];
 
-export const GAME_PROMPTS: GamePrompt[] = [...CHORD_PROMPTS, ...RIBBON_PROMPTS, ...FINANCE_PROMPTS, ...FORMULA_PROMPTS].map(withRunTheme);
+export const GAME_PROMPTS: GamePrompt[] = [...CHORD_PROMPTS, ...RIBBON_PROMPTS, ...FINANCE_PROMPTS, ...FORMULA_PROMPTS, ...AUDIT_PROMPTS, ...WORKBOOK_PROMPTS, ...PIVOT_PROMPTS].map(withRunTheme);

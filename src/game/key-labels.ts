@@ -1,5 +1,6 @@
 const keyLabels: Record<string, string> = {
   Control: 'Ctrl', Shift: 'Shift', Alt: 'Alt', Space: 'Space', Equal: '=', Minus: '−',
+  Backquote: '`', Semicolon: ';',
   ArrowUp: '↑', ArrowDown: '↓', ArrowLeft: '←', ArrowRight: '→', PageUp: 'Page Up', PageDown: 'Page Down',
 };
 

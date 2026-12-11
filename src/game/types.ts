@@ -28,6 +28,9 @@ export interface PromptInput {
 }
 
 export interface SheetAppearance {
+  selectedCells?: { row: number; column: number }[];
+  hiddenRows?: number[];
+  editing?: boolean;
   referenceCells?: { row: number; column: number }[];
   bold?: boolean;
   outline?: boolean;
@@ -63,7 +66,7 @@ export interface GamePrompt {
   basePoints: number;
   deadlineMs: number;
   sheet: {
-    frames?: { afterStep: number; formula: string; selection: number[]; appearance?: SheetAppearance }[];
+    frames?: { afterStep: number; formula: string; selection: number[]; rows?: SheetRow[]; appearance?: SheetAppearance }[];
     successMessage?: string;
     columnWidth?: { before: number; after: number };
     heading: string;
@@ -71,8 +74,12 @@ export interface GamePrompt {
     rows: SheetRow[];
     afterRows?: SheetRow[];
     columnHeadings?: string[];
+    afterColumnHeadings?: string[];
+    rowHeading?: string;
+    afterRowHeading?: string;
     appearance?: { before: SheetAppearance; after: SheetAppearance };
     tabs?: string[];
+    afterTabs?: string[];
     selection: number[];
   };
   variants?: {
@@ -100,6 +107,13 @@ export interface GamePrompt {
     initialOption: string;
     selectedOption: string;
     selectionAfterStep: number;
+  };
+  pivot?: {
+    sourceRange: string;
+    destination: string;
+    dialogAfterStep: number;
+    confirmationStep: number;
+    fields: { name: string; area: 'Rows' | 'Values' }[];
   };
   milestones?: { afterStep: number; label: string }[];
   callout: string;
@@ -151,6 +165,7 @@ export interface RoundState {
   lastAward: number;
   promptHadError: boolean;
   remainingBag: GamePrompt[];
+  ordinaryCategories: ('shortcut' | 'formula')[];
   options: RoundOptions;
 }
 

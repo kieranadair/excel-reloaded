@@ -220,20 +220,38 @@ const insertStructure = withVariants(singleInsert('rows'), [{
   id: 'column', difficulty: 2, title: columnInsertion.title, instruction: columnInsertion.instruction, keys: columnInsertion.keys,
   sheet: columnInsertion.sheet, dialog: columnInsertion.dialog,
 }]);
-const multipleRowSheet: Sheet = {
-  ...model, selection: [1], formula: 'Start in B3 · select two rows before inserting',
-  appearance: { before: { selectionMode: 'cells', selectedColumns: [0] }, after: { selectionMode: 'rows', rangeAddress: '3:4' } },
-  afterRows: [modelRows[0], { label: 'New blank row', before: '—', after: '—' }, { label: 'New blank row', before: '—', after: '—' }, ...modelRows.slice(1)],
-  frames: [
-    { afterStep: 1, formula: 'Row3 selected · extend to row4', selection: [1], appearance: { selectionMode: 'rows', rangeAddress: '3:3' } },
-    { afterStep: 2, formula: 'Rows3:4 selected · insert two blank rows', selection: [1, 2], appearance: { selectionMode: 'rows', rangeAddress: '3:4' } },
-    { afterStep: 3, formula: 'Two blank rows inserted at rows3:4', selection: [1, 2], appearance: { selectionMode: 'rows', rangeAddress: '3:4' } },
-  ],
-  successMessage: 'Two blank rows inserted at rows3:4 · existing rows shifted down together.',
-};
-const insertManyRows = orderedPrompt('insert-many-rows', 'insert-structure', 'INSERT TWO ROWS',
-  'Select row3, extend the selection to row4, then insert two blank rows above the selection.',
-  [chordStep(['Shift', 'Space']), chordStep(['Shift', 'ArrowDown']), chordStep(['Control', 'Shift', 'Equal'])], multipleRowSheet);
+function multipleInsert(axis: 'rows' | 'columns'): GamePrompt {
+  const rows = axis === 'rows';
+  const selected: SheetAppearance = rows
+    ? { selectionMode: 'rows', rangeAddress: '3:3' }
+    : { selectionMode: 'columns', selectedColumns: [0], rangeAddress: 'B:B' };
+  const base = structuralSheet('insert', axis);
+  const firstRows = rows ? base.afterRows! : base.rows.map(row => ({
+    ...row, before: '—', after: '—',
+    extraCells: [{ before: row.before, after: row.before }, { before: row.extraCells![0].before, after: row.extraCells![0].before }],
+  }));
+  const finalRows = rows
+    ? [modelRows[0], { label: 'New blank row', before: '—', after: '—' }, ...firstRows.slice(1)]
+    : firstRows.map(row => ({ ...row, extraCells: [{ before: '—', after: '—' }, row.extraCells![0]] }));
+  return orderedPrompt('insert-many-rows', 'insert-structure', `INSERT TWO ${rows ? 'ROWS' : 'COLUMNS'}`,
+    `Select ${rows ? 'row3' : 'columnB'}, then press Ctrl + Shift + = twice to insert two blank ${axis}.`,
+    [chordStep([rows ? 'Shift' : 'Control', 'Space']), chordStep(['Control', 'Shift', 'Equal']), chordStep(['Control', 'Shift', 'Equal'])], {
+      ...base, formula: `Start in ${rows ? 'B3' : 'B2'} · select one ${rows ? 'row' : 'column'}`,
+      appearance: { before: { selectionMode: 'cells', selectedColumns: [0] }, after: selected },
+      afterRows: finalRows,
+      frames: [
+        { afterStep: 1, formula: `One ${rows ? 'row' : 'column'} selected · insert twice`, selection: base.selection, appearance: selected },
+        { afterStep: 2, formula: `First blank ${rows ? 'row' : 'column'} inserted · insert once more`, selection: base.selection, appearance: selected, rows: firstRows },
+        { afterStep: 3, formula: `Two blank ${axis} inserted in succession`, selection: base.selection, appearance: selected, rows: finalRows },
+      ],
+      successMessage: `Two blank ${axis} inserted · existing ${axis} shifted ${rows ? 'down' : 'right'}.`,
+    });
+}
+const multipleColumns = multipleInsert('columns');
+const insertManyRows = withVariants(multipleInsert('rows'), [{
+  id: 'column', difficulty: 1, title: multipleColumns.title, instruction: multipleColumns.instruction,
+  keys: multipleColumns.keys, sheet: multipleColumns.sheet,
+}]);
 const rowDeletionKeys = [chordStep(['Shift', 'Space']), chordStep(['Control', 'Minus'])];
 const deleteStructure = withVariants(orderedPrompt('delete-structure', 'delete-structure', 'SELECT & DELETE ROW / COLUMN', 'Select row3 with Shift + Space, then delete it with Ctrl + −.', rowDeletionKeys, structuralSelectionSheet('delete', 'rows')), [{
   id: 'column', difficulty: 2, instruction: 'Select columnB with Ctrl + Space, then delete it with Ctrl + −.',

@@ -1,9 +1,29 @@
 # EXCELRELOADED resume
 
-Updated 2026-12-11. Canonical checkout /workspace/excel-reloaded. Public version33 published successfully at existing URL; user acceptance pending. Exact source/version/deployment IDs and concise checks: docs/evidence/release.json. Arcade polish issues01–04 implementation complete: .scratch/arcade-polish/. Keep active scratch until user review, then extract/purge per docs/WORKFLOW.txt.
+Updated 2026-12-11. Canonical checkout /workspace/excel-reloaded.
+Read WORKING_RULES.txt and DEVELOPMENT.txt. Skills cache/fallback location is
+in DEVELOPMENT.txt; Matt Pocock1.3.2 installed/enabled despite catalog omission.
 
-Polish: capitalised brand; five distinct same-theme ring challenges with immediate collapse/cancellation on miss or timeout; missed prompt recoverable, timeout advances normally. Occasional themed catchphrases (six each, >=3 completions apart); cosmetic per-round XL/CELL ranked ladder and varied ring callouts. See ADR0006.144 unit tests, assets/helper checks, TypeScript, root/prefix builds/audits passed; Standards/Spec reviews clear. No agent browser checks.
+Current planning: curriculum expansion spec published locally ready-for-agent;
+review .scratch/curriculum-expansion/spec.md. Eight-ticket proposal in that
+feature's ticket-proposal.txt awaits breakdown approval before issue publication.
+Discovery scope approved: nine formulas, targeted shortcut gaps including
+sorting/assisted PivotTables, repeated row/column insertion. Ordinary sampling
+roughly4:1, rings exempt. ADR0007 accepted, not implemented. Exact answers and
+source inventory in that feature's analysis.txt/intake.txt. Verification:
+trust existing input/sheet; cheap focused automated checks, light user
+play-through afterward. No upfront manual/browser verification gate.
+Production code unchanged; specification awaiting review.
 
-Original arcade tickets01–08 complete; version32 previously accepted. Eight diverse characters, equal4x2 cards, six signatures each, keyboard menus/countdown/replay, multiplier progress and scored results preserved. FX always on; automatic scenes every20 active seconds; selection session-only, Music/Sounds persist. No Skip/backend/saved scores.
+Public version33 published; acceptance pending. docs/evidence/release.json
+holds exact release IDs and checks. .scratch/arcade-polish/ remains active
+until accepted, then extract/purge per docs/WORKFLOW.txt. Polish: uppercase
+brand, five-challenge rings with collapse on miss/timeout, occasional character
+catchphrases and XL/CELL announcers; ADR0006.144 unit tests plus assets/helper,
+TypeScript and root/prefix audits passed before publication.
 
-Read WORKING_RULES.txt and DEVELOPMENT.txt first. Product DESCRIPTION.txt; terms GLOSSARY.md; decisions docs/adr/. Art/provenance unchanged. Original prototype docs/reference/. All browser/visual/audio checks belong to user.
+Eight characters, keyboard menus/countdown/replay, current fullscreen layout,
+FX always on, scenes rotate every20 active seconds. Music/Sounds persist;
+selection session-only. No Skip/backend/saved scores. Original prototype in
+docs/reference/. User performs browser/visual/audio checks. DESCRIPTION.txt,
+GLOSSARY.md and docs/adr/ hold durable product decisions.

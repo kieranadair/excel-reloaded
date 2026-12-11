@@ -5,6 +5,11 @@ Product and layout: DESCRIPTION.txt. Vocabulary: GLOSSARY.md.
 Architecture and constraints: docs/adr/ (read the relevant decision).
 Current release and acceptance: docs/evidence/release.json.
 Active work: .scratch/excel-arcade/CHECKPOINT.md.
+Matt Pocock skills: installed and enabled version1.3.2 under
+/home/agent/.codex/plugins/cache/mattpocock/mattpocock-skills/1.3.2/skills/.
+If absent from the session catalog, read the named SKILL.md there directly
+and load its dependencies. grill-with-docs uses productivity/grilling and
+engineering/domain-modeling. build-with-docs is not a skill in this version.
 
 SETUP
 Node >=22.12, Python >=3.9 and npm. Run npm ci, then npm run dev -- --port 3000.
@@ -29,7 +34,11 @@ src/game/round.ts owns progression, recognition, timing and grouped awards.
 src/game/session.ts owns menus, selection, reveal clock and replay gating.
 src/game/results.ts configures score reveal phases; multiplier.ts owns the
 shared scoring/progress stages. character-selection.ts owns roster IDs/grid.
-src/game/content.ts, finance-content.ts and formula-content.ts own curriculum.
+src/game/content.ts integrates finance-content.ts, formula-content.ts,
+audit-content.ts, workbook-content.ts and pivot-content.ts curriculum.
+PivotPresentation.tsx shows creation and automatic field setup. Scripted sheet
+frames support intermediate row snapshots, exact cell sets and before/after
+worksheet/column labels; presentation is authored, not an Excel engine.
 src/game/prepared-formula.ts supplies assisted formula steps.
 src/game/round-config.ts and run-themes.ts configure milestones and runs.
 src/components/ owns visual components; src/styles.css owns the main layout.

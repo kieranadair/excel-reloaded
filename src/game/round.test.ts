@@ -264,20 +264,27 @@ it('preserves ordered progress through pause and refuses stale countdown modifie
   expect(state.phase).toBe('success');
 });
 
-it('mixes catalogue entries equally while selecting AutoFit fixtures separately', () => {
+it('mixes entries fairly within each category while selecting AutoFit fixtures separately', () => {
   let seed = 42;
   const random = () => { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; };
-  let state = roundReducer(createRound({ random, durationMs: 2_000_000 }), { type: 'start' });
+  let state = roundReducer(createRound({ random, durationMs: 5_000_000, themedRunChance: 0 }), { type: 'start' });
   const seen: string[] = [];
   const headings = new Set<string>();
-  for (let index = 0; index < GAME_PROMPTS.length * 3; index += 1) {
+  for (let index = 0; index < 250; index += 1) {
     seen.push(state.prompt.id);
     if (state.prompt.id === 'autofit-column') headings.add(state.prompt.sheet.heading);
     state = tick(state, state.prompt.deadlineMs);
   }
-  expect(GAME_PROMPTS.length).toBe(35);
-  for (let index = 0; index < seen.length; index += GAME_PROMPTS.length) {
-    expect(new Set(seen.slice(index, index + GAME_PROMPTS.length)).size).toBe(GAME_PROMPTS.length);
+  for (const formula of [false, true]) {
+    const entries = GAME_PROMPTS.filter(prompt => (prompt.kind === 'formula') === formula);
+    const ids = new Set(entries.map(prompt => prompt.id));
+    const categoryDraws = seen.filter(id => ids.has(id));
+    for (let index = 0; index + entries.length <= categoryDraws.length; index += entries.length) {
+      expect(new Set(categoryDraws.slice(index, index + entries.length))).toEqual(ids);
+    }
+  }
+  for (let index = 0; index < seen.length; index += 5) {
+    expect(seen.slice(index, index + 5).filter(id => GAME_PROMPTS.find(prompt => prompt.id === id)!.kind === 'formula')).toHaveLength(1);
   }
   expect(seen.every((id, index) => index === 0 || id !== seen[index - 1])).toBe(true);
   expect(headings.size).toBeGreaterThan(0);

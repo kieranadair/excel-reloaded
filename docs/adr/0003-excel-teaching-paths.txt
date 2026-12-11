@@ -17,8 +17,11 @@ Enter. Show the popup. Ctrl+V,Ctrl,V is a valid post-paste alternative;
 Ctrl+Alt+V is also valid. No measured finance-wide popularity was established.
 
 Teach both insertion cases: Ctrl+Shift+Equal opens Insert, R/C chooses the
-whole row/column and Enter confirms one. Insert two rows uses Shift+Space,
-Shift+Down,Ctrl+Shift+Equal. Delete row/column first selects the entire axis
+whole row/column and Enter confirms one. Revised 2026-12-11: insert two rows
+or columns by selecting one entire row/column with Shift+Space/Ctrl+Space,
+then pressing Ctrl+Shift+Equal twice. Release/re-press Equal; modifiers may
+stay held. Show one insertion before the second; no selection extension.
+Delete row/column first selects the entire axis
 with Shift+Space/Ctrl+Space, then Ctrl+Minus. Physical Equal plus Shift is +.
 Keep standalone selection exercises and row/column scenario variants.
 

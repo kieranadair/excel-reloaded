@@ -1,0 +1,107 @@
+CURRICULUM DISCOVERY — SCOPE APPROVED, SPECIFICATION DRAFTED
+
+Existing baseline: 29 shortcut entries, six formula entries, equal entry
+sampling. Formula arguments are prepared; this trains function names and
+shortcuts, not independent formula construction. More formula names could
+crowd out shortcut practice under the current sampling rule.
+
+SELECTION CRITERIA
+Finance usefulness, distinct action/skill, an intelligible before/after
+sheet, portable Windows browser input, current native Excel behaviour.
+Exclude add-in-only commands from the native curriculum. Avoid counting
+alternate paths to one command as independent entries without a reason.
+
+PROVISIONAL FORMULA PRIORITIES
+Strong additions: IF, IFERROR, SUMIFS, COUNTIFS, SUMPRODUCT, AGGREGATE.
+They extend model logic, error handling, criteria and weighted calculations.
+Finance-specific second group: XNPV, XIRR, EOMONTH; consider NPV/IRR only
+with clear date/period context distinguishing their use from XNPV/XIRR.
+Text-cleanup group: LEFT/RIGHT/MID, TRIM, SEARCH. Useful, but priority depends
+on whether this round targets model building or broader finance workpapers.
+INDEX/MATCH would revisit the existing deliberate omission in favour of
+XLOOKUP. INDIRECT/OFFSET, database formulas, legacy array entry and VBA are
+lower priority for this speed/name-entry format. Not permanently excluded.
+
+SHORTCUT OPPORTUNITIES
+Auditing: edit formula, show formulas, immediate precedents, Go To Special
+(constants/formulas/visible cells), remove tracing arrows.
+Model formatting: decimal places, date/general format, wrap text, italic,
+underline, clear formatting; many overlap existing formatting skills.
+Workbook structure: rename/new worksheet, hide/unhide, repeated insertion.
+Data preparation: sorting, remove duplicates, text to columns, table creation.
+Dialog-heavy goals/pivots/charts should earn inclusion by showing a meaningful
+selection and outcome, not merely opening a menu. Save/close/print/switch-app
+commands are low priority because of weak sheet feedback/browser conflicts.
+
+OPEN DECISIONS
+1. Size and breadth of this expansion, including specialist finance formulas.
+2. Formula/shortcut sampling balance when catalogue size changes.
+3. Whether prepared arguments remain fully assisted (recommend preserve).
+4. Deeper dialog flows versus familiar fast self-contained actions.
+5. Which browser-conflicting candidates warrant a small user keyboard test.
+
+Verification: cheap automated engine/catalogue checks by agent; targeted
+Windows Excel and browser checks by user. Existing evidence is reusable.
+
+DISCOVERY ROUND 1 — USER ANSWERS
+Q1: Do not cover every cheat sheet; use them to identify worthwhile omissions.
+No proposed formula list is approved in full by this answer.
+Q2: Stick with current conventions: boxed typed function name, prepared
+arguments outside it, Enter confirmation; illustrative sheet, no execution.
+Q3: Sorting is in scope. PivotTables are in scope with suitable graphics
+and ergonomic assisted/user inputs. Goal Seek is out of scope this round.
+Exact sorting/PivotTable teaching paths and assistance remain to be settled.
+
+NEXT FRONTIER
+PivotTable boundary: teach native creation/confirmation with clearly
+illustrative automatic field arrangement, versus user-driven field setup.
+Sampling: preserve roughly existing shortcut/formula mix versus equal
+entry weight as the catalogue grows. Final catalogue shortlist follows.
+
+DISCOVERY ROUND 2 — USER ANSWERS
+Q4 Yes: player performs PivotTable creation shortcut and confirms source/
+destination. Game automatically arranges fields in a clear illustrative
+step. Assistance must be visually distinct from required input and must
+not imply native Excel automatically chooses this field arrangement.
+Q5 Yes: target roughly four shortcut prompts per formula prompt over time,
+randomised within each group. How themed runs interact with that target
+remains to be specified; do not silently discard five-formula rings.
+
+NEXT FRONTIER
+Review a concrete shortlist for formula and shortcut scope. No code changes.
+
+DISCOVERY ROUND 3 — USER ANSWER: “Yes to all”
+Q6 Approved additions: IF, IFERROR, SUMIFS, COUNTIFS, SUMPRODUCT, AGGREGATE,
+XNPV, XIRR, EOMONTH. Retain existing six formulas. Text functions and more
+lookup methods deferred, rather than blanket coverage of the source sheets.
+Q7 Approved shortcut scope: ascending/descending sort with whole records;
+assisted PivotTable creation; edit formula; toggle formula view; select
+visible cells, constants or formulas; remove tracing arrows; rename and
+insert worksheets; increase/decrease decimals; repeated row/column insert
+correction. Native Windows paths and browser conflicts need verification.
+Q8 Approved: roughly4:1 shortcut/formula target applies to ordinary sampling;
+five same-theme rings may temporarily deviate. Do not interrupt rings or
+force compensating prompts merely to hit the ratio.
+
+DISCOVERY CLOSE
+User has confirmed the proposed scope. Next: /to-spec, then /to-tickets,
+then implementation after approval. Keep existing input, scoring and visual
+conventions unless explicitly revised in the specification. Research exact
+teaching paths from primary sources and use small targeted user checks for
+uncertain native/browser behaviour. Do not turn lack of verification into
+an assumed path or silently omit an approved command.
+No production code changes remain; unshipped tests from the reverted
+experiment are not evidence for an implementation of this scope.
+
+SPECIFICATION
+spec.md published locally with ready-for-agent triage status; specification
+review and revised verification split pending. User requested an adjustment
+to the proposed verification split; clarification question is outstanding.
+Eleven new shortcut entry groupings and deterministic shuffled4:1 category
+cycles are explicit specification defaults, not additional discovery answers.
+
+VERIFICATION REVISION — RESOLVED
+User: “Assume functionality.” Existing key inputs/sheet are trusted. Mostly
+saved patterns and new combinations; user checks after completion without
+steep manual verification. Spec revised to cheap focused automated checks,
+no upfront browser/native gate, one light user play-through at the end.

@@ -1,3 +1,4 @@
+import { PivotPresentation } from './components/PivotPresentation';
 import { RunIntroduction } from './components/RunPresentation';
 import { challengeHeadlines } from './presentation/challenge-headlines';
 import { useCallback, useEffect, useRef, useState } from 'react';
@@ -90,17 +91,18 @@ function PromptDialog({ state }: { state: RoundState }) {
 }
 
 export function ScriptedSheet({ state, completed }: { state: RoundState; completed: boolean }) {
-  const { sheet, dialog } = state.prompt;
-  const dialogOpen = dialog && state.acceptedKeys.length >= dialog.afterStep && state.acceptedKeys.length < dialog.untilStep;
+  const { sheet, dialog, pivot } = state.prompt;
+  const dialogOpen = (dialog && state.acceptedKeys.length >= dialog.afterStep && state.acceptedKeys.length < dialog.untilStep)
+    || (pivot && !completed && state.acceptedKeys.length >= pivot.dialogAfterStep && state.acceptedKeys.length < pivot.confirmationStep);
   const frame = sheet.frames?.filter(cue => cue.afterStep <= state.acceptedKeys.length).at(-1);
   const appearance = { ...(completed ? sheet.appearance?.after : sheet.appearance?.before), ...frame?.appearance };
   const selection = frame?.selection ?? sheet.selection;
-  const rows = completed ? sheet.afterRows ?? sheet.rows : sheet.rows;
+  const rows = completed ? sheet.afterRows ?? sheet.rows : frame?.rows ?? sheet.rows;
   const columnCount = Math.max(1, ...rows.map(row => 1 + (row.extraCells?.length ?? 0)));
   const selectedColumns = appearance.selectionMode === 'rows'
     ? Array.from({ length: columnCount }, (_, index) => index)
     : appearance.selectedColumns ?? [0];
-  const columnHeadings = sheet.columnHeadings ?? Array.from({ length: columnCount }, (_, index) => `${String.fromCharCode(66 + index)} / ${index === 0 ? 'FY25' : `FY${25 + index}`}`);
+  const columnHeadings = (completed ? sheet.afterColumnHeadings ?? sheet.columnHeadings : sheet.columnHeadings) ?? Array.from({ length: columnCount }, (_, index) => `${String.fromCharCode(66 + index)} / ${index === 0 ? 'FY25' : `FY${25 + index}`}`);
   const firstSelectedRow = Math.min(...selection) + 2;
   const lastSelectedRow = Math.max(...selection) + 2;
   const firstSelectedColumn = String.fromCharCode(66 + Math.min(...selectedColumns));
@@ -113,7 +115,7 @@ export function ScriptedSheet({ state, completed }: { state: RoundState; complet
         ? `${firstSelectedColumn}${firstSelectedRow}`
         : `${firstSelectedColumn}${firstSelectedRow}:${lastSelectedColumn}${lastSelectedRow}`;
   const selectedAddress = appearance.rangeAddress ?? inferredAddress;
-  const tabs = sheet.tabs ?? ['FORECAST'];
+  const tabs = (completed ? sheet.afterTabs ?? sheet.tabs : sheet.tabs) ?? ['FORECAST'];
   const activeTab = appearance.activeTab ?? tabs[0];
   const traceRows = appearance.traceRows ?? [];
   const selectedRow = selection[0] ?? 0;
@@ -124,8 +126,9 @@ export function ScriptedSheet({ state, completed }: { state: RoundState; complet
     <section className="sheet-panel" aria-label="Spreadsheet illustration">
       <div className="sheet-heading"><span>{sheet.heading}</span></div>
       <WorkbookRibbon state={state} completed={completed} />
-      <div className="formula-bar"><span>{selectedAddress} · SELECTED RANGE</span><strong>{frame?.formula ?? sheet.formula}</strong></div>
+      <div className="formula-bar"><span>{selectedAddress} · SELECTED RANGE</span><strong>{appearance.editing && <span className="sheet-edit-mode">EDIT · </span>}{frame?.formula ?? sheet.formula}</strong></div>
       <div className={`sheet-table-wrap${appearance.grouped ? ' sheet-grouped' : ''}${dialogOpen ? ' dialog-open' : ''}`}>
+        <PivotPresentation state={state} completed={completed} />
         <PromptDialog state={state} />
         {appearance.grouped && <div className="sheet-group-marker" style={{ top: `${((Math.min(...selection) + 1) / (rows.length + 1)) * 100}%`, height: `${((Math.max(...selection) - Math.min(...selection) + 1) / (rows.length + 1)) * 100}%` }} aria-label="Detail rows grouped"><span>−</span></div>}
         <table className={`${appearance.gridlines === false ? ' sheet-no-gridlines' : ''}${appearance.frozen ? ' sheet-frozen' : ''}`} data-column-fitted={sheet.columnWidth ? completed : undefined}>
@@ -133,16 +136,19 @@ export function ScriptedSheet({ state, completed }: { state: RoundState; complet
             <col style={{ width: columnCount >= 3 ? '34%' : columnCount === 2 ? '42%' : '54%' }} />
             {Array.from({ length: columnCount }, (_, column) => <col key={column} />)}
           </colgroup>}
-          <thead><tr><th scope="col">A / METRIC{appearance.filter && <span className="sheet-filter" aria-label="Filter available">▾</span>}</th>{columnHeadings.map((heading, column) => <th scope="col" key={column} className={sheet.columnWidth || (appearance.selectionMode === 'columns' && selectedColumns.includes(column)) ? 'selected-column' : ''}>{heading}{appearance.filter && <span className="sheet-filter" aria-label="Filter available">▾</span>}</th>)}</tr></thead>
+          <thead><tr><th scope="col">{(completed ? sheet.afterRowHeading ?? sheet.rowHeading : sheet.rowHeading) ?? 'A / METRIC'}{appearance.filter && <span className="sheet-filter" aria-label="Filter available">▾</span>}</th>{columnHeadings.map((heading, column) => <th scope="col" key={column} className={sheet.columnWidth || (appearance.selectionMode === 'columns' && selectedColumns.includes(column)) ? 'selected-column' : ''}>{heading}{appearance.filter && <span className="sheet-filter" aria-label="Filter available">▾</span>}</th>)}</tr></thead>
           <tbody>
             {rows.map((row, index) => {
+              if (appearance.hiddenRows?.includes(index)) return null;
               const rowSelected = appearance.selectionMode === 'columns' || selection.includes(index);
               const cells = [{ before: row.before, after: row.after }, ...(row.extraCells ?? [])];
               return (
                 <tr key={`${state.prompt.id}-${index}`}>
                   <th scope="row" className={rowSelected && appearance.selectionMode === 'rows' ? 'selected-row-label' : ''}>{row.label}</th>
                   {cells.map((cell, column) => {
-                    const selected = rowSelected && selectedColumns.includes(column);
+                    const selected = appearance.selectedCells
+                      ? appearance.selectedCells.some(cell => cell.row === index && cell.column === column)
+                      : rowSelected && selectedColumns.includes(column);
                     const changed = completed && selected;
                     const outline = appearance.outline && selected;
                     const className = [
@@ -170,7 +176,7 @@ export function ScriptedSheet({ state, completed }: { state: RoundState; complet
           })}
         </svg>}
       </div>
-      {(appearance.frozen || appearance.trace) && <div className="sheet-state-cue">{appearance.frozen ? 'FROZEN · HEADER ROW + METRIC COLUMN' : appearance.trace === 'precedents' ? 'PRECEDENTS · INPUTS → FORMULA' : 'DEPENDENTS · VALUE → FORMULAS'}</div>}
+      {(appearance.frozen || (appearance.trace && traceRows.length > 0)) && <div className="sheet-state-cue">{appearance.frozen ? 'FROZEN · HEADER ROW + METRIC COLUMN' : appearance.trace === 'precedents' ? 'PRECEDENTS · INPUTS → FORMULA' : 'DEPENDENTS · VALUE → FORMULAS'}</div>}
       {completed && <div className="sheet-change" aria-live="polite">
         <span className="sheet-change-label">APPLIED</span>
         <strong>+{state.lastAward.toLocaleString('en-US')} points</strong>
