@@ -2,7 +2,7 @@
 
 Status: ready-for-agent
 Completion: implemented; integrated checks and both reviews clear; version34 published
-User acceptance: ticket breakdown approved 2026-12-11; light play-through pending
+User acceptance: version34 accepted 2026-12-11, “Looks good”
 
 Blocked by: 01,02,03,04,05,06,07.
 Deliver: whole expanded catalogue with compatible themes/combos, portable

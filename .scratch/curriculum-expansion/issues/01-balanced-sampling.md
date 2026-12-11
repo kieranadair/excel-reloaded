@@ -2,7 +2,7 @@
 
 Status: ready-for-agent
 Completion: implemented; focused checks passed
-User acceptance: ticket breakdown approved 2026-12-11
+User acceptance: version34 accepted 2026-12-11, “Looks good”
 
 Blocked by: None.
 Deliver: existing playable catalogue drawn through shuffled4:1 ordinary

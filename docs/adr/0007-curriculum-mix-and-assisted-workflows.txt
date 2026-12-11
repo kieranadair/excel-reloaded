@@ -1,5 +1,5 @@
 ADR 0007 — Curriculum mix and assisted workflows
-Accepted and implemented: 2026-12-11. User play-through pending.
+Accepted and implemented: 2026-12-11. Version34 accepted by user: “Looks good”.
 
 Context
 Expanding formula coverage under equal-entry sampling would increase the

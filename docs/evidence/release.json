@@ -12,7 +12,7 @@
   "note": "Curriculum expansion tickets01\u201308:55entries (40shortcuts/15formulas), 4:1ordinary sampling, assisted PivotTable, auditing/sorting/workbook additions and repeated axis insertion.",
   "version_number": 34,
   "chosenLayout": "split",
-  "currentVersionAcceptance": "pending-user",
+  "currentVersionAcceptance": "accepted",
   "previousUserAcceptance": {
     "date": "2026-12-11",
     "quote": "Looks good.",
@@ -155,7 +155,7 @@
         "base": "539136e329a44acdf5e42bba940b6287b6d1971a"
       },
       "browser": "No agent browser checks. Existing input/sheet functionality trusted per user; no up-front manual verification gate.",
-      "user": "Light play-through pending; no acceptance claimed.",
+      "user": "Accepted version34: Looks good (2026-12-11); overall release feedback.",
       "archive": {
         "sha256": "93046bd4ff6b593d47cb3cb91267ee3e2611fa301b88ba76a2cb8fcb34bb84b4",
         "files": 44,
@@ -180,7 +180,12 @@
     23
   ],
   "historyCommit": "8e5f43008ed2e122d1fa2d6774c471e8e6a86826",
-  "userAcceptance": null,
+  "userAcceptance": {
+    "date": "2026-12-11",
+    "quote": "Looks good",
+    "appliesToVersion": 34,
+    "scope": "Overall release acceptance; no additional detailed native/browser results claimed."
+  },
   "arcadeFeatureCompletion": {
     "date": "2026-12-11",
     "tickets": [

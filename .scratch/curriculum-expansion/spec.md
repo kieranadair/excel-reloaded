@@ -2,8 +2,8 @@
 
 Type: feature specification
 Status: ready-for-agent
-Completion: implemented and published version34; user play-through pending
-User acceptance: specification and ticket breakdown approved 2026-12-11; release feedback pending
+Completion: implemented, published and accepted version34
+User acceptance: specification and ticket breakdown approved 2026-12-11; version34 accepted: “Looks good”
 Blockers: none
 
 ## Problem Statement

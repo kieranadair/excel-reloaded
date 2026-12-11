@@ -8,7 +8,7 @@ Curriculum expansion tickets01–08 complete and public version34 deployed.
 Exact source/version/deployment IDs and checks: docs/evidence/release.json.
 193unit tests, assets/helper checks, TypeScript, root/prefix builds/offline
 audits passed. Spec review clear; Standards checkpoint finding fixed and
-confirmed clear. User light play-through pending; no acceptance invented.
+confirmed clear. User accepted version34: “Looks good”. Overall release acceptance only.
 Implementation15c7bcf, reviewed checkpoint9014a35; later evidence-only commit
 needs no redeploy. Approved spec/issues: .scratch/curriculum-expansion/.
 
@@ -20,7 +20,8 @@ Existing input/sheet trusted: cheap checks plus light user play-through;
 no up-front manual/browser verification gate. Native authored paths/evidence
 limits in docs/evidence/curriculum-paths.json.
 
-Keep active curriculum scratch until accepted; extract/purge per docs/WORKFLOW.
+Next housekeeping: accepted curriculum scratch can be captured/purged per
+docs/WORKFLOW; preserve current spec/ticket history in Git.
 Prior arcade-polish scratch remains pending acceptance too. Current fullscreen
 layout/eight characters/FX/audio retained. No Skip/backend/saved scores.
 Prototype docs/reference/. Product DESCRIPTION.txt, terms GLOSSARY.md, decisions
