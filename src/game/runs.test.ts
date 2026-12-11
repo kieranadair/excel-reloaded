@@ -127,6 +127,7 @@ describe('difficulty and themed runs', () => {
     state = roundReducer(state, { type: 'keyDown', code: 'KeyA' });
     expect(state.phase).toBe('results');
     expect(state.completions).toBe(6);
+    expect(state.awards.filter(award => award.kind === 'run')).toEqual([]);
     expect(state.score).toBe(160_000);
     expect(state.lastRunAward).toBe(0);
     expect(state.cleanRuns).toBe(0);
@@ -201,6 +202,11 @@ describe('difficulty and themed runs', () => {
     expect(state.lastAward).toBe(60_000);
     expect(state.lastRunAward).toBe(20_000);
     expect(state.score).toBe(360_000);
+    expect(state.awards).toEqual([
+      { kind: 'streak', name: 'HOT STREAK!', count: 1, bonus: 0 },
+      { kind: 'streak', name: 'MODEL MAYHEM!', count: 1, bonus: 0 },
+      { kind: 'run', name: 'MODEL BUILDER!', count: 1, bonus: 20000 },
+    ]);
     expect(state.milestones).toEqual([
       { id: '10-streak', kind: 'streak', text: 'MODEL MAYHEM!', bonus: 0 },
       { id: '10-run', kind: 'run', text: 'MODEL BUILDER!', bonus: 20_000 },
@@ -268,4 +274,36 @@ it('counts successful run prompts for the avatar ring without filling it for a t
   state = complete(state);
   expect(state.themedRun?.completed).toBe(2);
   expect(state.lastRunAward).toBe(0);
+});
+
+it('retains and groups earned run bonuses and streak milestones through prompt changes, then resets on a new round', () => {
+  let state = start(Array.from({ length: 40 }, (_, index) => prompt(`entry-${index}`)));
+  for (let i = 0; i < 21; i++) state = next(state);
+  expect(state.awards).toEqual([
+    { kind: 'streak', name: 'HOT STREAK!', count: 1, bonus: 0 },
+    { kind: 'run', name: 'MODEL BUILDER!', count: 3, bonus: 60000 },
+    { kind: 'streak', name: 'MODEL MAYHEM!', count: 1, bonus: 0 },
+    { kind: 'streak', name: 'KEYBOARD OVERDRIVE!', count: 1, bonus: 0 },
+  ]);
+  expect(state.score).toBe(1100000);
+  const awards = state.awards;
+  state = tick(state, 90000);
+  expect(state.phase).toBe('results');
+  expect(state.awards).toEqual(awards);
+  expect(state.score).toBe(1100000);
+  state = roundReducer(state, { type: 'start' });
+  expect(state.awards).toEqual([]);
+  expect(state.score).toBe(0);
+});
+
+
+it('counts a re-earned streak milestone without fabricating a bonus', () => {
+  let state = start([prompt('single', false)], () => 0, 0);
+  state = ordinaryFive(state);
+  expect(state.awards).toEqual([{ kind: 'streak', name: 'HOT STREAK!', count: 1, bonus: 0 }]);
+  state = roundReducer(state, { type: 'keyDown', code: 'KeyX' });
+  state = roundReducer(state, { type: 'keyUp', code: 'KeyX' });
+  state = next(state);
+  state = ordinaryFive(state);
+  expect(state.awards).toEqual([{ kind: 'streak', name: 'HOT STREAK!', count: 2, bonus: 0 }]);
 });

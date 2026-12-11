@@ -114,6 +114,13 @@ export interface RoundOptions {
   prompts?: GamePrompt[];
 }
 
+export interface RoundAward {
+  kind: 'run' | 'streak';
+  name: string;
+  count: number;
+  bonus: number;
+}
+
 export interface RoundState {
   phase: RoundPhase;
   pausedPhase: 'playing' | 'success';
@@ -123,6 +130,7 @@ export interface RoundState {
   lastRunAward: number;
   ordinaryPromptsSinceRun: number;
   milestones: PresentationMilestone[];
+  awards: RoundAward[];
   prompt: GamePrompt;
   acceptedKeys: string[];
   heldCodes: string[];

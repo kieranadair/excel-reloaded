@@ -205,6 +205,7 @@ it('plays from the initial countdown, stays silent in menus, and preserves pause
   sync();
   vi.advanceTimersByTime(1000);
   expect(music.volume).toBe(0);
+  session = sessionReducer(session, { type: 'tick', elapsedMs: 3000 });
   enter();
   sync();
   const replayCalls = music.play.mock.calls.length;

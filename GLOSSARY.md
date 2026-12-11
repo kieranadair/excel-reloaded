@@ -75,3 +75,12 @@ A challenge whose execution window expired before completion. It is distinct fro
 
 **Multiplier progress**:
 Progress from clean challenge completions towards the next streak multiplier. A miss or timeout clears it; finishing a challenge containing a miss does not rebuild it.
+
+**Round award**:
+A grouped record of an actually earned flawless-run bonus or streak
+milestone in the current round. Repeated achievements accumulate counts;
+only run awards carry bonus points, already included in the final score.
+
+**Results reveal**:
+The unskippable end-of-round explosion and score count-up before statistics,
+awards and Play Again become available. It cannot change the final score.

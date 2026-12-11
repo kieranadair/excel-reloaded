@@ -5,7 +5,7 @@ import { type RoundEvent, type RoundState } from './game/round';
 import { createSession, sessionReducer, sessionPlayback } from './game/session';
 import { ArcadeMenu } from './components/ArcadeMenu';
 import { InputHints } from './components/InputHints';
-import { characters, type CharacterId } from './presentation/character';
+import { ResultsScreen } from './components/ResultsScreen';
 import { createCharacterReactions, type CharacterReaction } from './presentation/character-reactions';
 import { ArcadeAvatar } from './components/ArcadeAvatar';
 import { ArcadeBackdrop } from './components/ArcadeBackdrop';
@@ -22,12 +22,11 @@ function formatClock(milliseconds: number) {
   return `${Math.floor(seconds / 60).toString().padStart(2, '0')}:${(seconds % 60).toString().padStart(2, '0')}`;
 }
 
-function RoundOverlay({ state, characterId, onResume }: {
+function RoundOverlay({ state, onResume }: {
   state: RoundState;
-  characterId: CharacterId;
   onResume: () => void;
 }) {
-  if (!['paused', 'results'].includes(state.phase)) return null;
+  if (state.phase !== 'paused') return null;
 
   return (
     <section className={`round-overlay overlay-${state.phase}`} aria-label="Round controls">
@@ -38,22 +37,6 @@ function RoundOverlay({ state, characterId, onResume }: {
           <p>Your time and progress are waiting for you.</p>
           <button className="primary-button" onClick={onResume}>Resume <span aria-hidden="true">↗</span></button>
           <p className="overlay-note">A three-second countdown gets you back in.</p>
-        </>}
-        {state.phase === 'results' && <>
-          <p className="eyebrow">ROUND COMPLETE</p>
-          <h1>TIME<span> UP!</span></h1>
-          <p className="result-score">{state.score.toLocaleString('en-US')}</p>
-          <div className="results-character">
-            <ArcadeAvatar characterId={characterId} award={0} streak={0} paused={false} />
-            <strong>{characters[characterId].name}</strong>
-          </div>
-          <dl className="result-stats">
-            <div><dt>COMPLETED</dt><dd>{state.completions}</dd></div>
-            <div><dt>ERRORS</dt><dd>{state.errors}</dd></div>
-            <div><dt>TIMEOUTS</dt><dd>{state.timeouts}</dd></div>
-          </dl>
-          <p className="replay-prompt">PLAY AGAIN <kbd>Enter</kbd></p>
-          <p className="overlay-note">Unfinished prompts earn no points.<br />Unfinished runs earn no bonus.</p>
         </>}
       </div>
     </section>
@@ -288,7 +271,10 @@ export default function App() {
     const keyDown = (event: KeyboardEvent) => {
       const current = sessionRef.current;
       if (event.target instanceof HTMLElement && event.target.closest('.header-controls') && ['Enter', 'Space'].includes(event.code)) return;
-      if ((current.screen === 'round' && ['playing', 'success', 'countdown'].includes(current.round.phase)) || ['Enter', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Escape'].includes(event.code)) event.preventDefault();
+      const activeGameplay = current.screen === 'round' && ['playing', 'success', 'countdown'].includes(current.round.phase);
+      const showingResults = current.screen === 'round' && current.round.phase === 'results';
+      const menuKey = ['Enter', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Escape'].includes(event.code);
+      if (activeGameplay || (!showingResults && menuKey) || event.code === 'Enter') event.preventDefault();
       syncTime();
       dispatch({ type: 'keyDown', code: event.code, key: event.key, repeat: event.repeat, isComposing: event.isComposing });
     };
@@ -374,7 +360,7 @@ export default function App() {
         </nav>
       </header>
       {session.screen !== 'round' && <ArcadeMenu screen={session.screen} mode={session.mode} characterId={session.characterId} />}
-      {session.screen === 'round' && <main className="play-area">
+      {session.screen === 'round' && state.phase !== 'results' && <main className="play-area">
         <div className="arena" data-phase={state.phase} data-prompt-kind={state.prompt.kind} data-difficulty={state.difficulty} data-run-award={state.lastRunAward}>
           <div className="left-column">
             <ScriptedSheet state={state} completed={successfulSheet} />
@@ -403,9 +389,10 @@ export default function App() {
             </section>
             <ArcadeAvatar characterId={session.characterId} reaction={avatarFeedback} run={state.themedRun} runBonus={state.lastRunAward} award={state.lastAward + state.lastRunAward} streak={state.streak} paused={state.phase === 'paused' || state.phase === 'countdown'} />
           </div>
-          <RoundOverlay state={state} characterId={session.characterId} onResume={resumeRound} />
+          <RoundOverlay state={state} onResume={resumeRound} />
         </div>
       </main>}
+      {session.screen === 'round' && state.phase === 'results' && <ResultsScreen state={state} characterId={session.characterId} elapsedMs={session.resultsElapsedMs} />}
       {session.screen === 'round' && (state.phase === 'countdown' || (state.phase === 'playing' && state.roundRemainingMs > (state.options.durationMs ?? 90_000) - GO_DISPLAY_MS)) && <div className="arcade-countdown" role="status" aria-live="assertive">
         <span>{state.phase === 'countdown' ? Math.max(1, Math.ceil(state.countdownRemainingMs / 1000)) : 'GO!'}</span>
       </div>}

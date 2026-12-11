@@ -14,6 +14,6 @@ Specification: [spec.md](spec.md). Ticket approval does not approve character lo
 | 07 | [Celebrate results and explain earned awards](issues/07-results-awards.md) | 03 |
 | 08 | [Accept and release the complete arcade journey](issues/08-accept-release.md) | 05, 06, 07 |
 
-Recast approved and ticket03 accepted (version26). Ticket04 progression authorised with layout follow-ups. Ticket05/version30 accepted: “Looks great.” Ticket06/version31 accepted: “Looks great.” Next: ticket07, results reveal and award history, when implementation is requested.
+Recast approved and ticket03 accepted (version26). Ticket04 progression authorised with layout follow-ups. Ticket05/version30 accepted: “Looks great.” Ticket06/version31 accepted: “Looks great.” Ticket07 implemented: results explosion/count-up and grouped round awards; user results check pending. Next after acceptance: ticket08, final acceptance/release and capture/purge.
 
 Agent checks: cheap automated only. User owns all browser/visual/audio checks. Preserve existing scoring and recovered-prompt rules. Two approved concept sheets saved under references/. No runtime work has started.

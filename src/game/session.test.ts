@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { createSession, sessionReducer } from './session';
+import { resultsPresentation } from './results';
 import { characterIds } from './character-selection';
 import { CHORD_PROMPTS } from './content';
 import type { RoundEvent } from './types';
@@ -60,7 +61,7 @@ describe('arcade session journey', () => {
   it('returns from results to selection before a fresh countdown and resets the next round', () => {
     let session = choosePlayer();
     session = sessionReducer(session, release('Enter'));
-    session = sessionReducer(session, { type: 'tick', elapsedMs: 93000 });
+    session = sessionReducer(session, { type: 'tick', elapsedMs: 96000 });
     expect(session.round.phase).toBe('results');
     session = sessionReducer(session, press('Enter'));
     expect(session.screen).toBe('selection');
@@ -130,7 +131,7 @@ describe('arcade session journey', () => {
     session = sessionReducer(session, release('Enter'));
     session = sessionReducer(session, press('Enter'));
     session = sessionReducer(session, release('Enter'));
-    session = sessionReducer(session, { type: 'tick', elapsedMs: 93000 });
+    session = sessionReducer(session, { type: 'tick', elapsedMs: 96000 });
     expect(session.characterId).toBe('nia-array');
     session = sessionReducer(session, press('Enter'));
     expect(session.screen).toBe('selection');
@@ -149,7 +150,7 @@ describe('arcade session journey', () => {
     session = sessionReducer(session, press('Enter'));
     expect(session.round.phase).toBe('countdown');
     session = sessionReducer(session, release('Enter'));
-    session = sessionReducer(session, { type: 'tick', elapsedMs: 93000 });
+    session = sessionReducer(session, { type: 'tick', elapsedMs: 96000 });
     expect(session.round.phase).toBe('results');
     expect(session.characterId).toBe(characterId);
     session = sessionReducer(session, press('Enter'));
@@ -157,4 +158,50 @@ describe('arcade session journey', () => {
     expect(session.characterId).toBe(characterId);
   });
 
+});
+
+it('reveals results for three seconds without allowing skips or held-key replay', () => {
+  let session = choosePlayer();
+  session = sessionReducer(session, release('Enter'));
+  session = sessionReducer(session, { type: 'tick', elapsedMs: 93000 });
+  expect(session.round.phase).toBe('results');
+  expect(session.resultsElapsedMs).toBe(0);
+  const score = session.round.score;
+  session = sessionReducer(session, press('Enter'));
+  session = sessionReducer(session, { type: 'tick', elapsedMs: 2999 });
+  expect(session.screen).toBe('round');
+  expect(session.round.score).toBe(score);
+  session = sessionReducer(session, { type: 'tick', elapsedMs: 1 });
+  session = sessionReducer(session, press('Enter'));
+  session = sessionReducer(session, { type: 'keyDown', code: 'Enter', repeat: true });
+  expect(session.screen).toBe('round');
+  session = sessionReducer(session, release('Enter'));
+  session = sessionReducer(session, press('Enter'));
+  expect(session.screen).toBe('selection');
+});
+
+
+it('shows a one-second explosion and two-second count-up while freezing earned score and gameplay', () => {
+  let session = createSession({ prompts: [CHORD_PROMPTS[0]], random: () => 0 });
+  session = sessionReducer(session, press('Enter'));
+  session = sessionReducer(session, release('Enter'));
+  session = sessionReducer(session, press('Enter'));
+  session = sessionReducer(session, release('Enter'));
+  session = sessionReducer(session, { type: 'tick', elapsedMs: 3000 });
+  for (const code of ['ControlLeft', 'ShiftLeft', 'Digit5']) session = sessionReducer(session, press(code));
+  session = sessionReducer(session, { type: 'tick', elapsedMs: 90000 });
+  expect(session.round.score).toBe(20000);
+  expect(resultsPresentation(session.round.score, session.resultsElapsedMs)).toEqual({ phase: 'explosion', displayedScore: 0 });
+  session = sessionReducer(session, press('KeyX'));
+  expect(session.round.errors).toBe(0);
+  session = sessionReducer(session, { type: 'tick', elapsedMs: 999 });
+  expect(resultsPresentation(session.round.score, session.resultsElapsedMs).phase).toBe('explosion');
+  session = sessionReducer(session, { type: 'tick', elapsedMs: 1 });
+  expect(resultsPresentation(session.round.score, session.resultsElapsedMs)).toEqual({ phase: 'count-up', displayedScore: 0 });
+  session = sessionReducer(session, { type: 'tick', elapsedMs: 1000 });
+  expect(resultsPresentation(session.round.score, session.resultsElapsedMs)).toEqual({ phase: 'count-up', displayedScore: 10000 });
+  session = sessionReducer(session, { type: 'tick', elapsedMs: 1000 });
+  expect(resultsPresentation(session.round.score, session.resultsElapsedMs)).toEqual({ phase: 'ready', displayedScore: 20000 });
+  expect(session.round.score).toBe(20000);
+  expect(session.round.completions).toBe(1);
 });

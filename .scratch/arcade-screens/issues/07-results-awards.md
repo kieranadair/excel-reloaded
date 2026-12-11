@@ -4,9 +4,9 @@
 
 **Blocked by:** 03: Play from the arcade title through the countdown.
 
-**Status:** ready-for-agent
+**Status:** ready-for-human
 
-**Completion:** not started
+**Completion:** implemented; user results pacing/readability acceptance pending
 
 **User acceptance:** pending; required appearance/move gates are never implied by ticket approval.
 
@@ -23,3 +23,15 @@
 ## Working constraints
 
 Follow the agreed specification and existing working rules. Self-explanatory code, no application Markdown; supporting evidence TXT/JSON. Cheap automated behavioural checks only. All browser/visual/audio checks belong to the user. Preserve full-screen gameplay, prototype and asset provenance. Record automated evidence, actual feedback and pending checks separately.
+
+## Implementation — 2026-12-11
+
+Full-screen one-second explosion, two-second zero-to-final count-up, then selected character, score, completed/best streak/Misses/Timed Out stats, grouped named awards and Enter Play Again. Session elapsed time controls reveal and fresh-key replay gate; no skip or queued held Enter. Enter returns to selection, requiring another fresh Enter for countdown. Existing one-second music fade retained.
+
+Round-local grouped awards retain only actually earned milestone events across prompt transitions; repeated names accumulate counts and run bonus totals. Streak records have no bonus; score never recomputed from results. New rounds reset history. No grade or skipped statistic. Empty awards state is concise. Award list can scroll with native keyboard focus; reveal cannot be skipped.
+
+Focused event/clock/audio checks cover reveal boundaries/count-up/frozen score, held/repeat replay gate, existing replay/new-round flow, repeated run/streak grouping, simultaneous run/streak award and unchanged score, unfinished-run exclusion, round-local reset and music fade. No browser checks performed.
+
+User checks pending: explosion/count-up feels exciting and lasts about3seconds before Play Again; score finishes at the gameplay total; stats/awards readable and plausible, bonuses already included; no grade/Skip; Enter during reveal does nothing and fresh Enter after reveal returns to character selection; selected character carries through; music fades as before. Empty-award round should show no invented awards.
+
+Automated evidence: npm run check passed: 142 tests across eleven files; TypeScript, both production builds and offline root/subdirectory asset audits passed. No agent browser/visual/audio checks.

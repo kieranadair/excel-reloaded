@@ -1,4 +1,5 @@
 import { characterIds, characterColumns, type CharacterId } from './character-selection';
+import { RESULTS_REVEAL_MS } from './results';
 import { createRound, roundReducer } from './round';
 import type { RoundEvent, RoundOptions, RoundState } from './types';
 
@@ -7,11 +8,12 @@ export interface ArcadeSession {
   mode: 'single' | 'multiplayer';
   characterId: CharacterId;
   heldCodes: string[];
+  resultsElapsedMs: number;
   round: RoundState;
 }
 
 export function createSession(options: RoundOptions = {}): ArcadeSession {
-  return { screen: 'title', mode: 'single', characterId: 'max-cells', heldCodes: [], round: createRound(options) };
+  return { screen: 'title', mode: 'single', characterId: 'max-cells', resultsElapsedMs: 0, heldCodes: [], round: createRound(options) };
 }
 
 export function sessionReducer(session: ArcadeSession, event: RoundEvent): ArcadeSession {
@@ -38,10 +40,10 @@ export function sessionReducer(session: ArcadeSession, event: RoundEvent): Arcad
       }
       if (event.code !== 'Enter') return { ...session, heldCodes };
       const round = roundReducer(session.round, { type: 'start', countdown: true });
-      return { ...session, heldCodes, screen: 'round', round: { ...round, heldCodes, blockedCodes: heldCodes } };
+      return { ...session, heldCodes, resultsElapsedMs: 0, screen: 'round', round: { ...round, heldCodes, blockedCodes: heldCodes } };
     }
     if (session.round.phase === 'results') {
-      return { ...session, heldCodes, screen: event.code === 'Enter' ? 'selection' : 'round' };
+      return { ...session, heldCodes, screen: event.code === 'Enter' && session.resultsElapsedMs >= RESULTS_REVEAL_MS ? 'selection' : 'round' };
     }
     if (event.code === 'Escape') return sessionReducer({ ...session, heldCodes }, { type: 'pause' });
     if (session.round.phase === 'paused' && event.code === 'Enter') {
@@ -50,6 +52,15 @@ export function sessionReducer(session: ArcadeSession, event: RoundEvent): Arcad
     return { ...session, heldCodes, round: roundReducer(session.round, event) };
   }
   if (session.screen !== 'round') return event.type === 'pause' ? { ...session, heldCodes: [] } : session;
+  if (event.type === 'tick') {
+    const round = roundReducer(session.round, event);
+    let resultsElapsedMs = session.resultsElapsedMs;
+    if (round.phase === 'results' && Number.isFinite(event.elapsedMs) && event.elapsedMs > 0) {
+      const beforeResultsMs = session.round.phase === 'results' ? 0 : session.round.roundRemainingMs + (session.round.phase === 'countdown' ? session.round.countdownRemainingMs : 0);
+      resultsElapsedMs = Math.min(RESULTS_REVEAL_MS, resultsElapsedMs + Math.max(0, event.elapsedMs - beforeResultsMs));
+    }
+    return round === session.round && resultsElapsedMs === session.resultsElapsedMs ? session : { ...session, round, resultsElapsedMs };
+  }
   return { ...session, heldCodes: event.type === 'pause' ? [] : session.heldCodes,
     round: roundReducer(session.round, event) };
 }

@@ -2,7 +2,7 @@ import { multiplierProgress } from './multiplier';
 import { canonicalKey } from './key-labels';
 import { GAME_PROMPTS } from './content';
 import { DEFAULT_THEMED_RUN_CHANCE, ORDINARY_PROMPTS_BETWEEN_RUNS, STREAK_CALLOUTS } from './round-config';
-import type { GamePrompt, PresentationMilestone, PromptInput, RoundEvent, RoundOptions, RoundState, ThemedRun } from './types';
+import type { GamePrompt, PresentationMilestone, PromptInput, RoundEvent, RoundOptions, RoundState, RoundAward, ThemedRun } from './types';
 
 export type { GamePrompt, RoundEvent, RoundOptions, RoundState } from './types';
 
@@ -51,7 +51,7 @@ export function createRound(options: RoundOptions = {}): RoundState {
   const prompt = chooseScenario(entry, options.random ?? Math.random, 1);
   return {
     phase: 'ready', pausedPhase: 'playing', difficulty: 1,
-    themedRun: null, cleanRuns: 0, lastRunAward: 0, ordinaryPromptsSinceRun: 0, milestones: [],
+    themedRun: null, cleanRuns: 0, lastRunAward: 0, ordinaryPromptsSinceRun: 0, milestones: [], awards: [],
     prompt, acceptedKeys: [], heldCodes: [], blockedCodes: [], previousStepHeldCodes: [],
     roundRemainingMs: durationMs, promptRemainingMs: prompt.deadlineMs,
     successRemainingMs: 0, countdownRemainingMs: 0, countdownKind: 'resume',
@@ -104,6 +104,17 @@ function nextPrompt(state: RoundState): RoundState {
   };
 }
 
+function retainAwards(previous: RoundAward[], milestones: PresentationMilestone[]): RoundAward[] {
+  if (milestones.length === 0) return previous;
+  const awards = [...previous];
+  for (const milestone of milestones) {
+    const index = awards.findIndex(award => award.kind === milestone.kind && award.name === milestone.text);
+    if (index < 0) awards.push({ kind: milestone.kind, name: milestone.text, count: 1, bonus: milestone.bonus });
+    else awards[index] = { ...awards[index], count: awards[index].count + 1, bonus: awards[index].bonus + milestone.bonus };
+  }
+  return awards;
+}
+
 function completePrompt(state: RoundState): RoundState {
   const streak = state.promptHadError ? 0 : state.streak + 1;
   const { multiplier } = multiplierProgress(streak);
@@ -119,7 +130,7 @@ function completePrompt(state: RoundState): RoundState {
   return {
     ...state, themedRun: state.themedRun ? { ...state.themedRun, completed: state.themedRun.completed + 1 } : null, phase: 'success', successRemainingMs: SUCCESS_HOLD_MS,
     score: state.score + lastAward + lastRunAward, completions,
-    streak, bestStreak: Math.max(state.bestStreak, streak), multiplier, lastAward, lastRunAward, milestones,
+    streak, bestStreak: Math.max(state.bestStreak, streak), multiplier, lastAward, lastRunAward, milestones, awards: retainAwards(state.awards, milestones),
     cleanRuns: state.cleanRuns + (lastRunAward > 0 ? 1 : 0),
     ordinaryPromptsSinceRun: state.themedRun ? 0 : state.ordinaryPromptsSinceRun + 1,
   };
