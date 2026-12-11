@@ -39,3 +39,5 @@ Automated evidence: npm run check passed: 142 tests across eleven files; TypeScr
 Review follow-up: reveal and CSS animations now freeze on focus loss and resume their remaining time on focus return; gameplay pause remains manual-resume as before. Session event test covers focus suspension, remaining reveal, and no early replay. Explosion duration shared with CSS through one presentation variable.
 
 Focused static follow-up cleared the focus-suspension and shared-duration fixes. Actual focus-return animation continuity remains a user check.
+
+Final automated suite:143 tests passed. Published public version32 successfully; runtime2f703107533ae246305db0f094b6f88ee9c8499a; hosting2ba26054a49033dece23bbb54e80976dc3d7c24c. Native deployment succeeded; user pacing/readability/focus-return acceptance pending. Exact release IDs in docs/evidence/release.json.

@@ -1,23 +1,23 @@
 {
   "project_id": "appgprj_6b19ee91adc88191b16ee6b2317f64e2",
-  "version_id": "appgprj_6b19ee91adc88191b16ee6b2317f64e2~appgver_69484a3ceec4819186ef7542c074390c",
-  "deployment_id": "appgdep_6b1b99c407808191802fdc523ca18173",
+  "version_id": "appgprj_6b19ee91adc88191b16ee6b2317f64e2~appgver_5baaf64c7b208191a82f41b0fafc6d4d",
+  "deployment_id": "appgdep_6b1b9df9cbec8191a2487e80c3ba5dd9",
   "url": "https://excel-reloaded-arcade-preview.kieran-adair324288.chatgpt.site",
   "audience": "public",
   "status": "succeeded",
   "published_at": "2026-12-11",
-  "hosting_source_commit": "cb2e14bdf639e148bebf1ba8a098c284dc742464",
+  "hosting_source_commit": "2ba26054a49033dece23bbb54e80976dc3d7c24c",
   "github_repository": "https://github.com/kieranadair/excel-reloaded",
-  "game_source_commit": "de24917a116f93eb5151eea1abb69631caa0e1eb",
-  "note": "Ticket06: slash multiplier-progress bar derives from clean streak with shared5/5/10 stage thresholds, fullMAX at4x. Scoring and recovery unchanged.",
-  "version_number": 31,
+  "game_source_commit": "2f703107533ae246305db0f094b6f88ee9c8499a",
+  "note": "Ticket07:1s results explosion,2s score count-up, selected avatar, stats/grouped earned awards, fresh Enter replay-to-selection. Focus loss suspends reveal. No scoring change.",
+  "version_number": 32,
   "chosenLayout": "split",
-  "currentVersionAcceptance": "accepted",
+  "currentVersionAcceptance": "pending user results pacing/readability/playtest",
   "previousUserAcceptance": {
     "date": "2026-12-11",
     "quote": "Looks great.",
-    "appliesToVersion": 30,
-    "scope": "Overall roster/layout release acceptance; no additional detailed browser results claimed."
+    "appliesToVersion": 31,
+    "scope": "Overall multiplier release acceptance; no additional detailed browser outcomes claimed."
   },
   "verification": {
     "ticket19": {
@@ -113,6 +113,23 @@
         "Bar is readable below streak/multiplier without crowding score/avatar.",
         "One segment per clean completion;2x/3x transitions reset stage;3x has10segments;4x fullMAX.",
         "Miss/timeout empties bar; recovered mistaken completion earns points but does not rebuild."
+      ],
+      "userAcceptance": {
+        "date": "2026-12-11",
+        "quote": "Looks great.",
+        "appliesToVersion": 31,
+        "scope": "Overall release acceptance; no additional detailed browser outcomes claimed."
+      }
+    },
+    "results": {
+      "automated": "143tests across11files pass; TypeScript, root/prefix builds and offline asset audits passed.",
+      "reviews": "Standards/spec review clear againstaa6728e; focus-suspension and shared-duration follow-up reviewed.",
+      "browserAutomation": "None per WORKING_RULES.txt",
+      "pendingUserChecks": [
+        "End explosion about1s then zero-to-final score count-up about2s; awards/stats/Play Again appear afterwards.",
+        "Final score matches gameplay total; stats/awards readable, run bonuses already included, no grade/Skip; empty awards state plausible.",
+        "Enter during reveal cannot skip/queue replay; fresh Enter afterwards returns to selected character; another fresh Enter starts countdown.",
+        "Switch away during reveal and return: remaining reveal continues; existing music fade still works."
       ]
     }
   },
@@ -131,11 +148,5 @@
     22,
     23
   ],
-  "historyCommit": "8e5f43008ed2e122d1fa2d6774c471e8e6a86826",
-  "userAcceptance": {
-    "date": "2026-12-11",
-    "quote": "Looks great.",
-    "appliesToVersion": 31,
-    "scope": "Overall multiplier release acceptance; no additional detailed browser outcomes claimed."
-  }
+  "historyCommit": "8e5f43008ed2e122d1fa2d6774c471e8e6a86826"
 }
