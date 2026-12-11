@@ -2,8 +2,8 @@
 
 Type: feature specification
 Status: ready-for-agent
-Completion: specification drafted; implementation not started
-User acceptance: specification and ticket breakdown approved 2026-12-11
+Completion: implemented and published version34; user play-through pending
+User acceptance: specification and ticket breakdown approved 2026-12-11; release feedback pending
 Blockers: none
 
 ## Problem Statement
@@ -260,5 +260,5 @@ The cheat sheets are discovery suggestions, not an approved definitive list.
 The nine-formula shortlist and targeted shortcut scope were approved separately.
 The sampling/assistance ADR records the accepted trade-off but is not yet
 implemented. Existing product documentation continues to describe the shipped
-catalogue until implementation. No production code or deployment changed in
-this specification step. The verification assignment is settled. User approved all tickets and authorised implementation with sub-agents.
+catalogue until implementation. Implementation subsequently completed through tickets01–08 and published
+as version34.193automated tests and both reviews passed. The verification assignment is settled. User approved all tickets and authorised implementation with sub-agents.

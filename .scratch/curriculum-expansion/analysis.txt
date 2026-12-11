@@ -105,3 +105,10 @@ User: “Assume functionality.” Existing key inputs/sheet are trusted. Mostly
 saved patterns and new combinations; user checks after completion without
 steep manual verification. Spec revised to cheap focused automated checks,
 no upfront browser/native gate, one light user play-through at the end.
+
+IMPLEMENTATION CLOSE — 2026-12-11
+All eight tickets implemented,193unit tests plus full checks passed.
+Spec review clear. Standards review stale checkpoint fixed and confirmed.
+Public version34 deployed successfully. Exact source/version/deployment IDs
+in docs/evidence/release.json. Light user play-through pending. Keep active
+scratch until acceptance; extract durable knowledge before purge.

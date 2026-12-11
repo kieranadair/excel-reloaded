@@ -1,8 +1,8 @@
 # 08: Integrate expanded curriculum and prepare release
 
 Status: ready-for-agent
-Completion: integrated checks passed; review/publication pending
-User acceptance: ticket breakdown approved 2026-12-11
+Completion: implemented; integrated checks and both reviews clear; version34 published
+User acceptance: ticket breakdown approved 2026-12-11; light play-through pending
 
 Blocked by: 01,02,03,04,05,06,07.
 Deliver: whole expanded catalogue with compatible themes/combos, portable

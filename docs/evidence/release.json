@@ -1,16 +1,16 @@
 {
   "project_id": "appgprj_6b19ee91adc88191b16ee6b2317f64e2",
-  "version_id": "appgprj_6b19ee91adc88191b16ee6b2317f64e2~appgver_c43f3269691c8191a9035f7b2b5613f6",
-  "deployment_id": "appgdep_6b1ba6e701b481919035f92ad392de23",
+  "version_id": "appgprj_6b19ee91adc88191b16ee6b2317f64e2~appgver_acf5b2906aa48191b56359d2cc8057ec",
+  "deployment_id": "appgdep_6b1c1c1c503c819186f8c6ad3bd6f7b9",
   "url": "https://excel-reloaded-arcade-preview.kieran-adair324288.chatgpt.site",
   "audience": "public",
   "status": "succeeded",
   "published_at": "2026-12-11",
-  "hosting_source_commit": "bc031c146bc4d05c087de1c4c326986cab056d3e",
+  "hosting_source_commit": "898dc4a2355945642ce34cfa4376b2b835078c65",
   "github_repository": "https://github.com/kieranadair/excel-reloaded",
-  "game_source_commit": "3fd60646f9094b6ad613e54a2f2aba8e576be2e2",
-  "note": "Arcade polish tickets01\u201304: EXCELRELOADED branding, five-challenge themed rings with immediate failure collapse, occasional character catchphrases and cosmetic ranked/varied announcer callouts.",
-  "version_number": 33,
+  "game_source_commit": "9014a35c5529178b01ba4d5630065a155f9abde1",
+  "note": "Curriculum expansion tickets01\u201308:55entries (40shortcuts/15formulas), 4:1ordinary sampling, assisted PivotTable, auditing/sorting/workbook additions and repeated axis insertion.",
+  "version_number": 34,
   "chosenLayout": "split",
   "currentVersionAcceptance": "pending-user",
   "previousUserAcceptance": {
@@ -143,6 +143,25 @@
         "Occasional themed character catchphrases replace generic success captions; no line on every completion or individual key.",
         "Major callouts remain milestone-only. XL/CELL ranks escalate, themed ring rewards vary and simultaneous rank/ring earns one combined popup; wording remains readable."
       ]
+    },
+    "curriculumExpansion": {
+      "version": 34,
+      "date": "2026-12-11",
+      "implementation": "complete; native deployment succeeded",
+      "automated": "193tests across16files; three asset guard cases, seven atlas checks, five helper tests, TypeScript, root/prefix builds/offline audits and repository checks passed.",
+      "reviews": {
+        "spec": "clear",
+        "standards": "clear after stale-checkpoint correction9014a35",
+        "base": "539136e329a44acdf5e42bba940b6287b6d1971a"
+      },
+      "browser": "No agent browser checks. Existing input/sheet functionality trusted per user; no up-front manual verification gate.",
+      "user": "Light play-through pending; no acceptance claimed.",
+      "archive": {
+        "sha256": "93046bd4ff6b593d47cb3cb91267ee3e2611fa301b88ba76a2cb8fcb34bb84b4",
+        "files": 44,
+        "bytes": 102277120
+      },
+      "publication": "Native save version34 and deployment returned succeeded; public audience retained."
     }
   },
   "completedTickets": [
