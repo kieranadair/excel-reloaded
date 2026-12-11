@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { createSession, sessionReducer } from './session';
+import { characterIds } from './character-selection';
 import { CHORD_PROMPTS } from './content';
 import type { RoundEvent } from './types';
 
@@ -125,16 +126,35 @@ describe('arcade session journey', () => {
     session = sessionReducer(session, press('ArrowRight'));
     expect(session.characterId).toBe('rhea-decksheet');
     session = sessionReducer(session, press('ArrowDown'));
-    expect(session.characterId).toBe('luke-cellwalker');
+    expect(session.characterId).toBe('nia-array');
     session = sessionReducer(session, release('Enter'));
     session = sessionReducer(session, press('Enter'));
     session = sessionReducer(session, release('Enter'));
     session = sessionReducer(session, { type: 'tick', elapsedMs: 93000 });
-    expect(session.characterId).toBe('luke-cellwalker');
+    expect(session.characterId).toBe('nia-array');
     session = sessionReducer(session, press('Enter'));
     expect(session.screen).toBe('selection');
-    expect(session.characterId).toBe('luke-cellwalker');
+    expect(session.characterId).toBe('nia-array');
     expect(createSession().characterId).toBe('max-cells');
+  });
+
+  it.each(['zero-cell', 'nia-array', 'sheet-racer', '0-08'] as const)('plays and replays as %s from the complete roster', characterId => {
+    let session = sessionReducer(createSession(), press('Enter'));
+    for (let i = 0; i < characterIds.indexOf(characterId); i++) {
+      session = sessionReducer(session, press('ArrowRight'));
+      session = sessionReducer(session, release('ArrowRight'));
+    }
+    expect(session.characterId).toBe(characterId);
+    session = sessionReducer(session, release('Enter'));
+    session = sessionReducer(session, press('Enter'));
+    expect(session.round.phase).toBe('countdown');
+    session = sessionReducer(session, release('Enter'));
+    session = sessionReducer(session, { type: 'tick', elapsedMs: 93000 });
+    expect(session.round.phase).toBe('results');
+    expect(session.characterId).toBe(characterId);
+    session = sessionReducer(session, press('Enter'));
+    expect(session.screen).toBe('selection');
+    expect(session.characterId).toBe(characterId);
   });
 
 });

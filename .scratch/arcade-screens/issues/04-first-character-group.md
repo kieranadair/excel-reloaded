@@ -6,9 +6,9 @@
 
 **Status:** ready-for-human
 
-**Completion:** implemented; user appearance/motion acceptance pending
+**Completion:** complete for progression; requested card/title follow-ups bundled into ticket05
 
-**User acceptance:** pending; required appearance/move gates are never implied by ticket approval.
+**User acceptance:** user supplied screenshot/layout feedback and explicitly authorised the next ticket with these fixes. No detailed move-by-move pass results claimed.
 
 ## Acceptance criteria
 
@@ -54,3 +54,5 @@ User also removed manual scene switching. Scene button removed; existing active-
 User removed the title-screen subtitle “90 seconds. All keys. Maximum damage.” Deleted without replacement.
 
 Published public version29 successfully. Runtime source acbc102; hosting source d6e9668af79d715d5f814c77ed788974b46afc29. Native deployment succeeded; actual user appearance/motion/playtest pending. Saved intermediate versions27/28 were not deployed. Exact release IDs in docs/evidence/release.json.
+
+Progression authorised: “/implement these and the next ticket in one go.” Follow-ups: equal character card dimensions; increase title-to-mode spacing and move title/kicker upward. Included in ticket05.

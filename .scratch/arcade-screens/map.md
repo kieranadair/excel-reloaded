@@ -14,6 +14,6 @@ Specification: [spec.md](spec.md). Ticket approval does not approve character lo
 | 07 | [Celebrate results and explain earned awards](issues/07-results-awards.md) | 03 |
 | 08 | [Accept and release the complete arcade journey](issues/08-accept-release.md) | 05, 06, 07 |
 
-Recast approved and ticket03 accepted (version26). Ticket04 implemented with Max Cells, Rhea Decksheet, RoboCopy and revised Luke Cellwalker; user appearance/motion acceptance pending. Thematic signatures retain prior approval. Next after acceptance: ticket05, remaining four recast characters.
+Recast approved and ticket03 accepted (version26). Ticket04 progression authorised with layout follow-ups. Ticket05 implemented: complete eight-character cast, equal cards and increased title spacing; user appearance/motion/layout checks pending. Next after acceptance: ticket06, multiplier progress.
 
 Agent checks: cheap automated only. User owns all browser/visual/audio checks. Preserve existing scoring and recovered-prompt rules. Two approved concept sheets saved under references/. No runtime work has started.

@@ -4,9 +4,9 @@
 
 **Blocked by:** 04: Play as the first approved character group.
 
-**Status:** ready-for-agent
+**Status:** ready-for-human
 
-**Completion:** not started
+**Completion:** implemented; user appearance/motion/layout checks pending
 
 **User acceptance:** pending; required appearance/move gates are never implied by ticket approval.
 
@@ -21,3 +21,13 @@
 ## Working constraints
 
 Follow the agreed specification and existing working rules. Self-explanatory code, no application Markdown; supporting evidence TXT/JSON. Cheap automated behavioural checks only. All browser/visual/audio checks belong to the user. Preserve full-screen gameplay, prototype and asset provenance. Record automated evidence, actual feedback and pending checks separately.
+
+## Implementation — 2026-12-11
+
+Added Zero Cell, Nia Array, Sheet Racer and 0.08 using the approved diverse reference. Each has idle/completion and six approved signature poses in bundled original transparent pixel atlases with provenance/hashes. Reuses character selection, reactions and isolated cosmetic RNG; no scoring, engine, timing, persistence or music changes.
+
+Selection now four columns/two rows. User screenshot exposed content-sized centring: grid items now stretch, every card uses equal 210px rows, full track width and identical 2px border dimensions. Name length/selection no longer changes card bounds. Title/kicker rise through increased title-to-mode spacing. Full FX always enabled and automatic scenes remain unchanged; no manual toggles or removed subtitle restored.
+
+User checks pending: all eight characters appear/select/play/results/replay; new skins and signatures match approved themes without rectangular matte/clipping/adjacent pose leakage; all cards equal in size even selected; title placement/space feels right. Reload defaults to Max Cells. Agent performs no browser/visual/audio checks.
+
+Automated evidence: npm run check passed: 129 tests across eleven files; TypeScript, production builds and offline asset/URL audits pass at root and subdirectory (seven character atlases included). No browser checks performed.

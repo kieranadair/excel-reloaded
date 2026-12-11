@@ -26,7 +26,43 @@
       "source": "Approved recast-roster.png; RoboCopy retained original approved appearance",
       "layout": "1536x1024, four columns by two rows; idle, six signatures, completion",
       "externalArtworkIncorporated": false
+    },
+    {
+      "file": "zero-cell.png",
+      "sha256": "adefe8f481972af4847b2a98d56a4fe0563a7ef8e3e7a5ad9ec3391974dd788d",
+      "creator": "OpenAI image generation for ExcelReloaded",
+      "date": "2026-12-11",
+      "source": "Approved diverse recast-roster.png",
+      "layout": "1536x1024, four columns by two rows; idle, six signatures, completion",
+      "externalArtworkIncorporated": false
+    },
+    {
+      "file": "nia-array.png",
+      "sha256": "c8c920c48bd2df41a08776b6960fc81d4c103b62b67487b8ee5579b72bf3ea6d",
+      "creator": "OpenAI image generation for ExcelReloaded",
+      "date": "2026-12-11",
+      "source": "Approved diverse recast-roster.png",
+      "layout": "1536x1024, four columns by two rows; idle, six signatures, completion",
+      "externalArtworkIncorporated": false
+    },
+    {
+      "file": "sheet-racer.png",
+      "sha256": "78e483359887bfcad0a966566c093e4e028cb8e4584694a2860dd03c82f444cd",
+      "creator": "OpenAI image generation for ExcelReloaded",
+      "date": "2026-12-11",
+      "source": "Approved diverse recast-roster.png",
+      "layout": "1536x1024, four columns by two rows; idle, six signatures, completion",
+      "externalArtworkIncorporated": false
+    },
+    {
+      "file": "0-08.png",
+      "sha256": "f5dcde3d1f21faff8fd75000c2a3b2d62390436eebbfd66e500a145687eb60a8",
+      "creator": "OpenAI image generation for ExcelReloaded",
+      "date": "2026-12-11",
+      "source": "Approved diverse recast-roster.png",
+      "layout": "1536x1024, four columns by two rows; idle, six signatures, completion",
+      "externalArtworkIncorporated": false
     }
   ],
-  "approval": "Recast approved: Looks good /implement. Thematic move pool approved: Approved for all. Runtime appearance/motion acceptance pending."
+  "approval": "Recast approved: Looks good /implement. Thematic moves approved for all. Runtime appearance/motion acceptance pending; full FX always enabled."
 }

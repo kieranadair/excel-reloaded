@@ -1,3 +1,7 @@
+import zeroAtlas from '../assets/characters/zero-cell.png';
+import niaAtlas from '../assets/characters/nia-array.png';
+import racerAtlas from '../assets/characters/sheet-racer.png';
+import spyAtlas from '../assets/characters/0-08.png';
 import rheaAtlas from '../assets/characters/rhea-decksheet.png';
 import roboAtlas from '../assets/characters/robocopy.png';
 import lukeAtlas from '../assets/characters/luke-cellwalker.png';
@@ -7,6 +11,7 @@ export const characterAtlasLayout = { columns: 4, rows: 2, cellWidth: 384, cellH
 
 const atlases: Partial<Record<CharacterId, string>> = {
   'rhea-decksheet': rheaAtlas, robocopy: roboAtlas, 'luke-cellwalker': lukeAtlas,
+  'zero-cell': zeroAtlas, 'nia-array': niaAtlas, 'sheet-racer': racerAtlas, '0-08': spyAtlas,
 };
 
 export function CharacterFigure({ characterId, frame }: { characterId: CharacterId; frame: number }) {

@@ -18,5 +18,9 @@ export function SignatureEffects({ move }: { move: SignatureMove }) {
     {move.motif === 'exhaust' && <g className="effect-exhaust"><path d="M50 192l-8 45 20-15 2 20 15-50M110 192l-8 45 20-15 2 20 15-50" /></g>}
     {move.motif === 'halo' && <g className="effect-halo"><ellipse cx="90" cy="220" rx="75" ry="20" /><ellipse cx="90" cy="220" rx="55" ry="12" /></g>}
     {move.motif === 'wave' && <g className="effect-wave">{[0, 1, 2].map(i => <g key={i} transform={`translate(${20 + i * 45} ${95 - i * 15}) scale(${.5 + i * .3})`}><rect width="35" height="40" /><path d="M0 14h35M0 28h35M18 0v40" /></g>)}</g>}
+    {move.motif === 'ribbon' && <g className="effect-finish"><path d="M10 80l160-20v30L10 110zM10 80v130M170 60v150" />{[0, 1, 2, 3, 4, 5].map(i => <path key={i} d={`M${10 + i * 26} ${80 - i * 3}l15-2v15l-15 2z`} />)}</g>}
+    {move.motif === 'diamonds' && <g className="effect-fan">{[0, 1, 2, 3, 4].map(i => <path key={i} d={`M${25 + i * 32} ${40 + Math.abs(2 - i) * 22}l16 20-16 20-16-20z`} />)}</g>}
+    {move.motif === 'chart' && <g className="effect-chart"><path d="M30 140h120M40 140v-20h20v20M75 140v-45h20v45M110 140V65h20v75M35 100l95-65M110 35h20v20" /></g>}
+
   </svg>;
 }

@@ -74,4 +74,6 @@ it('keeps actual prompt order, scoring, timing and success holds identical acros
   }
   expect(simulate('max-cells', () => 0)).toBe(simulate('rhea-decksheet', () => .99));
   expect(simulate('robocopy', () => .1)).toBe(simulate('luke-cellwalker', () => .7));
+  expect(simulate('zero-cell', () => .4)).toBe(simulate('nia-array', () => .9));
+  expect(simulate('sheet-racer', () => .1)).toBe(simulate('0-08', () => .8));
 });
