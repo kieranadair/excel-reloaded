@@ -1,27 +1,22 @@
 {
   "project_id": "appgprj_6b19ee91adc88191b16ee6b2317f64e2",
-  "version_id": "appgprj_6b19ee91adc88191b16ee6b2317f64e2~appgver_320bfdddd7408191b7ef6332049e18c6",
-  "deployment_id": "appgdep_6b1b40170ac88191a57078de7fbaf0b8",
+  "version_id": "appgprj_6b19ee91adc88191b16ee6b2317f64e2~appgver_1ba3ca88a12481919d38fc68d5b34608",
+  "deployment_id": "appgdep_6b1b8b9d30bc819189c311d433868b61",
   "url": "https://excel-reloaded-arcade-preview.kieran-adair324288.chatgpt.site",
   "audience": "public",
   "status": "succeeded",
   "published_at": "2026-12-11",
-  "hosting_source_commit": "bd441a7b83d463e0e6e506f5269fc635449f05a9",
+  "hosting_source_commit": "aee697d4fd7f8f980aa5cb3c650f70fdd230b6ea",
   "github_repository": "https://github.com/kieranadair/excel-reloaded",
-  "game_source_commit": "b5082280de66a2c34e93732541f8a12df5ed4b55",
-  "note": "Ticket22 music library accepted: 14 tracks, random/no-repeat per round, pause/resume same position, one-second results fade. All planned implementation tickets complete.",
-  "version_number": 25,
+  "game_source_commit": "94189a2",
+  "note": "Arcade screens ticket03: keyboard title, original Max Cells selection, initial countdown/music and replay-to-selection. Expanded roster and results reveal remain future tickets.",
+  "version_number": 26,
   "chosenLayout": "split",
-  "userAcceptance": {
+  "currentVersionAcceptance": "pending user keyboard/audio/appearance checks",
+  "previousUserAcceptance": {
     "date": "2026-12-11",
     "quote": "Looks great",
     "appliesToVersion": 25
-  },
-  "currentVersionAcceptance": "accepted",
-  "previousUserAcceptance": {
-    "date": "2026-12-10",
-    "quote": "All looking good. Finish this ticket.",
-    "appliesToVersion": 24
   },
   "verification": {
     "ticket19": {
@@ -63,6 +58,17 @@
       "assets": "13new source pages/licenseURLs verified, all13derivatives ffprobe-decode metadata checked, per-file SHA256matches",
       "reviews": "Spec and standards clear after cleanup",
       "browserAutomation": "None per WORKING_RULES.txt"
+    },
+    "arcadeOpening": {
+      "automated": "119 tests across nine files; typecheck, builds, offline root/subdirectory audits passed. Post-review identity/GO refinement rebuilt and audited both mounts.",
+      "review": "Standards and spec reviewed against 528d3b0; no blocking findings; maintainability suggestions addressed.",
+      "browserAutomation": "None per WORKING_RULES.txt",
+      "pendingUserChecks": [
+        "Arrows select modes; Multiplayer unavailable; menus do not activate by mouse.",
+        "Fresh Enter selects Max Cells then starts music and 3,2,1,GO before full90seconds; held Enter does not advance twice.",
+        "Focus loss during startup preserves time; gameplay pause stops music and resume continues same position after countdown.",
+        "Results fade music; Enter returns to silent selection; fresh Enter starts new track/countdown; Esc returns selection to title."
+      ]
     }
   },
   "completedTickets": [

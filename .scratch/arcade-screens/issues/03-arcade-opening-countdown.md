@@ -38,3 +38,5 @@ User checks pending (full-screen Windows Edge/Chrome as practical):
 Appearance/motion/audio acceptance is pending actual user feedback. Existing results card is intermediate; the new results reveal belongs to ticket 07.
 
 Static reviews against 528d3b0: no blocking standards or spec findings. Two maintainability suggestions addressed: derive GO display from configured duration and share the character name/tagline configuration. No browser checks performed.
+
+Published public version26 successfully; source 94189a2, hosting source aee697d4fd7f8f980aa5cb3c650f70fdd230b6ea. Native deployment succeeded; user acceptance still pending. Exact deployment details in docs/evidence/release.json.
