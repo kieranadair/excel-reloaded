@@ -53,7 +53,7 @@ export function createRound(options: RoundOptions = {}): RoundState {
     themedRun: null, cleanRuns: 0, lastRunAward: 0, ordinaryPromptsSinceRun: 0, milestones: [],
     prompt, acceptedKeys: [], heldCodes: [], blockedCodes: [], previousStepHeldCodes: [],
     roundRemainingMs: durationMs, promptRemainingMs: prompt.deadlineMs,
-    successRemainingMs: 0, countdownRemainingMs: 0,
+    successRemainingMs: 0, countdownRemainingMs: 0, countdownKind: 'resume',
     score: 0, completions: 0, errors: 0, timeouts: 0, streak: 0, bestStreak: 0, multiplier: 1,
     lastAward: 0, promptHadError: false, remainingBag, options,
   };
@@ -222,7 +222,7 @@ function advanceTime(state: RoundState, elapsedMs: number): RoundState {
       const consumedMs = Math.min(remainingMs, next.countdownRemainingMs);
       remainingMs -= consumedMs;
       next = { ...next, countdownRemainingMs: next.countdownRemainingMs - consumedMs };
-      if (next.countdownRemainingMs === 0) next = { ...next, phase: next.pausedPhase, blockedCodes: [...next.heldCodes] };
+      if (next.countdownRemainingMs === 0) next = { ...next, phase: next.pausedPhase, countdownKind: 'resume', blockedCodes: [...next.heldCodes] };
       continue;
     }
     if (next.phase !== 'playing' && next.phase !== 'success') return next;
@@ -249,7 +249,8 @@ function advanceTime(state: RoundState, elapsedMs: number): RoundState {
 export function roundReducer(state: RoundState, event: RoundEvent): RoundState {
   switch (event.type) {
     case 'start':
-      return { ...createRound(state.options), phase: 'playing' };
+      return { ...createRound(state.options), phase: event.countdown ? 'countdown' : 'playing',
+        countdownKind: event.countdown ? 'start' : 'resume', countdownRemainingMs: event.countdown ? RESUME_COUNTDOWN_MS : 0 };
     case 'tick':
       return advanceTime(state, event.elapsedMs);
     case 'keyDown':

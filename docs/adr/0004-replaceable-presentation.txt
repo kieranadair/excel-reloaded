@@ -18,9 +18,11 @@ coalescing, 1M output pixels, DPR cap 1.5 and 320×180 raster fields. Pause,
 hidden state and ReducedFX stop ambient motion; failed/unsupported workers
 have a static CSS fallback. ReducedFX never changes awards or timing.
 
-Music starts from the Start/Replay gesture, selects randomly excluding the
-previous track, pauses immediately and resumes the same position after the
-game countdown. Results fade linearly over one second then pause. Cancel old
+Music starts from the character-selection Enter gesture at the beginning
+of the initial countdown, selecting randomly excluding the previous track.
+Title/selection screens remain silent. Pause stops music immediately;
+resuming an interrupted initial countdown resumes its music, while an active
+round resumes music after the resume countdown at the same position. Results fade linearly over one second then pause. Cancel old
 fades and ignore stale play/prime promises when a new round starts. Use one
 Audio element with preload none before src; load only the selected track.
 Store preferences only, not track history. Music title is in its tooltip.

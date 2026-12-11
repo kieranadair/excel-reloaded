@@ -1,7 +1,7 @@
 // Replace imageUrl with a bundled character image to retain all event-driven moves.
 // The default fighter is original procedural SVG from this project's first prototype.
 export const arcadeCharacter = {
-  name: 'Pixel arcade fighter',
+  name: 'Max Cells',
   imageUrl: null as string | null,
   palette: {
     body: '#ddff59',

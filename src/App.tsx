@@ -1,7 +1,9 @@
 import { RunIntroduction } from './components/RunPresentation';
 import { challengeHeadlines } from './presentation/challenge-headlines';
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { createRound, roundReducer, type RoundEvent, type RoundState } from './game/round';
+import { type RoundEvent, type RoundState } from './game/round';
+import { createSession, sessionReducer, sessionPlayback } from './game/session';
+import { ArcadeMenu } from './components/ArcadeMenu';
 import { InputHints } from './components/InputHints';
 import { ArcadeAvatar } from './components/ArcadeAvatar';
 import { ArcadeBackdrop } from './components/ArcadeBackdrop';
@@ -15,34 +17,21 @@ function formatClock(milliseconds: number) {
   return `${Math.floor(seconds / 60).toString().padStart(2, '0')}:${(seconds % 60).toString().padStart(2, '0')}`;
 }
 
-function RoundOverlay({ state, onStart, onResume }: {
+function RoundOverlay({ state, onResume }: {
   state: RoundState;
-  onStart: () => void;
   onResume: () => void;
 }) {
-  if (state.phase === 'playing' || state.phase === 'success') return null;
+  if (!['paused', 'results'].includes(state.phase)) return null;
 
   return (
     <section className={`round-overlay overlay-${state.phase}`} aria-label="Round controls">
       <div className="overlay-card">
-        {state.phase === 'ready' && <>
-          <p className="eyebrow">WINDOWS KEYS / SOLO SCORE ATTACK</p>
-          <h1>READY TO<br /><span>RUSH?</span></h1>
-          <p>Make the move. Light up the sheet.<br />90 seconds. Massive points.</p>
-          <button className="primary-button" onClick={onStart}>Start Round <span aria-hidden="true">↗</span></button>
-          <p className="overlay-note">Hold chords together. Follow arrows in order.<br />Faster is better. Escape pauses the round.</p>
-        </>}
         {state.phase === 'paused' && <>
           <p className="eyebrow">TAKE A BREATHER</p>
           <h1>ROUND<br /><span>PAUSED</span></h1>
           <p>Your time and progress are waiting for you.</p>
           <button className="primary-button" onClick={onResume}>Resume <span aria-hidden="true">↗</span></button>
           <p className="overlay-note">A three-second countdown gets you back in.</p>
-        </>}
-        {state.phase === 'countdown' && <>
-          <p className="eyebrow">HANDS ON THE KEYS</p>
-          <div className="countdown-number" aria-live="assertive">{Math.max(1, Math.ceil(state.countdownRemainingMs / 1000))}</div>
-          <p>Get ready to rush.</p>
         </>}
         {state.phase === 'results' && <>
           <p className="eyebrow">ROUND COMPLETE</p>
@@ -53,7 +42,7 @@ function RoundOverlay({ state, onStart, onResume }: {
             <div><dt>ERRORS</dt><dd>{state.errors}</dd></div>
             <div><dt>TIMEOUTS</dt><dd>{state.timeouts}</dd></div>
           </dl>
-          <button className="primary-button" onClick={onStart}>Replay <span aria-hidden="true">↗</span></button>
+          <p className="replay-prompt">PLAY AGAIN <kbd>Enter</kbd></p>
           <p className="overlay-note">Unfinished prompts earn no points.<br />Unfinished runs earn no bonus.</p>
         </>}
       </div>
@@ -199,7 +188,9 @@ export function ScriptedSheet({ state, completed }: { state: RoundState; complet
 }
 
 export default function App() {
-  const [state, setState] = useState(() => createRound());
+  const [session, setSession] = useState(() => createSession());
+  const sessionRef = useRef(session);
+  const state = session.round;
   const [musicTitle, setMusicTitle] = useState('Acid Breaks');
   const [preferences, setPreferences] = useState(loadPreferences);
   const { reducedEffects, musicEnabled, soundsEnabled } = preferences;
@@ -211,7 +202,6 @@ export default function App() {
   const [backgroundReaction, setBackgroundReaction] = useState<BackgroundReaction | null>(null);
   const [errorVisible, setErrorVisible] = useState(false);
   const [celebration, setCelebration] = useState<{ text: string; completion: number; kind: 'streak' | 'run'; bonus: number } | null>(null);
-  const stateRef = useRef(state);
   const lastTimeRef = useRef(performance.now());
   const seenMissesRef = useRef(0);
   const seenCompletionRef = useRef(0);
@@ -219,8 +209,18 @@ export default function App() {
   const selectedSceneLabel = backgroundPresets.find(preset => preset.id === background.presetId)?.label;
 
   const dispatch = useCallback((event: RoundEvent) => {
-    const previous = stateRef.current;
-    const nextState = roundReducer(previous, event);
+    const previous = sessionRef.current.round;
+    const previousSession = sessionRef.current;
+    const nextSession = sessionReducer(previousSession, event);
+    const nextState = nextSession.round;
+    const starting = previousSession.screen === 'selection' && nextSession.screen === 'round';
+    if (starting) {
+      const track = audioRef.current?.startRound();
+      if (track) setMusicTitle(track.title ?? 'Music');
+      lastTimeRef.current = performance.now();
+      setErrorVisible(false);
+      setCelebration(null);
+    }
     let action: typeof avatarFeedback.action | null = null;
     if (nextState.completions > previous.completions) {
       const milestone = nextState.milestones.find(item => item.kind === 'run') ?? nextState.milestones[0];
@@ -234,11 +234,11 @@ export default function App() {
     } else if (nextState.acceptedKeys.length > previous.acceptedKeys.length) {
       action = 'input';
       audioRef.current?.play('accepted');
-    } else if (nextState.prompt !== previous.prompt || event.type === 'start') {
+    } else if (nextState.prompt !== previous.prompt || starting) {
       action = 'idle';
     }
     if (action) setAvatarFeedback(value => ({ action, id: value.id + 1 }));
-    if (event.type === 'start') {
+    if (starting) {
       backgroundRotationMsRef.current = 0;
       setBackgroundReaction(null);
     } else {
@@ -249,8 +249,8 @@ export default function App() {
         setBackground(value => advanceBackground(value, rotations));
       }
     }
-    stateRef.current = nextState;
-    setState(nextState);
+    sessionRef.current = nextSession;
+    setSession(nextSession);
   }, []);
 
   const syncTime = useCallback(() => {
@@ -281,19 +281,14 @@ export default function App() {
 
   useEffect(() => {
     const keyDown = (event: KeyboardEvent) => {
-      const phase = stateRef.current.phase;
-      if (event.code === 'Escape' && ['playing', 'success', 'countdown'].includes(phase)) {
-        event.preventDefault();
-        pause();
-        return;
-      }
-      if (!['playing', 'success', 'countdown'].includes(phase)) return;
-      event.preventDefault();
+      const current = sessionRef.current;
+      if (event.target instanceof HTMLElement && event.target.closest('.header-controls') && ['Enter', 'Space'].includes(event.code)) return;
+      if ((current.screen === 'round' && ['playing', 'success', 'countdown'].includes(current.round.phase)) || ['Enter', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Escape'].includes(event.code)) event.preventDefault();
       syncTime();
       dispatch({ type: 'keyDown', code: event.code, key: event.key, repeat: event.repeat, isComposing: event.isComposing });
     };
     const keyUp = (event: KeyboardEvent) => {
-      if (['playing', 'success', 'countdown'].includes(stateRef.current.phase)) event.preventDefault();
+      if (['playing', 'success', 'countdown'].includes(sessionRef.current.round.phase)) event.preventDefault();
       syncTime();
       dispatch({ type: 'keyUp', code: event.code });
     };
@@ -343,8 +338,8 @@ export default function App() {
 
   useEffect(() => {
     savePreferences(preferences);
-    audioRef.current?.setPlayback({ musicEnabled, soundsEnabled, running: state.phase === 'playing' || state.phase === 'success', ending: state.phase === 'results' });
-  }, [preferences, musicEnabled, soundsEnabled, state.phase]);
+    audioRef.current?.setPlayback({ musicEnabled, soundsEnabled, ...sessionPlayback(session) });
+  }, [preferences, musicEnabled, soundsEnabled, session.screen, state.phase, state.countdownKind]);
 
   const togglePreference = (key: keyof typeof preferences) => {
     audioRef.current?.unlock();
@@ -352,15 +347,6 @@ export default function App() {
     (document.activeElement as HTMLElement | null)?.blur();
   };
 
-  const startRound = () => {
-    const track = audioRef.current?.startRound();
-    if (track) setMusicTitle(track.title ?? 'Music');
-    lastTimeRef.current = performance.now();
-    setErrorVisible(false);
-    setCelebration(null);
-    dispatch({ type: 'start' });
-    (document.activeElement as HTMLElement | null)?.blur();
-  };
   const resumeRound = () => {
     audioRef.current?.unlock();
     lastTimeRef.current = performance.now();
@@ -373,7 +359,7 @@ export default function App() {
 
   return (
     <div className={`game-shell${reducedEffects ? ' reduced-effects' : ''}${state.phase === 'paused' || state.phase === 'countdown' ? ' presentation-paused' : ''}`}>
-      <ArcadeBackdrop presetId={background.presetId} paletteIndex={background.paletteIndex} reaction={backgroundReaction} reducedEffects={reducedEffects} paused={state.phase !== 'playing' && state.phase !== 'success'} />
+      <ArcadeBackdrop presetId={background.presetId} paletteIndex={background.paletteIndex} reaction={backgroundReaction} reducedEffects={reducedEffects} paused={session.screen === 'round' && state.phase !== 'playing' && state.phase !== 'success'} />
       <header className="site-header">
         <div className="brand" aria-label="ExcelReloaded">Excel<span>Reloaded</span><small>EXCEL AT FULL THROTTLE</small></div>
         <nav className="header-controls" aria-label="Game controls">
@@ -384,7 +370,8 @@ export default function App() {
           <button onClick={pause} disabled={!activeRound}>Pause <span className="keyboard-hint" aria-hidden="true">ESC</span></button>
         </nav>
       </header>
-      <main className="play-area">
+      {session.screen !== 'round' && <ArcadeMenu screen={session.screen} mode={session.mode} reducedEffects={reducedEffects} />}
+      {session.screen === 'round' && <main className="play-area">
         <div className="arena" data-phase={state.phase} data-prompt-kind={state.prompt.kind} data-difficulty={state.difficulty} data-run-award={state.lastRunAward}>
           <div className="left-column">
             <ScriptedSheet state={state} completed={successfulSheet} />
@@ -413,11 +400,14 @@ export default function App() {
             </section>
             <ArcadeAvatar run={state.themedRun} runBonus={state.lastRunAward} action={avatarFeedback.action} actionId={avatarFeedback.id} award={state.lastAward + state.lastRunAward} streak={state.streak} reducedEffects={reducedEffects} paused={state.phase !== 'playing' && state.phase !== 'success'} />
           </div>
-          <RoundOverlay state={state} onStart={startRound} onResume={resumeRound} />
+          <RoundOverlay state={state} onResume={resumeRound} />
         </div>
-      </main>
-      <RunIntroduction suppressed={Boolean(celebration)} run={state.themedRun} phase={state.phase} bonus={state.lastRunAward} />
-      {celebration && state.phase === 'success' && <div key={celebration.completion} className="screen-celebration" data-kind={celebration.kind} aria-hidden="true">{celebration.text}{celebration.kind === 'run' && <small>FLAWLESS RUN · +{celebration.bonus.toLocaleString('en-US')} BONUS</small>}</div>}
+      </main>}
+      {session.screen === 'round' && (state.phase === 'countdown' || (state.phase === 'playing' && state.roundRemainingMs > 89_650)) && <div className="arcade-countdown" role="status" aria-live="assertive">
+        <span>{state.phase === 'countdown' ? Math.max(1, Math.ceil(state.countdownRemainingMs / 1000)) : 'GO!'}</span>
+      </div>}
+      {session.screen === 'round' && <RunIntroduction suppressed={Boolean(celebration)} run={state.themedRun} phase={state.phase} bonus={state.lastRunAward} />}
+      {session.screen === 'round' && celebration && state.phase === 'success' && <div key={celebration.completion} className="screen-celebration" data-kind={celebration.kind} aria-hidden="true">{celebration.text}{celebration.kind === 'run' && <small>FLAWLESS RUN · +{celebration.bonus.toLocaleString('en-US')} BONUS</small>}</div>}
       {errorVisible && activeRound && <div key={state.errors + state.timeouts} className="mistake-flash" aria-hidden="true">✕</div>}
     </div>
   );

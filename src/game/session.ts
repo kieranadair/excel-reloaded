@@ -1,0 +1,55 @@
+import { createRound, roundReducer } from './round';
+import type { RoundEvent, RoundOptions, RoundState } from './types';
+
+export interface ArcadeSession {
+  screen: 'title' | 'selection' | 'round';
+  mode: 'single' | 'multiplayer';
+  heldCodes: string[];
+  round: RoundState;
+}
+
+export function createSession(options: RoundOptions = {}): ArcadeSession {
+  return { screen: 'title', mode: 'single', heldCodes: [], round: createRound(options) };
+}
+
+export function sessionReducer(session: ArcadeSession, event: RoundEvent): ArcadeSession {
+  if (event.type === 'keyUp') {
+    return { ...session, heldCodes: session.heldCodes.filter(code => code !== event.code),
+      round: roundReducer(session.round, event) };
+  }
+  if (event.type === 'keyDown') {
+    const heldCodes = [...new Set([...session.heldCodes, event.code])];
+    if (event.repeat || event.isComposing || session.heldCodes.includes(event.code)) return { ...session, heldCodes };
+    if (session.screen === 'title') {
+      const mode = ['ArrowRight', 'ArrowDown'].includes(event.code) ? 'multiplayer'
+        : ['ArrowLeft', 'ArrowUp'].includes(event.code) ? 'single' : session.mode;
+      return { ...session, heldCodes, mode,
+        screen: event.code === 'Enter' && mode === 'single' ? 'selection' : 'title' };
+    }
+    if (session.screen === 'selection') {
+      if (event.code === 'Escape') return { ...session, heldCodes, screen: 'title' };
+      if (event.code !== 'Enter') return { ...session, heldCodes };
+      const round = roundReducer(session.round, { type: 'start', countdown: true });
+      return { ...session, heldCodes, screen: 'round', round: { ...round, heldCodes, blockedCodes: heldCodes } };
+    }
+    if (session.round.phase === 'results') {
+      return { ...session, heldCodes, screen: event.code === 'Enter' ? 'selection' : 'round' };
+    }
+    if (event.code === 'Escape') return sessionReducer({ ...session, heldCodes }, { type: 'pause' });
+    if (session.round.phase === 'paused' && event.code === 'Enter') {
+      return { ...session, heldCodes, round: { ...roundReducer(session.round, { type: 'resume' }), heldCodes } };
+    }
+    return { ...session, heldCodes, round: roundReducer(session.round, event) };
+  }
+  if (session.screen !== 'round') return event.type === 'pause' ? { ...session, heldCodes: [] } : session;
+  return { ...session, heldCodes: event.type === 'pause' ? [] : session.heldCodes,
+    round: roundReducer(session.round, event) };
+}
+
+export function sessionPlayback(session: ArcadeSession) {
+  const { phase, countdownKind } = session.round;
+  return {
+    running: session.screen === 'round' && (phase === 'playing' || phase === 'success' || (phase === 'countdown' && countdownKind === 'start')),
+    ending: session.screen === 'round' && phase === 'results',
+  };
+}

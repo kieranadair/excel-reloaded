@@ -63,3 +63,15 @@ Ordinary success feedback is not a milestone.
 **Reduced FX**:
 A presentation preference limiting motion while preserving game rules,
 readable progress and scoring. Distinct from Music and Sounds preferences.
+
+**Character**:
+The player's cosmetic arcade persona, with a name, appearance and movement personality. Character choice never changes challenge difficulty, input requirements or scoring.
+
+**Signature move**:
+A character-specific celebration triggered by an increase in the streak multiplier. Its visual performance grants no additional gameplay advantage.
+
+**Timed Out**:
+A challenge whose execution window expired before completion. It is distinct from an incorrect keypress; there is no player-controlled skip.
+
+**Multiplier progress**:
+Progress from clean challenge completions towards the next streak multiplier. A miss or timeout clears it; finishing a challenge containing a miss does not rebuild it.

@@ -1,0 +1,24 @@
+# 04: Play as the first approved character group
+
+**What to build:** Integrate approved Rick Decksheet, RoboCopy and Luke Cellwalker alongside Max Cells, including the original's approved varied moves. Select them in the real grid and carry the selected character through gameplay, results and replay in memory only. Correct keys/completions use varied basics; multiplier increases choose each character's approved random signature moves without consecutive repeats. Cosmetic randomness stays separate from curriculum randomness. Retain ordinary rewards and Reduced FX. Demo this group before expanding; no placeholder unapproved skins.
+
+**Blocked by:** 02: Approve shared and signature moves; 03: Play from the arcade title through the countdown.
+
+**Status:** ready-for-agent
+
+**Completion:** not started
+
+**User acceptance:** pending; required appearance/move gates are never implied by ticket approval.
+
+## Acceptance criteria
+
+- [ ] Only after appearance and move approvals, Max Cells and the first three approved new characters are playable from selection through gameplay/results/replay.
+- [ ] Selection shows correct names/lines, defaults to Max Cells on reload and retains selection in memory across replay without storing it.
+- [ ] Shared varied basics and each character’s approved 5–7 signature moves react to the agreed events; multiplier recovery retriggers, immediate repeats are suppressed.
+- [ ] Cosmetic random choices cannot alter curriculum sampling, points, timing, input requirements or success holds.
+- [ ] Reduced FX and existing screen/run/streak rewards remain coherent and readable; no placeholder unapproved skins.
+- [ ] Use cheap behavioural tests for selection/trigger/random boundaries; obtain user feedback on actual appearance and motion.
+
+## Working constraints
+
+Follow the agreed specification and existing working rules. Self-explanatory code, no application Markdown; supporting evidence TXT/JSON. Cheap automated behavioural checks only. All browser/visual/audio checks belong to the user. Preserve full-screen gameplay, prototype and asset provenance. Record automated evidence, actual feedback and pending checks separately.

@@ -1,0 +1,122 @@
+import { describe, expect, it } from 'vitest';
+import { createSession, sessionReducer } from './session';
+import { CHORD_PROMPTS } from './content';
+import type { RoundEvent } from './types';
+
+const press = (code: string): RoundEvent => ({ type: 'keyDown', code });
+const release = (code: string): RoundEvent => ({ type: 'keyUp', code });
+
+function choosePlayer() {
+  let session = sessionReducer(createSession(), press('Enter'));
+  session = sessionReducer(session, release('Enter'));
+  return sessionReducer(session, press('Enter'));
+}
+
+describe('arcade session journey', () => {
+  it('opens on Single Player, selects the original character and gives the full round after countdown', () => {
+    let session = createSession();
+    expect(session.screen).toBe('title');
+    expect(session.mode).toBe('single');
+    session = sessionReducer(session, press('Enter'));
+    expect(session.screen).toBe('selection');
+    expect(session.round.phase).toBe('ready');
+    session = sessionReducer(session, release('Enter'));
+    session = sessionReducer(session, press('Enter'));
+    expect(session.screen).toBe('round');
+    expect(session.round.phase).toBe('countdown');
+    expect(session.round.countdownKind).toBe('start');
+    session = sessionReducer(session, { type: 'tick', elapsedMs: 2999 });
+    expect(session.round.roundRemainingMs).toBe(90000);
+    expect(session.round.countdownRemainingMs).toBe(1);
+    session = sessionReducer(session, { type: 'tick', elapsedMs: 1 });
+    expect(session.round.phase).toBe('playing');
+    expect(session.round.roundRemainingMs).toBe(90000);
+    expect(session.round.promptRemainingMs).toBe(session.round.prompt.deadlineMs);
+    expect(session.round.score).toBe(0);
+    expect(session.round.errors).toBe(0);
+  });
+  it('keeps Multiplayer unavailable and requires fresh non-composing Enter presses', () => {
+    let session = sessionReducer(createSession(), press('ArrowDown'));
+    expect(session.mode).toBe('multiplayer');
+    session = sessionReducer(session, press('Enter'));
+    expect(session.screen).toBe('title');
+    session = sessionReducer(session, release('ArrowDown'));
+    session = sessionReducer(session, press('ArrowUp'));
+    session = sessionReducer(session, release('Enter'));
+    session = sessionReducer(session, { ...press('Enter'), isComposing: true } as RoundEvent);
+    expect(session.screen).toBe('title');
+    session = sessionReducer(session, release('Enter'));
+    session = sessionReducer(session, press('Enter'));
+    expect(session.screen).toBe('selection');
+    session = sessionReducer(session, press('Enter'));
+    session = sessionReducer(session, { type: 'keyDown', code: 'Enter', repeat: true });
+    expect(session.screen).toBe('selection');
+    session = sessionReducer(session, release('Enter'));
+    session = sessionReducer(session, press('Enter'));
+    expect(session.round.phase).toBe('countdown');
+  });
+
+  it('returns from results to selection before a fresh countdown and resets the next round', () => {
+    let session = choosePlayer();
+    session = sessionReducer(session, release('Enter'));
+    session = sessionReducer(session, { type: 'tick', elapsedMs: 93000 });
+    expect(session.round.phase).toBe('results');
+    session = sessionReducer(session, press('Enter'));
+    expect(session.screen).toBe('selection');
+    session = sessionReducer(session, press('Enter'));
+    expect(session.screen).toBe('selection');
+    session = sessionReducer(session, release('Enter'));
+    session = sessionReducer(session, press('Enter'));
+    expect(session.round.phase).toBe('countdown');
+    expect(session.round.timeouts).toBe(0);
+    expect(session.round.roundRemainingMs).toBe(90000);
+  });
+
+  it('pauses startup without consuming a prompt and restarts a safe countdown on resume', () => {
+    let session = sessionReducer(choosePlayer(), { type: 'tick', elapsedMs: 1200 });
+    session = sessionReducer(session, { type: 'pause' });
+    session = sessionReducer(session, { type: 'tick', elapsedMs: 60000 });
+    expect(session.round.phase).toBe('paused');
+    expect(session.round.roundRemainingMs).toBe(90000);
+    session = sessionReducer(session, { type: 'resume' });
+    expect(session.round.countdownKind).toBe('start');
+    session = sessionReducer(session, { type: 'tick', elapsedMs: 3000 });
+    expect(session.round.phase).toBe('playing');
+    expect(session.round.roundRemainingMs).toBe(90000);
+    session = sessionReducer(session, { type: 'tick', elapsedMs: 100 });
+    session = sessionReducer(session, { type: 'pause' });
+    session = sessionReducer(session, { type: 'resume' });
+    expect(session.round.countdownKind).toBe('resume');
+    session = sessionReducer(session, { type: 'tick', elapsedMs: 3000 });
+    expect(session.round.roundRemainingMs).toBe(89900);
+  });
+
+  it('blocks keys carried through menus and countdown until they are released', () => {
+    let session = createSession({ prompts: [CHORD_PROMPTS[0]], random: () => 0 });
+    session = sessionReducer(session, press('ControlLeft'));
+    session = sessionReducer(session, press('Enter'));
+    session = sessionReducer(session, release('Enter'));
+    session = sessionReducer(session, press('Enter'));
+    session = sessionReducer(session, release('Enter'));
+    session = sessionReducer(session, press('ShiftLeft'));
+    session = sessionReducer(session, press('Digit5'));
+    session = sessionReducer(session, { type: 'tick', elapsedMs: 3000 });
+    expect(session.round.phase).toBe('playing');
+    expect(session.round.completions).toBe(0);
+    expect(session.round.errors).toBe(0);
+    for (const code of ['ControlLeft', 'ShiftLeft', 'Digit5']) session = sessionReducer(session, release(code));
+    for (const code of ['ControlLeft', 'ShiftLeft', 'Digit5']) session = sessionReducer(session, press(code));
+    expect(session.round.completions).toBe(1);
+    expect(session.round.score).toBe(20000);
+  });
+
+  it('allows Escape back to title and keeps all menu time outside gameplay', () => {
+    let session = sessionReducer(createSession(), press('Enter'));
+    session = sessionReducer(session, { type: 'tick', elapsedMs: 120000 });
+    expect(session.round.roundRemainingMs).toBe(90000);
+    session = sessionReducer(session, press('Escape'));
+    expect(session.screen).toBe('title');
+    expect(session.round.phase).toBe('ready');
+  });
+
+});

@@ -1,5 +1,6 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { createArcadeAudio } from './audio';
+import { createSession, sessionReducer, sessionPlayback } from '../game/session';
 import type { ArcadeAudioAssets } from './audio-assets';
 
 class FakeAudio {
@@ -154,5 +155,62 @@ it('ignores an old priming promise after the track changes', async () => {
   expect(music.pause.mock.calls.length).toBe(pauses);
   expect(music.src).toBe('/nested/second.mp3');
   expect(music.volume).toBe(0.3);
+  audio.dispose();
+});
+
+
+it('plays from the initial countdown, stays silent in menus, and preserves pause and replay audio boundaries', async () => {
+  vi.useFakeTimers();
+  const audio = setup();
+  const music = FakeAudio.instances[0];
+  let session = createSession();
+  const sync = () => audio.setPlayback({ ...sessionPlayback(session), musicEnabled: true, soundsEnabled: true });
+  const enter = () => {
+    session = sessionReducer(session, { type: 'keyUp', code: 'Enter' });
+    session = sessionReducer(session, { type: 'keyDown', code: 'Enter' });
+  };
+  sync();
+  enter();
+  sync();
+  expect(music.play).not.toHaveBeenCalled();
+  enter();
+  audio.startRound();
+  sync();
+  await vi.waitFor(() => expect(music.muted).toBe(false));
+  expect(session.round.phase).toBe('countdown');
+  expect(music.play.mock.calls.length).toBeGreaterThan(1);
+  music.currentTime = 1;
+  session = sessionReducer(session, { type: 'pause' });
+  sync();
+  const pausedCalls = music.play.mock.calls.length;
+  session = sessionReducer(session, { type: 'tick', elapsedMs: 10000 });
+  sync();
+  expect(music.play.mock.calls.length).toBe(pausedCalls);
+  session = sessionReducer(session, { type: 'resume' });
+  sync();
+  expect(music.play.mock.calls.length).toBeGreaterThan(pausedCalls);
+  expect(music.currentTime).toBe(1);
+  session = sessionReducer(session, { type: 'tick', elapsedMs: 3000 });
+  sync();
+  session = sessionReducer(session, { type: 'pause' });
+  sync();
+  const playingPauseCalls = music.play.mock.calls.length;
+  session = sessionReducer(session, { type: 'resume' });
+  sync();
+  expect(music.play.mock.calls.length).toBe(playingPauseCalls);
+  session = sessionReducer(session, { type: 'tick', elapsedMs: 3000 });
+  sync();
+  expect(music.play.mock.calls.length).toBeGreaterThan(playingPauseCalls);
+  session = sessionReducer(session, { type: 'tick', elapsedMs: 90000 });
+  sync();
+  vi.advanceTimersByTime(1000);
+  expect(music.volume).toBe(0);
+  enter();
+  sync();
+  const replayCalls = music.play.mock.calls.length;
+  expect(session.screen).toBe('selection');
+  session = sessionReducer(session, { type: 'tick', elapsedMs: 5000 });
+  sync();
+  expect(music.play.mock.calls.length).toBe(replayCalls);
   audio.dispose();
 });

@@ -132,6 +132,7 @@ export interface RoundState {
   promptRemainingMs: number;
   successRemainingMs: number;
   countdownRemainingMs: number;
+  countdownKind: 'start' | 'resume';
   score: number;
   completions: number;
   errors: number;
@@ -146,7 +147,8 @@ export interface RoundState {
 }
 
 export type RoundEvent =
-  | { type: 'start' | 'pause' | 'resume' }
+  | { type: 'start'; countdown?: boolean }
+  | { type: 'pause' | 'resume' }
   | { type: 'tick'; elapsedMs: number }
   | { type: 'keyDown'; code: string; key?: string; repeat?: boolean; isComposing?: boolean }
   | { type: 'keyUp'; code: string };

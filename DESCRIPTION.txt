@@ -5,6 +5,12 @@ professionals. Solo 90-second rounds teach speed and muscle memory with
 visible keys, an animated fighter, huge scores and an illustrative sheet.
 Music creates energy; input timing is independent of the beat.
 
+Keyboard arcade flow: title selects Single Player; Multiplayer is unavailable
+with Coming Soon. Enter opens character selection, then a fresh Enter starts
+3, 2, 1, GO before the full 90 seconds. Max Cells is the original selectable
+character; the approved expanded roster is planned separately. Menu activation
+is keyboard-only. Results Enter returns to selection before the next round.
+
 Current scope: 35 equally weighted entries covering 23 shortcut families
 and six formulas: AVERAGE, MIN, MAX, SUMIF, COUNTIF and XLOOKUP. AutoSum
 covers SUM; INDEX/MATCH is omitted because XLOOKUP earns the lookup slot.
@@ -38,7 +44,8 @@ avatar and fills a success counter/halo. A flawless finish has a major
 bonus effect. Reduced FX keeps feedback readable without changing rules.
 
 Fourteen bundled Pixabay tracks play one at a time, randomly selected
-without immediate repeats on Start/Replay. Pause retains position; results
+without immediate repeats when character selection starts the countdown.
+Menus remain silent. Pause retains position; results
 fade out over one second. Independent Music/Sounds/FX preferences persist.
 No score history, personal best storage, accounts, backend, leaderboards
 or multiplayer. Online competition requires a future architecture decision.
