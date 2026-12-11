@@ -6,9 +6,9 @@
 
 **Status:** ready-for-human
 
-**Completion:** implemented; user visual/behaviour check pending
+**Completion:** complete
 
-**User acceptance:** pending; required appearance/move gates are never implied by ticket approval.
+**User acceptance:** version31 accepted: “Looks great.” No additional detailed browser outcomes claimed.
 
 ## Acceptance criteria
 

@@ -12,7 +12,7 @@
   "note": "Ticket06: slash multiplier-progress bar derives from clean streak with shared5/5/10 stage thresholds, fullMAX at4x. Scoring and recovery unchanged.",
   "version_number": 31,
   "chosenLayout": "split",
-  "currentVersionAcceptance": "pending user multiplier readability/behaviour check",
+  "currentVersionAcceptance": "accepted",
   "previousUserAcceptance": {
     "date": "2026-12-11",
     "quote": "Looks great.",
@@ -131,5 +131,11 @@
     22,
     23
   ],
-  "historyCommit": "8e5f43008ed2e122d1fa2d6774c471e8e6a86826"
+  "historyCommit": "8e5f43008ed2e122d1fa2d6774c471e8e6a86826",
+  "userAcceptance": {
+    "date": "2026-12-11",
+    "quote": "Looks great.",
+    "appliesToVersion": 31,
+    "scope": "Overall multiplier release acceptance; no additional detailed browser outcomes claimed."
+  }
 }
