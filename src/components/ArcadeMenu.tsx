@@ -24,7 +24,7 @@ export function ArcadeMenu({ screen, mode, characterId, reducedEffects }: {
       <h1 className="selection-title">CHOOSE YOUR <span>PLAYER</span></h1>
       <div className="character-options" role="listbox" aria-label="Character" style={{ gridTemplateColumns: `repeat(${characterColumns}, minmax(0, 1fr))` }}>
         {characterIds.map(id => <div className={`character-option${id === characterId ? ' selected' : ''}`} role="option" aria-selected={id === characterId} aria-label={characters[id].name} key={id}>
-          <ArcadeAvatar characterId={id} action="idle" actionId={0} award={0} streak={0} reducedEffects={reducedEffects} paused={id !== characterId} />
+          <ArcadeAvatar characterId={id} award={0} streak={0} reducedEffects={reducedEffects} paused={id !== characterId} />
           <h2>{characters[id].name}</h2>
         </div>)}
       </div>

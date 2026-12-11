@@ -1,6 +1,5 @@
-export const characterIds = ['max-cells', 'rhea-decksheet', 'robocopy', 'luke-cellwalker'] as const;
-export type CharacterId = typeof characterIds[number];
-export const characterColumns = 2;
+import type { CharacterId } from '../game/character-selection';
+export { characterIds, characterColumns, type CharacterId } from '../game/character-selection';
 
 export const arcadeCharacter = {
   name: 'Max Cells',

@@ -42,3 +42,5 @@ User checks pending:
 - Existing point/run/streak effects stay readable, pause freezes motion, Reduced FX is gentle, and inputs/timers remain responsive.
 
 Automated verification: npm run check passed, 124 tests in ten files; TypeScript and both deployment builds passed. Offline audits also cover bundled pose image URLs at root and subdirectory. No agent browser/visual/audio checks performed.
+
+Review follow-up: Reduced FX now substitutes a single static glyph for trail/copy/shockwave motifs, gives Max explicit static signature poses, and uses clean neutral atlas frames when the pose contains baked travel/duplicate effects. Other static signature poses remain. Shared reaction props now have one authority; atlas dimensions/frames are named; session selection IDs/layout are separate from visual configuration. Superseded figure-animation rules removed. User checks actual Reduced FX appearance.

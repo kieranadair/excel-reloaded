@@ -17,6 +17,7 @@ it('chooses a signature only on a multiplier increase and remembers each charact
     expect(first.signatureIndex).toBe(0);
     expect(characters[character].signatures[first.signatureIndex!]).toBeDefined();
     expect(reactions.observe(earned, earned, character)).toBeNull();
+    expect(reactions.reset().action).toBe('idle');
     const recovered = reactions.observe(before, earned, character)!;
     expect(recovered.signatureIndex).toBe(1);
     const next = reactions.observe({ ...earned, multiplier: 2 }, { ...earned, completions: 10, multiplier: 3 }, character)!;

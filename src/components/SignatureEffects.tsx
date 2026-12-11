@@ -1,6 +1,14 @@
 import type { SignatureMove } from '../presentation/character';
 
-export function SignatureEffects({ move }: { move: SignatureMove }) {
+export function SignatureEffects({ move, reducedEffects }: { move: SignatureMove; reducedEffects: boolean }) {
+  if (reducedEffects) {
+    const motif = move.motif === 'arc' || move.motif === 'orbit' || move.motif === 'halo'
+      ? 'M40 140Q40 60 130 80M125 65l15 16-20 8'
+      : move.motif === 'crown' ? 'M50 130V85l25 20 15-35 15 35 25-20v45z'
+      : move.motif === 'keyboard' ? 'M35 100h110v35H35zM55 100v35M75 100v35M95 100v35M115 100v35'
+      : 'M55 90h70v60H55zM55 110h70M55 130h70M90 90v60';
+    return <svg className="signature-effects reduced-signature-motif" viewBox="0 0 180 250" aria-hidden="true"><path d={motif} /></svg>;
+  }
   return <svg className="signature-effects" viewBox="0 0 180 250" data-motif={move.motif} aria-hidden="true">
     {move.motif === 'cell' && <g className="effect-cells">{[0, 1, 2].map(i => <g key={i} transform={`translate(${26 + i * 44} ${25 + i * 7})`}><rect width="30" height="24" /><path d="M0 8h30M0 16h30M15 0v24" /></g>)}</g>}
     {move.motif === 'arc' && <g className="effect-sweep"><path d="M15 160Q10 20 155 65Q35 40 15 160" /><path d="M22 170Q50 222 165 118" /></g>}

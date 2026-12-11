@@ -44,7 +44,7 @@ function RoundOverlay({ state, characterId, reducedEffects, onResume }: {
           <h1>TIME<span> UP!</span></h1>
           <p className="result-score">{state.score.toLocaleString('en-US')}</p>
           <div className="results-character">
-            <ArcadeAvatar characterId={characterId} action="idle" actionId={0} award={0} streak={0} reducedEffects={reducedEffects} paused={false} />
+            <ArcadeAvatar characterId={characterId} award={0} streak={0} reducedEffects={reducedEffects} paused={false} />
             <strong>{characters[characterId].name}</strong>
           </div>
           <dl className="result-stats">
@@ -404,7 +404,7 @@ export default function App() {
               </div>
               <div className="live-stat-row"><span>{state.completions} COMPLETED</span></div>
             </section>
-            <ArcadeAvatar characterId={session.characterId} reaction={avatarFeedback} run={state.themedRun} runBonus={state.lastRunAward} action={avatarFeedback.action} actionId={avatarFeedback.id} award={state.lastAward + state.lastRunAward} streak={state.streak} reducedEffects={reducedEffects} paused={state.phase === 'paused' || state.phase === 'countdown'} />
+            <ArcadeAvatar characterId={session.characterId} reaction={avatarFeedback} run={state.themedRun} runBonus={state.lastRunAward} award={state.lastAward + state.lastRunAward} streak={state.streak} reducedEffects={reducedEffects} paused={state.phase === 'paused' || state.phase === 'countdown'} />
           </div>
           <RoundOverlay state={state} characterId={session.characterId} reducedEffects={reducedEffects} onResume={resumeRound} />
         </div>

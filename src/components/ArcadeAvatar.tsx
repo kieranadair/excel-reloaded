@@ -1,7 +1,7 @@
 import { RunProgress } from './RunPresentation';
 import type { ThemedRun } from '../game/types';
 import type { CSSProperties } from 'react';
-import { CharacterFigure } from './CharacterFigure';
+import { CharacterFigure, characterAtlasLayout } from './CharacterFigure';
 import { SignatureEffects } from './SignatureEffects';
 import type { CharacterReaction, AvatarAction } from '../presentation/character-reactions';
 import { arcadeCharacter, characters, type CharacterId } from '../presentation/character';
@@ -12,8 +12,6 @@ export type { AvatarAction } from '../presentation/character-reactions';
 type ArcadeAvatarProps = {
   characterId?: CharacterId;
   reaction?: CharacterReaction;
-  action: AvatarAction;
-  actionId: number;
   award: number;
   streak: number;
   reducedEffects: boolean;
@@ -58,11 +56,13 @@ function PixelFighter() {
   );
 }
 
-export function ArcadeAvatar({ characterId = 'max-cells', reaction, action, actionId, award, streak, reducedEffects, paused, run, runBonus = 0 }: ArcadeAvatarProps) {
+export function ArcadeAvatar({ characterId = 'max-cells', reaction = { action: 'idle', id: 0 }, award, streak, reducedEffects, paused, run, runBonus = 0 }: ArcadeAvatarProps) {
+  const { action, id: actionId } = reaction;
   const energy = arcadeCharacter.energyThresholds.filter((threshold) => streak >= threshold).length;
   const character = characters[characterId];
   const signature = reaction?.signatureIndex !== undefined ? character.signatures[reaction.signatureIndex] : undefined;
-  const frame = signature ? reaction!.signatureIndex! + 1 : action === 'success' || action === 'milestone' ? 7 : 0;
+  const suppressAtlasEffect = reducedEffects && signature && ['echo', 'trail', 'rain', 'arc', 'orbit', 'wave', 'exhaust', 'halo'].includes(signature.motif);
+  const frame = suppressAtlasEffect ? characterAtlasLayout.idleFrame : signature ? reaction.signatureIndex! + 1 : action === 'success' || action === 'milestone' ? characterAtlasLayout.completionFrame : characterAtlasLayout.idleFrame;
   const style = { '--avatar-energy': energy, '--character-accent': character.accent } as CSSProperties;
   const gainsPoints = (action === 'success' || action === 'milestone') && award > 0;
 
@@ -82,7 +82,7 @@ export function ArcadeAvatar({ characterId = 'max-cells', reaction, action, acti
       <div className="avatar-actor" data-action={action} data-travel={signature?.travel} data-basic={reaction?.basicIndex} key={actionId}>
         <div className="avatar-performance">
           {characterId === 'max-cells' ? <PixelFighter /> : <CharacterFigure characterId={characterId} frame={frame} />}
-          {signature && <SignatureEffects move={signature} />}
+          {signature && <SignatureEffects move={signature} reducedEffects={reducedEffects} />}
         </div>
         {gainsPoints && <div className="score-flare">+{award.toLocaleString('en-US')}</div>}
         {action === 'milestone' && <div className="avatar-burst" aria-hidden="true">✦</div>}

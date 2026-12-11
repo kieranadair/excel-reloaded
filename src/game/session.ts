@@ -1,4 +1,4 @@
-import { characterIds, characterColumns, type CharacterId } from '../presentation/character';
+import { characterIds, characterColumns, type CharacterId } from './character-selection';
 import { createRound, roundReducer } from './round';
 import type { RoundEvent, RoundOptions, RoundState } from './types';
 
