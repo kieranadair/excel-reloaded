@@ -31,3 +31,5 @@ Focused round-event checks cover 4/5,9/10,19/20,30, unchanged threshold awards, 
 User checks pending: slash bar readable under streak/multiplier; one segment per clean completion; stage clears on reaching2x/3x, expands to10segments at3x, stays full MAX at4x; miss/timeout clears immediately and recovered prompt does not fill it. Check score panel/avatar spacing remains comfortable.
 
 Automated evidence: npm run check passed with138 tests across eleven files; TypeScript, both production builds and offline root/subdirectory asset audits passed. No agent browser checks.
+
+Static standards/spec reviews clear against352a050. Published public version31 successfully: runtime de24917a116f93eb5151eea1abb69631caa0e1eb; hosting cb2e14bdf639e148bebf1ba8a098c284dc742464. Native deployment succeeded; user multiplier readability/behaviour acceptance pending. Exact release IDs in docs/evidence/release.json.

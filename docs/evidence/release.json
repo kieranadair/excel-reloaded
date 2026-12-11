@@ -1,23 +1,23 @@
 {
   "project_id": "appgprj_6b19ee91adc88191b16ee6b2317f64e2",
-  "version_id": "appgprj_6b19ee91adc88191b16ee6b2317f64e2~appgver_0339eb7330808191a44b96075a2526c9",
-  "deployment_id": "appgdep_6b1b97e679ec8191aa4c804a10936e5e",
+  "version_id": "appgprj_6b19ee91adc88191b16ee6b2317f64e2~appgver_69484a3ceec4819186ef7542c074390c",
+  "deployment_id": "appgdep_6b1b99c407808191802fdc523ca18173",
   "url": "https://excel-reloaded-arcade-preview.kieran-adair324288.chatgpt.site",
   "audience": "public",
   "status": "succeeded",
   "published_at": "2026-12-11",
-  "hosting_source_commit": "c5f199c474d44817dbb853a8c89b65bc16120371",
+  "hosting_source_commit": "cb2e14bdf639e148bebf1ba8a098c284dc742464",
   "github_repository": "https://github.com/kieranadair/excel-reloaded",
-  "game_source_commit": "b942e5f337232d530b91618fdfd7788efcd7d0ad",
-  "note": "Ticket05: complete eight-character roster, six signatures each, uniform4x2 selection cards, larger title-to-mode gap lifting title/kicker. Always-on FX, auto scenes, no title subtitle preserved.",
-  "version_number": 30,
+  "game_source_commit": "de24917a116f93eb5151eea1abb69631caa0e1eb",
+  "note": "Ticket06: slash multiplier-progress bar derives from clean streak with shared5/5/10 stage thresholds, fullMAX at4x. Scoring and recovery unchanged.",
+  "version_number": 31,
   "chosenLayout": "split",
-  "currentVersionAcceptance": "accepted",
+  "currentVersionAcceptance": "pending user multiplier readability/behaviour check",
   "previousUserAcceptance": {
     "date": "2026-12-11",
     "quote": "Looks great.",
-    "appliesToVersion": 26,
-    "scope": "Overall version26 acceptance; no additional detailed browser results claimed."
+    "appliesToVersion": 30,
+    "scope": "Overall roster/layout release acceptance; no additional detailed browser results claimed."
   },
   "verification": {
     "ticket19": {
@@ -97,7 +97,23 @@
         "All card boxes have equal width/height including selection; title/kicker placement and title-to-mode gap feel right.",
         "Selected character carries through gameplay/results/replay; reload defaults to Max Cells."
       ],
-      "browserAutomation": "None per WORKING_RULES.txt"
+      "browserAutomation": "None per WORKING_RULES.txt",
+      "userAcceptance": {
+        "date": "2026-12-11",
+        "quote": "Looks great.",
+        "appliesToVersion": 30,
+        "scope": "Overall roster/layout acceptance; no additional detailed browser results claimed."
+      }
+    },
+    "multiplierProgress": {
+      "automated": "138tests across11files; TypeScript, root/prefix builds and offline audits passed.",
+      "reviews": "Standards/spec static reviews clear against352a050.",
+      "browserAutomation": "None per WORKING_RULES.txt",
+      "pendingUserChecks": [
+        "Bar is readable below streak/multiplier without crowding score/avatar.",
+        "One segment per clean completion;2x/3x transitions reset stage;3x has10segments;4x fullMAX.",
+        "Miss/timeout empties bar; recovered mistaken completion earns points but does not rebuild."
+      ]
     }
   },
   "completedTickets": [
@@ -115,11 +131,5 @@
     22,
     23
   ],
-  "historyCommit": "8e5f43008ed2e122d1fa2d6774c471e8e6a86826",
-  "userAcceptance": {
-    "date": "2026-12-11",
-    "quote": "Looks great.",
-    "appliesToVersion": 30,
-    "scope": "Overall roster/layout release acceptance; no additional detailed browser results claimed."
-  }
+  "historyCommit": "8e5f43008ed2e122d1fa2d6774c471e8e6a86826"
 }
