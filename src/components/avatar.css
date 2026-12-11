@@ -133,4 +133,3 @@
 @keyframes motif-exhaust { 0% { opacity: 0; transform: scaleY(.2); } 30%, 65% { opacity: .8; } 100% { opacity: 0; transform: translateY(30px); } }
 @keyframes motif-halo { 0%, 40% { opacity: 0; transform: scale(.3); } 65% { opacity: 1; } 100% { opacity: 0; transform: scale(1.4); } }
 @keyframes motif-wave { 0% { opacity: 0; transform: translateX(-30px) scale(.5); } 40% { opacity: 1; } 100% { opacity: 0; transform: translateX(35px) scale(1.2); } }
-

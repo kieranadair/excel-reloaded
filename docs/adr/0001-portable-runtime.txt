@@ -21,7 +21,7 @@ hosting. Keep runtime assets local and deploy-safe; no workspace paths,
 preview origins, server credentials or Cloud services in runtime code.
 GitHub is canonical source; the publishing checkout is separate.
 
-Scores and rounds stay in memory. Persist only Music/Sounds/FX booleans.
+Scores and rounds stay in memory. Persist only Music/Sounds booleans.
 Keep the legacy cellrush.preferences key to preserve existing preferences.
 Backend, accounts, durable scores and multiplayer remain deferred.
 

@@ -5,4 +5,3 @@
 .rave-backdrop[data-renderer='fallback'] .fallback-impact { display: block; animation: fallback-hit 1.05s ease-out both; }
 .rave-backdrop[data-paused='true'] .fallback-impact { animation-play-state: paused; }
 @keyframes fallback-hit { 0% { opacity: .35; } 100% { opacity: 0; } }
-
