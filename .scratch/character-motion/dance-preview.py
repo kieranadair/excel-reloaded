@@ -80,60 +80,123 @@ def max_pose(action, seconds):
     return pose
 
 
+def combat_pose(x=0, y=0, turn=0, head=0, left_arm=0, right_arm=0, left_leg=0, right_leg=0):
+    return {'x': x, 'y': y, 'turn': turn, 'head': head,
+            'left-arm': left_arm, 'right-arm': right_arm,
+            'left-leg': left_leg, 'right-leg': right_leg,
+            'left-coat': turn * .5 - left_leg * .4,
+            'right-coat': turn * .5 - right_leg * .4}
+
+
+DANCE_COMBOS = {
+    'nia': [
+        ('Lean-back / chest pop / high kick / freeze', [
+            combat_pose(x=-18, y=12, turn=-22, head=15, left_arm=-40, right_arm=35, left_leg=-20, right_leg=25),
+            combat_pose(x=20, y=-12, turn=18, head=-12, left_arm=145, right_arm=-100, left_leg=-35, right_leg=25),
+            combat_pose(x=-10, y=-30, turn=-18, head=12, left_arm=95, right_arm=-70, left_leg=85, right_leg=-25),
+            combat_pose(x=12, y=-8, turn=12, left_arm=165, right_arm=-100, left_leg=-25, right_leg=40),
+        ]),
+        ('Shoulder roll / double palm / switch kick / power pose', [
+            combat_pose(x=-15, y=16, turn=-16, head=18, left_arm=-65, right_arm=50, left_leg=-25, right_leg=30),
+            combat_pose(x=28, y=-10, turn=20, head=-12, left_arm=110, right_arm=-110, left_leg=-45, right_leg=35),
+            combat_pose(x=-14, y=-22, turn=-12, head=10, left_arm=150, right_arm=-35, left_leg=-20, right_leg=-85),
+            combat_pose(x=15, y=-5, turn=15, left_arm=105, right_arm=-125, left_leg=-40, right_leg=35),
+        ]),
+        ('Cross-step / coat sweep / scissor kick / disco lock', [
+            combat_pose(x=-20, y=8, turn=-20, head=15, left_arm=65, right_arm=-80, left_leg=30, right_leg=-30),
+            combat_pose(x=25, y=-15, turn=24, head=-18, left_arm=160, right_arm=-65, left_leg=-45, right_leg=30),
+            combat_pose(x=-10, y=-35, turn=-20, left_arm=75, right_arm=-155, left_leg=65, right_leg=-65),
+            combat_pose(x=18, y=-5, turn=18, head=-14, left_arm=165, right_arm=-100, left_leg=-35, right_leg=30),
+        ]),
+        ('Deep wind-up / jumping uppercut / air split / stomp', [
+            combat_pose(y=18, turn=-18, head=15, left_arm=-65, right_arm=40, left_leg=-35, right_leg=35),
+            combat_pose(x=12, y=-45, turn=15, head=-12, left_arm=175, right_arm=-40, left_leg=-40, right_leg=50),
+            combat_pose(x=-8, y=-50, turn=-10, left_arm=110, right_arm=-145, left_leg=75, right_leg=-75),
+            combat_pose(x=8, y=12, turn=12, head=10, left_arm=100, right_arm=-100, left_leg=-45, right_leg=45),
+        ]),
+        ('Slide left / punch right / backslide kick / double block', [
+            combat_pose(x=-30, y=10, turn=-18, head=12, left_arm=65, right_arm=-45, left_leg=35, right_leg=-30),
+            combat_pose(x=30, y=-12, turn=22, head=-15, left_arm=130, right_arm=-120, left_leg=-40, right_leg=35),
+            combat_pose(x=-26, y=-24, turn=-20, left_arm=165, right_arm=-50, left_leg=80, right_leg=-20),
+            combat_pose(x=15, y=-5, turn=12, head=-10, left_arm=85, right_arm=-85, left_leg=-40, right_leg=40),
+        ]),
+        ('Squat wind-up / levitate / floating split kick / slam', [
+            combat_pose(y=18, turn=-10, left_arm=-55, right_arm=60, left_leg=-35, right_leg=35),
+            combat_pose(y=-40, turn=10, head=-10, left_arm=145, right_arm=-125, left_leg=-55, right_leg=55),
+            combat_pose(x=10, y=-48, turn=-12, left_arm=90, right_arm=-110, left_leg=80, right_leg=-70),
+            combat_pose(y=14, turn=12, head=12, left_arm=155, right_arm=-100, left_leg=-45, right_leg=45),
+        ]),
+    ],
+    'rhea': [
+        ('Shoulder dip / coat-whip punch / high kick / disco fist', [
+            combat_pose(x=-20, y=12, turn=-20, head=15, left_arm=-55, right_arm=45, left_leg=25, right_leg=-25),
+            combat_pose(x=25, y=-15, turn=24, head=-15, left_arm=150, right_arm=-95, left_leg=-45, right_leg=35),
+            combat_pose(x=-12, y=-28, turn=-18, head=12, left_arm=80, right_arm=-145, left_leg=85, right_leg=-20),
+            combat_pose(x=15, y=-8, turn=15, left_arm=170, right_arm=-65, left_leg=-35, right_leg=35),
+        ]),
+        ('Low scan / overhead scanner arc / knee switch / robot lock', [
+            combat_pose(x=-15, y=16, turn=-16, head=22, left_arm=-35, right_arm=65, left_leg=-30, right_leg=30),
+            combat_pose(x=15, y=-18, turn=18, head=-18, left_arm=110, right_arm=-125, left_leg=-40, right_leg=40),
+            combat_pose(x=-16, y=-30, turn=-18, head=18, left_arm=150, right_arm=25, left_leg=65, right_leg=-55),
+            combat_pose(x=12, y=-8, turn=12, head=-15, left_arm=95, right_arm=-90, left_leg=-35, right_leg=40),
+        ]),
+        ('Hip wind-up / card-flick punch / shuffle kick / wide lock', [
+            combat_pose(x=-18, y=12, turn=-22, head=15, left_arm=-60, right_arm=45, left_leg=25, right_leg=-25),
+            combat_pose(x=28, y=-14, turn=20, head=-15, left_arm=125, right_arm=-110, left_leg=-45, right_leg=35),
+            combat_pose(x=-20, y=-22, turn=-16, left_arm=160, right_arm=-45, left_leg=-20, right_leg=-85),
+            combat_pose(x=14, y=-4, turn=15, left_arm=115, right_arm=-110, left_leg=-40, right_leg=40),
+        ]),
+        ('Glide / running-man strike / high kick / rain salute', [
+            combat_pose(x=-30, y=8, turn=-20, head=12, left_arm=55, right_arm=-50, left_leg=40, right_leg=-35),
+            combat_pose(x=28, y=-20, turn=20, head=-15, left_arm=150, right_arm=-90, left_leg=-55, right_leg=45),
+            combat_pose(x=-18, y=-30, turn=-18, left_arm=90, right_arm=-145, left_leg=80, right_leg=-25),
+            combat_pose(x=12, y=-8, turn=12, left_arm=160, right_arm=-90, left_leg=-40, right_leg=40),
+        ]),
+        ('Crouch / star jump / body-roll kick / skyline reach', [
+            combat_pose(y=18, turn=-12, head=12, left_arm=-65, right_arm=55, left_leg=-35, right_leg=35),
+            combat_pose(y=-45, turn=10, head=-12, left_arm=170, right_arm=-110, left_leg=-55, right_leg=55),
+            combat_pose(x=-18, y=-28, turn=-22, head=15, left_arm=90, right_arm=-145, left_leg=75, right_leg=-25),
+            combat_pose(x=12, y=-12, turn=12, head=-12, left_arm=155, right_arm=-100, left_leg=-35, right_leg=40),
+        ]),
+        ('Bow / double punch / heel kick / case-closed stamp', [
+            combat_pose(x=-12, y=15, turn=-18, head=22, left_arm=-50, right_arm=55, left_leg=-25, right_leg=30),
+            combat_pose(x=22, y=-12, turn=20, head=-15, left_arm=135, right_arm=-115, left_leg=-40, right_leg=35),
+            combat_pose(x=-15, y=-26, turn=-18, left_arm=165, right_arm=-40, left_leg=85, right_leg=-25),
+            combat_pose(x=14, y=12, turn=18, head=10, left_arm=105, right_arm=-95, left_leg=-50, right_leg=30),
+        ]),
+    ],
+}
+
+
+def combo_pose(character, signature, progress):
+    poses = [combat_pose(), *DANCE_COMBOS[character][signature][1], combat_pose()]
+    stops = [0, .16, .34, .55, .76, 1]
+    for index, (start, end) in enumerate(zip(stops, stops[1:])):
+        if progress <= end:
+            fraction = max(0, (progress - start) / (end - start))
+            eased = fraction * fraction * (3 - 2 * fraction)
+            return {part: poses[index][part] + (poses[index + 1][part] - poses[index][part]) * eased for part in poses[0]}
+    return poses[-1]
+
+
 def dance_pose(character, action, seconds, signature=None):
     if character == 'max':
         return max_pose(action, seconds)
     duration = {'idle': 2.4, 'input': .22, 'success': .6, 'miss': .38, 'milestone': 1}[action]
     progress = min(1, seconds / duration)
-    envelope = math.sin(math.pi * progress) if action != 'idle' else 1
+    if signature is not None:
+        return combo_pose(character, signature, progress)
     wave = math.sin(math.tau * progress)
     bounce = math.sin(math.pi * progress) ** 2
-    strength = {'idle': .12, 'input': .35, 'success': .8, 'miss': .35, 'milestone': 1}[action]
-    pose = {'x': 5 * wave * strength, 'y': -8 * bounce * strength,
-            'turn': 3 * wave * strength, 'head': -5 * wave * strength,
-            'left-arm': 28 * wave * strength, 'right-arm': -24 * wave * strength,
-            'left-leg': -13 * wave * strength, 'right-leg': 13 * wave * strength,
-            'left-coat': 12 * wave * strength, 'right-coat': 12 * wave * strength}
+    strength = {'idle': .18, 'input': .8, 'success': 1.8, 'miss': .5}[action]
+    pose = combat_pose(x=10 * wave * strength, y=-12 * bounce * strength,
+                       turn=6 * wave * strength, head=-9 * wave * strength,
+                       left_arm=55 * wave * strength, right_arm=-45 * wave * strength,
+                       left_leg=-24 * wave * strength, right_leg=24 * wave * strength)
     if action == 'miss':
-        pose.update({'x': -5 * envelope, 'head': -9 * envelope,
-                     'left-arm': -12 * envelope, 'right-arm': 14 * envelope})
-    if signature is None:
-        return pose
-    if character == 'rhea':
-        moves = [
-            {'turn': 18 * wave, 'left-arm': 65 * envelope, 'right-arm': -30 * envelope,
-             'left-coat': 36 * wave, 'right-coat': 36 * wave, 'left-leg': -22 * wave},
-            {'x': 8 * wave, 'head': 14 * wave, 'right-arm': -38 * envelope,
-             'left-arm': 35 * wave, 'right-leg': 20 * wave},
-            {'left-arm': 90 * envelope, 'right-arm': 42 * wave, 'head': -10 * wave,
-             'left-leg': -20 * wave, 'right-leg': 20 * wave},
-            {'x': 20 * wave, 'y': -5 * bounce, 'left-arm': 65 * envelope,
-             'right-arm': -65 * envelope, 'left-coat': 24 * wave, 'right-coat': 24 * wave},
-            {'y': -18 * bounce, 'left-arm': 125 * envelope, 'right-arm': -55 * envelope,
-             'head': -8 * envelope, 'left-leg': -18 * wave, 'right-leg': 18 * wave},
-            {'y': -7 * bounce, 'left-leg': -28 * envelope, 'right-leg': 14 * envelope,
-             'left-arm': 65 * wave, 'right-arm': -24 * envelope, 'turn': 7 * wave},
-        ]
-    else:
-        moves = [
-            {'x': -15 * envelope, 'turn': -17 * envelope, 'head': 12 * envelope,
-             'left-arm': 70 * envelope, 'right-arm': -28 * envelope, 'right-leg': 25 * wave},
-            {'x': 10 * wave, 'left-arm': 105 * envelope, 'right-arm': -25 * envelope,
-             'left-leg': -20 * wave, 'right-leg': 20 * wave},
-            {'turn': 22 * wave, 'left-arm': 80 * envelope, 'right-arm': -55 * envelope,
-             'left-coat': 40 * wave, 'right-coat': 40 * wave, 'left-leg': -25 * wave},
-            {'y': -28 * bounce, 'left-leg': -30 * envelope, 'right-leg': 24 * envelope,
-             'left-arm': 125 * envelope, 'right-arm': -45 * envelope,
-             'left-coat': 25 * envelope, 'right-coat': -25 * envelope},
-            {'x': 20 * wave, 'left-arm': 65 * wave, 'right-arm': -45 * wave,
-             'left-leg': -22 * wave, 'right-leg': 22 * wave, 'turn': -7 * wave},
-            {'y': -20 * bounce, 'left-arm': 65 * envelope, 'right-arm': -65 * envelope,
-             'left-leg': -18 * envelope, 'right-leg': 18 * envelope,
-             'left-coat': 20 * wave, 'right-coat': -20 * wave},
-        ]
-    pose.update(moves[signature])
-    if (character == 'rhea' and signature == 0) or (character == 'nia' and signature == 2):
-        pose['facing'] = math.cos(math.tau * progress)
+        envelope = math.sin(math.pi * progress)
+        pose.update({'x': -9 * envelope, 'head': -15 * envelope,
+                     'left-arm': -25 * envelope, 'right-arm': 25 * envelope})
     return pose
 
 
@@ -143,7 +206,8 @@ def figure(character, pose):
         part = layer['part']
         pivot = PIVOTS.get(part, (92, 140))
         layers.append(f'<g transform="rotate({pose.get(part, 0):.3f} {pivot[0]} {pivot[1]})">{layer["svg"]}</g>')
-    return f'<g transform="translate({pose.get("x", 0):.3f} {pose.get("y", 0):.3f}) rotate({pose.get("turn", 0):.3f} 92 230) translate(92 0) scale({pose.get("facing", 1):.3f} 1) translate(-92 0)" shape-rendering="crispEdges">{"".join(layers)}</g>'
+    body_pivot_y = 230 if character == 'max' else 140
+    return f'<g transform="translate({pose.get("x", 0):.3f} {pose.get("y", 0):.3f}) rotate({pose.get("turn", 0):.3f} 92 {body_pivot_y})" shape-rendering="crispEdges">{"".join(layers)}</g>'
 
 
 def signature_effects(character, signature, seconds, pose):
@@ -246,7 +310,7 @@ def ordinary_preview():
             content += f'<g transform="translate({x + 55} 108) scale(1.12)">{figure(character, dance_pose(character, action, seconds))}</g>'
             content += appearance.text(x + 18, 398, {'max': 'MAX / LIMB REFERENCE', 'nia': 'NIA ARRAY', 'rhea': 'RHEA DECKSHEET'}[character], 18, '#dfff48')
         frames.append(render(document(content, 960, 440), 960, 440))
-    save_gif('ordinary-reactions.gif', frames)
+    save_gif('ordinary-reactions-v2.gif', frames)
 
 
 SIGNATURES = {
@@ -261,15 +325,15 @@ def signature_preview(character):
         seconds = frame / 20
         content = appearance.rectangle(0, 0, 960, 760, '#080f20')
         title = 'NIA ARRAY' if character == 'nia' else 'RHEA DECKSHEET'
-        content += appearance.text(24, 32, title + ' / SIX SIGNATURE DANCES', 23, '#f0f5ff')
+        content += appearance.text(24, 32, title + ' / ARCADE DANCE COMBOS', 23, '#f0f5ff')
         for signature, label in enumerate(SIGNATURES[character]):
             x, y = 16 + (signature % 3) * 316, 54 + (signature // 3) * 350
             content += appearance.rectangle(x, y, 300, 334, '#111d33')
             pose = dance_pose(character, 'milestone', seconds, signature)
-            content += f'<g transform="translate({x + 55} {y + 35}) scale(1.05)">{signature_effects(character, signature, seconds, pose)}{figure(character, pose)}</g>'
+            content += f'<g transform="translate({x + 55} {y + 58}) scale(.96)">{signature_effects(character, signature, seconds, pose)}{figure(character, pose)}</g>'
             content += appearance.text(x + 14, y + 311, label, 17, '#a9ff42' if character == 'nia' else '#4ce5d5')
         frames.append(render(document(content, 960, 760), 960, 760))
-    save_gif(character + '-signatures.gif', frames)
+    save_gif(character + '-signatures-v2.gif', frames)
 
 
 if __name__ == '__main__':
@@ -279,6 +343,7 @@ if __name__ == '__main__':
         before = render(document(background + f'<g shape-rendering="crispEdges">{original}</g>', 180, 250), 180, 250)
         after = render(document(background + figure(character, {}), 180, 250), 180, 250)
         assert ImageChops.difference(before, after).getbbox() is None, f'{character}: neutral rig changed approved appearance'
+    (ROOT / 'dance-combos.json').write_text(json.dumps({'phaseTimes': [0, .16, .34, .55, .76, 1], 'durationSeconds': 1, 'combos': DANCE_COMBOS}, indent=2) + '\n')
     (ROOT / 'dance-rigs.json').write_text(json.dumps({'pivots': PIVOTS, 'layers': RIGS}, indent=2) + '\n')
     ordinary_preview()
     signature_preview('nia')

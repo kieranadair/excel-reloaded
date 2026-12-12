@@ -90,6 +90,11 @@ Use bundled rendering assets and code; preserve portable static hosting.
 Treat dance as the underlying movement vocabulary: rhythmic weight shifts,
 steps, bounces, arm swings and expressive body motion. Theme-specific moves
 should feel like dance flourishes, with props and clothing participating.
+User refinement after proof01: make these super exaggerated blends of dance
+and fighting-game moves, inspired by Battle Royale/Tekken-style energy.
+Each signature should chain wind-ups, strikes, kicks/leaps and finishes.
+Keep figures front-facing; no edge-on flattening, mirrored inversion or
+turning upside down in a way that exposes the flat representation.
 Whole-body travel and visual effects can support the dance, but cannot
 substitute for visible articulation. Avoid abrupt switches between completed
 illustrations. No new music beat-detection or synchronisation system is required.

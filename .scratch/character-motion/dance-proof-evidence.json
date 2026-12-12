@@ -1,26 +1,31 @@
 {
-  "study": "dance-proof-01",
+  "study": "dance-proof-02",
   "date": "2026-12-12",
   "userMovementAcceptance": "pending",
-  "scope": "Ticket02 standalone motion proof; no game integration",
+  "priorProofFeedback": "Too subtle; wants super-exaggerated dance/fighting-game blends. Avoid inversion exposing 2D.",
+  "scope": "Ticket02 revised standalone motion proof; no game integration",
   "sources": [
     {
       "file": "dance-preview.py",
-      "sha256": "2a4a4a2a75eed8a7c9fcadad9c635c48af6f3661b6d17143a48c61defff648ce"
+      "sha256": "7bbf9c3a4518974a9a926a46a2d4928e9bcad5d95e5533cc139ef46fca94de4f"
     },
     {
       "file": "dance-rigs.json",
       "sha256": "5cc051eca30fc62b8d68565b9f4b0071cdf44debb48b40f000efd9b3f3a44d22"
     },
     {
+      "file": "dance-combos.json",
+      "sha256": "7b716f86c19d709db5dc5e81983a231cd6898de28504dda1ac7c11235865a249"
+    },
+    {
       "file": "dance-preview.txt",
-      "sha256": "c95e3d81fbd338427e30f3dface0e20af54c4976354712dd50b9dd6a9662ae6e"
+      "sha256": "fafd01caa639b334174b01a81bf35c007a534dadce5809275d3b0c42844d9852"
     }
   ],
   "artifacts": [
     {
-      "file": "/workspace/shared/character-motion/ordinary-reactions.gif",
-      "sha256": "9b0c75336088f234aaef7dc016f88660f0802ea09aca3b556be4655946a3c4b4",
+      "file": "/workspace/shared/character-motion/ordinary-reactions-v2.gif",
+      "sha256": "f9db4ce33d9cd71893d51a0ac47159ada65a29b9cc43ddcbd1b1e7168adaa5d1",
       "size": [
         960,
         440
@@ -29,8 +34,8 @@
       "durationMs": 8000
     },
     {
-      "file": "/workspace/shared/character-motion/nia-signatures.gif",
-      "sha256": "cdefca9d1755d503dbd8c9d83e023a3e0aac6d5ec6e54c4aa77d5b9bcd7064c2",
+      "file": "/workspace/shared/character-motion/nia-signatures-v2.gif",
+      "sha256": "c919e265d795da147eeb99928c5360d039d2400d80ce39463c8421c3283fdce2",
       "size": [
         960,
         760
@@ -39,8 +44,8 @@
       "durationMs": 2000
     },
     {
-      "file": "/workspace/shared/character-motion/rhea-signatures.gif",
-      "sha256": "7d1861e7f1d6a5a4ba9dea9e5e1e5fe7ee7b9983fcf544c27caddfa805fd38b8",
+      "file": "/workspace/shared/character-motion/rhea-signatures-v2.gif",
+      "sha256": "cab5b6ae458f6ba2073ea1ff329bd8463781f4a130426268e5955ada907b99c3",
       "size": [
         960,
         760
@@ -51,13 +56,17 @@
   ],
   "checks": {
     "neutralRaster": "Max/Nia/Rhea exactly equal to approved geometry",
-    "reactionTests": "6 passed",
-    "typecheck": "passed",
-    "repository": "passed"
+    "durations": "8s ordinary / 2s signature sheets",
+    "renderBounds": "All sampled signatures fit panels with revised waist pivot and placement",
+    "frontFacing": "No facing reversal or axis scale in figure renderer"
+  },
+  "priorUnchangedProductionChecks": {
+    "reactionTests": "6 passed in proof01",
+    "typecheck": "passed in proof01"
   },
   "limits": [
     "Representative ordinary reactions, not every basicIndex variant",
-    "Max reference samples existing limb keyframes, not full CSS animation stack/easing",
+    "Max reference samples existing limb keyframes, not full CSS stack/easing",
     "No browser checks; dance quality for user approval"
   ]
 }

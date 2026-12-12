@@ -1,4 +1,4 @@
-Dance proof 01 — Nia and Rhea
+Dance proof 02 — Nia and Rhea
 
 Appearance source: approved study 01; geometry and colour unchanged at rest.
 Authored associations split approved shapes into head, torso, arms, legs
@@ -14,9 +14,20 @@ Nia/Rhea events use durations already used by presentation: idle2.4s loop,
 input0.22s, success0.6s, miss0.38s, signature1s. Each signature sheet loops
 a one-second move then one-second rest. Ordinary comparison is8s total,
 two seconds per state; input is repeated every0.5s for visibility.
-Shared sway, footwork, bounce and arm motion are combined with six authored
-overrides per character. Spinning turns also reverse facing. Echoes, rain,
+User feedback on proof01: too subtle; wants super-exaggerated blends of
+dance and Battle Royale/Tekken-like fighting-game moves. Do not invert
+figures in ways that expose flatness.
+Proof02 retains six concepts each but uses multi-phase choreography:
+neutral at0, wind-up at0.16, strike at0.34, kick/leap at0.55, finish at0.76,
+return to neutral at1.0. Smooth interpolation connects full-body poses.
+Each signature combines dance footwork with oversized punches, kicks,
+jumps and freezes, with arms up to175degrees and high kicks up to85degrees.
+Ordinary input/success reactions are also amplified; Max is unchanged.
+New figures lean around the waist rather than rigidly tipping from feet.
+All figures stay front-facing: no facing reversal, horizontal compression,
+negative scale, mirrored face or upside-down body rotation. Echoes, rain,
 scan/card/file/skyline/halo details support theme rather than replace limbs.
+dance-combos.json captures phase timing and all authored combo poses.
 
 Max reference: original exact geometry; sampled existing breathing, tap/nod,
 fist and recoil limb-keyframe values at existing durations. This is a limb
@@ -31,8 +42,9 @@ the identical appearance SVG. Rendered GIFs go to shared/character-motion
 outside production. Recover them from the source if that folder is absent.
 
 Cheap evidence: neutral raster comparison at original dimensions is exactly
-equal for Max, Nia and Rhea; generated GIF frame count/duration verification;
-existing character-reaction tests and TypeScript. No new application test
+equal for Max, Nia and Rhea; generated GIF frame count/duration verification.
+Proof01's existing character-reaction tests6/6 and TypeScript remain prior
+evidence; production has not changed. No new application test
 seam or tests of specific authored angles. Dance quality/recognisability
 remain pending user approval, separate from automated evidence.
 

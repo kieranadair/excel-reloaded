@@ -22,6 +22,10 @@ Retain existing reaction triggers and six signature concepts per character.
 Rework execution as dancing with rhythmic steps, bounces, limb motion and
 themed prop/clothing flourishes. Max remains unchanged. Approve appearance
 first, then movement, before integration.
+User refinement after motion proof01: blend dance with super-exaggerated
+fighting-game combos, using large wind-ups, strikes, kicks, leaps and
+finishes. Keep figures front-facing; avoid edge-on flips, negative scaling
+or inversions that reveal flatness. Proof01's subtle movement is not adopted.
 
 Consequences
 Accept reduced illustrative precision for coherent movement and style.

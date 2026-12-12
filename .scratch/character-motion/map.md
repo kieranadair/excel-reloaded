@@ -9,7 +9,7 @@ Appearance study 01 approved 2026-12-12: “Approved”. Movement approval remai
 4. [Selection/gameplay integration](issues/04-selection-gameplay-integration.md) — blocked by 02 and 03, including movement approvals.
 5. [Cleanup and release](issues/05-cleanup-release.md) — blocked by 04 and light play-through acceptance.
 
-Current frontier: 02 dance proof01 delivered for movement review; 01 complete
+Current frontier: 02 exaggerated dance proof02 delivered for movement review; 01 complete
 and appearance approved. Tickets 03–05 remain blocked. No game changes yet.
 Use chat previews; no mini site. Max stays unchanged. Browser checks belong
 to the user; automated checks stay lightweight. No application Markdown.

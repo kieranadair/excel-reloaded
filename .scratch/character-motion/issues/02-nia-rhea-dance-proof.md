@@ -12,7 +12,7 @@ rhythmic steps, bounces, weight shifts and arm movement.
 
 **Status:** ready-for-human
 
-**Completion:** dance proof 01 produced; awaiting movement approval
+**Completion:** exaggerated dance proof 02 produced; awaiting movement approval
 
 **User acceptance:** ticket breakdown approved 2026-12-12; movement pending
 
@@ -35,3 +35,10 @@ signature panels each for Nia/Rhea. Neutral rigs exactly match approved
 appearance rasterisation. Character-reaction tests6/6 and TypeScript pass.
 Source, choreography notes and evidence remain in this active feature.
 No approval inferred from successful rendering; ticket03 remains blocked.
+
+User feedback: proof01 was too subtle. Requested super-exaggerated blends of
+dance and Battle Royale/Tekken-like moves; avoid inversion exposing 2D art.
+Proof02 replaces the simple waves with twelve multi-phase dance/fighting
+combos, amplifies ordinary reactions, and removes facing flips entirely.
+Approved appearance and production Max remain unchanged. New GIFs use v2
+filenames. Movement approval still pending; ticket03 stays blocked.

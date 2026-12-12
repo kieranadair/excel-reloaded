@@ -1,0 +1,653 @@
+{
+  "phaseTimes": [
+    0,
+    0.16,
+    0.34,
+    0.55,
+    0.76,
+    1
+  ],
+  "durationSeconds": 1,
+  "combos": {
+    "nia": [
+      [
+        "Lean-back / chest pop / high kick / freeze",
+        [
+          {
+            "x": -18,
+            "y": 12,
+            "turn": -22,
+            "head": 15,
+            "left-arm": -40,
+            "right-arm": 35,
+            "left-leg": -20,
+            "right-leg": 25,
+            "left-coat": -3.0,
+            "right-coat": -21.0
+          },
+          {
+            "x": 20,
+            "y": -12,
+            "turn": 18,
+            "head": -12,
+            "left-arm": 145,
+            "right-arm": -100,
+            "left-leg": -35,
+            "right-leg": 25,
+            "left-coat": 23.0,
+            "right-coat": -1.0
+          },
+          {
+            "x": -10,
+            "y": -30,
+            "turn": -18,
+            "head": 12,
+            "left-arm": 95,
+            "right-arm": -70,
+            "left-leg": 85,
+            "right-leg": -25,
+            "left-coat": -43.0,
+            "right-coat": 1.0
+          },
+          {
+            "x": 12,
+            "y": -8,
+            "turn": 12,
+            "head": 0,
+            "left-arm": 165,
+            "right-arm": -100,
+            "left-leg": -25,
+            "right-leg": 40,
+            "left-coat": 16.0,
+            "right-coat": -10.0
+          }
+        ]
+      ],
+      [
+        "Shoulder roll / double palm / switch kick / power pose",
+        [
+          {
+            "x": -15,
+            "y": 16,
+            "turn": -16,
+            "head": 18,
+            "left-arm": -65,
+            "right-arm": 50,
+            "left-leg": -25,
+            "right-leg": 30,
+            "left-coat": 2.0,
+            "right-coat": -20.0
+          },
+          {
+            "x": 28,
+            "y": -10,
+            "turn": 20,
+            "head": -12,
+            "left-arm": 110,
+            "right-arm": -110,
+            "left-leg": -45,
+            "right-leg": 35,
+            "left-coat": 28.0,
+            "right-coat": -4.0
+          },
+          {
+            "x": -14,
+            "y": -22,
+            "turn": -12,
+            "head": 10,
+            "left-arm": 150,
+            "right-arm": -35,
+            "left-leg": -20,
+            "right-leg": -85,
+            "left-coat": 2.0,
+            "right-coat": 28.0
+          },
+          {
+            "x": 15,
+            "y": -5,
+            "turn": 15,
+            "head": 0,
+            "left-arm": 105,
+            "right-arm": -125,
+            "left-leg": -40,
+            "right-leg": 35,
+            "left-coat": 23.5,
+            "right-coat": -6.5
+          }
+        ]
+      ],
+      [
+        "Cross-step / coat sweep / scissor kick / disco lock",
+        [
+          {
+            "x": -20,
+            "y": 8,
+            "turn": -20,
+            "head": 15,
+            "left-arm": 65,
+            "right-arm": -80,
+            "left-leg": 30,
+            "right-leg": -30,
+            "left-coat": -22.0,
+            "right-coat": 2.0
+          },
+          {
+            "x": 25,
+            "y": -15,
+            "turn": 24,
+            "head": -18,
+            "left-arm": 160,
+            "right-arm": -65,
+            "left-leg": -45,
+            "right-leg": 30,
+            "left-coat": 30.0,
+            "right-coat": 0.0
+          },
+          {
+            "x": -10,
+            "y": -35,
+            "turn": -20,
+            "head": 0,
+            "left-arm": 75,
+            "right-arm": -155,
+            "left-leg": 65,
+            "right-leg": -65,
+            "left-coat": -36.0,
+            "right-coat": 16.0
+          },
+          {
+            "x": 18,
+            "y": -5,
+            "turn": 18,
+            "head": -14,
+            "left-arm": 165,
+            "right-arm": -100,
+            "left-leg": -35,
+            "right-leg": 30,
+            "left-coat": 23.0,
+            "right-coat": -3.0
+          }
+        ]
+      ],
+      [
+        "Deep wind-up / jumping uppercut / air split / stomp",
+        [
+          {
+            "x": 0,
+            "y": 18,
+            "turn": -18,
+            "head": 15,
+            "left-arm": -65,
+            "right-arm": 40,
+            "left-leg": -35,
+            "right-leg": 35,
+            "left-coat": 5.0,
+            "right-coat": -23.0
+          },
+          {
+            "x": 12,
+            "y": -45,
+            "turn": 15,
+            "head": -12,
+            "left-arm": 175,
+            "right-arm": -40,
+            "left-leg": -40,
+            "right-leg": 50,
+            "left-coat": 23.5,
+            "right-coat": -12.5
+          },
+          {
+            "x": -8,
+            "y": -50,
+            "turn": -10,
+            "head": 0,
+            "left-arm": 110,
+            "right-arm": -145,
+            "left-leg": 75,
+            "right-leg": -75,
+            "left-coat": -35.0,
+            "right-coat": 25.0
+          },
+          {
+            "x": 8,
+            "y": 12,
+            "turn": 12,
+            "head": 10,
+            "left-arm": 100,
+            "right-arm": -100,
+            "left-leg": -45,
+            "right-leg": 45,
+            "left-coat": 24.0,
+            "right-coat": -12.0
+          }
+        ]
+      ],
+      [
+        "Slide left / punch right / backslide kick / double block",
+        [
+          {
+            "x": -30,
+            "y": 10,
+            "turn": -18,
+            "head": 12,
+            "left-arm": 65,
+            "right-arm": -45,
+            "left-leg": 35,
+            "right-leg": -30,
+            "left-coat": -23.0,
+            "right-coat": 3.0
+          },
+          {
+            "x": 30,
+            "y": -12,
+            "turn": 22,
+            "head": -15,
+            "left-arm": 130,
+            "right-arm": -120,
+            "left-leg": -40,
+            "right-leg": 35,
+            "left-coat": 27.0,
+            "right-coat": -3.0
+          },
+          {
+            "x": -26,
+            "y": -24,
+            "turn": -20,
+            "head": 0,
+            "left-arm": 165,
+            "right-arm": -50,
+            "left-leg": 80,
+            "right-leg": -20,
+            "left-coat": -42.0,
+            "right-coat": -2.0
+          },
+          {
+            "x": 15,
+            "y": -5,
+            "turn": 12,
+            "head": -10,
+            "left-arm": 85,
+            "right-arm": -85,
+            "left-leg": -40,
+            "right-leg": 40,
+            "left-coat": 22.0,
+            "right-coat": -10.0
+          }
+        ]
+      ],
+      [
+        "Squat wind-up / levitate / floating split kick / slam",
+        [
+          {
+            "x": 0,
+            "y": 18,
+            "turn": -10,
+            "head": 0,
+            "left-arm": -55,
+            "right-arm": 60,
+            "left-leg": -35,
+            "right-leg": 35,
+            "left-coat": 9.0,
+            "right-coat": -19.0
+          },
+          {
+            "x": 0,
+            "y": -40,
+            "turn": 10,
+            "head": -10,
+            "left-arm": 145,
+            "right-arm": -125,
+            "left-leg": -55,
+            "right-leg": 55,
+            "left-coat": 27.0,
+            "right-coat": -17.0
+          },
+          {
+            "x": 10,
+            "y": -48,
+            "turn": -12,
+            "head": 0,
+            "left-arm": 90,
+            "right-arm": -110,
+            "left-leg": 80,
+            "right-leg": -70,
+            "left-coat": -38.0,
+            "right-coat": 22.0
+          },
+          {
+            "x": 0,
+            "y": 14,
+            "turn": 12,
+            "head": 12,
+            "left-arm": 155,
+            "right-arm": -100,
+            "left-leg": -45,
+            "right-leg": 45,
+            "left-coat": 24.0,
+            "right-coat": -12.0
+          }
+        ]
+      ]
+    ],
+    "rhea": [
+      [
+        "Shoulder dip / coat-whip punch / high kick / disco fist",
+        [
+          {
+            "x": -20,
+            "y": 12,
+            "turn": -20,
+            "head": 15,
+            "left-arm": -55,
+            "right-arm": 45,
+            "left-leg": 25,
+            "right-leg": -25,
+            "left-coat": -20.0,
+            "right-coat": 0.0
+          },
+          {
+            "x": 25,
+            "y": -15,
+            "turn": 24,
+            "head": -15,
+            "left-arm": 150,
+            "right-arm": -95,
+            "left-leg": -45,
+            "right-leg": 35,
+            "left-coat": 30.0,
+            "right-coat": -2.0
+          },
+          {
+            "x": -12,
+            "y": -28,
+            "turn": -18,
+            "head": 12,
+            "left-arm": 80,
+            "right-arm": -145,
+            "left-leg": 85,
+            "right-leg": -20,
+            "left-coat": -43.0,
+            "right-coat": -1.0
+          },
+          {
+            "x": 15,
+            "y": -8,
+            "turn": 15,
+            "head": 0,
+            "left-arm": 170,
+            "right-arm": -65,
+            "left-leg": -35,
+            "right-leg": 35,
+            "left-coat": 21.5,
+            "right-coat": -6.5
+          }
+        ]
+      ],
+      [
+        "Low scan / overhead scanner arc / knee switch / robot lock",
+        [
+          {
+            "x": -15,
+            "y": 16,
+            "turn": -16,
+            "head": 22,
+            "left-arm": -35,
+            "right-arm": 65,
+            "left-leg": -30,
+            "right-leg": 30,
+            "left-coat": 4.0,
+            "right-coat": -20.0
+          },
+          {
+            "x": 15,
+            "y": -18,
+            "turn": 18,
+            "head": -18,
+            "left-arm": 110,
+            "right-arm": -125,
+            "left-leg": -40,
+            "right-leg": 40,
+            "left-coat": 25.0,
+            "right-coat": -7.0
+          },
+          {
+            "x": -16,
+            "y": -30,
+            "turn": -18,
+            "head": 18,
+            "left-arm": 150,
+            "right-arm": 25,
+            "left-leg": 65,
+            "right-leg": -55,
+            "left-coat": -35.0,
+            "right-coat": 13.0
+          },
+          {
+            "x": 12,
+            "y": -8,
+            "turn": 12,
+            "head": -15,
+            "left-arm": 95,
+            "right-arm": -90,
+            "left-leg": -35,
+            "right-leg": 40,
+            "left-coat": 20.0,
+            "right-coat": -10.0
+          }
+        ]
+      ],
+      [
+        "Hip wind-up / card-flick punch / shuffle kick / wide lock",
+        [
+          {
+            "x": -18,
+            "y": 12,
+            "turn": -22,
+            "head": 15,
+            "left-arm": -60,
+            "right-arm": 45,
+            "left-leg": 25,
+            "right-leg": -25,
+            "left-coat": -21.0,
+            "right-coat": -1.0
+          },
+          {
+            "x": 28,
+            "y": -14,
+            "turn": 20,
+            "head": -15,
+            "left-arm": 125,
+            "right-arm": -110,
+            "left-leg": -45,
+            "right-leg": 35,
+            "left-coat": 28.0,
+            "right-coat": -4.0
+          },
+          {
+            "x": -20,
+            "y": -22,
+            "turn": -16,
+            "head": 0,
+            "left-arm": 160,
+            "right-arm": -45,
+            "left-leg": -20,
+            "right-leg": -85,
+            "left-coat": 0.0,
+            "right-coat": 26.0
+          },
+          {
+            "x": 14,
+            "y": -4,
+            "turn": 15,
+            "head": 0,
+            "left-arm": 115,
+            "right-arm": -110,
+            "left-leg": -40,
+            "right-leg": 40,
+            "left-coat": 23.5,
+            "right-coat": -8.5
+          }
+        ]
+      ],
+      [
+        "Glide / running-man strike / high kick / rain salute",
+        [
+          {
+            "x": -30,
+            "y": 8,
+            "turn": -20,
+            "head": 12,
+            "left-arm": 55,
+            "right-arm": -50,
+            "left-leg": 40,
+            "right-leg": -35,
+            "left-coat": -26.0,
+            "right-coat": 4.0
+          },
+          {
+            "x": 28,
+            "y": -20,
+            "turn": 20,
+            "head": -15,
+            "left-arm": 150,
+            "right-arm": -90,
+            "left-leg": -55,
+            "right-leg": 45,
+            "left-coat": 32.0,
+            "right-coat": -8.0
+          },
+          {
+            "x": -18,
+            "y": -30,
+            "turn": -18,
+            "head": 0,
+            "left-arm": 90,
+            "right-arm": -145,
+            "left-leg": 80,
+            "right-leg": -25,
+            "left-coat": -41.0,
+            "right-coat": 1.0
+          },
+          {
+            "x": 12,
+            "y": -8,
+            "turn": 12,
+            "head": 0,
+            "left-arm": 160,
+            "right-arm": -90,
+            "left-leg": -40,
+            "right-leg": 40,
+            "left-coat": 22.0,
+            "right-coat": -10.0
+          }
+        ]
+      ],
+      [
+        "Crouch / star jump / body-roll kick / skyline reach",
+        [
+          {
+            "x": 0,
+            "y": 18,
+            "turn": -12,
+            "head": 12,
+            "left-arm": -65,
+            "right-arm": 55,
+            "left-leg": -35,
+            "right-leg": 35,
+            "left-coat": 8.0,
+            "right-coat": -20.0
+          },
+          {
+            "x": 0,
+            "y": -45,
+            "turn": 10,
+            "head": -12,
+            "left-arm": 170,
+            "right-arm": -110,
+            "left-leg": -55,
+            "right-leg": 55,
+            "left-coat": 27.0,
+            "right-coat": -17.0
+          },
+          {
+            "x": -18,
+            "y": -28,
+            "turn": -22,
+            "head": 15,
+            "left-arm": 90,
+            "right-arm": -145,
+            "left-leg": 75,
+            "right-leg": -25,
+            "left-coat": -41.0,
+            "right-coat": -1.0
+          },
+          {
+            "x": 12,
+            "y": -12,
+            "turn": 12,
+            "head": -12,
+            "left-arm": 155,
+            "right-arm": -100,
+            "left-leg": -35,
+            "right-leg": 40,
+            "left-coat": 20.0,
+            "right-coat": -10.0
+          }
+        ]
+      ],
+      [
+        "Bow / double punch / heel kick / case-closed stamp",
+        [
+          {
+            "x": -12,
+            "y": 15,
+            "turn": -18,
+            "head": 22,
+            "left-arm": -50,
+            "right-arm": 55,
+            "left-leg": -25,
+            "right-leg": 30,
+            "left-coat": 1.0,
+            "right-coat": -21.0
+          },
+          {
+            "x": 22,
+            "y": -12,
+            "turn": 20,
+            "head": -15,
+            "left-arm": 135,
+            "right-arm": -115,
+            "left-leg": -40,
+            "right-leg": 35,
+            "left-coat": 26.0,
+            "right-coat": -4.0
+          },
+          {
+            "x": -15,
+            "y": -26,
+            "turn": -18,
+            "head": 0,
+            "left-arm": 165,
+            "right-arm": -40,
+            "left-leg": 85,
+            "right-leg": -25,
+            "left-coat": -43.0,
+            "right-coat": 1.0
+          },
+          {
+            "x": 14,
+            "y": 12,
+            "turn": 18,
+            "head": 10,
+            "left-arm": 105,
+            "right-arm": -95,
+            "left-leg": -50,
+            "right-leg": 30,
+            "left-coat": 29.0,
+            "right-coat": -3.0
+          }
+        ]
+      ]
+    ]
+  }
+}
