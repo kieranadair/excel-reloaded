@@ -19,7 +19,7 @@ https://github.com/kieranadair/excel-reloaded
 CHECKS
 npm run check             hygiene, assets/tools, tests, root/prefix build audits
 npm test                  fast game/presentation unit tests
-npm run check:assets      character geometry/motion and retained atlas provenance checks
+npm run check:assets      character geometry/motion and provenance checks
 npm run check:tools       local publishing-helper regression tests
 npm run typecheck         TypeScript only
 npm run check:release     build and audit both deployment bases
@@ -53,7 +53,8 @@ layered block geometry from assets/characters/block-motion.json; its
 block-provenance.json records adopted art/moves and approvals. character-motion.ts selects clips and owns timing metadata. The small
 character-playback.ts clock preserves two-second signatures during input,
 yields to misses and freezes on pause. Original Max remains in ArcadeAvatar.
-Old atlases/provenance remain until integration acceptance and ticket05.
+Approved character generation sources and retired art are recoverable from
+the exact archive commit in block-provenance.json; restore into .tmp/ only.
 ResultsScreen.tsx/results.css own the results presentation.
 Character art changes start with the full-cast preflight in docs/WORKFLOW.txt.
 src/presentation/audio.ts owns playback lifecycle; audio-assets.ts and

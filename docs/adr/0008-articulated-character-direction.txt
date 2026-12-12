@@ -1,8 +1,8 @@
 ADR 0008 — Articulated block character direction
 Direction and all seven appearances/move sets accepted 2026-12-12.
-Implemented; integrated play-through acceptance pending.
+Implemented and accepted in public version35: “This looks great. all approved.”
 Supersedes ADR0004's pose-atlas rendering decision for seven additional
-characters. Old atlases retained temporarily until integration acceptance.
+characters. Superseded atlases and temporary studies may now be purged.
 
 Context
 The user finds event-based image changes strange in play. Original Max
@@ -35,8 +35,9 @@ width and avoid edge-on or mirrored fake-3D turns. All seven sets approved.
 
 Consequences
 Accept reduced illustrative precision for coherent movement and style.
-Appearance and movement approvals are complete; integrated play-through remains pending.
-Preserve existing source/approval records until replacement is accepted.
+Appearance, movement and integrated release approvals are complete.
+Current identity, source/hash and approval records live in block-provenance.json;
+prior art and generation sources remain recoverable from the recorded Git commit.
 Other ADR0004 presentation, timing, randomness and audio rules still apply.
 
 Implementation: retain independent layered geometry and sampled motion/FX
