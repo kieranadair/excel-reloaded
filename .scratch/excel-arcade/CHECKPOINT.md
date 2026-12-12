@@ -21,7 +21,8 @@ Active: .scratch/character-motion/spec.md; /grill-with-docs decisions agreed,
 /to-spec complete. Articulated block redesign of seven, Max unchanged;
 dance-led moves, matching selection figures, chat previews, no mini site.
 ADR0008 direction accepted; appearance/motion approval precedes integration.
-Lightweight verification approved. Next: ticket breakdown when requested.
+Lightweight verification approved. Five tickets approved and published:
+.scratch/character-motion/map.md. Next: 01 full-cast chat appearance preview.
 Accepted curriculum scratch can be captured/purged per docs/WORKFLOW.
 Prior arcade-polish scratch remains pending acceptance too. Current fullscreen
 layout/eight characters/FX/audio retained. No Skip/backend/saved scores.
