@@ -244,20 +244,22 @@
     "livePublication": "Version32 was accepted at arcade-feature closeout; the current release fields above track subsequent polish."
   },
   "repositoryCloseout": {
-    "date": "2026-12-11",
-    "authorisation": "Implement all decisions.",
-    "automated": "143 game/presentation tests, three asset-guard cases, seven real atlas inspections, five publishing-helper cases, TypeScript, root/prefix builds and offline audits passed.",
-    "preserved": "Original prototype/reference and audio/PNG asset bytes unchanged; approval/choreography/reference history retained in character provenance.",
-    "scratch": "Only permanent checkpoint remains; completed arcade-screens feature purged after durable capture.",
-    "publication": "Repository/tooling closeout itself needed no redeploy; version32 stayed accepted then. Current release fields above track subsequent changes.",
-    "browserChecks": "None performed by agent.",
-    "review": "Standards/spec reviews against5909229 clear after PNG structure and validated-push-URL follow-up; no agent browser/network review checks.",
-    "implementationCommit": "b37526261852954e811539ddd30258feeae82b20"
+    "date": "2026-12-12",
+    "scope": "Character motion ticket05 only; prior feature scratch left unchanged.",
+    "sourceRecoveryCommit": "e7db359",
+    "preserved": [
+      "approved block geometry/choreography and provenance",
+      "original Max renderer",
+      "original accepted prototype",
+      "all source/art approval history in Git"
+    ],
+    "publication": "Version35 accepted; cleanup has no new gameplay behavior and requires no redeployment.",
+    "checks": "196unit tests/17files,7rigs/42signature asset guard,5publishing-helper tests, TypeScript, root/prefix builds and offline URL audits, scratch inventory and hygiene passed. No browser checks by agent."
   },
   "characterMotionCompletion": {
     "tickets01to03": "approved",
     "ticket04": "accepted version35",
-    "ticket05": "acceptance cleared; final cleanup in progress",
+    "ticket05": "complete; obsolete atlases, PNG-only guards and temporary character studies purged after durable capture",
     "stableSpyId": "0-08",
     "spyDisplayName": "0.07"
   }

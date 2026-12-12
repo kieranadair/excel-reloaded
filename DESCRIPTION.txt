@@ -101,7 +101,7 @@ Implementation navigation and commands: DEVELOPMENT.txt.
 Terminology: GLOSSARY.md. Reasons and constraints: docs/adr/.
 Current deployment and acceptance: docs/evidence/release.json.
 
-Seven additional characters now share Max-like articulated block geometry
+Seven additional characters share Max-like articulated block geometry
 in selection and play, with six approved two-second power performances
 each: distinct blasts, projectiles, in-plane spins, leaps and themed effects.
 Ordinary keypresses do not truncate a signature; misses interrupt it and
