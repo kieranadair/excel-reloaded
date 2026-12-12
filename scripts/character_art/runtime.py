@@ -11,10 +11,10 @@ def rounded(pose):
     return {part: round(value, 3) for part, value in pose.items()}
 
 def ordinary(character, action, basic_index=0):
-    duration = {'idle': 2400, 'input': 220, 'success': 600, 'miss': 380}[action]
+    duration = dance.REACTION_DURATIONS_MS[action]
     samples = []
-    for index in range(math.ceil(duration / 50) + 1):
-        current = dance.ordinary_pose(character, action, min(index * .05, duration / 1000))
+    for index in range(math.ceil(duration / dance.SAMPLE_MS) + 1):
+        current = dance.ordinary_pose(character, action, min(index * (dance.SAMPLE_MS / 1000), duration / 1000))
         if character == 'robocopy':
             current = {part: round(value / 5) * 5 for part, value in current.items()}
         elif character == 'racer':
@@ -40,12 +40,12 @@ def compile_motion():
         signatures = []
         for ability in authored:
             samples = []
-            for index in range(41):
-                progress = index / 40
+            for index in range(math.ceil(dance.SIGNATURE_DURATION_MS / dance.SAMPLE_MS) + 1):
+                progress = index / (dance.SIGNATURE_DURATION_MS / dance.SAMPLE_MS)
                 pose = power.sample(ability, progress) if is_original_proof else cast.sample(character, ability, progress)
                 effects = power.effects(character, ability, progress, pose) if is_original_proof else cast.effects(character, ability, progress, pose)
                 samples.append({'pose': rounded(pose), 'effects': effects})
-            signatures.append({'name': ability['name'], 'durationMs': 2000, 'loop': False, 'frames': samples})
+            signatures.append({'name': ability['name'], 'durationMs': dance.SIGNATURE_DURATION_MS, 'loop': False, 'frames': samples})
         runtime[character_id] = {
             'layers': layers, 'pivots': {**dance.PIVOTS, **cast.EXTRA_PIVOTS},
             'idle': ordinary(character, 'idle'),
@@ -53,4 +53,4 @@ def compile_motion():
             'success': [ordinary(character, 'success', variant) for variant in range(4)],
             'miss': ordinary(character, 'miss'), 'signatures': signatures,
         }
-    return {'sampleMs': 50, 'characters': runtime}
+    return {'sampleMs': dance.SAMPLE_MS, 'characters': runtime}

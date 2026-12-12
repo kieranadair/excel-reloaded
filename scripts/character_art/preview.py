@@ -17,8 +17,8 @@ def make_preview(character_id, output, proof=False):
     colour = '#a9ff42' if character == 'nia' else '#4ce5d5' if character == 'rhea' else cast.CAST[character]['accent']
     width, height = 1200, 496 if proof else 920
     rendered = []
-    for frame in range(60):
-        progress = min(1, frame / 40)
+    for frame in range((common.SIGNATURE_DURATION_MS + common.REST_DURATION_MS) // common.SAMPLE_MS):
+        progress = min(1, frame * common.SAMPLE_MS / common.SIGNATURE_DURATION_MS)
         content = art.rectangle(0, 0, width, height, '#080f20') + art.text(20, 34, character_id.upper() + ' / ' + ('VARIETY PROOF' if proof else 'POWER MOVES'), 26, '#f0f5ff')
         for index, move in enumerate(selected):
             x, y = 12 + (index % 3) * 396, 58 + (index // 3) * 424
@@ -39,5 +39,5 @@ def make_preview(character_id, output, proof=False):
     output = Path(output)
     output.mkdir(parents=True, exist_ok=True)
     path = output / (character_id + ('-proof.gif' if proof else '-moves.gif'))
-    rendered[0].save(path, save_all=True, append_images=rendered[1:], duration=50, loop=0, disposal=2, optimize=False)
+    rendered[0].save(path, save_all=True, append_images=rendered[1:], duration=common.SAMPLE_MS, loop=0, disposal=2, optimize=False)
     return path

@@ -2,6 +2,11 @@ import math
 import xml.etree.ElementTree as ET
 from . import appearance
 
+SAMPLE_MS = 50
+SIGNATURE_DURATION_MS = 2000
+REST_DURATION_MS = 1000
+REACTION_DURATIONS_MS = {'idle': 2400, 'input': 220, 'success': 600, 'miss': 380}
+
 BODY_PARTS = ['legs', 'left-leg', 'right-leg', 'torso', 'left-arm', 'right-arm',
               'left-arm', 'right-arm', 'head', 'head', 'head', 'head', 'head', 'head', 'torso']
 
@@ -87,7 +92,7 @@ def document(content, width, height):
 def ordinary_pose(character, action, seconds):
     if character == 'max':
         return max_pose(action, seconds)
-    duration = {'idle': 2.4, 'input': .22, 'success': .6, 'miss': .38, 'milestone': 1}[action]
+    duration = REACTION_DURATIONS_MS[action] / 1000
     progress = min(1, seconds / duration)
     wave = math.sin(math.tau * progress)
     bounce = math.sin(math.pi * progress) ** 2
