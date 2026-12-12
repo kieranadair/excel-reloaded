@@ -1,8 +1,7 @@
 import copy
 import math
 import xml.etree.ElementTree as ET
-from . import power
-dance, art = power.dance, power.dance.appearance
+from . import power, common, appearance
 
 CAST = {
     'robocopy': {'name': 'ROBOCOPY', 'accent': '#c3a6ff', 'source': 'robocopy', 'parts':
@@ -20,13 +19,13 @@ CAST = {
 EXTRA_PIVOTS = {'keyboard': (88, 138), 'helmet': (90, 36)}
 
 def rig(character):
-    nodes = list(ET.fromstring('<g>' + getattr(art, CAST[character]['source'])() + '</g>'))
-    parts = dance.BODY_PARTS + CAST[character]['parts']
+    nodes = list(ET.fromstring('<g>' + getattr(appearance, CAST[character]['source'])() + '</g>'))
+    parts = common.BODY_PARTS + CAST[character]['parts']
     assert len(nodes) == len(parts), f'{character}: missing part association'
     layers = []
     for node, part in zip(nodes, parts):
         if part == 'legs':
-            layers += [{'part': name, 'svg': art.silhouette(path, node.attrib['fill'])} for name, path in [
+            layers += [{'part': name, 'svg': appearance.silhouette(path, node.attrib['fill'])} for name, path in [
                 ('left-leg', 'M58 152h26v54H58z'), ('right-leg', 'M100 152h26v54h-26z')]]
         else:
             layers.append({'part': part, 'svg': ET.tostring(node, encoding='unicode')})
@@ -122,7 +121,7 @@ def sample(character, authored, progress):
     return current
 
 def part_transform(part, current):
-    pivot_x, pivot_y = EXTRA_PIVOTS.get(part, dance.PIVOTS.get(part, (92, 140)))
+    pivot_x, pivot_y = EXTRA_PIVOTS.get(part, common.PIVOTS.get(part, (92, 140)))
     transform = f'translate({current.get(part + "-x", 0):.3f} {current.get(part + "-y", 0):.3f}) rotate({current.get(part, 0):.3f} {pivot_x} {pivot_y})'
     if part == 'helmet' and abs(current.get('helmet-y', 0)) < .001:
         transform = f'rotate({current.get("head", 0):.3f} 92 82) ' + transform
@@ -165,7 +164,7 @@ def orbiting_symbols(progress, colour, symbols, outward=False):
     for index, symbol in enumerate(symbols):
         angle = math.tau * (progress + index / len(symbols))
         x, y = 190 + math.cos(angle) * radius, 195 + math.sin(angle) * radius * .65
-        result += art.text(x - 10, y, symbol, 23, colour)
+        result += appearance.text(x - 10, y, symbol, 23, colour)
     return power.opacity(result, window(progress, .1, 1))
 
 def effects(character, authored, progress, current):
@@ -198,15 +197,15 @@ def effects(character, authored, progress, current):
                 result += power.projectile(100 + index * 65, 205, (progress - .24 - index * .12) / .35, colour)
         elif kind == 'equalshuffle':
             for index in range(6):
-                result += power.opacity(art.text(25 + index * 58, 255 + math.sin(index + progress*12)*35, '=', 44, colour), energy)
+                result += power.opacity(appearance.text(25 + index * 58, 255 + math.sin(index + progress*12)*35, '=', 44, colour), energy)
         else:
             for index in range(7):
-                result += power.opacity(art.rectangle((progress*600+index*47)%400-80, 100+index*28, 85, 4, colour), energy)
+                result += power.opacity(appearance.rectangle((progress*600+index*47)%400-80, 100+index*28, 85, 4, colour), energy)
     elif kind in ['riotshield', 'shieldslide', 'gridcage']:
         if kind == 'gridcage':
             for index in range(6):
-                result += power.opacity(art.rectangle(65+index*45, 320-240*energy, 5, 240*energy, colour), energy)
-                result += power.opacity(art.rectangle(60, 80+index*47, 250, 4, colour), energy)
+                result += power.opacity(appearance.rectangle(65+index*45, 320-240*energy, 5, 240*energy, colour), energy)
+                result += power.opacity(appearance.rectangle(60, 80+index*47, 250, 4, colour), energy)
             result += power.starburst(190, 220, (progress-.65)/.32, colour, 150)
         else:
             x = 210 + current['x']*.9
@@ -247,7 +246,7 @@ def effects(character, authored, progress, current):
             for index, symbol in enumerate(['=', 'FX', '+', '{}', '#', '$', '%', '>']):
                 age=(progress-.2-index*.035)/.5
                 if 0 <= age <= 1:
-                    result += power.opacity(art.text(160+age*320, 180+(index-3.5)*age*36, symbol, 27, colour), 1-age)
+                    result += power.opacity(appearance.text(160+age*320, 180+(index-3.5)*age*36, symbol, 27, colour), 1-age)
         elif kind == 'soundhalo':
             for index in range(4):
                 age=(progress-.24-index*.1)/.4
@@ -268,7 +267,7 @@ def effects(character, authored, progress, current):
             for index in range(10):
                 x=20+index*38
                 y=215 if kind=='finishjump' else 320+math.sin(index*.5+progress*5)*15
-                result += power.opacity(art.rectangle(x, y, 37, 18, '#f8f0df' if index%2==0 else '#333d58'), energy)
+                result += power.opacity(appearance.rectangle(x, y, 37, 18, '#f8f0df' if index%2==0 else '#333d58'), energy)
             result += power.starburst(190, 300, (progress-.7)/.28, colour, 120)
     elif kind in ['cufflink', 'spycards', 'spotlight', 'watchchart']:
         if kind == 'cufflink':
@@ -286,7 +285,7 @@ def effects(character, authored, progress, current):
             growth=max(0,min(1,(progress-.25)/.4))
             for index in range(5):
                 height=(25+index*32)*growth
-                result += power.opacity(art.rectangle(185+index*33,310-height,22,height,colour),energy)
+                result += power.opacity(appearance.rectangle(185+index*33,310-height,22,height,colour),energy)
             result += power.opacity(f'<path d="M{hand_x} {hand_y}L350 {310-160*growth}" stroke="{colour}" stroke-width="5"/>',energy)
             result += power.starburst(340,150,(progress-.65)/.32,'#ff4ecb',80)
     return result

@@ -54,5 +54,6 @@ impact/explosion, or equally distinct outcomes appropriate to the theme.
 Judge mechanics, silhouette, trajectory and result, not just larger angles.
 Approve the energy/variety direction, then produce remaining moves/cast.
 Keep full-width in-plane spins/flips; avoid edge-on squash or mirrored faces.
-Use shared source for chat previews and runtime export. Keep Max unchanged,
+Chat previews render the compiled pose/effect frames, including the return
+to idle. This keeps preview motion identical to runtime export. Keep Max unchanged,
 selection/gameplay figures consistent, and all character choices cosmetic.

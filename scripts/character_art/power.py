@@ -1,8 +1,8 @@
 import math
-from . import common as dance
+from . import common, appearance
 
 def pose(**movement):
-    current = dance.combat_pose(**movement)
+    current = common.combat_pose(**movement)
     twist = math.sin(math.radians(current['turn'])) * 18
     current['left-coat'] = twist - current['left-leg'] * .4
     current['right-coat'] = twist - current['right-leg'] * .4
@@ -116,7 +116,7 @@ def starburst(x, y, age, colour, radius=100):
     for index in range(12):
         angle = math.tau * index / 12
         distance = size * 1.4
-        flash += dance.appearance.rectangle(x + math.cos(angle) * distance, y + math.sin(angle) * distance, 8, 8, colour)
+        flash += appearance.rectangle(x + math.cos(angle) * distance, y + math.sin(angle) * distance, 8, 8, colour)
     return opacity(flash, (1 - age) ** .65)
 
 def ring(x, y, radius, colour, alpha, thickness=5):
@@ -170,9 +170,9 @@ def effects(character, ability, progress, current_pose):
     elif kind in ['rocket', 'scissor']:
         for index in range(8):
             if kind == 'rocket':
-                result += opacity(dance.appearance.rectangle(145 + index * 10, 310 - progress * 180 + index * 8, 6, 50, colour), max(0, 1 - abs(progress - .35) * 3))
+                result += opacity(appearance.rectangle(145 + index * 10, 310 - progress * 180 + index * 8, 6, 50, colour), max(0, 1 - abs(progress - .35) * 3))
             else:
-                result += opacity(dance.appearance.rectangle(35 + index * 44, (progress * 330 + index * 31) % 320, 5, 34, colour), math.sin(math.pi * progress))
+                result += opacity(appearance.rectangle(35 + index * 44, (progress * 330 + index * 31) % 320, 5, 34, colour), math.sin(math.pi * progress))
         result += starburst(190, 310, (progress - .74) / .24, colour, 120)
     elif kind == 'teleport':
         for index, trigger in enumerate([.2, .4, .62]):
@@ -187,7 +187,7 @@ def effects(character, ability, progress, current_pose):
         elif kind == 'skyline':
             for index, height in enumerate([55, 90, 130, 70, 110]):
                 growth = max(0, min(1, (progress - .25) / .3))
-                result += opacity(dance.appearance.rectangle(55 + index * 55, 320 - height * growth, 30, height * growth, '#ff4ecb'), max(0, 1 - (progress - .65) / .3))
+                result += opacity(appearance.rectangle(55 + index * 55, 320 - height * growth, 30, height * growth, '#ff4ecb'), max(0, 1 - (progress - .65) / .3))
         elif kind == 'groundslam' and progress > .52:
             result += opacity('<path d="M190 310l-35 -15 -22 17 -40 -18 -55 20M190 310l38 -18 30 20 38 -22 45 15" fill="none" stroke="#ff4ecb" stroke-width="6"/>', max(0, 1 - (progress - .52) / .48))
         elif kind == 'counterflip':
@@ -195,4 +195,4 @@ def effects(character, ability, progress, current_pose):
     return result
 
 def actor(character, current_pose):
-    return f'<g transform="translate(95 112) scale(.9)">{dance.figure(character, current_pose)}</g>'
+    return f'<g transform="translate(95 112) scale(.9)">{common.figure(character, current_pose)}</g>'

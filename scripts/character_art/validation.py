@@ -1,5 +1,5 @@
 import json
-from . import cast, power, runtime
+from . import cast, power, runtime, appearance, common
 
 
 def check_attachments():
@@ -19,8 +19,7 @@ def check_compiled(path):
 
 def check_motion():
     from .graphics import pixels
-    art, common = cast.art, cast.dance
-    background = art.rectangle(0, 0, 384, 350, '#111d33')
+    background = appearance.rectangle(0, 0, 384, 350, '#111d33')
     blank, _ = pixels(common.document(background, 384, 350), 384, 350)
     count = 0
     for group, abilities in [(power, power.ABILITIES), (cast, cast.ABILITIES)]:

@@ -1,6 +1,5 @@
 import math
-from . import cast
-power, dance = cast.power, cast.dance
+from . import cast, power, common
 
 CHARACTERS = {
     'rhea-decksheet': 'rhea', 'nia-array': 'nia', 'robocopy': 'robocopy',
@@ -11,10 +10,10 @@ def rounded(pose):
     return {part: round(value, 3) for part, value in pose.items()}
 
 def ordinary(character, action, basic_index=0):
-    duration = dance.REACTION_DURATIONS_MS[action]
+    duration = common.REACTION_DURATIONS_MS[action]
     samples = []
-    for index in range(math.ceil(duration / dance.SAMPLE_MS) + 1):
-        current = dance.ordinary_pose(character, action, min(index * (dance.SAMPLE_MS / 1000), duration / 1000))
+    for index in range(math.ceil(duration / common.SAMPLE_MS) + 1):
+        current = common.ordinary_pose(character, action, min(index * (common.SAMPLE_MS / 1000), duration / 1000))
         if character == 'robocopy':
             current = {part: round(value / 5) * 5 for part, value in current.items()}
         elif character == 'racer':
@@ -35,22 +34,22 @@ def compile_motion():
     runtime = {}
     for character_id, character in CHARACTERS.items():
         is_original_proof = character in ['nia', 'rhea']
-        layers = dance.RIGS[character] if is_original_proof else cast.RIGS[character]
+        layers = common.RIGS[character] if is_original_proof else cast.RIGS[character]
         authored = power.ABILITIES[character] if is_original_proof else cast.ABILITIES[character]
         signatures = []
         for ability in authored:
             samples = []
-            for index in range(math.ceil(dance.SIGNATURE_DURATION_MS / dance.SAMPLE_MS) + 1):
-                progress = index / (dance.SIGNATURE_DURATION_MS / dance.SAMPLE_MS)
+            for index in range(math.ceil(common.SIGNATURE_DURATION_MS / common.SAMPLE_MS) + 1):
+                progress = index / (common.SIGNATURE_DURATION_MS / common.SAMPLE_MS)
                 pose = power.sample(ability, progress) if is_original_proof else cast.sample(character, ability, progress)
                 effects = power.effects(character, ability, progress, pose) if is_original_proof else cast.effects(character, ability, progress, pose)
                 samples.append({'pose': rounded(pose), 'effects': effects})
-            signatures.append({'name': ability['name'], 'durationMs': dance.SIGNATURE_DURATION_MS, 'loop': False, 'frames': samples})
+            signatures.append({'name': ability['name'], 'durationMs': common.SIGNATURE_DURATION_MS, 'loop': False, 'frames': samples})
         runtime[character_id] = {
-            'layers': layers, 'pivots': {**dance.PIVOTS, **cast.EXTRA_PIVOTS},
+            'layers': layers, 'pivots': {**common.PIVOTS, **cast.EXTRA_PIVOTS},
             'idle': ordinary(character, 'idle'),
             'input': [ordinary(character, 'input', variant) for variant in range(3)],
             'success': [ordinary(character, 'success', variant) for variant in range(4)],
             'miss': ordinary(character, 'miss'), 'signatures': signatures,
         }
-    return {'sampleMs': dance.SAMPLE_MS, 'characters': runtime}
+    return {'sampleMs': common.SAMPLE_MS, 'characters': runtime}

@@ -1,5 +1,5 @@
 from pathlib import Path
-from . import cast, power, runtime
+from . import cast, power, runtime, common, appearance
 from .graphics import image
 
 PROOF_MOVES = {
@@ -11,25 +11,23 @@ def make_preview(character_id, output, proof=False):
     from PIL import Image
     character = runtime.CHARACTERS[character_id]
     group = power if character in power.ABILITIES else cast
-    abilities = group.ABILITIES[character]
-    selected = [abilities[index] for index in (PROOF_MOVES[character] if proof else range(6))]
-    art, common = cast.art, cast.dance
+    motion = runtime.compile_motion()['characters'][character_id]
+    selected = [motion['signatures'][index] for index in (PROOF_MOVES[character] if proof else range(6))]
     colour = '#a9ff42' if character == 'nia' else '#4ce5d5' if character == 'rhea' else cast.CAST[character]['accent']
     width, height = 1200, 496 if proof else 920
     rendered = []
     for frame in range((common.SIGNATURE_DURATION_MS + common.REST_DURATION_MS) // common.SAMPLE_MS):
-        progress = min(1, frame * common.SAMPLE_MS / common.SIGNATURE_DURATION_MS)
-        content = art.rectangle(0, 0, width, height, '#080f20') + art.text(20, 34, character_id.upper() + ' / ' + ('VARIETY PROOF' if proof else 'POWER MOVES'), 26, '#f0f5ff')
+        elapsed_ms = frame * common.SAMPLE_MS
+        content = appearance.rectangle(0, 0, width, height, '#080f20') + appearance.text(20, 34, character_id.upper() + ' / ' + ('VARIETY PROOF' if proof else 'POWER MOVES'), 26, '#f0f5ff')
         for index, move in enumerate(selected):
             x, y = 12 + (index % 3) * 396, 58 + (index // 3) * 424
-            current = power.sample(move, progress) if group is power else cast.sample(character, move, progress)
-            stage = art.rectangle(0, 0, 384, 350, '#111d33') + power.ring(190, 320, 65, '#63708e', .5, 2)
-            if group is power and move['kind'] in ['teleport', 'tornado', 'coatcyclone'] and progress < .9:
-                for delay in [.045, .09, .135]:
-                    stage += power.opacity(power.actor(character, power.sample(move, max(0, progress - delay))), .12)
-            stage += group.actor(character, current) + group.effects(character, move, progress, current)
+            clip = move if elapsed_ms < move['durationMs'] else motion['idle']
+            clip_elapsed = elapsed_ms if clip is move else elapsed_ms - move['durationMs']
+            sample = clip['frames'][min(len(clip['frames']) - 1, clip_elapsed // common.SAMPLE_MS)]
+            stage = appearance.rectangle(0, 0, 384, 350, '#111d33') + power.ring(190, 320, 65, '#63708e', .5, 2)
+            stage += group.actor(character, sample['pose']) + sample['effects']
             content += f'<svg x="{x}" y="{y}" width="384" height="350" overflow="hidden">{stage}</svg>'
-            content += art.text(x + 12, y + 379, move['name'], 19, colour)
+            content += appearance.text(x + 12, y + 379, move['name'], 19, colour)
         rendered.append(image(common.document(content, width, height), width, height))
     palette_samples = Image.new('RGB', (width, height * 4))
     for index, frame in enumerate([rendered[0], rendered[12], rendered[24], rendered[32]]):
