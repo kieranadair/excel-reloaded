@@ -1,10 +1,25 @@
 {
-  "study": "dance-proof-02",
+  "study": "power-proof-03",
   "date": "2026-12-12",
   "userMovementAcceptance": "pending",
-  "priorProofFeedback": "Too subtle; wants super-exaggerated dance/fighting-game blends. Avoid inversion exposing 2D.",
-  "scope": "Ticket02 revised standalone motion proof; no game integration",
+  "priorFeedback": [
+    "Proof01 too subtle",
+    "Proof02 functionally the same; wants distinct explosions/projectiles/power moves/higher flips/spins/kicks/punches"
+  ],
+  "scope": "Ticket02 signatures only; no integration or application changes",
   "sources": [
+    {
+      "file": "power-preview.py",
+      "sha256": "4e3290110b80d60394c5805dc8a2aec23a1da5bc2eb6480d76162741e290d962"
+    },
+    {
+      "file": "power-choreography.json",
+      "sha256": "34954d7f7f85c25a19fb7664ff6967f56e3bbb16077bfaa358d7bc6208943382"
+    },
+    {
+      "file": "power-preview.txt",
+      "sha256": "d5d8b8fd5c81e35ac8faf63a6865c9cf929c6c34482e4a5836f2c838347e1684"
+    },
     {
       "file": "dance-preview.py",
       "sha256": "7bbf9c3a4518974a9a926a46a2d4928e9bcad5d95e5533cc139ef46fca94de4f"
@@ -12,61 +27,44 @@
     {
       "file": "dance-rigs.json",
       "sha256": "5cc051eca30fc62b8d68565b9f4b0071cdf44debb48b40f000efd9b3f3a44d22"
-    },
-    {
-      "file": "dance-combos.json",
-      "sha256": "7b716f86c19d709db5dc5e81983a231cd6898de28504dda1ac7c11235865a249"
-    },
-    {
-      "file": "dance-preview.txt",
-      "sha256": "fafd01caa639b334174b01a81bf35c007a534dadce5809275d3b0c42844d9852"
     }
   ],
   "artifacts": [
     {
-      "file": "/workspace/shared/character-motion/ordinary-reactions-v2.gif",
-      "sha256": "f9db4ce33d9cd71893d51a0ac47159ada65a29b9cc43ddcbd1b1e7168adaa5d1",
+      "file": "/workspace/shared/character-motion/nia-powers-v3.gif",
+      "sha256": "5d1b521fc40fb2d1be4a7a7ba1c72d71813732dc6470980e541412e37274333f",
       "size": [
-        960,
-        440
+        1200,
+        920
       ],
-      "frames": 83,
-      "durationMs": 8000
+      "frames": 41,
+      "durationMs": 3000
     },
     {
-      "file": "/workspace/shared/character-motion/nia-signatures-v2.gif",
-      "sha256": "c919e265d795da147eeb99928c5360d039d2400d80ce39463c8421c3283fdce2",
+      "file": "/workspace/shared/character-motion/rhea-powers-v3.gif",
+      "sha256": "44ce69a05f2f8e042e3f50e76590da00098c1cc126c150e72bf52063ee3149cb",
       "size": [
-        960,
-        760
+        1200,
+        920
       ],
-      "frames": 21,
-      "durationMs": 2000
-    },
-    {
-      "file": "/workspace/shared/character-motion/rhea-signatures-v2.gif",
-      "sha256": "cab5b6ae458f6ba2073ea1ff329bd8463781f4a130426268e5955ada907b99c3",
-      "size": [
-        960,
-        760
-      ],
-      "frames": 21,
-      "durationMs": 2000
+      "frames": 41,
+      "durationMs": 3000
     }
   ],
   "checks": {
-    "neutralRaster": "Max/Nia/Rhea exactly equal to approved geometry",
-    "durations": "8s ordinary / 2s signature sheets",
-    "renderBounds": "All sampled signatures fit panels with revised waist pivot and placement",
-    "frontFacing": "No facing reversal or axis scale in figure renderer"
+    "approvedNeutralGeometry": "Nia/Rhea raster matches approved rig at start",
+    "signatureNames": "6 each, matching current concepts",
+    "duration": "2s action / 1s rest, 3s GIF loops",
+    "renderer": "Uniform positive scale; in-plane rotation only; projectiles locally clipped/faded",
+    "repository": "passed"
   },
-  "priorUnchangedProductionChecks": {
-    "reactionTests": "6 passed in proof01",
+  "priorApplicationEvidence": {
+    "reactionTests": "6/6 in proof01",
     "typecheck": "passed in proof01"
   },
   "limits": [
-    "Representative ordinary reactions, not every basicIndex variant",
-    "Max reference samples existing limb keyframes, not full CSS stack/easing",
-    "No browser checks; dance quality for user approval"
+    "No browser check",
+    "Cosmetic two-second duration is preview proposal; no gameplay clock changes",
+    "User movement approval pending; downstream tickets blocked"
   ]
 }

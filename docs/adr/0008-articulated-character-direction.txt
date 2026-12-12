@@ -26,6 +26,11 @@ User refinement after motion proof01: blend dance with super-exaggerated
 fighting-game combos, using large wind-ups, strikes, kicks, leaps and
 finishes. Keep figures front-facing; avoid edge-on flips, negative scaling
 or inversions that reveal flatness. Proof01's subtle movement is not adopted.
+Refinement after proof02: the common combo structure was too repetitive.
+Create distinct set pieces with explosions, fading projectiles, power
+attacks, aerial flips/spins, punches and kicks. Full in-plane rotations
+are requested, superseding a blanket ban on body inversion; retain full
+width and avoid edge-on or mirrored fake-3D turns. Movement still pending.
 
 Consequences
 Accept reduced illustrative precision for coherent movement and style.

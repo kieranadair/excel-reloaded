@@ -21,8 +21,8 @@ dance-led moves, matching selection figures, chat previews, no mini site.
 ADR0008 direction accepted; appearance/motion approval precedes integration.
 Lightweight verification approved. Five tickets approved and published:
 .scratch/character-motion/map.md. 01 appearance approved: “Approved”.
-02 exaggerated dance proof02 delivered; no facing flips. Movement approval
-pending; 03–05 blocked. Proof01 rejected as too subtle. Max unchanged.
+02 power proof03 delivered: distinct attacks/explosions/projectiles/in-plane
+flips. Movement approval pending; 03–05 blocked. Proofs01–02 rejected.
 Prototype source/rigs/notes in active feature. No game changes or deployment.
 Accepted curriculum scratch can be captured/purged per docs/WORKFLOW.
 Prior arcade-polish scratch remains pending acceptance too. Current fullscreen

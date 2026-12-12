@@ -1,0 +1,1174 @@
+{
+  "moveSeconds": 2,
+  "loopSeconds": 3,
+  "abilities": {
+    "nia": [
+      {
+        "name": "CELL-TIME DODGE",
+        "kind": "counterflip",
+        "description": "Backbend, high backflip, counter-kick blast",
+        "frames": [
+          [
+            0,
+            {
+              "x": 0,
+              "y": 0,
+              "turn": 0,
+              "head": 0,
+              "left-arm": 0,
+              "right-arm": 0,
+              "left-leg": 0,
+              "right-leg": 0,
+              "left-coat": 0.0,
+              "right-coat": 0.0
+            }
+          ],
+          [
+            0.14,
+            {
+              "x": -12,
+              "y": 12,
+              "turn": -30,
+              "head": 20,
+              "left-arm": 75,
+              "right-arm": -30,
+              "left-leg": -25,
+              "right-leg": 30,
+              "left-coat": 1.0000000000000018,
+              "right-coat": -21.0
+            }
+          ],
+          [
+            0.4,
+            {
+              "x": 0,
+              "y": -110,
+              "turn": -190,
+              "head": 0,
+              "left-arm": 155,
+              "right-arm": -100,
+              "left-leg": 65,
+              "right-leg": -35,
+              "left-coat": -22.87433280199525,
+              "right-coat": 17.12566719800475
+            }
+          ],
+          [
+            0.6,
+            {
+              "x": 0,
+              "y": -70,
+              "turn": -340,
+              "head": 0,
+              "left-arm": 90,
+              "right-arm": -90,
+              "left-leg": 105,
+              "right-leg": -20,
+              "left-coat": -35.843637420137966,
+              "right-coat": 14.156362579862034
+            }
+          ],
+          [
+            0.76,
+            {
+              "x": 12,
+              "y": 0,
+              "turn": -360,
+              "head": 0,
+              "left-arm": 120,
+              "right-arm": -65,
+              "left-leg": 85,
+              "right-leg": -10,
+              "left-coat": -33.99999999999999,
+              "right-coat": 4.000000000000004
+            }
+          ],
+          [
+            1,
+            {
+              "x": 0,
+              "y": 0,
+              "turn": -360,
+              "head": 0,
+              "left-arm": 0,
+              "right-arm": 0,
+              "left-leg": 0,
+              "right-leg": 0,
+              "left-coat": 4.408728476930472e-15,
+              "right-coat": 4.408728476930472e-15
+            }
+          ]
+        ]
+      },
+      {
+        "name": "PALM STOP",
+        "kind": "palmshot",
+        "description": "Grounded charge, giant palm projectile, recoil",
+        "frames": [
+          [
+            0,
+            {
+              "x": 0,
+              "y": 0,
+              "turn": 0,
+              "head": 0,
+              "left-arm": 0,
+              "right-arm": 0,
+              "left-leg": 0,
+              "right-leg": 0,
+              "left-coat": 0.0,
+              "right-coat": 0.0
+            }
+          ],
+          [
+            0.22,
+            {
+              "x": -25,
+              "y": 15,
+              "turn": -15,
+              "head": 0,
+              "left-arm": -30,
+              "right-arm": -40,
+              "left-leg": -30,
+              "right-leg": 30,
+              "left-coat": 7.341257188154627,
+              "right-coat": -16.65874281184537
+            }
+          ],
+          [
+            0.36,
+            {
+              "x": 8,
+              "y": 0,
+              "turn": 10,
+              "head": 0,
+              "left-arm": 85,
+              "right-arm": 95,
+              "left-leg": -35,
+              "right-leg": 20,
+              "left-coat": 17.125667198004745,
+              "right-coat": -4.874332801995254
+            }
+          ],
+          [
+            0.5,
+            {
+              "x": -20,
+              "y": 0,
+              "turn": -12,
+              "head": 0,
+              "left-arm": 90,
+              "right-arm": 100,
+              "left-leg": -40,
+              "right-leg": 35,
+              "left-coat": 12.257589565280332,
+              "right-coat": -17.74241043471967
+            }
+          ],
+          [
+            0.78,
+            {
+              "x": -8,
+              "y": 0,
+              "turn": 0,
+              "head": 0,
+              "left-arm": 70,
+              "right-arm": 75,
+              "left-leg": -25,
+              "right-leg": 25,
+              "left-coat": 10.0,
+              "right-coat": -10.0
+            }
+          ],
+          [
+            1,
+            {
+              "x": 0,
+              "y": 0,
+              "turn": 0,
+              "head": 0,
+              "left-arm": 0,
+              "right-arm": 0,
+              "left-leg": 0,
+              "right-leg": 0,
+              "left-coat": 0.0,
+              "right-coat": 0.0
+            }
+          ]
+        ]
+      },
+      {
+        "name": "COAT ECHOES",
+        "kind": "tornado",
+        "description": "Double aerial spin, coat cyclone, energy rings",
+        "frames": [
+          [
+            0,
+            {
+              "x": 0,
+              "y": 0,
+              "turn": 0,
+              "head": 0,
+              "left-arm": 0,
+              "right-arm": 0,
+              "left-leg": 0,
+              "right-leg": 0,
+              "left-coat": 0.0,
+              "right-coat": 0.0
+            }
+          ],
+          [
+            0.12,
+            {
+              "x": 0,
+              "y": 15,
+              "turn": -20,
+              "head": 0,
+              "left-arm": -25,
+              "right-arm": 35,
+              "left-leg": -30,
+              "right-leg": 30,
+              "left-coat": 5.843637420137963,
+              "right-coat": -18.156362579862037
+            }
+          ],
+          [
+            0.36,
+            {
+              "x": 0,
+              "y": -65,
+              "turn": 200,
+              "head": 0,
+              "left-arm": 90,
+              "right-arm": -90,
+              "left-leg": -35,
+              "right-leg": 35,
+              "left-coat": 7.843637420137965,
+              "right-coat": -20.156362579862034
+            }
+          ],
+          [
+            0.64,
+            {
+              "x": 0,
+              "y": -90,
+              "turn": 550,
+              "head": 0,
+              "left-arm": 120,
+              "right-arm": -110,
+              "left-leg": 60,
+              "right-leg": -60,
+              "left-coat": -27.125667198004734,
+              "right-coat": 20.874332801995266
+            }
+          ],
+          [
+            0.84,
+            {
+              "x": 0,
+              "y": 8,
+              "turn": 720,
+              "head": 0,
+              "left-arm": 160,
+              "right-arm": -80,
+              "left-leg": -40,
+              "right-leg": 40,
+              "left-coat": 15.999999999999991,
+              "right-coat": -16.000000000000007
+            }
+          ],
+          [
+            1,
+            {
+              "x": 0,
+              "y": 0,
+              "turn": 720,
+              "head": 0,
+              "left-arm": 0,
+              "right-arm": 0,
+              "left-leg": 0,
+              "right-leg": 0,
+              "left-coat": -8.817456953860943e-15,
+              "right-coat": -8.817456953860943e-15
+            }
+          ]
+        ]
+      },
+      {
+        "name": "DATA LEAP",
+        "kind": "rocket",
+        "description": "Rocket uppercut, aerial fist, explosive landing",
+        "frames": [
+          [
+            0,
+            {
+              "x": 0,
+              "y": 0,
+              "turn": 0,
+              "head": 0,
+              "left-arm": 0,
+              "right-arm": 0,
+              "left-leg": 0,
+              "right-leg": 0,
+              "left-coat": 0.0,
+              "right-coat": 0.0
+            }
+          ],
+          [
+            0.18,
+            {
+              "x": 0,
+              "y": 20,
+              "turn": -18,
+              "head": 0,
+              "left-arm": -70,
+              "right-arm": 20,
+              "left-leg": -30,
+              "right-leg": 30,
+              "left-coat": 6.437694101250947,
+              "right-coat": -17.562305898749052
+            }
+          ],
+          [
+            0.34,
+            {
+              "x": 0,
+              "y": -125,
+              "turn": 12,
+              "head": 0,
+              "left-arm": 175,
+              "right-arm": -25,
+              "left-leg": -60,
+              "right-leg": 35,
+              "left-coat": 27.74241043471967,
+              "right-coat": -10.257589565280332
+            }
+          ],
+          [
+            0.6,
+            {
+              "x": 0,
+              "y": -95,
+              "turn": -12,
+              "head": 0,
+              "left-arm": 170,
+              "right-arm": -70,
+              "left-leg": 80,
+              "right-leg": -45,
+              "left-coat": -35.742410434719666,
+              "right-coat": 14.257589565280332
+            }
+          ],
+          [
+            0.76,
+            {
+              "x": 0,
+              "y": 14,
+              "turn": 0,
+              "head": 0,
+              "left-arm": 85,
+              "right-arm": -100,
+              "left-leg": -50,
+              "right-leg": 45,
+              "left-coat": 20.0,
+              "right-coat": -18.0
+            }
+          ],
+          [
+            1,
+            {
+              "x": 0,
+              "y": 0,
+              "turn": 0,
+              "head": 0,
+              "left-arm": 0,
+              "right-arm": 0,
+              "left-leg": 0,
+              "right-leg": 0,
+              "left-coat": 0.0,
+              "right-coat": 0.0
+            }
+          ]
+        ]
+      },
+      {
+        "name": "DIGITAL SELVES",
+        "kind": "teleport",
+        "description": "Teleport left/right, three punch afterimages",
+        "frames": [
+          [
+            0,
+            {
+              "x": 0,
+              "y": 0,
+              "turn": 0,
+              "head": 0,
+              "left-arm": 0,
+              "right-arm": 0,
+              "left-leg": 0,
+              "right-leg": 0,
+              "left-coat": 0.0,
+              "right-coat": 0.0
+            }
+          ],
+          [
+            0.18,
+            {
+              "x": -65,
+              "y": -8,
+              "turn": -15,
+              "head": 0,
+              "left-arm": 130,
+              "right-arm": 65,
+              "left-leg": -25,
+              "right-leg": 25,
+              "left-coat": 5.341257188154627,
+              "right-coat": -14.658742811845373
+            }
+          ],
+          [
+            0.38,
+            {
+              "x": 65,
+              "y": -12,
+              "turn": 15,
+              "head": 0,
+              "left-arm": 70,
+              "right-arm": 100,
+              "left-leg": -35,
+              "right-leg": 30,
+              "left-coat": 18.65874281184537,
+              "right-coat": -7.341257188154627
+            }
+          ],
+          [
+            0.6,
+            {
+              "x": -50,
+              "y": -20,
+              "turn": -15,
+              "head": 0,
+              "left-arm": 160,
+              "right-arm": -40,
+              "left-leg": 90,
+              "right-leg": -20,
+              "left-coat": -40.65874281184537,
+              "right-coat": 3.3412571881546267
+            }
+          ],
+          [
+            0.8,
+            {
+              "x": 20,
+              "y": 0,
+              "turn": 10,
+              "head": 0,
+              "left-arm": 100,
+              "right-arm": -100,
+              "left-leg": -40,
+              "right-leg": 40,
+              "left-coat": 19.125667198004745,
+              "right-coat": -12.874332801995255
+            }
+          ],
+          [
+            1,
+            {
+              "x": 0,
+              "y": 0,
+              "turn": 0,
+              "head": 0,
+              "left-arm": 0,
+              "right-arm": 0,
+              "left-leg": 0,
+              "right-leg": 0,
+              "left-coat": 0.0,
+              "right-coat": 0.0
+            }
+          ]
+        ]
+      },
+      {
+        "name": "GRID LEVITATION",
+        "kind": "nova",
+        "description": "Float, build a force sphere, radial supernova",
+        "frames": [
+          [
+            0,
+            {
+              "x": 0,
+              "y": 0,
+              "turn": 0,
+              "head": 0,
+              "left-arm": 0,
+              "right-arm": 0,
+              "left-leg": 0,
+              "right-leg": 0,
+              "left-coat": 0.0,
+              "right-coat": 0.0
+            }
+          ],
+          [
+            0.18,
+            {
+              "x": 0,
+              "y": -30,
+              "turn": 0,
+              "head": 0,
+              "left-arm": 65,
+              "right-arm": -65,
+              "left-leg": -25,
+              "right-leg": 25,
+              "left-coat": 10.0,
+              "right-coat": -10.0
+            }
+          ],
+          [
+            0.44,
+            {
+              "x": 0,
+              "y": -65,
+              "turn": 0,
+              "head": 0,
+              "left-arm": 120,
+              "right-arm": -100,
+              "left-leg": -45,
+              "right-leg": 45,
+              "left-coat": 18.0,
+              "right-coat": -18.0
+            }
+          ],
+          [
+            0.62,
+            {
+              "x": 0,
+              "y": -70,
+              "turn": 0,
+              "head": 0,
+              "left-arm": 170,
+              "right-arm": -150,
+              "left-leg": -60,
+              "right-leg": 60,
+              "left-coat": 24.0,
+              "right-coat": -24.0
+            }
+          ],
+          [
+            0.84,
+            {
+              "x": 0,
+              "y": -20,
+              "turn": 0,
+              "head": 0,
+              "left-arm": 90,
+              "right-arm": -90,
+              "left-leg": -30,
+              "right-leg": 30,
+              "left-coat": 12.0,
+              "right-coat": -12.0
+            }
+          ],
+          [
+            1,
+            {
+              "x": 0,
+              "y": 0,
+              "turn": 0,
+              "head": 0,
+              "left-arm": 0,
+              "right-arm": 0,
+              "left-leg": 0,
+              "right-leg": 0,
+              "left-coat": 0.0,
+              "right-coat": 0.0
+            }
+          ]
+        ]
+      }
+    ],
+    "rhea": [
+      {
+        "name": "COAT-WHIP TURN",
+        "kind": "coatcyclone",
+        "description": "Coat wind-up, full spin kick, sweeping shockwave",
+        "frames": [
+          [
+            0,
+            {
+              "x": 0,
+              "y": 0,
+              "turn": 0,
+              "head": 0,
+              "left-arm": 0,
+              "right-arm": 0,
+              "left-leg": 0,
+              "right-leg": 0,
+              "left-coat": 0.0,
+              "right-coat": 0.0
+            }
+          ],
+          [
+            0.16,
+            {
+              "x": -15,
+              "y": 10,
+              "turn": -30,
+              "head": 0,
+              "left-arm": -50,
+              "right-arm": 35,
+              "left-leg": -25,
+              "right-leg": 25,
+              "left-coat": 1.0000000000000018,
+              "right-coat": -19.0
+            }
+          ],
+          [
+            0.4,
+            {
+              "x": 0,
+              "y": -85,
+              "turn": 190,
+              "head": 0,
+              "left-arm": 100,
+              "right-arm": -90,
+              "left-leg": 100,
+              "right-leg": -20,
+              "left-coat": -43.12566719800475,
+              "right-coat": 4.874332801995251
+            }
+          ],
+          [
+            0.62,
+            {
+              "x": 0,
+              "y": -50,
+              "turn": 340,
+              "head": 0,
+              "left-arm": 150,
+              "right-arm": -80,
+              "left-leg": 105,
+              "right-leg": -30,
+              "left-coat": -48.156362579862034,
+              "right-coat": 5.8436374201379655
+            }
+          ],
+          [
+            0.8,
+            {
+              "x": 0,
+              "y": 0,
+              "turn": 360,
+              "head": 0,
+              "left-arm": 100,
+              "right-arm": -80,
+              "left-leg": -45,
+              "right-leg": 35,
+              "left-coat": 17.999999999999996,
+              "right-coat": -14.000000000000004
+            }
+          ],
+          [
+            1,
+            {
+              "x": 0,
+              "y": 0,
+              "turn": 360,
+              "head": 0,
+              "left-arm": 0,
+              "right-arm": 0,
+              "left-leg": 0,
+              "right-leg": 0,
+              "left-coat": -4.408728476930472e-15,
+              "right-coat": -4.408728476930472e-15
+            }
+          ]
+        ]
+      },
+      {
+        "name": "DATA SCAN",
+        "kind": "laser",
+        "description": "Scanner charge, sustained sweeping neon beam",
+        "frames": [
+          [
+            0,
+            {
+              "x": 0,
+              "y": 0,
+              "turn": 0,
+              "head": 0,
+              "left-arm": 0,
+              "right-arm": 0,
+              "left-leg": 0,
+              "right-leg": 0,
+              "left-coat": 0.0,
+              "right-coat": 0.0
+            }
+          ],
+          [
+            0.18,
+            {
+              "x": -12,
+              "y": 0,
+              "turn": -15,
+              "head": 15,
+              "left-arm": 40,
+              "right-arm": -40,
+              "left-leg": -20,
+              "right-leg": 25,
+              "left-coat": 3.3412571881546267,
+              "right-coat": -14.658742811845373
+            }
+          ],
+          [
+            0.32,
+            {
+              "x": -10,
+              "y": 0,
+              "turn": -5,
+              "head": 0,
+              "left-arm": 90,
+              "right-arm": 100,
+              "left-leg": -40,
+              "right-leg": 35,
+              "left-coat": 14.431196630542154,
+              "right-coat": -15.568803369457846
+            }
+          ],
+          [
+            0.68,
+            {
+              "x": -20,
+              "y": 0,
+              "turn": 8,
+              "head": 0,
+              "left-arm": 110,
+              "right-arm": 75,
+              "left-leg": -45,
+              "right-leg": 40,
+              "left-coat": 20.50511581728118,
+              "right-coat": -13.494884182718822
+            }
+          ],
+          [
+            0.82,
+            {
+              "x": 0,
+              "y": 0,
+              "turn": -10,
+              "head": 0,
+              "left-arm": 70,
+              "right-arm": 40,
+              "left-leg": -25,
+              "right-leg": 25,
+              "left-coat": 6.874332801995254,
+              "right-coat": -13.125667198004745
+            }
+          ],
+          [
+            1,
+            {
+              "x": 0,
+              "y": 0,
+              "turn": 0,
+              "head": 0,
+              "left-arm": 0,
+              "right-arm": 0,
+              "left-leg": 0,
+              "right-leg": 0,
+              "left-coat": 0.0,
+              "right-coat": 0.0
+            }
+          ]
+        ]
+      },
+      {
+        "name": "CELL-CARD FLICK",
+        "kind": "cards",
+        "description": "Six glowing cards fan out and fade offscreen",
+        "frames": [
+          [
+            0,
+            {
+              "x": 0,
+              "y": 0,
+              "turn": 0,
+              "head": 0,
+              "left-arm": 0,
+              "right-arm": 0,
+              "left-leg": 0,
+              "right-leg": 0,
+              "left-coat": 0.0,
+              "right-coat": 0.0
+            }
+          ],
+          [
+            0.18,
+            {
+              "x": -15,
+              "y": 0,
+              "turn": -18,
+              "head": 0,
+              "left-arm": -25,
+              "right-arm": -15,
+              "left-leg": -25,
+              "right-leg": 25,
+              "left-coat": 4.437694101250947,
+              "right-coat": -15.562305898749052
+            }
+          ],
+          [
+            0.34,
+            {
+              "x": 10,
+              "y": 0,
+              "turn": 15,
+              "head": 0,
+              "left-arm": 100,
+              "right-arm": 95,
+              "left-leg": -35,
+              "right-leg": 25,
+              "left-coat": 18.65874281184537,
+              "right-coat": -5.341257188154627
+            }
+          ],
+          [
+            0.54,
+            {
+              "x": -8,
+              "y": 0,
+              "turn": -10,
+              "head": 0,
+              "left-arm": 140,
+              "right-arm": 115,
+              "left-leg": 20,
+              "right-leg": -20,
+              "left-coat": -11.125667198004745,
+              "right-coat": 4.874332801995254
+            }
+          ],
+          [
+            0.76,
+            {
+              "x": 10,
+              "y": 0,
+              "turn": 10,
+              "head": 0,
+              "left-arm": 90,
+              "right-arm": 65,
+              "left-leg": -30,
+              "right-leg": 25,
+              "left-coat": 15.125667198004745,
+              "right-coat": -6.874332801995254
+            }
+          ],
+          [
+            1,
+            {
+              "x": 0,
+              "y": 0,
+              "turn": 0,
+              "head": 0,
+              "left-arm": 0,
+              "right-arm": 0,
+              "left-leg": 0,
+              "right-leg": 0,
+              "left-coat": 0.0,
+              "right-coat": 0.0
+            }
+          ]
+        ]
+      },
+      {
+        "name": "HOLOGRAPHIC RAIN",
+        "kind": "scissor",
+        "description": "Sky-high scissor kick, neon rain and kick trails",
+        "frames": [
+          [
+            0,
+            {
+              "x": 0,
+              "y": 0,
+              "turn": 0,
+              "head": 0,
+              "left-arm": 0,
+              "right-arm": 0,
+              "left-leg": 0,
+              "right-leg": 0,
+              "left-coat": 0.0,
+              "right-coat": 0.0
+            }
+          ],
+          [
+            0.16,
+            {
+              "x": 0,
+              "y": 18,
+              "turn": -18,
+              "head": 0,
+              "left-arm": -45,
+              "right-arm": 20,
+              "left-leg": -30,
+              "right-leg": 30,
+              "left-coat": 6.437694101250947,
+              "right-coat": -17.562305898749052
+            }
+          ],
+          [
+            0.34,
+            {
+              "x": 0,
+              "y": -120,
+              "turn": 10,
+              "head": 0,
+              "left-arm": 100,
+              "right-arm": -85,
+              "left-leg": 100,
+              "right-leg": -80,
+              "left-coat": -36.87433280199525,
+              "right-coat": 35.12566719800475
+            }
+          ],
+          [
+            0.54,
+            {
+              "x": 0,
+              "y": -100,
+              "turn": -15,
+              "head": 0,
+              "left-arm": 145,
+              "right-arm": -55,
+              "left-leg": -90,
+              "right-leg": 100,
+              "left-coat": 31.34125718815463,
+              "right-coat": -44.65874281184537
+            }
+          ],
+          [
+            0.76,
+            {
+              "x": 0,
+              "y": 10,
+              "turn": 0,
+              "head": 0,
+              "left-arm": 80,
+              "right-arm": -70,
+              "left-leg": -45,
+              "right-leg": 40,
+              "left-coat": 18.0,
+              "right-coat": -16.0
+            }
+          ],
+          [
+            1,
+            {
+              "x": 0,
+              "y": 0,
+              "turn": 0,
+              "head": 0,
+              "left-arm": 0,
+              "right-arm": 0,
+              "left-leg": 0,
+              "right-leg": 0,
+              "left-coat": 0.0,
+              "right-coat": 0.0
+            }
+          ]
+        ]
+      },
+      {
+        "name": "NEON SKYLINE",
+        "kind": "skyline",
+        "description": "Star jump, city erupts, giant neon explosion",
+        "frames": [
+          [
+            0,
+            {
+              "x": 0,
+              "y": 0,
+              "turn": 0,
+              "head": 0,
+              "left-arm": 0,
+              "right-arm": 0,
+              "left-leg": 0,
+              "right-leg": 0,
+              "left-coat": 0.0,
+              "right-coat": 0.0
+            }
+          ],
+          [
+            0.2,
+            {
+              "x": 0,
+              "y": 20,
+              "turn": 0,
+              "head": 0,
+              "left-arm": -55,
+              "right-arm": 35,
+              "left-leg": -30,
+              "right-leg": 30,
+              "left-coat": 12.0,
+              "right-coat": -12.0
+            }
+          ],
+          [
+            0.38,
+            {
+              "x": 0,
+              "y": -110,
+              "turn": 0,
+              "head": 0,
+              "left-arm": 165,
+              "right-arm": -130,
+              "left-leg": -60,
+              "right-leg": 60,
+              "left-coat": 24.0,
+              "right-coat": -24.0
+            }
+          ],
+          [
+            0.6,
+            {
+              "x": 0,
+              "y": -80,
+              "turn": 0,
+              "head": 0,
+              "left-arm": 90,
+              "right-arm": -90,
+              "left-leg": -70,
+              "right-leg": 70,
+              "left-coat": 28.0,
+              "right-coat": -28.0
+            }
+          ],
+          [
+            0.8,
+            {
+              "x": 0,
+              "y": 12,
+              "turn": 0,
+              "head": 0,
+              "left-arm": 130,
+              "right-arm": -110,
+              "left-leg": -45,
+              "right-leg": 45,
+              "left-coat": 18.0,
+              "right-coat": -18.0
+            }
+          ],
+          [
+            1,
+            {
+              "x": 0,
+              "y": 0,
+              "turn": 0,
+              "head": 0,
+              "left-arm": 0,
+              "right-arm": 0,
+              "left-leg": 0,
+              "right-leg": 0,
+              "left-coat": 0.0,
+              "right-coat": 0.0
+            }
+          ]
+        ]
+      },
+      {
+        "name": "CASE CLOSED",
+        "kind": "groundslam",
+        "description": "Aerial hammer punch, ground cracks, huge blast",
+        "frames": [
+          [
+            0,
+            {
+              "x": 0,
+              "y": 0,
+              "turn": 0,
+              "head": 0,
+              "left-arm": 0,
+              "right-arm": 0,
+              "left-leg": 0,
+              "right-leg": 0,
+              "left-coat": 0.0,
+              "right-coat": 0.0
+            }
+          ],
+          [
+            0.16,
+            {
+              "x": 0,
+              "y": -20,
+              "turn": 0,
+              "head": 0,
+              "left-arm": 170,
+              "right-arm": -145,
+              "left-leg": -25,
+              "right-leg": 25,
+              "left-coat": 10.0,
+              "right-coat": -10.0
+            }
+          ],
+          [
+            0.36,
+            {
+              "x": 0,
+              "y": -95,
+              "turn": 20,
+              "head": 0,
+              "left-arm": 175,
+              "right-arm": -145,
+              "left-leg": -40,
+              "right-leg": 50,
+              "left-coat": 22.156362579862037,
+              "right-coat": -13.843637420137963
+            }
+          ],
+          [
+            0.53,
+            {
+              "x": 0,
+              "y": 65,
+              "turn": -15,
+              "head": 15,
+              "left-arm": -30,
+              "right-arm": 150,
+              "left-leg": 85,
+              "right-leg": -85,
+              "left-coat": -38.65874281184537,
+              "right-coat": 29.34125718815463
+            }
+          ],
+          [
+            0.76,
+            {
+              "x": 0,
+              "y": 35,
+              "turn": -10,
+              "head": 0,
+              "left-arm": 30,
+              "right-arm": 110,
+              "left-leg": 60,
+              "right-leg": -60,
+              "left-coat": -27.125667198004745,
+              "right-coat": 20.874332801995255
+            }
+          ],
+          [
+            1,
+            {
+              "x": 0,
+              "y": 0,
+              "turn": 0,
+              "head": 0,
+              "left-arm": 0,
+              "right-arm": 0,
+              "left-leg": 0,
+              "right-leg": 0,
+              "left-coat": 0.0,
+              "right-coat": 0.0
+            }
+          ]
+        ]
+      }
+    ]
+  }
+}

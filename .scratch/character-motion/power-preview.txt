@@ -1,0 +1,43 @@
+Power proof03 — distinct set pieces, not one repeated combo
+
+User rejected proof02 because the moves looked functionally the same.
+New direction explicitly includes explosions, kicks, power moves, projectiles
+that fade offscreen, higher flips, spins and punches. Appearance approval
+is unchanged; movement approval remains pending. No production code changed.
+
+Nia: high backflip/counter-kick; grounded palm projectile; double aerial
+rotation/cyclone; rocket uppercut/explosive landing; teleport punch volley;
+levitation/radial energy explosion.
+Rhea: spinning coat kick/shockwave; sustained scanner laser; six-card fan;
+high scissor kick/holographic rain; skyline star-jump/explosion; hammer
+punch/ground cracks/explosion. Existing six signature names/themes retained.
+
+Each ability has its own phase timings, silhouette, trajectory and effect
+lifecycle. Hand/scanner beam origin follows arm and body articulation.
+Cards/energy projectiles travel outside the local stage, fading with age;
+stage clipping prevents them entering adjacent preview cards. Explosions
+expand, eject debris and fade. Echoes/rings support airborne spins.
+Flips use full in-plane rotations at full width, not fake 3D side-on turns,
+axis collapse or mirrored faces. Explicit user request for flips/spins
+supersedes proof02's prohibition of all body inversions, while preserving
+the intent to avoid revealing flatness through edge-on transformations.
+
+Preview duration: 2 seconds of action, 1 second of rest, looping at20fps.
+This gives distinct set pieces room to read. It is a proposed cosmetic
+duration for approval, not a change to round time, prompt deadlines, success
+hold or scoring. No integration or event arbitration changes in this ticket.
+Ordinary reaction and Max reference previews remain proof02; this revision
+focuses on signatures. Max's actual geometry and choreography are untouched.
+
+Generate with python3 .scratch/character-motion/power-preview.py. Reuses the
+approved layered geometry and local SVG rasteriser from dance-preview.py.
+Source imports regenerate the identical appearance SVG, not runtime files.
+New power-choreography.json records all twelve authored abilities/timings.
+Output: shared/character-motion/nia-powers-v3.gif and rhea-powers-v3.gif,
+outside the production bundle. No temporary site or browser checks.
+
+Cheap checks: regeneration, original/neutral raster equality, complete six
+abilities each with current names, frame durations/hashes and repo hygiene.
+User judges whether these are sufficiently varied, exaggerated and fun.
+Existing application tests/typecheck from proof01 remain prior evidence;
+there is no application change requiring another browser or native check.

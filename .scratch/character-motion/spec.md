@@ -93,8 +93,14 @@ should feel like dance flourishes, with props and clothing participating.
 User refinement after proof01: make these super exaggerated blends of dance
 and fighting-game moves, inspired by Battle Royale/Tekken-style energy.
 Each signature should chain wind-ups, strikes, kicks/leaps and finishes.
-Keep figures front-facing; no edge-on flattening, mirrored inversion or
-turning upside down in a way that exposes the flat representation.
+Keep full-width figures; no edge-on flattening or mirrored inversion.
+Further user refinement after proof02: moves must be functionally distinct,
+with explosions, fading offscreen projectiles, power attacks, higher flips,
+spins, punches and kicks. Full in-plane flips/spins are now requested;
+avoid fake 3D rotations that compress the figure edge-on. Do not give every
+signature the same wind-up/strike/kick structure. Use distinct trajectories
+and outcomes, retaining each theme. Proof03 proposes two-second cosmetic
+performances; gameplay clocks and scoring remain unchanged.
 Whole-body travel and visual effects can support the dance, but cannot
 substitute for visible articulation. Avoid abrupt switches between completed
 illustrations. No new music beat-detection or synchronisation system is required.

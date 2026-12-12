@@ -12,7 +12,7 @@ rhythmic steps, bounces, weight shifts and arm movement.
 
 **Status:** ready-for-human
 
-**Completion:** exaggerated dance proof 02 produced; awaiting movement approval
+**Completion:** distinct power proof 03 produced; awaiting movement approval
 
 **User acceptance:** ticket breakdown approved 2026-12-12; movement pending
 
@@ -42,3 +42,11 @@ Proof02 replaces the simple waves with twelve multi-phase dance/fighting
 combos, amplifies ordinary reactions, and removes facing flips entirely.
 Approved appearance and production Max remain unchanged. New GIFs use v2
 filenames. Movement approval still pending; ticket03 stays blocked.
+
+User rejected proof02 as functionally similar moves. Requested explosions,
+projectiles fading offscreen, power moves, higher flips/spins, punches/kicks.
+Proof03 replaces the common combo template with twelve distinct abilities:
+beams, card fan, palm shot, teleport volley, aerial rotations, scissor kick,
+rocket uppercut, radial nova, skyline blast and ground slam. Two-second
+cosmetic action previews use full-width in-plane rotation, no edge-on flips.
+All are proposals; no movement approval or runtime change inferred.
