@@ -257,7 +257,7 @@
     "runtime": "Accepted block-motion.json bytes unchanged; version35 stays live.",
     "checks": "196unit tests/17files;8Python tool regressions; source reproduces accepted runtime bytes;7rigs/42signature asset validation;42native raster expiry checks and GIF smoke generation; TypeScript/root+prefix build audits; scratch inventory and hygiene passed. No browser checks.",
     "publication": "No redeployment for tooling/documentation-only changes.",
-    "review": "Preview-only ghost trails removed; previews now consume compiled runtime frames. Legacy transitive module aliases replaced with direct imports. Final review confirmation pending."
+    "review": "Spec and Standards clear after preview-only trails were removed and transitive aliases replaced. Preview reads compiled frames; runtime bytes remain identical."
   },
   "characterMotionCompletion": {
     "tickets01to03": "approved",
