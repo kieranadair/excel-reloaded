@@ -2,7 +2,7 @@
 
 Type: feature specification
 Status: ready-for-agent
-Completion: specified; not implemented
+Completion: tickets01–03 approved; ticket04 implemented, integrated acceptance pending
 User acceptance: discovery decisions Q1–Q5 confirmed; /to-spec requested; lightweight verification split approved 2026-12-12
 Blockers: appearance and movement approval gates before production integration
 
@@ -177,3 +177,8 @@ version34 still uses the current art; this spec does not claim replacement
 art or movement has been approved. Discovery decisions are confirmed by
 the user's /to-spec request; appearance and movement approvals are upcoming
 deliverables. Keep temporary previews separate from production bundles.
+
+Integration clarification 2026-12-12: user approved focused event/clock tests
+for two-second signature continuity during ordinary input, miss interruption
+and pause/resume. User requested spy display rename0.08 to0.07; this is the
+sole name exception, retaining approved design/moves and stable internal ID.

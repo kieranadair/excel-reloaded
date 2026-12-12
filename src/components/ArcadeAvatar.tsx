@@ -1,13 +1,15 @@
 import { RunProgress } from './RunPresentation';
 import type { ThemedRun } from '../game/types';
 import type { CSSProperties } from 'react';
-import { CharacterFigure, characterAtlasLayout } from './CharacterFigure';
+import { CharacterFigure } from './CharacterFigure';
+import { useCharacterPlayback } from '../presentation/use-character-playback';
 import { SignatureEffects } from './SignatureEffects';
 import type { CharacterReaction } from '../presentation/character-reactions';
 import { arcadeCharacter, characters, type CharacterId } from '../presentation/character';
 import './avatar.css';
 
 export type { AvatarAction } from '../presentation/character-reactions';
+const idleReaction: CharacterReaction = { action: 'idle', id: 0 };
 
 type ArcadeAvatarProps = {
   characterId?: CharacterId;
@@ -49,12 +51,13 @@ function PixelFighter() {
   );
 }
 
-export function ArcadeAvatar({ characterId = 'max-cells', reaction = { action: 'idle', id: 0 }, award, streak, paused, run, runBonus = 0 }: ArcadeAvatarProps) {
+export function ArcadeAvatar({ characterId = 'max-cells', reaction = idleReaction, award, streak, paused, run, runBonus = 0 }: ArcadeAvatarProps) {
   const { action, id: actionId } = reaction;
+  const articulated = characterId !== 'max-cells';
+  const playback = useCharacterPlayback(reaction, paused, articulated);
   const energy = arcadeCharacter.energyThresholds.filter((threshold) => streak >= threshold).length;
   const character = characters[characterId];
-  const signature = reaction?.signatureIndex !== undefined ? character.signatures[reaction.signatureIndex] : undefined;
-  const frame = signature ? reaction.signatureIndex! + 1 : action === 'success' || action === 'milestone' ? characterAtlasLayout.completionFrame : characterAtlasLayout.idleFrame;
+  const signature = playback.reaction.signatureIndex !== undefined ? character.signatures[playback.reaction.signatureIndex] : undefined;
   const style = { '--avatar-energy': energy, '--character-accent': character.accent } as CSSProperties;
   const gainsPoints = (action === 'success' || action === 'milestone') && award > 0;
 
@@ -70,13 +73,13 @@ export function ArcadeAvatar({ characterId = 'max-cells', reaction = { action: '
       <RunProgress run={run} bonus={runBonus} />
       <div className="avatar-orbit" aria-hidden="true" />
       {/* Only a new presentation event restarts the move. Pause changes play state. */}
-      <div className="avatar-actor" data-action={action} data-travel={signature?.travel} data-basic={reaction?.basicIndex} key={actionId}>
+      <div className="avatar-actor" data-articulated={articulated || undefined} data-action={action} data-travel={signature?.travel} data-basic={reaction?.basicIndex} key={articulated ? characterId : actionId}>
         <div className="avatar-performance">
-          {characterId === 'max-cells' ? <PixelFighter /> : <CharacterFigure characterId={characterId} frame={frame} />}
-          {signature && <SignatureEffects move={signature} />}
+          {characterId === 'max-cells' ? <PixelFighter /> : <CharacterFigure characterId={characterId} playback={playback} />}
+          {!articulated && signature && <SignatureEffects move={signature} />}
         </div>
-        {gainsPoints && <div className="score-flare">+{award.toLocaleString('en-US')}</div>}
-        {action === 'milestone' && <div className="avatar-burst" aria-hidden="true">✦</div>}
+        {gainsPoints && <div className="score-flare" key={`points-${actionId}`}>+{award.toLocaleString('en-US')}</div>}
+        {action === 'milestone' && <div className="avatar-burst" key={`burst-${actionId}`} aria-hidden="true">✦</div>}
       </div>
       {(signature || reaction.catchphrase) && <div className="avatar-caption">{signature?.name ?? reaction.catchphrase}</div>}
     </section>

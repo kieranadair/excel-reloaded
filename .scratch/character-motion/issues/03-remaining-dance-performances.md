@@ -9,17 +9,17 @@ distinct dancing personalities. Group previews efficiently in chat.
 
 **Blocked by:** 02 — Prove articulated dancing with Nia and Rhea, including movement approval.
 
-**Status:** ready-for-human
+**Status:** ready-for-agent
 
-**Completion:** five movement sets produced; awaiting user approval
+**Completion:** complete — all five movement sets approved
 
-**User acceptance:** ticket breakdown approved 2026-12-12; movement pending
+**User acceptance:** all five sets approved 2026-12-12: “Haha. Awesome. Approved.”
 
 - [x] All five reuse approved geometry, identities, costumes and theme cues; neutral raster equality verified.
 - [x] Show ordinary reactions and all six signature interpretations per character.
 - [x] Articulate body parts and props, including keyboard/helmet tosses; dance quality awaits user approval.
 - [x] Shared foundations support mechanical, blade/telekinetic, hacker, racing and spy effects.
-- [ ] Record approval of each movement set before production integration; appearance approval alone is insufficient.
+- [x] Record approval of each movement set before production integration; appearance approval alone is insufficient.
 - [x] Preserve Max, character names, taglines and signature concept lists.
 - [x] No mini site, browser checks, gameplay changes or application Markdown; keep temporary output outside production.
 
@@ -34,3 +34,5 @@ Movement approvals remain pending; ticket04 is still blocked by this ticket.
 Independent review: fixed worn helmet head inheritance and spy wrist
 effect anchors. Reviewer confirmed both resolved; Standards clear. Updated
 GIFs and source hashes retained. User movement approval still pending.
+
+User approved all five sets and requested the next tickets. Ticket04 unblocked.

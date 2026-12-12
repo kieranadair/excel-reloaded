@@ -1,0 +1,46 @@
+{
+  "file": "block-motion.json",
+  "sha256": "11c9fea18edd35b75ade73ce04f0849e943692f0f35dfe3f8c0bf88fc23923a8",
+  "characterIds": [
+    "rhea-decksheet",
+    "nia-array",
+    "robocopy",
+    "luke-cellwalker",
+    "zero-cell",
+    "sheet-racer",
+    "0-08"
+  ],
+  "creator": "Original authored SVG geometry and choreography for ExcelReloaded",
+  "externalArtworkIncorporated": false,
+  "date": "2026-12-12",
+  "representation": "Layered SVG with independent joint samples and SVG effect frames at20fps; two-second signatures",
+  "approval": {
+    "appearance": {
+      "quote": "Approved",
+      "study": "01",
+      "sourceCommit": "0f93a9c"
+    },
+    "niaRhea": {
+      "quote": "Hell yeah. Approved.",
+      "study": "power-proof03",
+      "sourceCommit": "aa3047d"
+    },
+    "remainingFive": {
+      "quote": "Haha. Awesome. Approved.",
+      "sourceCommit": "dce3d36"
+    },
+    "rename": {
+      "from": "0.08",
+      "to": "0.07",
+      "scope": "Display name only; approved identity/art/moves retained. Stable internal id0-08 retained."
+    }
+  },
+  "generation": {
+    "sourceArchiveCommit": "dce3d36",
+    "feature": ".scratch/character-motion",
+    "exporter": "export-runtime.py",
+    "exporterSha256": "5dd8b4d235a7e23f1bc012f85f555342afa1451e763cd54eaf3070d9f767b76f",
+    "note": "Historical source and approved previews retained in Git; current runtime geometry/motion is the bundled JSON."
+  },
+  "integrationAcceptance": "pending light user play-through"
+}

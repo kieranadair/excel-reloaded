@@ -138,3 +138,7 @@
 .signature-effects[data-motif="diamonds"] g { animation: motif-rise 1s ease-out both; }
 .signature-effects[data-motif="chart"] g { animation: motif-rise 1s ease-out both; }
 @keyframes move-sprint { 15%, 55% { transform: translateY(-12px) rotate(-8deg); } 35%, 75% { transform: translateY(-3px) rotate(8deg); } }
+
+.expressive-avatar .avatar-actor[data-articulated] .avatar-performance,
+.expressive-avatar .avatar-actor[data-articulated] .avatar-figure { animation: none; }
+.character-power-effects { pointer-events: none; }

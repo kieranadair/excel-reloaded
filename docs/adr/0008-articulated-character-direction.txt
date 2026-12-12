@@ -1,7 +1,8 @@
 ADR 0008 — Articulated block character direction
-Direction accepted 2026-12-12; discovery and visual approval pending.
+Direction and all seven appearances/move sets accepted 2026-12-12.
+Implemented; integrated play-through acceptance pending.
 Supersedes ADR0004's pose-atlas rendering decision for seven additional
-characters when implemented. Current production still uses those atlases.
+characters. Old atlases retained temporarily until integration acceptance.
 
 Context
 The user finds event-based image changes strange in play. Original Max
@@ -30,10 +31,17 @@ Refinement after proof02: the common combo structure was too repetitive.
 Create distinct set pieces with explosions, fading projectiles, power
 attacks, aerial flips/spins, punches and kicks. Full in-plane rotations
 are requested, superseding a blanket ban on body inversion; retain full
-width and avoid edge-on or mirrored fake-3D turns. Movement still pending.
+width and avoid edge-on or mirrored fake-3D turns. All seven sets approved.
 
 Consequences
 Accept reduced illustrative precision for coherent movement and style.
-Detailed art, move approval and implementation scope remain to be resolved.
+Appearance and movement approvals are complete; integrated play-through remains pending.
 Preserve existing source/approval records until replacement is accepted.
 Other ADR0004 presentation, timing, randomness and audio rules still apply.
+
+Implementation: retain independent layered geometry and sampled motion/FX
+at20fps in bundled local JSON. No raster pose swaps or runtime Python.
+A presentation clock lets signatures finish during normal inputs, cancels
+on a miss, and freezes on pause/hidden state; no gameplay time changes.
+User approved focused event/clock checks for this boundary. User requested
+spy display name0.07; keep approved woman design/moves and internal id0-08.

@@ -1,7 +1,11 @@
 {
   "study": "remaining-five-power-proof",
   "date": "2026-12-12",
-  "movementApproval": "pending",
+  "movementApproval": {
+    "date": "2026-12-12",
+    "feedback": "Haha. Awesome. Approved.",
+    "scope": "All five signature sets and grouped ordinary-reaction previews"
+  },
   "approvedBaseline": "Nia/Rhea proof03 \u2014 Hell yeah. Approved.",
   "sources": [
     {

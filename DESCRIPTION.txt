@@ -9,7 +9,7 @@ Keyboard arcade flow: title selects Single Player; Multiplayer is unavailable
 with Coming Soon. Enter opens character selection, then a fresh Enter starts
 3, 2, 1, GO before the full 90 seconds. All eight cosmetic characters are available immediately: Max Cells, Rhea
 Decksheet, RoboCopy, Luke Cellwalker, Zero Cell, Nia Array, Sheet Racer and
-0.08. Selection uses an equal-card four-column/two-row keyboard grid. Menu activation
+0.07. Selection uses an equal-card four-column/two-row keyboard grid. Menu activation
 is keyboard-only. Results Enter returns to selection before the next round.
 
 Current scope: 55 entries: 40 shortcut entries covering 28 families, plus
@@ -100,3 +100,9 @@ selection, and another fresh Enter starts the next countdown.
 Implementation navigation and commands: DEVELOPMENT.txt.
 Terminology: GLOSSARY.md. Reasons and constraints: docs/adr/.
 Current deployment and acceptance: docs/evidence/release.json.
+
+Seven additional characters now share Max-like articulated block geometry
+in selection and play, with six approved two-second power performances
+each: distinct blasts, projectiles, in-plane spins, leaps and themed effects.
+Ordinary keypresses do not truncate a signature; misses interrupt it and
+pause/focus freezes its clock. Original Max remains unchanged.

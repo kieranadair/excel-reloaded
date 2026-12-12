@@ -90,7 +90,7 @@ export const characters: Record<CharacterId, { name: string; tagline: string; ac
     ],
   },
   '0-08': {
-    name: '0.08', tagline: 'Licensed to fill.', accent: '#72f0ff',
+    name: '0.07', tagline: 'Licensed to fill.', accent: '#72f0ff',
     signatures: [
       { name: 'Cufflink pulse', travel: 'rise', motif: 'halo' },
       { name: 'Spotlight turn', travel: 'spin', motif: 'halo' },

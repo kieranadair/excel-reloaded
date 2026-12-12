@@ -18,6 +18,8 @@ poses and moves trigger on multiplier increases, never changing gameplay.
 Use an independently seeded cosmetic RNG and retain each character's last
 signature across rounds to avoid immediate repeats. Pose atlases are bundled
 original artwork with source records/hashes; preserve the original fighter.
+Pose-atlas rendering is superseded by ADR0008 for the seven additional
+characters; the original Max renderer and other presentation rules remain.
 Review a complete cast/theme/identity matrix and one ensemble image before
 pose production, then approve move concepts. Keep technical atlas guards
 in the existing automated pipeline and artistic acceptance with the user.

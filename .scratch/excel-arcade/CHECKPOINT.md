@@ -1,31 +1,26 @@
 # EXCELRELOADED resume
 
 Updated 2026-12-12. Canonical checkout /workspace/excel-reloaded.
-Read WORKING_RULES.txt and DEVELOPMENT.txt. Matt Pocock1.3.2 skill cache is
-listed in DEVELOPMENT.txt if the session catalog omits installed skills.
+Read WORKING_RULES.txt and DEVELOPMENT.txt. Installed Matt Pocock1.3.2 skill
+cache is listed there if the session catalog omits skills.
 
-Curriculum expansion tickets01–08 complete and public version34 deployed.
-Exact source/version/deployment IDs and checks: docs/evidence/release.json.
-User accepted version34: “Looks good”. Overall release acceptance only.
-Checks and prior spec: release evidence and .scratch/curriculum-expansion/.
+Active: .scratch/character-motion/spec.md and map.md. Tickets01–03 approved:
+full cast “Approved”; Nia/Rhea power proof03 “Hell yeah. Approved.”; remaining
+five “Haha. Awesome. Approved.” Adopt distinct blasts/projectiles/aerial
+moves; full-width in-plane spins, no edge-on squash. Original Max unchanged.
 
-55entries:40shortcuts/15formulas; ordinary4:1 cycle, rings pause quota.
-ADR0007 implemented, including repeated insertion and assisted PivotTables.
-Existing input/sheet trusted: cheap checks plus light user play-through.
-Native paths/evidence limits in docs/evidence/curriculum-paths.json.
+04 integration implemented; checks and public review deployment in progress.
+CharacterFigure renders layered SVG from block-motion.json. Separate20fps
+presentation clock lets two-second signatures finish through ordinary input,
+yields to a miss, freezes on pause/hidden state. Three event/clock checks
+explicitly approved by user. Spy display renamed0.07; stable id0-08/art retained.
+05 final cleanup blocked on light integrated play-through acceptance. Old
+atlases and temporary sources retained until then; no browser checks by agent.
+ADR0008 and block-provenance.json hold current direction and approvals.
 
-Active: .scratch/character-motion/spec.md; /grill-with-docs decisions agreed,
-/to-spec complete. Articulated block redesign of seven, Max unchanged;
-dance-led moves, matching selection figures, chat previews, no mini site.
-ADR0008 direction accepted; appearance/motion approval precedes integration.
-Lightweight verification approved. Five tickets approved and published:
-.scratch/character-motion/map.md. 01 appearance approved: “Approved”.
-02 power proof03 approved: “Hell yeah. Approved.” Distinct attacks, blasts,
-projectiles and in-plane flips adopted. 03 five movement sets delivered for
-approval; 04–05 blocked. cast-preview.py/txt and choreography in active work.
-No game changes or deployment.
-Accepted curriculum scratch can be captured/purged per docs/WORKFLOW.
-Prior arcade-polish scratch remains pending acceptance too. Current fullscreen
-layout/eight characters/FX/audio retained. No Skip/backend/saved scores.
-Prototype docs/reference/. Product DESCRIPTION.txt, terms GLOSSARY.md, decisions
-docs/adr/. All browser/visual/audio checks belong to user.
+Current public release still version34, accepted “Looks good”. Exact IDs and
+checks: docs/evidence/release.json. Curriculum55entries:40shortcuts/15formulas,
+ordinary4:1 cycle; ADR0007. Prior scratch .scratch/curriculum-expansion/ can
+be captured/purged per docs/WORKFLOW. No Skip/backend/saved scores.
+Prototype docs/reference/. Product DESCRIPTION.txt, terms GLOSSARY.md,
+decisions docs/adr/. Target fullscreen; all browser checks belong to user.

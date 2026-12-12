@@ -19,7 +19,7 @@ https://github.com/kieranadair/excel-reloaded
 CHECKS
 npm run check             hygiene, assets/tools, tests, root/prefix build audits
 npm test                  fast game/presentation unit tests
-npm run check:assets      atlas format/alpha/hash and provenance checks
+npm run check:assets      character geometry/motion and retained atlas provenance checks
 npm run check:tools       local publishing-helper regression tests
 npm run typecheck         TypeScript only
 npm run check:release     build and audit both deployment bases
@@ -48,9 +48,12 @@ src/presentation/character.ts owns names, lines and signature configuration.
 character-reactions.ts owns character reaction/catchphrase cadence and repeat
 history; character-catchphrases.ts owns authored lines. announcer.ts owns
 ranked display ladders and themed popup variation. cosmetic-random.ts keeps
-these choices independent of gameplay sampling. src/components/CharacterFigure.tsx maps required atlases;
-src/assets/characters/provenance.json owns atlas layout and adopted-art
-evidence. Original Max Cells remains procedural in ArcadeAvatar.tsx.
+these choices independent of gameplay sampling. CharacterFigure.tsx renders
+layered block geometry from assets/characters/block-motion.json; its
+block-provenance.json records adopted art/moves and approvals. The small
+character-playback.ts clock preserves two-second signatures during input,
+yields to misses and freezes on pause. Original Max remains in ArcadeAvatar.
+Old atlases/provenance remain until integration acceptance and ticket05.
 ResultsScreen.tsx/results.css own the results presentation.
 Character art changes start with the full-cast preflight in docs/WORKFLOW.txt.
 src/presentation/audio.ts owns playback lifecycle; audio-assets.ts and
