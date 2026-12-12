@@ -204,7 +204,8 @@ def effects(character, ability, progress, current_pose):
     elif kind in ['nova', 'skyline', 'groundslam', 'counterflip']:
         trigger = {'nova': .54, 'skyline': .58, 'groundslam': .52, 'counterflip': .7}[kind]
         center_y = 190 if kind in ['nova', 'skyline'] else 310
-        result += starburst(190, center_y, (progress - trigger) / .38, colour, 150)
+        fade_duration = .28 if kind == 'counterflip' else .38
+        result += starburst(190, center_y, (progress - trigger) / fade_duration, colour, 150)
         if kind == 'nova':
             result += ring(190, 190, 120 * min(1, progress / .5), colour, max(0, 1 - progress / .6), 8)
         elif kind == 'skyline':

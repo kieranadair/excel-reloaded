@@ -10,7 +10,7 @@
   "sources": [
     {
       "file": "power-preview.py",
-      "sha256": "4e3290110b80d60394c5805dc8a2aec23a1da5bc2eb6480d76162741e290d962"
+      "sha256": "789f8cba49907351da295b4bb9b3214c8399642ce67c04c4c3a86acbf3f5832e"
     },
     {
       "file": "power-choreography.json",
@@ -32,7 +32,7 @@
   "artifacts": [
     {
       "file": "/workspace/shared/character-motion/nia-powers-v3.gif",
-      "sha256": "5d1b521fc40fb2d1be4a7a7ba1c72d71813732dc6470980e541412e37274333f",
+      "sha256": "e561ec4b4050bb3abb13699b0d63011bf984a71e7793488f80e1ba6fda00a4e0",
       "size": [
         1200,
         920
@@ -56,7 +56,8 @@
     "signatureNames": "6 each, matching current concepts",
     "duration": "2s action / 1s rest, 3s GIF loops",
     "renderer": "Uniform positive scale; in-plane rotation only; projectiles locally clipped/faded",
-    "repository": "passed"
+    "repository": "passed",
+    "effectRest": "All twelve effects fade or leave the stage before one-second rest"
   },
   "priorApplicationEvidence": {
     "reactionTests": "6/6 in proof01",
@@ -66,5 +67,9 @@
     "No browser check",
     "Cosmetic two-second duration is preview proposal; no gameplay clock changes",
     "User movement approval pending; downstream tickets blocked"
-  ]
+  ],
+  "review": {
+    "standards": "No findings",
+    "spec": "Counterflip fade finding fixed and checked across all twelve effect lifecycles"
+  }
 }
