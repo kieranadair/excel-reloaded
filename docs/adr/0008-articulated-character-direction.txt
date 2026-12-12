@@ -1,0 +1,30 @@
+ADR 0008 — Articulated block character direction
+Direction accepted 2026-12-12; discovery and visual approval pending.
+Supersedes ADR0004's pose-atlas rendering decision for seven additional
+characters when implemented. Current production still uses those atlases.
+
+Context
+The user finds event-based image changes strange in play. Original Max
+Cells has moving body parts and better matches the game's arcade aesthetic.
+Continuous sprite frames would require substantial authored animation;
+segmenting detailed flat art requires reconstructing joints and hidden parts.
+
+Decision
+Rebuild the seven additional characters as articulated block figures, with
+independently moving body parts. Max remains the movement benchmark.
+Retain diverse identities and recognisable themes through silhouettes,
+costumes, palettes and accessories. Character choice remains cosmetic.
+Use Max-like chunky proportions, simple faces and bold colours, with
+selective hair, skin-tone, coat and accessory detail. Use the same redesigned
+figures in character selection and gameplay.
+Approve previews in chat rather than building a temporary preview site.
+Retain existing reaction triggers and six signature concepts per character.
+Rework execution as dancing with rhythmic steps, bounces, limb motion and
+themed prop/clothing flourishes. Max remains unchanged. Approve appearance
+first, then movement, before integration.
+
+Consequences
+Accept reduced illustrative precision for coherent movement and style.
+Detailed art, move approval and implementation scope remain to be resolved.
+Preserve existing source/approval records until replacement is accepted.
+Other ADR0004 presentation, timing, randomness and audio rules still apply.
