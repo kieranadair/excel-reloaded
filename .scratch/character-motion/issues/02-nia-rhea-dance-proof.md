@@ -24,3 +24,8 @@ rhythmic steps, bounces, weight shifts and arm movement.
 - [ ] Record user movement approval before extending this approach to the remaining cast.
 - [ ] Keep previews separate from production; no mini site, browser checks, beat detection or gameplay changes.
 - [ ] Use self-explanatory code and cheap relevant checks, with no application Markdown.
+
+## Comments
+
+2026-12-12: Blocker 01 cleared by exact user feedback “Approved” on study
+01. Use its adopted geometry; preview actual dancing before integration.
