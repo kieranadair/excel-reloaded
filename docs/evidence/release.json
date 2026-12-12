@@ -245,16 +245,18 @@
   },
   "repositoryCloseout": {
     "date": "2026-12-12",
-    "scope": "Character motion ticket05 only; prior feature scratch left unchanged.",
-    "sourceRecoveryCommit": "e7db359",
-    "preserved": [
-      "approved block geometry/choreography and provenance",
-      "original Max renderer",
-      "original accepted prototype",
-      "all source/art approval history in Git"
-    ],
-    "publication": "Version35 accepted; cleanup has no new gameplay behavior and requires no redeployment.",
-    "checks": "196unit tests/17files,7rigs/42signature asset guard,5publishing-helper tests, TypeScript, root/prefix builds and offline URL audits, scratch inventory and hygiene passed. No browser checks by agent."
+    "scope": "Approved retro: reusable character authoring, targeted checks, variety-proof workflow and remaining documentation closeout.",
+    "sourceRecoveryCommit": "f0a633ba0803e9f6075f42a48772ef8c8f86cb96",
+    "closedPlanning": {
+      "curriculum": "Version34 accepted: Looks good; durable scope/limits in ADR0007 and curriculum-paths.json.",
+      "arcadePolish": "Current ring/caption/announcer behavior included in overall accepted version35; no retroactive individual version33 check claims."
+    },
+    "tooling": "scripts/characters.py; editable source scripts/character_art; commands docs/CHARACTERS.txt",
+    "guardrails": "CI source reproduction and attachments; focused frozen-effect/prop/compact-inspection regressions; full raster expiry check before each GIF preview.",
+    "scratch": "Only permanent resume checkpoint remains.",
+    "runtime": "Accepted block-motion.json bytes unchanged; version35 stays live.",
+    "checks": "196unit tests/17files;8Python tool regressions; source reproduces accepted runtime bytes;7rigs/42signature asset validation;42native raster expiry checks and GIF smoke generation; TypeScript/root+prefix build audits; scratch inventory and hygiene passed. No browser checks.",
+    "publication": "No redeployment for tooling/documentation-only changes."
   },
   "characterMotionCompletion": {
     "tickets01to03": "approved",

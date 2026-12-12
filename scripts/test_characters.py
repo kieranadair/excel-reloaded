@@ -14,7 +14,9 @@ class CharacterAuthoringTests(unittest.TestCase):
 
         def visible_opacity(node, inherited=1):
             alpha = inherited * float(node.get('opacity', 1))
-            return max((visible_opacity(child, alpha) for child in node), default=alpha)
+            if not len(node):
+                return alpha if node.tag in {'path', 'rect', 'circle', 'ellipse', 'polygon', 'polyline', 'text'} else 0
+            return max(visible_opacity(child, alpha) for child in node)
 
         self.assertLessEqual(visible_opacity(root), .01)
 
