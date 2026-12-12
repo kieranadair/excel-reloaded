@@ -23,3 +23,10 @@ the repository lean without losing the reasons or evidence for the change.
 - [ ] Publish portable static output with existing public access; record exact source and native deployment evidence.
 - [ ] Do not claim post-publication acceptance until received from the user.
 - [ ] Preserve Max, original prototype, game mechanics and unrelated assets; no broad cleanup or application Markdown.
+
+## Comments
+
+Integration preview version35 is public. Approvals/provenance and current
+asset guards captured during04. Obsolete PNG/source purge remains blocked
+on actual light play-through acceptance, as approved in this breakdown.
+No acceptance inferred from successful native deployment.

@@ -1,23 +1,23 @@
 {
   "project_id": "appgprj_6b19ee91adc88191b16ee6b2317f64e2",
-  "version_id": "appgprj_6b19ee91adc88191b16ee6b2317f64e2~appgver_acf5b2906aa48191b56359d2cc8057ec",
-  "deployment_id": "appgdep_6b1c1c1c503c819186f8c6ad3bd6f7b9",
+  "version_id": "appgprj_6b19ee91adc88191b16ee6b2317f64e2~appgver_8ab7b046695081919726a39e3035fd54",
+  "deployment_id": "appgdep_6b1caf93d6ac81918f4c3da9f81a50ca",
   "url": "https://excel-reloaded-arcade-preview.kieran-adair324288.chatgpt.site",
   "audience": "public",
   "status": "succeeded",
-  "published_at": "2026-12-11",
-  "hosting_source_commit": "898dc4a2355945642ce34cfa4376b2b835078c65",
+  "published_at": "2026-12-12",
+  "hosting_source_commit": "cc89544a8e410a00cd6fd9908b1b756de3a3c6fb",
   "github_repository": "https://github.com/kieranadair/excel-reloaded",
-  "game_source_commit": "9014a35c5529178b01ba4d5630065a155f9abde1",
-  "note": "Curriculum expansion tickets01\u201308:55entries (40shortcuts/15formulas), 4:1ordinary sampling, assisted PivotTable, auditing/sorting/workbook additions and repeated axis insertion.",
-  "version_number": 34,
+  "game_source_commit": "a4ef634d0206630cc92bcd9f7f28b04851b140c9",
+  "note": "Seven approved articulated block characters,42two-second power signatures, pause-aware20fps playback; Max retained; spy display0.07. Old assets retained until ticket05 acceptance.",
+  "version_number": 35,
   "chosenLayout": "split",
-  "currentVersionAcceptance": "accepted",
+  "currentVersionAcceptance": "pending light integrated play-through",
   "previousUserAcceptance": {
     "date": "2026-12-11",
-    "quote": "Looks good.",
-    "appliesToVersion": 32,
-    "scope": "Overall results release acceptance; no additional detailed browser outcomes claimed."
+    "quote": "Looks good",
+    "appliesToVersion": 34,
+    "scope": "Overall release acceptance; no additional detailed native/browser results claimed."
   },
   "verification": {
     "ticket19": {
@@ -162,6 +162,28 @@
         "bytes": 102277120
       },
       "publication": "Native save version34 and deployment returned succeeded; public audience retained."
+    },
+    "articulatedCharacters": {
+      "automated": "196unit tests across17files; assets/provenance guards;5publishing-helper tests; TypeScript and root/prefix builds/offline audits passed. Post-review9focused tests and rebuilt/audited both paths.",
+      "review": "Spec clear; Standards timing-ownership finding fixed and confirmed clear.",
+      "artApproval": {
+        "appearance": "Approved",
+        "niaRhea": "Hell yeah. Approved.",
+        "remainingFive": "Haha. Awesome. Approved."
+      },
+      "browserAutomation": "None; all visual/browser checks by user.",
+      "pendingUserChecks": [
+        "Choose a new character and play a round; selection/gameplay figures should match, including0.07.",
+        "Check a multiplier power move continues through ordinary inputs and freezes/resumes on pause; report any visual overlap or awkward movement."
+      ],
+      "publication": {
+        "status": "succeeded",
+        "updated_at": "2026-12-12T02:21:22.063926+00:00",
+        "archive": "/tmp/excel-reloaded-block-characters.tar.gz",
+        "sha256": "9c9f78bcc5fd656f8bdf490d602f0176c0c1801546de792ab6f046485d3551e6",
+        "sizeBytes": 89948160,
+        "files": 37
+      }
     }
   },
   "completedTickets": [
@@ -180,12 +202,7 @@
     23
   ],
   "historyCommit": "8e5f43008ed2e122d1fa2d6774c471e8e6a86826",
-  "userAcceptance": {
-    "date": "2026-12-11",
-    "quote": "Looks good",
-    "appliesToVersion": 34,
-    "scope": "Overall release acceptance; no additional detailed native/browser results claimed."
-  },
+  "userAcceptance": null,
   "arcadeFeatureCompletion": {
     "date": "2026-12-11",
     "tickets": [
@@ -225,5 +242,12 @@
     "browserChecks": "None performed by agent.",
     "review": "Standards/spec reviews against5909229 clear after PNG structure and validated-push-URL follow-up; no agent browser/network review checks.",
     "implementationCommit": "b37526261852954e811539ddd30258feeae82b20"
+  },
+  "characterMotionCompletion": {
+    "tickets01to03": "approved",
+    "ticket04": "implemented and published version35; light user acceptance pending",
+    "ticket05": "blocked on ticket04 play-through acceptance; approval/provenance already captured",
+    "stableSpyId": "0-08",
+    "spyDisplayName": "0.07"
   }
 }

@@ -10,7 +10,7 @@ Appearance study01 approved: “Approved”. Nia/Rhea power proof03 approved:
 4. [Selection/gameplay integration](issues/04-selection-gameplay-integration.md) — blocked by 02 and 03, including movement approvals.
 5. [Cleanup and release](issues/05-cleanup-release.md) — blocked by 04 and light play-through acceptance.
 
-Current frontier: 04 implemented, checks and public review deployment in
-progress. 01–03 complete/approved. 05 cleanup blocked on light play-through.
+Current frontier: 04 public version35, light play-through acceptance pending.
+01–03 complete/approved. 05 cleanup blocked on that acceptance.
 Use chat previews; no mini site. Max stays unchanged. Browser checks belong
 to the user; automated checks stay lightweight. No application Markdown.

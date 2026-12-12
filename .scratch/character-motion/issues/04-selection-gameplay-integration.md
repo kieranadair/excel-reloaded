@@ -11,7 +11,7 @@ reward rhythm. Keep Max's current figure and choreography intact.
 
 **Status:** ready-for-human
 
-**Completion:** implemented; automated checks passed, public review deployment pending
+**Completion:** implemented and public version35 published; light play-through acceptance pending
 
 **User acceptance:** ticket breakdown approved 2026-12-12; integrated play-through pending
 
@@ -23,7 +23,7 @@ reward rhythm. Keep Max's current figure and choreography intact.
 - [x] Gameplay, scoring, timing, challenge sampling and Max remain unchanged.
 - [x] Retain existing public character-reaction coverage; add focused tests only for changed observable behaviour.
 - [x] Run cheap relevant tests, TypeScript and build/asset checks; no browser automation or coordinate/CSS-mirroring tests.
-- [ ] Ask for a light user play-through; record feedback separately from automated evidence.
+- [x] Ask for a light user play-through; record feedback separately from automated evidence.
 - [x] No application Markdown, backend, new mode, beat detection or preview site.
 
 ## Comments
@@ -45,3 +45,7 @@ Review found duplicated timing values; clip selection/duration now comes
 from one character-motion boundary consumed by both renderer and playback.
 Focused reaction/playback9tests pass; post-review root/prefix builds and
 offline audits passed. No further behavioral changes or browser checks.
+
+Version35 native deployment succeeded 2026-12-12. Exact release IDs and
+archive evidence: docs/evidence/release.json. No browser verification by
+agent. Final ticket05 remains blocked on the agreed light play-through.
