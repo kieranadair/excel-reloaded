@@ -36,11 +36,17 @@
     }
   },
   "generation": {
-    "sourceArchiveCommit": "e7db3593d609969e079eaffc93014dcff72b3041",
-    "feature": ".scratch/character-motion",
-    "exporter": "export-runtime.py",
-    "exporterSha256": "5dd8b4d235a7e23f1bc012f85f555342afa1451e763cd54eaf3070d9f767b76f",
-    "note": "Restore the named scratch feature from this exact commit into .tmp/ to regenerate or revise previews. Runtime layered geometry, sampled choreography and effects remain in block-motion.json."
+    "tool": "scripts/characters.py",
+    "sourceDirectory": "scripts/character_art",
+    "commands": "docs/CHARACTERS.txt",
+    "legacyArchive": {
+      "sourceArchiveCommit": "e7db3593d609969e079eaffc93014dcff72b3041",
+      "feature": ".scratch/character-motion",
+      "exporter": "export-runtime.py",
+      "exporterSha256": "5dd8b4d235a7e23f1bc012f85f555342afa1451e763cd54eaf3070d9f767b76f",
+      "note": "Restore the named scratch feature from this exact commit into .tmp/ to regenerate or revise previews. Runtime layered geometry, sampled choreography and effects remain in block-motion.json."
+    },
+    "note": "Current authoring source rebuilds the accepted runtime byte-for-byte; previews and runtime compilation share these inputs."
   },
   "integrationAcceptance": {
     "date": "2026-12-12",

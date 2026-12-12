@@ -35,3 +35,8 @@ Historical references, repository addresses and preference keys stay intact.
 Consequences
 Product decisions captured here; appearance and cadence acceptance remain
 user checks. Fast event/clock/unit and offline build audits belong to agents.
+
+Current ring/caption/announcer behaviour is included in accepted version35:
+“This looks great. all approved.” This is overall current-release acceptance,
+not a claim that individual browser checks or version33 acceptance occurred.
+Closed discovery/tickets remain in Git f0a633b under .scratch/arcade-polish/.

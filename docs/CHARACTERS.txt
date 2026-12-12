@@ -1,0 +1,58 @@
+Character authoring
+
+The website uses bundled SVG layers and sampled motion; Python is tooling
+only. All seven accepted figures and42signatures have editable source in
+scripts/character_art/. Current names/reward triggers remain authoritative
+in src/presentation/character.ts and character-reactions.ts.
+
+COMMANDS
+npm run characters -- inspect
+npm run characters -- inspect nia-array
+npm run characters -- check
+npm run characters -- check --motion
+npm run characters -- preview --character nia-array --proof
+npm run characters -- preview --character 0-08
+npm run characters -- build
+
+Inspect prints compact names, durations and counts rather than frame data.
+Check reproduces the runtime asset byte-for-byte and checks attachments.
+--motion also checks all42effect layers have faded/exited before rest.
+Every preview runs that motion check automatically, then writes an animated
+GIF into ignored .tmp/characters/. --proof shows three contrasting moves.
+Build writes a candidate runtime asset to .tmp/characters/block-motion.json.
+Review/approve the change through the workflow before promoting it with:
+npm run characters -- build --output src/assets/characters/block-motion.json
+That explicit runtime output also updates the asset checksum. Record new
+art/movement approval in block-provenance.json; a successful build is not
+artistic approval. 0-08 is the stable internal ID for displayed name0.07.
+
+SOURCE NAVIGATION
+appearance.py: authored flat geometry and palettes, including original Max
+as a preview reference. Production Max remains unchanged in ArcadeAvatar.
+common.py: joint associations, pivots, basic reactions, SVG composition.
+power.py: Nia/Rhea's twelve approved power moves and effect primitives.
+cast.py: remaining thirty moves, prop bindings and character-specific FX.
+runtime.py: one compiler for the website's sampled geometry/motion/effects.
+preview.py: chat GIF layout, with three-move variety selections.
+validation.py: prop and effect lifecycle checks. graphics.py: local SVG
+rasterisation used for preview/check --motion; no browser or screenshot.
+
+DEPENDENCIES AND CHECKS
+Inspect, build, normal check and CI source tests use Python's standard
+library only. GIF previews additionally use Pillow; preview and --motion
+use system Cairo/librsvg. On this Linux workspace these are installed.
+For another authoring machine install Pillow and the platform's Cairo and
+librsvg libraries. These are not website/runtime dependencies.
+CI runs the source-reproduction/attachment check through check:assets and
+the focused Python regressions through check:tools. Native raster checks
+run when generating previews and can also be requested explicitly.
+
+MOTION REVIEW
+Approve ensemble appearance first. Before producing a full movement set,
+show a three-move variety proof: projectile/beam, aerial attack and major
+impact/explosion, or equally distinct outcomes appropriate to the theme.
+Judge mechanics, silhouette, trajectory and result, not just larger angles.
+Approve the energy/variety direction, then produce remaining moves/cast.
+Keep full-width in-plane spins/flips; avoid edge-on squash or mirrored faces.
+Use shared source for chat previews and runtime export. Keep Max unchanged,
+selection/gameplay figures consistent, and all character choices cosmetic.

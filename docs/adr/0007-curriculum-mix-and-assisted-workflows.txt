@@ -32,5 +32,11 @@ boundary clear. Sampling and assistance need explicit spec/test coverage.
 
 Evidence
 Discovery answers Q2, Q4 and Q5; Q8 confirmed with “Yes to all”.
-Approved candidate scope is recorded in the active curriculum-expansion
-scratch feature until specification and durable capture are complete.
+Implemented shortlist: IF, IFERROR, SUMIFS, COUNTIFS, SUMPRODUCT, AGGREGATE,
+XNPV, XIRR and EOMONTH; audit selections, worksheet/decimal actions, whole-
+record sorting, assisted PivotTable and repeated axis insertion. Current
+authored paths, source-sheet limits and fixtures: curriculum-paths.json.
+Deferred candidates include text-cleanup functions, NPV/IRR and further
+lookup/reference methods; these are suggestions, not an approved backlog.
+Full discovery/spec/tickets remain recoverable from Git f0a633b under
+.scratch/curriculum-expansion/.

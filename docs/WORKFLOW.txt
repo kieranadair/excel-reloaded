@@ -32,7 +32,9 @@ one-line personality. Keep original abstract/robot characters explicit.
 Review the ensemble for range, readable silhouettes and theme fidelity;
 do not infer a required actor likeness from an inspiration. Show one full
 cast sheet and resolve appearance approval before animating the full cast.
-Then approve move concepts before integration. For additions, review the
+Use the three-move variety proof in docs/CHARACTERS.txt before producing
+a full movement set. Approve distinct mechanics and spectacle, not only
+increased angles. Then approve move concepts before integration. For additions, review the
 new character alongside the existing cast rather than in isolation.
 Retain adopted asset approval/source references, hashes and choreography
 in src/assets/characters/block-provenance.json before purging studies.
@@ -46,7 +48,8 @@ CLOSE A SESSION
 2. Retain irreplaceable evidence and adopted-asset source/license records.
    Separate automated results, exact user feedback and pending checks.
    Update docs/evidence/release.json only when publication/acceptance changes.
-3. Update the short checkpoint with current status, next action and pointers.
+3. Use this checkpoint template: current release/acceptance; next action;
+   navigation pointers. Product recaps belong in DESCRIPTION.txt, not here.
    Keep old release IDs, implementation narratives and machine workarounds
    out of the checkpoint; use the focused reference or Git history.
 4. Remove completed scratch feature files/session.json, redundant screenshots,
@@ -63,3 +66,7 @@ studies and earlier checkpoints under .scratch/excel-arcade/; layout-lab.html,
 src/layout-lab.* and public/formula-entry-lab.html hold the retired mini-apps.
 Use git show COMMIT:path to inspect a specific old artifact. Restore into
 .tmp/ when comparing; promote facts rather than reviving whole scratch trees.
+
+Closed curriculum and arcade-polish source: Git f0a633b, under their named
+.scratch/ features. Current behaviour/decisions are captured in ADR0006/0007,
+DESCRIPTION/GLOSSARY and curriculum-paths.json; candidate lists were suggestions.
