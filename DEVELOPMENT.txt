@@ -50,7 +50,7 @@ history; character-catchphrases.ts owns authored lines. announcer.ts owns
 ranked display ladders and themed popup variation. cosmetic-random.ts keeps
 these choices independent of gameplay sampling. CharacterFigure.tsx renders
 layered block geometry from assets/characters/block-motion.json; its
-block-provenance.json records adopted art/moves and approvals. The small
+block-provenance.json records adopted art/moves and approvals. character-motion.ts selects clips and owns timing metadata. The small
 character-playback.ts clock preserves two-second signatures during input,
 yields to misses and freezes on pause. Original Max remains in ArcadeAvatar.
 Old atlases/provenance remain until integration acceptance and ticket05.

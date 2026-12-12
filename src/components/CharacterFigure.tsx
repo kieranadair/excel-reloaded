@@ -1,31 +1,14 @@
 import { useId } from 'react';
-import authoredMotion from '../assets/characters/block-motion.json';
-import { characters, type CharacterId } from '../presentation/character';
+import { getCharacterMotion, getCharacterClip, characterSampleMs, type BlockCharacterId } from '../presentation/character-motion';
+import { characters } from '../presentation/character';
 import type { CharacterPlayback } from '../presentation/character-playback';
-
-type BlockCharacterId = Exclude<CharacterId, 'max-cells'>;
-type Pose = Record<string, number>;
-type Motion = { durationMs: number; frames: { pose: Pose; effects: string }[] };
-interface CharacterMotion {
-  layers: { part: string; svg: string }[];
-  pivots: Record<string, number[]>;
-  idle: Motion;
-  input: Motion[];
-  success: Motion[];
-  miss: Motion;
-  signatures: Motion[];
-}
-const motion = authoredMotion.characters as unknown as Record<BlockCharacterId, CharacterMotion>;
 
 export function CharacterFigure({ characterId, playback }: { characterId: BlockCharacterId; playback: CharacterPlayback }) {
   const prefix = useId().replace(/:/g, '_');
-  const character = motion[characterId];
+  const character = getCharacterMotion(characterId);
   const { reaction, elapsedMs } = playback;
-  const clip = reaction.signatureIndex !== undefined ? character.signatures[reaction.signatureIndex]
-    : reaction.action === 'input' ? character.input[reaction.basicIndex ?? 0]
-    : reaction.action === 'success' || reaction.action === 'milestone' ? character.success[reaction.basicIndex ?? 0]
-    : reaction.action === 'miss' ? character.miss : character.idle;
-  const frame = clip.frames[Math.min(clip.frames.length - 1, Math.floor(elapsedMs / authoredMotion.sampleMs))];
+  const clip = getCharacterClip(characterId, reaction);
+  const frame = clip.frames[Math.min(clip.frames.length - 1, Math.floor(elapsedMs / characterSampleMs))];
   const pose = frame.pose;
   const scoped = (svg: string) => svg.replaceAll('url(#', `url(#${prefix}`);
   return <svg className="arcade-avatar avatar-figure block-figure" viewBox="0 0 180 250" role="img" aria-label={characters[characterId].name} overflow="visible" shapeRendering="crispEdges">

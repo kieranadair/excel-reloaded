@@ -40,3 +40,8 @@ Integrated npm run check passed:196unit tests across17files; current/retained
 asset checks,5publishing helper tests, TypeScript, root/prefix builds and
 offline URL audits passed.36buildfiles/43references/14audio. Max renderer
 function verified identical to approved baseline. No browser checks.
+
+Review found duplicated timing values; clip selection/duration now comes
+from one character-motion boundary consumed by both renderer and playback.
+Focused reaction/playback9tests pass; post-review root/prefix builds and
+offline audits passed. No further behavioral changes or browser checks.

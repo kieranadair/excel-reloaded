@@ -1,13 +1,12 @@
 import type { CharacterReaction } from './character-reactions';
+import { getCharacterClip, type BlockCharacterId } from './character-motion';
 
 export interface CharacterPlayback {
   reaction: CharacterReaction;
   elapsedMs: number;
 }
 
-const durationMs = { idle: 2400, input: 220, success: 600, miss: 380, milestone: 600 };
-
-export function createCharacterPlayback(initial: CharacterReaction) {
+export function createCharacterPlayback(characterId: BlockCharacterId, initial: CharacterReaction) {
   let reaction = initial;
   let elapsedMs = 0;
   let lastEventId = initial.id;
@@ -15,17 +14,18 @@ export function createCharacterPlayback(initial: CharacterReaction) {
     observe(next: CharacterReaction) {
       if (next.id === lastEventId) return;
       lastEventId = next.id;
-      if (reaction.signatureIndex !== undefined && elapsedMs < 2000 && next.signatureIndex === undefined && next.action !== 'miss') return;
+      if (reaction.signatureIndex !== undefined && elapsedMs < getCharacterClip(characterId, reaction).durationMs && next.signatureIndex === undefined && next.action !== 'miss') return;
       reaction = next;
       elapsedMs = 0;
     },
     advance(deltaMs: number, paused = false) {
       if (paused) return;
       elapsedMs += Math.max(0, deltaMs);
-      const duration = reaction.signatureIndex !== undefined ? 2000 : durationMs[reaction.action];
+      const clip = getCharacterClip(characterId, reaction);
+      const duration = clip.durationMs;
       if (elapsedMs >= duration) {
-        elapsedMs = reaction.action === 'idle' ? elapsedMs % duration : 0;
-        if (reaction.action !== 'idle') reaction = { action: 'idle', id: lastEventId };
+        elapsedMs = clip.loop ? elapsedMs % duration : 0;
+        if (!clip.loop) reaction = { action: 'idle', id: lastEventId };
       }
     },
     snapshot(): CharacterPlayback { return { reaction, elapsedMs }; },

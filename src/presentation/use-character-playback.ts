@@ -1,17 +1,19 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { createCharacterPlayback } from './character-playback';
 import type { CharacterReaction } from './character-reactions';
+import type { CharacterId } from './character';
 
-export function useCharacterPlayback(reaction: CharacterReaction, paused: boolean, enabled: boolean) {
-  const player = useRef(createCharacterPlayback(reaction));
-  const [frame, setFrame] = useState(player.current.snapshot());
+export function useCharacterPlayback(reaction: CharacterReaction, paused: boolean, characterId: CharacterId) {
+  const player = useMemo(() => characterId === 'max-cells' ? null : createCharacterPlayback(characterId, reaction), [characterId]);
+  const [frame, setFrame] = useState(player?.snapshot() ?? { reaction, elapsedMs: 0 });
   useEffect(() => {
-    if (!enabled) return;
-    player.current.observe(reaction);
-    setFrame(player.current.snapshot());
-  }, [reaction, enabled]);
+    if (!player) return;
+    player.observe(reaction);
+    setFrame(player.snapshot());
+  }, [reaction, player]);
   useEffect(() => {
-    if (!enabled || paused) return;
+    if (!player || paused) return;
+    const activePlayer = player;
     let previous = performance.now();
     let painted = previous;
     let request = 0;
@@ -20,10 +22,10 @@ export function useCharacterPlayback(reaction: CharacterReaction, paused: boolea
     function tick(now: number) {
       const delta = now - previous;
       previous = now;
-      player.current.advance(delta, document.hidden);
+      activePlayer.advance(delta, document.hidden);
       if (now - painted >= 50 && !document.hidden) {
         painted = now;
-        setFrame(player.current.snapshot());
+        setFrame(activePlayer.snapshot());
       }
       request = requestAnimationFrame(tick);
     }
@@ -32,6 +34,6 @@ export function useCharacterPlayback(reaction: CharacterReaction, paused: boolea
       cancelAnimationFrame(request);
       document.removeEventListener('visibilitychange', syncVisibility);
     };
-  }, [enabled, paused]);
-  return enabled ? frame : { reaction, elapsedMs: 0 };
+  }, [player, paused]);
+  return player ? frame : { reaction, elapsedMs: 0 };
 }

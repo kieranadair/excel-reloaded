@@ -2,7 +2,7 @@ import { expect, it } from 'vitest';
 import { createCharacterPlayback } from './character-playback';
 
 it('finishes a signature through ordinary keypresses without restarting the move', () => {
-  const playback = createCharacterPlayback({ action: 'idle', id: 0 });
+  const playback = createCharacterPlayback('nia-array', { action: 'idle', id: 0 });
   playback.observe({ action: 'milestone', id: 1, signatureIndex: 2 });
   playback.advance(700);
   playback.observe({ action: 'input', id: 2, basicIndex: 1 });
@@ -12,7 +12,7 @@ it('finishes a signature through ordinary keypresses without restarting the move
 });
 
 it('freezes a signature during pause and resumes its remaining duration', () => {
-  const playback = createCharacterPlayback({ action: 'milestone', id: 1, signatureIndex: 0 });
+  const playback = createCharacterPlayback('nia-array', { action: 'milestone', id: 1, signatureIndex: 0 });
   playback.advance(800);
   playback.advance(6000, true);
   expect(playback.snapshot().elapsedMs).toBe(800);
@@ -23,7 +23,7 @@ it('freezes a signature during pause and resumes its remaining duration', () => 
 });
 
 it('interrupts on a miss, allows a new earned signature and ignores the same event on rerender', () => {
-  const playback = createCharacterPlayback({ action: 'milestone', id: 1, signatureIndex: 0 });
+  const playback = createCharacterPlayback('nia-array', { action: 'milestone', id: 1, signatureIndex: 0 });
   playback.advance(600);
   playback.observe({ action: 'miss', id: 2 });
   expect(playback.snapshot()).toMatchObject({ reaction: { action: 'miss' }, elapsedMs: 0 });

@@ -54,7 +54,7 @@ function PixelFighter() {
 export function ArcadeAvatar({ characterId = 'max-cells', reaction = idleReaction, award, streak, paused, run, runBonus = 0 }: ArcadeAvatarProps) {
   const { action, id: actionId } = reaction;
   const articulated = characterId !== 'max-cells';
-  const playback = useCharacterPlayback(reaction, paused, articulated);
+  const playback = useCharacterPlayback(reaction, paused, characterId);
   const energy = arcadeCharacter.energyThresholds.filter((threshold) => streak >= threshold).length;
   const character = characters[characterId];
   const signature = playback.reaction.signatureIndex !== undefined ? character.signatures[playback.reaction.signatureIndex] : undefined;
