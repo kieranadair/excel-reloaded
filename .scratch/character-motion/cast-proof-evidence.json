@@ -6,7 +6,7 @@
   "sources": [
     {
       "file": "cast-preview.py",
-      "sha256": "fff6a70b72c62753bb352b4b9ffb1553e2a86559c887e96ca28d162d46494f6b"
+      "sha256": "8047eee1105131c55eee28645167a2ba9bd1b000215493fcd038a538adb96a95"
     },
     {
       "file": "cast-choreography.json",
@@ -62,7 +62,7 @@
     },
     {
       "file": "/workspace/shared/character-motion/racer-powers.gif",
-      "sha256": "7e10340853e71321e77fb85916978465eb0f9430d32b73e88fb9d99a9f3939a1",
+      "sha256": "1da692ebd27a6c0990b38615e745c79ebeb887e10ecd1a96fca40d884c2e768a",
       "size": [
         1200,
         920
@@ -72,7 +72,7 @@
     },
     {
       "file": "/workspace/shared/character-motion/spy-powers.gif",
-      "sha256": "2d4f0587597a6492f12153efd21236158ddd5dacfbfa8caec66fb43fa6814c67",
+      "sha256": "822c279ff1d91d2d4050463dfd247735a3c1cefbaf6350585d14e39227926b6e",
       "size": [
         1200,
         920
@@ -82,7 +82,7 @@
     },
     {
       "file": "/workspace/shared/character-motion/remaining-ordinary.gif",
-      "sha256": "8010019802be87c75ea49706636cb4a105e8a7b220c7d872128aeafa10b9b2a7",
+      "sha256": "2872c69c48a9a59635c29764bafd31ea71ee053513f64922c80edb1b2c8dca78",
       "size": [
         1200,
         410
@@ -95,10 +95,15 @@
     "approvedNeutralGeometry": "All five match approved raster exactly",
     "effectRest": "All thirty effect layers clear at rest",
     "signatureNames": "Six each, checked against current character configuration",
-    "repository": "passed"
+    "repository": "passed",
+    "wristAnchor": "Neutral gadget center156,74 maps to stage235.4,178.6"
   },
   "limits": [
     "No browser checks or production change",
     "Movement and taste approval pending; ticket04 blocked"
-  ]
+  ],
+  "review": {
+    "standards": "No actionable findings",
+    "spec": "Worn helmet inheritance and wrist anchors fixed; reviewer confirmed clear"
+  }
 }

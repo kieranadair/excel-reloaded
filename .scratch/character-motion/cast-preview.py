@@ -143,12 +143,22 @@ def figure(character, current):
         part = layer['part']
         pivot_x, pivot_y = EXTRA_PIVOTS.get(part, dance.PIVOTS.get(part, (92, 140)))
         transform = f'translate({current.get(part + "-x", 0):.3f} {current.get(part + "-y", 0):.3f}) rotate({current.get(part, 0):.3f} {pivot_x} {pivot_y})'
+        if part == 'helmet' and abs(current.get('helmet-y', 0)) < .001:
+            transform = f'rotate({current.get("head", 0):.3f} 92 82) ' + transform
         layers.append(f'<g transform="{transform}">{layer["svg"]}</g>')
     return f'<g transform="translate({current.get("x", 0):.3f} {current.get("y", 0):.3f}) rotate({current.get("turn", 0):.3f} 92 140)" shape-rendering="crispEdges">{"".join(layers)}</g>'
 
 
 def actor(character, current):
     return f'<g transform="translate(95 112) scale(.9)">{figure(character, current)}</g>'
+
+
+def wrist_position(current):
+    scanner_x, scanner_y = power.hand_position(current)
+    combined_angle = math.radians(current['right-arm'] + current['turn'])
+    scanner_to_wrist_distance = (74 - 45) * .9
+    return (scanner_x - math.sin(combined_angle) * scanner_to_wrist_distance,
+            scanner_y + math.cos(combined_angle) * scanner_to_wrist_distance)
 
 
 def window(progress, start=.15, end=.85):
@@ -279,7 +289,7 @@ def effects(character, authored, progress, current):
             result += power.starburst(190, 300, (progress-.7)/.28, colour, 120)
     elif kind in ['cufflink', 'spycards', 'spotlight', 'watchchart']:
         if kind == 'cufflink':
-            hand_x,hand_y=power.hand_position(power.sample(authored,.36))
+            hand_x,hand_y=wrist_position(power.sample(authored,.36))
             result += power.projectile(hand_x, hand_y, (progress-.36)/.55, colour)
             result += power.ring(hand_x, hand_y, 40+progress*40, colour, energy)
         elif kind == 'spycards':
@@ -289,7 +299,7 @@ def effects(character, authored, progress, current):
             result += power.opacity('<path d="M190 30L30 325h320z" fill="#72f0ff" fill-opacity=".12"/>', energy)
             result += power.ring(190,320,150,colour,energy,7)
         else:
-            hand_x,hand_y=power.hand_position(current)
+            hand_x,hand_y=wrist_position(current)
             growth=max(0,min(1,(progress-.25)/.4))
             for index in range(5):
                 height=(25+index*32)*growth

@@ -30,3 +30,7 @@ Five new signature GIFs plus grouped ordinary reactions produced. Thirty
 names/concepts preserved; keyboard, helmet, blade, flag and watch parts
 follow authored pivots. Exact neutral raster checks passed for all five.
 Movement approvals remain pending; ticket04 is still blocked by this ticket.
+
+Independent review: fixed worn helmet head inheritance and spy wrist
+effect anchors. Reviewer confirmed both resolved; Standards clear. Updated
+GIFs and source hashes retained. User movement approval still pending.
