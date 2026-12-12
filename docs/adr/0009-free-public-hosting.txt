@@ -1,0 +1,59 @@
+ADR 0009 — Free public hosting with a bounded operating budget
+Accepted planning decision: 2026-12-12. Not yet implemented/provisioned.
+
+Context
+The public game may spread within a niche. Its owner has a hard A$20–25 monthly
+hobby ceiling and prefers service shutdown to surprise bills. Ranked results
+and knockout battle mode are being explored; their inclusion is not yet fixed.
+Current solo is portable static TypeScript/React/Vite with bundled music.
+
+Decision
+Choose Cloudflare Free for this build's public hosting. Keep the client portable
+and serve game/music as static assets. Free D1 and SQLite Durable Objects are
+researched candidates for shared results and room authority, not a commitment
+to include those features. No paid usage plan, automatic upgrade or paid add-on.
+Verify actual account plan/enrollment and each activated product during setup;
+do not infer a non-billable configuration from the CDN plan or from alerts.
+If free capacity is insufficient, defer/disable shared features rather than
+upgrade. Priority: playable solo without shared storage, ranking, multiplayer.
+Potential donations/revenue are not part of the budget. Domain registration is
+a distinct owner action/cost: user will register a domain such as
+excelreloaded.com; exact name, availability, registrar and purchase unconfirmed.
+
+Approved changes on GitHub main automatically publish only after checks and
+build pass. Experiments use separate branches. Setup must enforce this ordering
+and provide a way to restore a previous accepted release. The owner learns
+commit -> checks -> build -> live deployment -> restore with a short walkthrough.
+The owner retains domain/provider accounts. No purchase or signup is authorized
+by this document alone; this decision is for the specification and later setup.
+
+Reasons and alternatives
+Cloudflare's published Free static-assets model covers current audio without
+metered API delivery. Free Worker/D1 and SQLite Durable Objects provide a path
+toward optional results/rooms under quotas. Supabase Free explicitly avoids
+charges and remains a technically plausible results alternative, but room
+messaging alone does not supply battle authority. Its paid plan would consume
+most/all of the budget before other costs. Railway familiarity was only a prior
+Streamlit setup and carries no preference. Paid spending controls can overshoot
+and therefore fail the hard-ceiling requirement.
+
+Consequences
+Free quota exhaustion/outages are acceptable. Keep solo independent of dynamic
+API availability where possible. No guarantee of viral-scale availability,
+exact quota-failure timing or permanent provider terms. Review Free eligibility
+and current account configuration at setup. Defining score trust, comparison
+populations, data retention, moderation and room lifecycle remains open.
+ADR0001's static client/game architecture remains in force; future online data
+and battle rules need their own decisions before implementation.
+
+Evidence
+Wayfinding research branch research/online-stack, commit
+0bb9e48ae93231775246cab18af01f6bbd00fd86, research/online-stack.txt.
+Sources retrieved 2026-12-12 from provider-owned documentation repositories:
+https://developers.cloudflare.com/workers/static-assets/billing-and-limitations/
+https://developers.cloudflare.com/workers/platform/limits/
+https://developers.cloudflare.com/d1/platform/pricing/
+https://developers.cloudflare.com/durable-objects/platform/pricing/
+https://supabase.com/docs/guides/platform/cost-control
+Research verifies published Free plans/quotas; no current account settings or
+working multiplayer implementation have been inspected.

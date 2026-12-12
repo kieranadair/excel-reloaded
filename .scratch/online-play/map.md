@@ -40,7 +40,8 @@ User constraints recorded 2026-12-12:
   Exact damage, bots, entry flow and network model remain open.
 - Managed, understandable operations; user has limited Railway/database
   experience (Railway receives no preference; previous setup followed instructions).
-  Firm current hobby ceiling A$20–25/month, excluding donations; This is a HARD limit: prefer shutdown over
+  Firm current hobby ceiling A$20–25/month, excluding donations.
+  This is a HARD limit: prefer shutdown over
   surprise bills; alerts/delayed paid usage caps alone are insufficient.
   Priority: enjoyable solo without shared storage, then ranking, then multiplayer.
   Potential future revenue is not budgeted.
@@ -63,12 +64,18 @@ User constraints recorded 2026-12-12:
   Cloudflare Free provides a quota-limited hosting/results/room candidate;
   Supabase Free is non-billable but an authoritative battle path is unverified.
 
-Next focused session: take Choose a launch and operating model. Charting is
-complete; research is backed up on research branches, never merged. Resolve
-one human decision ticket per session, then advance the frontier.
+- [Choose a launch and operating model](issues/03-launch-and-operations.md):
+  Cloudflare Free, owner-registered custom domain and checked automatic main
+  publishing selected; ADR0009 records the constraints.
 
-Research resolved factual investigation only; no provider selected. Human
-constraints above are recorded, but design tickets remain open.
+Next focused session: Choose anonymous results and benchmarking, prioritising
+ranking before battle per the user brief. Resolve one human decision ticket per
+session. Research branches are backed up and never merged. Compact now.
+
+Cloudflare Free selected for this build after source-backed comparison. User
+will register a custom domain (example excelreloaded.com; not yet purchased or
+verified). No services provisioned. Launch/operations is resolved; other design tickets
+remain open. Domain and provider setup are future implementation work.
 
 ## Not yet specified
 
