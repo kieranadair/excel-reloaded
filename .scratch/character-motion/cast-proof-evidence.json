@@ -1,0 +1,104 @@
+{
+  "study": "remaining-five-power-proof",
+  "date": "2026-12-12",
+  "movementApproval": "pending",
+  "approvedBaseline": "Nia/Rhea proof03 \u2014 Hell yeah. Approved.",
+  "sources": [
+    {
+      "file": "cast-preview.py",
+      "sha256": "fff6a70b72c62753bb352b4b9ffb1553e2a86559c887e96ca28d162d46494f6b"
+    },
+    {
+      "file": "cast-choreography.json",
+      "sha256": "9da4850a83597de11c141cd0ddd4c1c1d97bc5ccf5838197cd02d0868f835790"
+    },
+    {
+      "file": "cast-preview.txt",
+      "sha256": "76b014a5870b493aa57b63b738a82139f89f3b3f492358c576eabf6da63a0519"
+    },
+    {
+      "file": "appearance-preview.py",
+      "sha256": "2c0f65f9eb8730f1de9ddb82e82eb9ae8fa06b372fad9a3630617088093352b5"
+    },
+    {
+      "file": "dance-preview.py",
+      "sha256": "7bbf9c3a4518974a9a926a46a2d4928e9bcad5d95e5533cc139ef46fca94de4f"
+    },
+    {
+      "file": "power-preview.py",
+      "sha256": "789f8cba49907351da295b4bb9b3214c8399642ce67c04c4c3a86acbf3f5832e"
+    }
+  ],
+  "artifacts": [
+    {
+      "file": "/workspace/shared/character-motion/robocopy-powers.gif",
+      "sha256": "8005e86480c70056555d66f24b9ed0a8325a0c448c07695886cd80ddb87f945d",
+      "size": [
+        1200,
+        920
+      ],
+      "frames": 40,
+      "durationMs": 3000
+    },
+    {
+      "file": "/workspace/shared/character-motion/luke-powers.gif",
+      "sha256": "cfa4da549db95d8e5673689e8c09a54c15187d08e6c4651029d50a1bd064dd09",
+      "size": [
+        1200,
+        920
+      ],
+      "frames": 41,
+      "durationMs": 3000
+    },
+    {
+      "file": "/workspace/shared/character-motion/zero-powers.gif",
+      "sha256": "aaaa2b64e75ea5465017563af28195462299245296201258962cea0a016c1dbe",
+      "size": [
+        1200,
+        920
+      ],
+      "frames": 41,
+      "durationMs": 3000
+    },
+    {
+      "file": "/workspace/shared/character-motion/racer-powers.gif",
+      "sha256": "7e10340853e71321e77fb85916978465eb0f9430d32b73e88fb9d99a9f3939a1",
+      "size": [
+        1200,
+        920
+      ],
+      "frames": 41,
+      "durationMs": 3000
+    },
+    {
+      "file": "/workspace/shared/character-motion/spy-powers.gif",
+      "sha256": "2d4f0587597a6492f12153efd21236158ddd5dacfbfa8caec66fb43fa6814c67",
+      "size": [
+        1200,
+        920
+      ],
+      "frames": 41,
+      "durationMs": 3000
+    },
+    {
+      "file": "/workspace/shared/character-motion/remaining-ordinary.gif",
+      "sha256": "8010019802be87c75ea49706636cb4a105e8a7b220c7d872128aeafa10b9b2a7",
+      "size": [
+        1200,
+        410
+      ],
+      "frames": 83,
+      "durationMs": 8000
+    }
+  ],
+  "checks": {
+    "approvedNeutralGeometry": "All five match approved raster exactly",
+    "effectRest": "All thirty effect layers clear at rest",
+    "signatureNames": "Six each, checked against current character configuration",
+    "repository": "passed"
+  },
+  "limits": [
+    "No browser checks or production change",
+    "Movement and taste approval pending; ticket04 blocked"
+  ]
+}

@@ -10,18 +10,18 @@ rhythmic steps, bounces, weight shifts and arm movement.
 
 **Blocked by:** 01 — Approve the full articulated cast, including appearance approval.
 
-**Status:** ready-for-human
+**Status:** ready-for-agent
 
-**Completion:** distinct power proof 03 produced; awaiting movement approval
+**Completion:** complete — power proof03 approved
 
-**User acceptance:** ticket breakdown approved 2026-12-12; movement pending
+**User acceptance:** power proof03 approved 2026-12-12: “Hell yeah. Approved.”
 
 - [x] Preview idle, input, success and miss reactions, plus all six existing signatures for each character.
 - [x] Motion articulates head, arms, legs and coat tails; dance quality awaits user judgement.
 - [x] Scanner follows the hand; clothing moves independently and themed effects support the dance.
 - [x] Production Max remains unchanged; exact geometry and sampled original limb keyframes provide the comparison benchmark.
 - [x] Produce three chat-compatible animated GIFs; static art is appearance evidence only.
-- [ ] Record user movement approval before extending this approach to the remaining cast.
+- [x] Record user movement approval before extending this approach to the remaining cast.
 - [x] Keep previews separate from production; no mini site, browser checks, beat detection or gameplay changes.
 - [x] Use self-explanatory code and cheap relevant checks, with no application Markdown.
 
@@ -50,3 +50,6 @@ beams, card fan, palm shot, teleport volley, aerial rotations, scissor kick,
 rocket uppercut, radial nova, skyline blast and ground slam. Two-second
 cosmetic action previews use full-width in-plane rotation, no edge-on flips.
 All are proposals; no movement approval or runtime change inferred.
+
+User approved proof03: “Hell yeah. Approved.” and requested implementation
+of the next step. Ticket03 is now unblocked; no production integration yet.

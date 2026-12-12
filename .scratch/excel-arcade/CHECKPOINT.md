@@ -6,9 +6,8 @@ listed in DEVELOPMENT.txt if the session catalog omits installed skills.
 
 Curriculum expansion tickets01–08 complete and public version34 deployed.
 Exact source/version/deployment IDs and checks: docs/evidence/release.json.
-193unit tests, assets/helper checks, TypeScript and root/prefix builds passed.
 User accepted version34: “Looks good”. Overall release acceptance only.
-Approved prior spec/issues: .scratch/curriculum-expansion/.
+Checks and prior spec: release evidence and .scratch/curriculum-expansion/.
 
 55entries:40shortcuts/15formulas; ordinary4:1 cycle, rings pause quota.
 ADR0007 implemented, including repeated insertion and assisted PivotTables.
@@ -21,9 +20,10 @@ dance-led moves, matching selection figures, chat previews, no mini site.
 ADR0008 direction accepted; appearance/motion approval precedes integration.
 Lightweight verification approved. Five tickets approved and published:
 .scratch/character-motion/map.md. 01 appearance approved: “Approved”.
-02 power proof03 delivered: distinct attacks/explosions/projectiles/in-plane
-flips. Movement approval pending; 03–05 blocked. Proofs01–02 rejected.
-Prototype source/rigs/notes in active feature. No game changes or deployment.
+02 power proof03 approved: “Hell yeah. Approved.” Distinct attacks, blasts,
+projectiles and in-plane flips adopted. 03 five movement sets delivered for
+approval; 04–05 blocked. cast-preview.py/txt and choreography in active work.
+No game changes or deployment.
 Accepted curriculum scratch can be captured/purged per docs/WORKFLOW.
 Prior arcade-polish scratch remains pending acceptance too. Current fullscreen
 layout/eight characters/FX/audio retained. No Skip/backend/saved scores.

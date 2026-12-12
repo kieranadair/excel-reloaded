@@ -1,0 +1,43 @@
+Remaining cast proof — ticket03
+
+Nia/Rhea power proof03 approved 2026-12-12: "Hell yeah. Approved."
+Approval includes the exaggerated/distinct power direction and two-second
+cosmetic action previews. Ticket02 complete. Remaining five movement sets
+are proposals for separate approval before integration.
+
+Each uses six existing names/concepts and approved study01 geometry.
+RoboCopy: square shockwaves, triple-copy punch volley, shield ram, cell
+drones, grid lockdown, twin jetboot leap. Mechanical movement has a stepped
+cadence instead of the organic timing of the other figures.
+Luke: blade crescent, levitating cells, aerial saber cyclone, halo slam,
+wall of cells, orbiting formulas launched outward. Blade/hilt follow arm.
+Zero: glyph projectiles, independently flipping keyboard, sound-ring halo,
+cable arcs, equal-sign shuffle, keyboard toss/catch. Keyboard is a separate
+articulated prop; its original shapes are retained, not replaced by an icon.
+Sheet Racer: turbo sprint, low checker drift, independent helmet toss,
+finish-ribbon flip, exhaust rev, spark-filled victory skid. Helmet retains
+its approved shapes; the face remains visible when the helmet is airborne.
+0.08: cufflink pulse, spotlight aerial turn, six-card fan, diamond dossier,
+travelling shield, wrist laser drawing chart growth and fireworks.
+
+Figures retain head/torso/arm/leg articulation and props bound to limbs.
+New labelled part associations cover the exact approved shapes in original
+draw order. Max, Nia and Rhea production/source art and choreography are
+unchanged. Shared motion archetypes are reused across the cast, while
+signature outcomes/effects differ within every six-move set. This follows
+the original common-moves-plus-individual-flair requirement.
+
+Generate: python3 .scratch/character-motion/cast-preview.py.
+Reuses the local approved power prototype and rasteriser, not a browser.
+Outputs five three-second signature GIFs (two-second action, one-second
+rest) plus an eight-second ordinary-reaction GIF, all outside production.
+Ordinary reactions cover idle, input, success and miss. Basic foundations
+are shared; robot timing, racer lean and hacker bounce give variation.
+No production integration, deployment or runtime dependency changes.
+
+cast-choreography.json records final authored frames, labelled layered
+geometry, extra prop pivots and identities for later integration.
+Cheap source checks verify all five neutral rasterisations exactly match
+approved art and all thirty effect layers clear at rest; artifact metadata
+records names/durations/hashes. Aesthetic judgement belongs to the user.
+Existing application checks are prior evidence, not rerun browser coverage.
