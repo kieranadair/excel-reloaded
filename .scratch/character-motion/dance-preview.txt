@@ -1,0 +1,41 @@
+Dance proof 01 — Nia and Rhea
+
+Appearance source: approved study 01; geometry and colour unchanged at rest.
+Authored associations split approved shapes into head, torso, arms, legs
+and coat tails. Hands/scanner share the arm pivot. Coat tails are clipped
+from the approved coat, not independently redrawn. Original draw order is
+retained. dance-rigs.json captures layered geometry and pivot coordinates.
+
+Motion interface mirrors existing reaction actions and signature indices:
+idle, input, success, miss, milestone; optional signature index0–5.
+The prototype samples representative ordinary reactions, not all basicIndex
+variants, and does not connect to the game or consume gameplay randomness.
+Nia/Rhea events use durations already used by presentation: idle2.4s loop,
+input0.22s, success0.6s, miss0.38s, signature1s. Each signature sheet loops
+a one-second move then one-second rest. Ordinary comparison is8s total,
+two seconds per state; input is repeated every0.5s for visibility.
+Shared sway, footwork, bounce and arm motion are combined with six authored
+overrides per character. Spinning turns also reverse facing. Echoes, rain,
+scan/card/file/skyline/halo details support theme rather than replace limbs.
+
+Max reference: original exact geometry; sampled existing breathing, tap/nod,
+fist and recoil limb-keyframe values at existing durations. This is a limb
+comparison, not a reproduction of every stacked game CSS animation/easing.
+Production Max, its renderer and choreography are untouched.
+
+Generate with python3 .scratch/character-motion/dance-preview.py from repo
+root. Uses installed Python Pillow and system librsvg/Cairo through ctypes;
+adds no project dependencies. No browser, site, server or screenshot capture.
+The appearance helper is imported to reuse approved geometry; it regenerates
+the identical appearance SVG. Rendered GIFs go to shared/character-motion
+outside production. Recover them from the source if that folder is absent.
+
+Cheap evidence: neutral raster comparison at original dimensions is exactly
+equal for Max, Nia and Rhea; generated GIF frame count/duration verification;
+existing character-reaction tests and TypeScript. No new application test
+seam or tests of specific authored angles. Dance quality/recognisability
+remain pending user approval, separate from automated evidence.
+
+No production integration or deployment in ticket02. Remaining five must
+wait for user approval of this movement approach. Existing event triggers,
+randomness, scoring and pause behaviour stay authoritative for integration.

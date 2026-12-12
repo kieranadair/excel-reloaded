@@ -1,0 +1,304 @@
+{
+  "pivots": {
+    "head": [
+      92,
+      82
+    ],
+    "left-arm": [
+      56,
+      94
+    ],
+    "right-arm": [
+      128,
+      94
+    ],
+    "left-leg": [
+      71,
+      156
+    ],
+    "right-leg": [
+      112,
+      156
+    ],
+    "left-coat": [
+      64,
+      140
+    ],
+    "right-coat": [
+      116,
+      140
+    ]
+  },
+  "layers": {
+    "max": [
+      {
+        "part": "head",
+        "svg": "<path d=\"M68 18h48v12h12v40h-12v12H68V70H56V30h12z\" fill=\"#ddff59\" />"
+      },
+      {
+        "part": "head",
+        "svg": "<path d=\"M68 38h48v12H68zM81 60h27v7H81z\" fill=\"#11182a\" />"
+      },
+      {
+        "part": "head",
+        "svg": "<path d=\"M72 38h12v8H72zM99 38h12v8H99z\" fill=\"#fff\" />"
+      },
+      {
+        "part": "left-arm",
+        "svg": "<path d=\"M38 90h20v48H26v-18h12z\" fill=\"#ddff59\" />"
+      },
+      {
+        "part": "right-arm",
+        "svg": "<path d=\"M126 88h20v-25h20v50h-20v25h-20z\" fill=\"#ddff59\" />"
+      },
+      {
+        "part": "torso",
+        "svg": "<path d=\"M58 88h68v68H58z\" fill=\"#ddff59\" />"
+      },
+      {
+        "part": "torso",
+        "svg": "<path d=\"M58 110h68v46H58z\" fill=\"#e048b7\" />"
+      },
+      {
+        "part": "torso",
+        "svg": "<path d=\"M58 82h68v15H58z\" fill=\"#353153\" />"
+      },
+      {
+        "part": "left-leg",
+        "svg": "<path d=\"M58 156h26v50H58z\" fill=\"#e048b7\" />"
+      },
+      {
+        "part": "left-leg",
+        "svg": "<path d=\"M46 206h38v18H34v-10h12z\" fill=\"#d8f6ff\" />"
+      },
+      {
+        "part": "right-leg",
+        "svg": "<path d=\"M100 156h26v38h20v20h-46z\" fill=\"#e048b7\" />"
+      },
+      {
+        "part": "right-leg",
+        "svg": "<path d=\"M100 214h58v18h-58z\" fill=\"#d8f6ff\" />"
+      }
+    ],
+    "nia": [
+      {
+        "part": "left-leg",
+        "svg": "<path d=\"M58 152h26v54H58z\" fill=\"#293b56\"/>"
+      },
+      {
+        "part": "right-leg",
+        "svg": "<path d=\"M100 152h26v54h-26z\" fill=\"#293b56\"/>"
+      },
+      {
+        "part": "left-leg",
+        "svg": "<rect x=\"46\" y=\"206\" width=\"38\" height=\"18\" fill=\"#a9ff42\" />"
+      },
+      {
+        "part": "right-leg",
+        "svg": "<rect x=\"100\" y=\"206\" width=\"42\" height=\"18\" fill=\"#a9ff42\" />"
+      },
+      {
+        "part": "torso",
+        "svg": "<rect x=\"58\" y=\"86\" width=\"68\" height=\"70\" fill=\"#293b56\" />"
+      },
+      {
+        "part": "left-arm",
+        "svg": "<path d=\"M38 88h20v38H26v-18h12z\" fill=\"#293b56\" />"
+      },
+      {
+        "part": "right-arm",
+        "svg": "<path d=\"M126 88h20V64h20v48h-20v16h-20z\" fill=\"#293b56\" />"
+      },
+      {
+        "part": "left-arm",
+        "svg": "<rect x=\"26\" y=\"126\" width=\"22\" height=\"16\" fill=\"#ae724d\" />"
+      },
+      {
+        "part": "right-arm",
+        "svg": "<rect x=\"146\" y=\"48\" width=\"20\" height=\"18\" fill=\"#ae724d\" />"
+      },
+      {
+        "part": "head",
+        "svg": "<rect x=\"76\" y=\"74\" width=\"28\" height=\"16\" fill=\"#ae724d\" />"
+      },
+      {
+        "part": "head",
+        "svg": "<path d=\"M68 20h44v10h12v40h-12v12H68V70H56V30h12z\" fill=\"#ae724d\" />"
+      },
+      {
+        "part": "head",
+        "svg": "<path d=\"M56 20h12V10h44v10h12v20h-12V28H68v14H56z\" fill=\"#142033\" />"
+      },
+      {
+        "part": "head",
+        "svg": "<rect x=\"70\" y=\"46\" width=\"8\" height=\"8\" fill=\"#101729\" />"
+      },
+      {
+        "part": "head",
+        "svg": "<rect x=\"100\" y=\"46\" width=\"8\" height=\"8\" fill=\"#101729\" />"
+      },
+      {
+        "part": "head",
+        "svg": "<rect x=\"82\" y=\"65\" width=\"20\" height=\"5\" fill=\"#101729\" />"
+      },
+      {
+        "part": "torso",
+        "svg": "<rect x=\"58\" y=\"142\" width=\"68\" height=\"10\" fill=\"#a9ff42\" />"
+      },
+      {
+        "part": "head",
+        "svg": "<path d=\"M56 28V10h60v18h12v54h-14V30H72v48H54V28z\" fill=\"#142033\" />"
+      },
+      {
+        "part": "head",
+        "svg": "<rect x=\"62\" y=\"41\" width=\"54\" height=\"16\" fill=\"#070c18\" />"
+      },
+      {
+        "part": "head",
+        "svg": "<rect x=\"68\" y=\"44\" width=\"14\" height=\"4\" fill=\"#a9ff42\" />"
+      },
+      {
+        "part": "head",
+        "svg": "<rect x=\"96\" y=\"44\" width=\"14\" height=\"4\" fill=\"#a9ff42\" />"
+      },
+      {
+        "part": "torso",
+        "svg": "<g clip-path=\"url(#coat-top)\"><path d=\"M52 84h26l14 22 14-22h26v112h-30v-72H80v72H50z\" fill=\"#293b56\" /></g>"
+      },
+      {
+        "part": "left-coat",
+        "svg": "<g clip-path=\"url(#coat-left)\"><path d=\"M52 84h26l14 22 14-22h26v112h-30v-72H80v72H50z\" fill=\"#293b56\" /></g>"
+      },
+      {
+        "part": "right-coat",
+        "svg": "<g clip-path=\"url(#coat-right)\"><path d=\"M52 84h26l14 22 14-22h26v112h-30v-72H80v72H50z\" fill=\"#293b56\" /></g>"
+      },
+      {
+        "part": "torso",
+        "svg": "<path d=\"M78 84l14 22-12 22-16-38zM106 84l-14 22 12 22 16-38z\" fill=\"#41526e\" />"
+      },
+      {
+        "part": "torso",
+        "svg": "<rect x=\"88\" y=\"116\" width=\"7\" height=\"30\" fill=\"#a9ff42\" />"
+      },
+      {
+        "part": "left-coat",
+        "svg": "<rect x=\"52\" y=\"185\" width=\"26\" height=\"7\" fill=\"#a9ff42\" />"
+      },
+      {
+        "part": "right-coat",
+        "svg": "<rect x=\"104\" y=\"185\" width=\"26\" height=\"7\" fill=\"#a9ff42\" />"
+      }
+    ],
+    "rhea": [
+      {
+        "part": "left-leg",
+        "svg": "<path d=\"M58 152h26v54H58z\" fill=\"#ae70ff\"/>"
+      },
+      {
+        "part": "right-leg",
+        "svg": "<path d=\"M100 152h26v54h-26z\" fill=\"#ae70ff\"/>"
+      },
+      {
+        "part": "left-leg",
+        "svg": "<rect x=\"46\" y=\"206\" width=\"38\" height=\"18\" fill=\"#4ce5d5\" />"
+      },
+      {
+        "part": "right-leg",
+        "svg": "<rect x=\"100\" y=\"206\" width=\"42\" height=\"18\" fill=\"#4ce5d5\" />"
+      },
+      {
+        "part": "torso",
+        "svg": "<rect x=\"58\" y=\"86\" width=\"68\" height=\"70\" fill=\"#ae70ff\" />"
+      },
+      {
+        "part": "left-arm",
+        "svg": "<path d=\"M38 88h20v38H26v-18h12z\" fill=\"#ae70ff\" />"
+      },
+      {
+        "part": "right-arm",
+        "svg": "<path d=\"M126 88h20V64h20v48h-20v16h-20z\" fill=\"#ae70ff\" />"
+      },
+      {
+        "part": "left-arm",
+        "svg": "<rect x=\"26\" y=\"126\" width=\"22\" height=\"16\" fill=\"#915034\" />"
+      },
+      {
+        "part": "right-arm",
+        "svg": "<rect x=\"146\" y=\"48\" width=\"20\" height=\"18\" fill=\"#915034\" />"
+      },
+      {
+        "part": "head",
+        "svg": "<rect x=\"76\" y=\"74\" width=\"28\" height=\"16\" fill=\"#915034\" />"
+      },
+      {
+        "part": "head",
+        "svg": "<path d=\"M68 20h44v10h12v40h-12v12H68V70H56V30h12z\" fill=\"#915034\" />"
+      },
+      {
+        "part": "head",
+        "svg": "<path d=\"M56 20h12V10h44v10h12v20h-12V28H68v14H56z\" fill=\"#17213d\" />"
+      },
+      {
+        "part": "head",
+        "svg": "<rect x=\"70\" y=\"46\" width=\"8\" height=\"8\" fill=\"#101729\" />"
+      },
+      {
+        "part": "head",
+        "svg": "<rect x=\"100\" y=\"46\" width=\"8\" height=\"8\" fill=\"#101729\" />"
+      },
+      {
+        "part": "head",
+        "svg": "<rect x=\"82\" y=\"65\" width=\"20\" height=\"5\" fill=\"#101729\" />"
+      },
+      {
+        "part": "torso",
+        "svg": "<rect x=\"58\" y=\"142\" width=\"68\" height=\"10\" fill=\"#4ce5d5\" />"
+      },
+      {
+        "part": "torso",
+        "svg": "<g clip-path=\"url(#coat-top)\"><path d=\"M54 82h22l14 16 14-16h26v102h-28v-72H78v72H50z\" fill=\"#ed9c36\" /></g>"
+      },
+      {
+        "part": "left-coat",
+        "svg": "<g clip-path=\"url(#coat-left)\"><path d=\"M54 82h22l14 16 14-16h26v102h-28v-72H78v72H50z\" fill=\"#ed9c36\" /></g>"
+      },
+      {
+        "part": "right-coat",
+        "svg": "<g clip-path=\"url(#coat-right)\"><path d=\"M54 82h22l14 16 14-16h26v102h-28v-72H78v72H50z\" fill=\"#ed9c36\" /></g>"
+      },
+      {
+        "part": "torso",
+        "svg": "<path d=\"M54 82h22l14 16-14 18-22-20zM104 82h26v18l-26 16-14-18z\" fill=\"#ffca55\" />"
+      },
+      {
+        "part": "head",
+        "svg": "<path d=\"M56 30V12h18V2h32v10h16v18h-18V18H76v12z\" fill=\"#d953ec\" />"
+      },
+      {
+        "part": "head",
+        "svg": "<rect x=\"58\" y=\"36\" width=\"12\" height=\"18\" fill=\"#4ce5d5\" />"
+      },
+      {
+        "part": "head",
+        "svg": "<rect x=\"60\" y=\"61\" width=\"8\" height=\"10\" fill=\"#ffdf58\" />"
+      },
+      {
+        "part": "right-arm",
+        "svg": "<rect x=\"142\" y=\"30\" width=\"30\" height=\"34\" fill=\"#18253c\" />"
+      },
+      {
+        "part": "right-arm",
+        "svg": "<rect x=\"148\" y=\"36\" width=\"18\" height=\"20\" fill=\"#4ce5d5\" />"
+      },
+      {
+        "part": "right-arm",
+        "svg": "<rect x=\"150\" y=\"40\" width=\"12\" height=\"4\" fill=\"#e6ff71\" />"
+      },
+      {
+        "part": "right-arm",
+        "svg": "<rect x=\"150\" y=\"48\" width=\"8\" height=\"4\" fill=\"#e6ff71\" />"
+      }
+    ]
+  }
+}

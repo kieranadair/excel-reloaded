@@ -1,0 +1,63 @@
+{
+  "study": "dance-proof-01",
+  "date": "2026-12-12",
+  "userMovementAcceptance": "pending",
+  "scope": "Ticket02 standalone motion proof; no game integration",
+  "sources": [
+    {
+      "file": "dance-preview.py",
+      "sha256": "2a4a4a2a75eed8a7c9fcadad9c635c48af6f3661b6d17143a48c61defff648ce"
+    },
+    {
+      "file": "dance-rigs.json",
+      "sha256": "5cc051eca30fc62b8d68565b9f4b0071cdf44debb48b40f000efd9b3f3a44d22"
+    },
+    {
+      "file": "dance-preview.txt",
+      "sha256": "c95e3d81fbd338427e30f3dface0e20af54c4976354712dd50b9dd6a9662ae6e"
+    }
+  ],
+  "artifacts": [
+    {
+      "file": "/workspace/shared/character-motion/ordinary-reactions.gif",
+      "sha256": "9b0c75336088f234aaef7dc016f88660f0802ea09aca3b556be4655946a3c4b4",
+      "size": [
+        960,
+        440
+      ],
+      "frames": 83,
+      "durationMs": 8000
+    },
+    {
+      "file": "/workspace/shared/character-motion/nia-signatures.gif",
+      "sha256": "cdefca9d1755d503dbd8c9d83e023a3e0aac6d5ec6e54c4aa77d5b9bcd7064c2",
+      "size": [
+        960,
+        760
+      ],
+      "frames": 21,
+      "durationMs": 2000
+    },
+    {
+      "file": "/workspace/shared/character-motion/rhea-signatures.gif",
+      "sha256": "7d1861e7f1d6a5a4ba9dea9e5e1e5fe7ee7b9983fcf544c27caddfa805fd38b8",
+      "size": [
+        960,
+        760
+      ],
+      "frames": 21,
+      "durationMs": 2000
+    }
+  ],
+  "checks": {
+    "neutralRaster": "Max/Nia/Rhea exactly equal to approved geometry",
+    "reactionTests": "6 passed",
+    "typecheck": "passed",
+    "repository": "passed"
+  },
+  "limits": [
+    "Representative ordinary reactions, not every basicIndex variant",
+    "Max reference samples existing limb keyframes, not full CSS animation stack/easing",
+    "No browser checks; dance quality for user approval"
+  ]
+}

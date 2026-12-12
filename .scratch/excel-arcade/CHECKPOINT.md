@@ -23,7 +23,8 @@ dance-led moves, matching selection figures, chat previews, no mini site.
 ADR0008 direction accepted; appearance/motion approval precedes integration.
 Lightweight verification approved. Five tickets approved and published:
 .scratch/character-motion/map.md. 01 appearance approved: “Approved”.
-Next: 02 Nia/Rhea dance previews; 03–05 blocked. No game changes.
+02 Nia/Rhea dance proof01 delivered, movement approval pending; 03–05 blocked.
+Prototype source/rigs/notes in active feature. No game changes or deployment.
 Accepted curriculum scratch can be captured/purged per docs/WORKFLOW.
 Prior arcade-polish scratch remains pending acceptance too. Current fullscreen
 layout/eight characters/FX/audio retained. No Skip/backend/saved scores.
