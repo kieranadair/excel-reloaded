@@ -22,17 +22,28 @@ User constraints recorded 2026-12-12:
   assume access restricted to friends. Avoid accounts/login and unnecessary data.
 - Consider three initials plus location only for qualifying leaderboard entries,
   with offensive-name prevention. Exact policy is not settled.
-- Consider anonymous end-of-round relative placement and category breakdowns.
-  A bell curve is inspiration, not evidence scores are normally distributed.
+- Consider anonymous end-of-round placement/category breakdowns. Multiple
+  leaderboards are acceptable; prioritise fun useful feedback over scientific
+  precision. A bell curve is inspiration, not evidence of normal distribution.
 - Personal best/history should stay in the player's browser and may be lost
   when browser storage is cleared. No cross-device identity requirement.
 - Two-player battle, not just a parallel score contest. Both players receive
   the same ordered challenges but advance independently without waiting; make
   shared content visible without streaming opponent keystrokes. Health depletion
-  is a starting idea; damage, win conditions and network model remain open.
+  is a starting idea. Performance determines damage; cosmetic randomness
+  supplies spectacle. Battle ends at opponent health zero with NO match timer.
+  Opponent departure should not interrupt play; bot takeover is a candidate.
+  Explore both shared-link entry and a public lobby that tries humans first,
+  then bot fill. Explicitly explain bot fill/takeover and why. Battles should
+  retain global points eligibility; fair cross-mode comparisons remain undecided.
+  Other solo durations are deferred; first launch retains 90-second solo.
+  Exact damage, bots, entry flow and network model remain open.
 - Managed, understandable operations; user has limited Railway/database
-  experience. Firm current hobby ceiling $20–25/month, excluding donations;
-  currency remains unconfirmed. Potential future revenue is not budgeted.
+  experience (Railway receives no preference; previous setup followed instructions).
+  Firm current hobby ceiling A$20–25/month, excluding donations; This is a HARD limit: prefer shutdown over
+  surprise bills; alerts/delayed paid usage caps alone are insufficient.
+  Priority: enjoyable solo without shared storage, then ranking, then multiplayer.
+  Potential future revenue is not budgeted.
   Explicitly compare Supabase. Growth must not assume a larger current budget.
 - Include practical teaching of at least one unfamiliar technical component,
   with a small number of suitable readings/videos and explained owner decisions.
@@ -41,22 +52,30 @@ User constraints recorded 2026-12-12:
 ## Decisions so far
 
 - [Managed services within the learning and cost budget](issues/01-managed-services.md):
-  primary-source comparison supports static-first Cloudflare and a Supabase
-  alternative; Railway pricing remains unverified. Both research branches backed up.
+  primary-source service comparison recorded; paid Cloudflare recommendation
+  is NOT sufficient for the newly explicit hard ceiling; see the follow-up below.
+  Railway pricing remains unverified. Both initial research branches backed up.
 - [A convincing and manageable two-player battle](issues/02-battle-models.md):
   shared explicit challenge schedule and lightweight authority are viable;
   cosmetic versus damage randomness are separate decisions.
 
-Research resolved factual investigation only; no provider or battle rules chosen.
+- [Verify service cutoffs against the hard budget ceiling](issues/06-hard-budget-cutoffs.md):
+  Cloudflare Free provides a quota-limited hosting/results/room candidate;
+  Supabase Free is non-billable but an authoritative battle path is unverified.
+
+Next focused session: take Choose a launch and operating model. Charting is
+complete; research is backed up on research branches, never merged. Resolve
+one human decision ticket per session, then advance the frontier.
+
+Research resolved factual investigation only; no provider selected. Human
+constraints above are recorded, but design tickets remain open.
 
 ## Not yet specified
 
-Launch audience/scale, service ownership and provider choice, domain and deployment
-workflow; guest identity, minimal data and retention, moderation and score trust;
-benchmark comparison population and honest presentation; battle pacing, attacks,
-fairness/randomness, shared challenges, invitations/lobby, timing and disconnects;
-operating costs, abuse limits, learning checkpoints, phasing and final spec scope.
-As sharper questions become tickets, remove their corresponding fog here.
+Visual experiments needed to judge the battle spectacle; how public launch
+evidence will determine whether ranking and multiplayer enter the final spec;
+later launch/support lessons that may expose new decisions. Concrete questions
+already ticketed are discovered through open child issues, not repeated here.
 
 ## Out of scope
 
