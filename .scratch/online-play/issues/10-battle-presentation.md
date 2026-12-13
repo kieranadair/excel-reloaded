@@ -162,3 +162,27 @@ Contact is cosmetic; accepted health/KO ordering is unchanged. No authored
 new character geometry or final battle choreography has been approved.
 TypeScript/build/served HTML pass; visual confirmation pending.
 Prototype branch f632b2a pushed.
+
+## Correction — extend effects, never cross avatars, 2026-12-13
+
+User rejects travelling avatars: preserve each original solo signature in its
+own side and extend its effect as a spectacular projectile that crosses and
+hits the rival. This supersedes the previous approach/contact/return wrapper.
+Examples requested: shockwaves, larger blasts, an expanding net/cage based
+on the move being performed. No defender recoil remains required.
+
+Prototype now maps all 48 signatures (including original Max) to extensions
+using the actual authored descriptions in character.ts and character_art
+cast.py/power.py. There are 22 effect shapes with per-signature launch offsets:
+grid cage for RoboCopy Grid Lockdown, blade crescents for Luke sweeps, scanner
+beam and card fan for Rhea, sound rings/cable arcs/keyboards for Zero, clone
+swarm and force pulse for Nia, checker/exhaust blasts for Racer, cards/diamonds/
+shield/chart gadgets for 0.07. Max gets cell/arc/sound/floor/checker/pulse effects.
+Each travels 800ms after its own launch offset; damage and message start on
+arrival. Avatars retain native local motion only. Opposing extensions are
+independent, neither recoils the defender nor cancels their animation.
+
+Move selector and Preview special sample directly; Both specials previews
+overlap without changing progress/health. Five-clean triggers still work.
+Branch prototype/battle-presentation 91dc2f0 pushed. TypeScript/build/HTTP
+checks passed, no browser QA. User review pending; live game unchanged.
