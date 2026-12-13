@@ -21,3 +21,12 @@ scores are normally distributed or invent population data. Other solo durations
 are deferred; the initial launch uses the existing 90-second solo default.
 Record mode/duration/rules version so future comparisons can remain distinct.
 Exact battle metrics and comparison presentation remain open.
+
+## New direction from battle prototype feedback — 2026-12-13
+
+User found top battle points redundant and requested their removal from the
+demo. They suggest battle mode might not contribute to the points leaderboard,
+instead tracking wins/losses against an opponent. This is a tentative revision
+to earlier battle points eligibility, not yet resolved. Discuss scope of
+win/loss records (match/session/local device, human versus CPU and privacy)
+when resolving this ticket. No account or persistence change is implied.

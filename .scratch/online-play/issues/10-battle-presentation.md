@@ -106,3 +106,19 @@ cell with +n (ahead). Number remains relative to local current position.
 Other rows retain ticks/current markers; tracker still never scrolls.
 Branch prototype/battle-presentation 9ad979b pushed. TypeScript/build/HTTP
 HTML checks pass; latest appearance awaits user feedback.
+
+## Tracker header and battle callouts — 2026-12-13
+
+User removes SAME ORDER / INDEPENDENT PROGRESS subtitle; legend moves from
+bottom directly below PATTERNS. Top points/multiplier display removed from
+battle demo. Battle-specific occasional hit lines replace solo FORMULA FRENZY:
+CELL STRIKE, GRID BREAKER, RANGE RUPTURE, DIRECT HIT, CRITICAL CELL,
+FULL SHEET FORCE. Random selection every sixth simulated completion; still
+over the target rather than an always-visible status line. Copy is proposed
+for user evaluation, not approval of final production announcer catalogue.
+
+User suggests battles may be about opponent wins/losses and excluded from
+global points boards; this revisits earlier eligibility, still tentative.
+Track in Compare scores across solo durations and battles, not a silent final
+change to leaderboard policy. No win/loss storage added in prototype.
+Current prototype ecfd56e pushed. TypeScript/build/HTTP checks pass.
