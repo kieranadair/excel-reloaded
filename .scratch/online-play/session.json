@@ -1,4 +1,1 @@
-{
-  "status": "active",
-  "purpose": "Wayfinding toward a deployment specification, optionally including anonymous benchmarking and two-player battle mode"
-}
+{"status":"active","purpose":"Review consolidated public-launch/results/battle spec, then implementation tickets"}

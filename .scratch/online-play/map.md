@@ -81,8 +81,8 @@ User constraints recorded 2026-12-12:
   arena A/shared checklist and move-specific projectile extensions approved;
   ADR0013 captures the result, prototype branch retained without merge.
 
-All decision children are complete. Next: consolidate the accepted decisions
-into the specification, then implementation tickets. Research and prototype
+All decision children are complete. Consolidated [specification](spec.md)
+published ready-for-agent; owner review pending, then implementation tickets. Research and prototype
 branches remain backed up and are never merged.
 
 Additional next-round solo direction: repeating five-clean fixed bonuses, no

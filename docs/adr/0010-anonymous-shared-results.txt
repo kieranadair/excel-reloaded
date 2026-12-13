@@ -16,7 +16,8 @@ Accept one submission per server-issued round token for completed eligible
 current-rules rounds. Use basic server validation, rate limits and owner
 removal; apply proportionate security controls across public endpoints.
 This does not establish human play or prevent all determined cheating.
-Offline/unfinished rounds stay local; ordinary pause/resume remains supported.
+Offline/unfinished rounds stay local. ADR0011 replaces the earlier planned
+pause/resume support with continuous gameplay time.
 
 Store minimal anonymous round summaries for rolling 30-day benchmarks and
 delete older summaries. Retain top-100 records separately until displaced
@@ -43,5 +44,6 @@ Free-quota failures must preserve solo play and local results.
 
 The specification must define taxonomy/time attribution, ties, validation,
 bounded ingestion/aggregation, transient security-data handling and failure
-behaviour. ADR0014 limits shared rankings and benchmarks to solo; battle records are
-local wins/losses. First-launch scope remains a separate open decision. This ADR does not authorize service provisioning.
+behaviour. ADR0014 limits shared rankings and benchmarks to solo; battle counters are
+session-only. All three goals are in the accepted staged delivery scope. This
+ADR does not authorize service provisioning.

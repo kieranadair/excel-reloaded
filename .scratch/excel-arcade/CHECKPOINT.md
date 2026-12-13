@@ -1,17 +1,16 @@
 # EXCELRELOADED resume
 
 Updated 2026-12-13. Release35 accepted; live runtime unchanged.
-Next: /to-spec for online-play. All wayfinder decisions are closed:
-.scratch/online-play/map.md. Then implementation tickets, not code yet.
+Spec written: .scratch/online-play/spec.md (ready-for-agent; owner review
+pending). Next: review, then /to-tickets; no production code changed.
+All wayfinder decisions closed: .scratch/online-play/map.md.
 
 Scope: public solo, shared results, then CPU/friend battle in playable stages.
 Detailed standalone owner configuration guides, not chat-led setup.
-Delivery plan and optional 1h28 Harvard video: docs/ONLINE_DELIVERY.txt.
-WORKING_RULES.txt includes visual preferences and setup artifact requirements.
+Delivery/guides/video: docs/ONLINE_DELIVERY.txt; rules: WORKING_RULES.txt.
 
 Battle prototype APPROVED: prototype/battle-presentation 91dc2f0.
 Never merge; source .tmp/battle-prototype/ on branch, ignored local copy.
-Preview port3000 may need restarting; prototype RUN.txt has commands.
 ADR0013: A arena, solo-proportioned workbench/checklist, avatars on own sides,
 move-specific projectile extensions, contact popup, no defender recoil.
 
