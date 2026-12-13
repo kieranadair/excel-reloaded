@@ -1,13 +1,13 @@
-import { multiplierProgress } from './multiplier';
+import { rewardCallout } from './reward-callouts';
 import { canonicalKey } from './key-labels';
 import { GAME_PROMPTS } from './content';
-import { DEFAULT_THEMED_RUN_CHANCE, ORDINARY_PROMPTS_BETWEEN_RUNS, STREAK_CALLOUTS } from './round-config';
+import { DEFAULT_THEMED_RUN_CHANCE, ORDINARY_PROMPTS_BETWEEN_RUNS, CLEAN_GROUP_SIZE, CLEAN_GROUP_BONUS, SCORING_VERSION } from './round-config';
 import type { GamePrompt, PresentationMilestone, PromptInput, RoundEvent, RoundOptions, RoundState, RoundAward, ThemedRun } from './types';
 
 export type { GamePrompt, RoundEvent, RoundOptions, RoundState } from './types';
 
 const SUCCESS_HOLD_MS = 1_100;
-const RESUME_COUNTDOWN_MS = 3_000;
+const START_COUNTDOWN_MS = 3_000;
 const THEMED_RUN_LENGTH = 5;
 
 function shuffledBag(prompts: GamePrompt[], random: () => number, previousId?: string): GamePrompt[] {
@@ -94,12 +94,12 @@ export function createRound(options: RoundOptions = {}): RoundState {
   const { entry, remainingBag, ordinaryCategories } = drawOrdinary(prompts, shuffledBag(prompts, random), [], random);
   const prompt = chooseScenario(entry, random, 1);
   return {
-    phase: 'ready', pausedPhase: 'playing', difficulty: 1,
+    phase: 'ready', difficulty: 1,
     themedRun: null, cleanRuns: 0, lastRunAward: 0, ordinaryPromptsSinceRun: 0, milestones: [], awards: [],
     prompt, acceptedKeys: [], heldCodes: [], blockedCodes: [], previousStepHeldCodes: [],
     roundRemainingMs: durationMs, promptRemainingMs: prompt.deadlineMs,
-    successRemainingMs: 0, countdownRemainingMs: 0, countdownKind: 'resume',
-    score: 0, completions: 0, errors: 0, timeouts: 0, streak: 0, bestStreak: 0, multiplier: 1,
+    successRemainingMs: 0, countdownRemainingMs: 0,
+    score: 0, completions: 0, errors: 0, timeouts: 0, streak: 0, bestStreak: 0, scoringVersion: SCORING_VERSION, lastStreakAward: 0,
     lastAward: 0, promptHadError: false, remainingBag, ordinaryCategories, options,
   };
 }
@@ -152,37 +152,31 @@ function nextPrompt(state: RoundState): RoundState {
     ...state, phase: 'playing', difficulty, themedRun, ordinaryPromptsSinceRun,
     prompt, remainingBag, ordinaryCategories, promptRemainingMs: prompt.deadlineMs,
     successRemainingMs: 0, acceptedKeys: [], blockedCodes: [...state.heldCodes], previousStepHeldCodes: [], promptHadError: false,
-    lastRunAward: 0, milestones: [],
+    lastRunAward: 0, lastStreakAward: 0, milestones: [],
   };
 }
 
 function retainAwards(previous: RoundAward[], milestones: PresentationMilestone[]): RoundAward[] {
-  if (milestones.length === 0) return previous;
-  const awards = [...previous];
-  for (const milestone of milestones) {
-    const index = awards.findIndex(award => award.kind === milestone.kind && award.name === milestone.text);
-    if (index < 0) awards.push({ kind: milestone.kind, name: milestone.text, count: 1, bonus: milestone.bonus });
-    else awards[index] = { ...awards[index], count: awards[index].count + 1, bonus: awards[index].bonus + milestone.bonus };
-  }
-  return awards;
+  return [...previous, ...milestones.map(milestone => ({
+    id: milestone.id, kind: milestone.kind, name: milestone.text, bonus: milestone.bonus,
+  }))];
 }
 
 function completePrompt(state: RoundState): RoundState {
   const streak = state.promptHadError ? 0 : state.streak + 1;
-  const { multiplier } = multiplierProgress(streak);
+  const lastStreakAward = streak > 0 && streak % CLEAN_GROUP_SIZE === 0 ? CLEAN_GROUP_BONUS : 0;
   const remainingFraction = Math.min(1, Math.max(0, state.promptRemainingMs / state.prompt.deadlineMs));
-  const lastAward = Math.round(state.prompt.basePoints * (1 + remainingFraction) * multiplier);
+  const lastAward = Math.round(state.prompt.basePoints * (1 + remainingFraction));
   const completions = state.completions + 1;
   const finishesRun = state.themedRun && state.themedRun.index === state.themedRun.entryIds.length - 1;
   const lastRunAward = finishesRun && state.themedRun!.flawless && !state.promptHadError ? state.themedRun!.basePoints : 0;
   const milestones: PresentationMilestone[] = [];
-  const streakText = STREAK_CALLOUTS[streak];
-  if (streakText) milestones.push({ id: `${completions}-streak`, kind: 'streak', text: streakText, bonus: 0 });
-  if (lastRunAward > 0) milestones.push({ id: `${completions}-run`, kind: 'run', text: state.themedRun!.theme.callout, bonus: lastRunAward });
+  if (lastStreakAward) milestones.push({ id: `${completions}-streak`, kind: 'streak', text: rewardCallout('streak', state.awards, undefined, state.options.rewardRandom), bonus: lastStreakAward });
+  if (lastRunAward > 0) milestones.push({ id: `${completions}-run`, kind: 'run', text: rewardCallout('run', state.awards, state.themedRun!.theme, state.options.rewardRandom), bonus: lastRunAward });
   return {
     ...state, themedRun: state.themedRun ? { ...state.themedRun, completed: state.themedRun.completed + 1 } : null, phase: 'success', successRemainingMs: SUCCESS_HOLD_MS,
-    score: state.score + lastAward + lastRunAward, completions,
-    streak, bestStreak: Math.max(state.bestStreak, streak), multiplier, lastAward, lastRunAward, milestones, awards: retainAwards(state.awards, milestones),
+    score: state.score + lastAward + lastRunAward + lastStreakAward, completions,
+    streak, bestStreak: Math.max(state.bestStreak, streak), lastStreakAward, lastAward, lastRunAward, milestones, awards: retainAwards(state.awards, milestones),
     cleanRuns: state.cleanRuns + (lastRunAward > 0 ? 1 : 0),
     ordinaryPromptsSinceRun: state.themedRun ? 0 : state.ordinaryPromptsSinceRun + 1,
   };
@@ -199,7 +193,7 @@ function recogniseChord(state: RoundState): RoundState {
 
 function recordMistake(state: RoundState, heldCodes: string[]): RoundState {
   return {
-    ...state, heldCodes, errors: state.errors + 1, streak: 0, multiplier: 1, promptHadError: true,
+    ...state, heldCodes, errors: state.errors + 1, streak: 0, promptHadError: true,
     themedRun: null, ordinaryPromptsSinceRun: state.themedRun ? 0 : state.ordinaryPromptsSinceRun,
   };
 }
@@ -286,7 +280,7 @@ function advanceTime(state: RoundState, elapsedMs: number): RoundState {
       const consumedMs = Math.min(remainingMs, next.countdownRemainingMs);
       remainingMs -= consumedMs;
       next = { ...next, countdownRemainingMs: next.countdownRemainingMs - consumedMs };
-      if (next.countdownRemainingMs === 0) next = { ...next, phase: next.pausedPhase, countdownKind: 'resume', blockedCodes: [...next.heldCodes] };
+      if (next.countdownRemainingMs === 0) next = { ...next, phase: 'playing', blockedCodes: [...next.heldCodes] };
       continue;
     }
     if (next.phase !== 'playing' && next.phase !== 'success') return next;
@@ -302,7 +296,7 @@ function advanceTime(state: RoundState, elapsedMs: number): RoundState {
     if (next.roundRemainingMs === 0) return { ...next, phase: 'results', heldCodes: [], blockedCodes: [] };
     if (next.phase === 'success' && next.successRemainingMs === 0) next = nextPrompt(next);
     else if (next.phase === 'playing' && next.promptRemainingMs === 0) {
-      next = nextPrompt({ ...next, timeouts: next.timeouts + 1, streak: 0, multiplier: 1,
+      next = nextPrompt({ ...next, timeouts: next.timeouts + 1, streak: 0,
         ordinaryPromptsSinceRun: next.themedRun ? 0 : next.ordinaryPromptsSinceRun + 1,
         themedRun: null });
     }
@@ -314,7 +308,7 @@ export function roundReducer(state: RoundState, event: RoundEvent): RoundState {
   switch (event.type) {
     case 'start':
       return { ...createRound(state.options), phase: event.countdown ? 'countdown' : 'playing',
-        countdownKind: event.countdown ? 'start' : 'resume', countdownRemainingMs: event.countdown ? RESUME_COUNTDOWN_MS : 0 };
+        countdownRemainingMs: event.countdown ? START_COUNTDOWN_MS : 0 };
     case 'tick':
       return advanceTime(state, event.elapsedMs);
     case 'keyDown':
@@ -326,15 +320,10 @@ export function roundReducer(state: RoundState, event: RoundEvent): RoundState {
         blockedCodes: state.blockedCodes.filter((code) => code !== event.code),
         previousStepHeldCodes: state.previousStepHeldCodes.filter(code => code !== event.code),
       }));
-    case 'pause':
-      if (state.phase !== 'playing' && state.phase !== 'success' && state.phase !== 'countdown') return state;
-      return {
-        ...state, phase: 'paused', heldCodes: [], blockedCodes: [], previousStepHeldCodes: [], countdownRemainingMs: 0,
-        pausedPhase: state.phase === 'countdown' ? state.pausedPhase : state.phase,
+    case 'blur':
+      return { ...state, heldCodes: [],
+        blockedCodes: [...new Set([...state.blockedCodes, ...state.heldCodes])],
+        previousStepHeldCodes: [],
       };
-    case 'resume':
-      return state.phase === 'paused'
-        ? { ...state, phase: 'countdown', countdownRemainingMs: RESUME_COUNTDOWN_MS }
-        : state;
   }
 }

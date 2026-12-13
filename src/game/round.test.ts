@@ -1,6 +1,5 @@
 import { describe, expect, it } from 'vitest';
 import { createRound, roundReducer } from './round';
-import { multiplierProgress } from './multiplier';
 import { CHORD_PROMPTS, GAME_PROMPTS } from './content';
 import type { GamePrompt, RoundState } from './types';
 
@@ -37,7 +36,6 @@ describe('chord round gameplay', () => {
     state = roundReducer(state, { type: 'keyUp', code: 'KeyX' });
     expect(state.phase).toBe('success');
     expect(state.streak).toBe(0);
-    expect(state.multiplier).toBe(1);
     expect(state.score).toBe(20_000);
   });
   it('ignores repeats and requires release of held modifiers between prompts', () => {
@@ -80,61 +78,43 @@ describe('chord round gameplay', () => {
     expect(state.completions).toBe(0);
   });
 
-  it('freezes both timers while paused and resumes progress after an explicit countdown', () => {
+  it('clears held keys on focus loss without freezing timers or accepting stale keys', () => {
     let state = press(tick(startRound(), 700), 'ControlLeft');
-    state = roundReducer(state, { type: 'pause' });
-    state = tick(state, 10_000);
-    expect(state.roundRemainingMs).toBe(89_300);
-    expect(state.promptRemainingMs).toBe(4_300);
-    expect(state.acceptedKeys).toEqual(['Control']);
+    state = roundReducer(state, { type: 'blur' });
     expect(state.heldCodes).toEqual([]);
-    state = roundReducer(state, { type: 'resume' });
-    state = press(state, 'ControlLeft', 'ShiftLeft', 'Digit5');
-    state = tick(state, 2_999);
-    expect(state.phase).toBe('countdown');
-    expect(state.roundRemainingMs).toBe(89_300);
-    state = tick(state, 1);
+    state = tick(state, 1000);
     expect(state.phase).toBe('playing');
+    expect(state.roundRemainingMs).toBe(88300);
+    expect(state.promptRemainingMs).toBe(3300);
+    state = roundReducer(state, { type: 'keyDown', code: 'ControlLeft', repeat: true });
+    state = press(state, 'ShiftLeft', 'Digit5');
     expect(state.completions).toBe(0);
-    state = press(releaseAll(state), 'ControlLeft', 'ShiftLeft', 'Digit5');
-    expect(state.score).toBe(18_600);
+    state = roundReducer(state, { type: 'keyUp', code: 'ControlLeft' });
+    state = press(state, 'ControlLeft');
+    expect(state.completions).toBe(1);
+    expect(state.lastAward).toBe(16600);
   });
 
-  it('preserves the remaining success hold through pause and countdown', () => {
+  it('consumes the success hold during focus loss and starts the next prompt on time', () => {
     let state = tick(press(startRound(), 'ControlLeft', 'ShiftLeft', 'Digit5'), 400);
-    state = roundReducer(state, { type: 'pause' });
-    state = tick(state, 5_000);
-    state = roundReducer(state, { type: 'resume' });
-    state = tick(state, 3_000);
-    expect(state.phase).toBe('success');
-    expect(state.successRemainingMs).toBe(700);
-    expect(state.roundRemainingMs).toBe(89_600);
-    state = tick(state, 700);
+    state = roundReducer(state, { type: 'blur' });
+    state = tick(state, 1000);
     expect(state.phase).toBe('playing');
-    expect(state.roundRemainingMs).toBe(88_900);
-    expect(state.promptRemainingMs).toBe(5_000);
+    expect(state.roundRemainingMs).toBe(88600);
+    expect(state.promptRemainingMs).toBe(4700);
   });
 
-  it('awards a threshold completion with the new multiplier and resets it on a mistake', () => {
+  it('awards the same 50,000 bonus every five clean completions without multiplying normal points', () => {
     let state = startRound();
-    for (let completion = 1; completion <= 5; completion += 1) {
+    for (let completion = 1; completion <= 15; completion++) {
       state = press(releaseAll(state), 'ControlLeft', 'ShiftLeft', 'Digit5');
-      if (completion < 5) state = tick(state, 1_100);
+      expect(state.lastAward).toBe(20_000);
+      expect(state.score).toBe(completion * 20_000 + Math.floor(completion / 5) * 50_000);
+      expect(state.milestones.filter(item => item.kind === 'streak').map(item => item.bonus)).toEqual(completion % 5 === 0 ? [50_000] : []);
+      if (completion < 15) state = tick(state, 1100);
     }
-    expect(state.score).toBe(120_000);
-    expect(state.lastAward).toBe(40_000);
-    expect(state.multiplier).toBe(2);
-    expect(state.bestStreak).toBe(5);
-    state = tick(releaseAll(state), 1_100);
-    state = press(state, 'KeyX');
-    state = roundReducer(state, { type: 'keyUp', code: 'KeyX' });
-    state = press(state, 'ControlLeft', 'ShiftLeft', 'Digit5');
-    expect(state.streak).toBe(0);
-    expect(state.lastAward).toBe(20_000);
-    state = tick(releaseAll(state), 1_100);
-    state = press(state, 'ControlLeft', 'ShiftLeft', 'Digit5');
-    expect(state.streak).toBe(1);
-    expect(state.bestStreak).toBe(5);
+    expect(state.bestStreak).toBe(15);
+    expect(state.awards.filter(item => item.kind === 'streak')).toHaveLength(3);
   });
 
   it('samples each entry once per shuffled bag without repeating across bags', () => {
@@ -251,16 +231,13 @@ it('requires distinct presses for repeated ordered letters and ignores auto-repe
   expect(state.completions).toBe(1);
 });
 
-it('preserves ordered progress through pause and refuses stale countdown modifiers', () => {
+it('preserves ordered progress on focus loss while ignoring stale repeat input', () => {
   let state = roundReducer(createRound({ prompts: [autoFit] }), { type: 'start' });
   state = press(state, 'AltLeft');
-  state = roundReducer(state, { type: 'pause' });
-  state = roundReducer(state, { type: 'resume' });
-  state = press(state, 'AltLeft');
-  state = tick(state, 3_000);
-  state = press(state, 'KeyH');
+  state = roundReducer(state, { type: 'blur' });
+  state = roundReducer(state, { type: 'keyDown', code: 'AltLeft', repeat: true });
   expect(state.acceptedKeys).toEqual(['Alt']);
-  state = press(releaseAll(state), 'KeyH', 'KeyO', 'KeyI');
+  state = press(state, 'KeyH', 'KeyO', 'KeyI');
   expect(state.phase).toBe('success');
 });
 
@@ -306,42 +283,23 @@ it('does not miss or complete when correct chord keys are tapped separately, and
   expect(state.streak).toBe(1);
 });
 
-it.each([
-  [4, 1, 4, 5, 2, 20000],
-  [5, 2, 0, 5, 3, 40000],
-  [9, 2, 4, 5, 3, 40000],
-  [10, 3, 0, 10, 4, 60000],
-  [19, 3, 9, 10, 4, 60000],
-  [20, 4, 10, 10, null, 80000],
-  [30, 4, 10, 10, null, 80000],
-] as const)('shows correct multiplier progress after %i clean completions', (streak, multiplier, filled, total, nextMultiplier, award) => {
-  let state = startRound();
-  for (let i = 0; i < streak; i++) {
-    state = press(state, 'ControlLeft', 'ShiftLeft', 'Digit5');
-    if (i < streak - 1) state = tick(releaseAll(state), 1100);
-  }
-  expect(state.multiplier).toBe(multiplier);
-  expect(state.lastAward).toBe(award);
-  expect(multiplierProgress(state.streak)).toEqual({ multiplier, filled, total, nextMultiplier });
-});
-
 it('fills progress only on clean completion; a miss resets immediately and a recovered prompt does not rebuild', () => {
   let state = press(startRound(), 'ControlLeft');
-  expect(multiplierProgress(state.streak).filled).toBe(0);
+  expect(state.streak).toBe(0);
   state = press(state, 'ShiftLeft');
-  expect(multiplierProgress(state.streak).filled).toBe(0);
+  expect(state.streak).toBe(0);
   state = press(state, 'Digit5');
-  expect(multiplierProgress(state.streak).filled).toBe(1);
+  expect(state.streak).toBe(1);
   state = tick(releaseAll(state), 1100);
   state = press(state, 'KeyX');
-  expect(multiplierProgress(state.streak)).toEqual({ multiplier: 1, filled: 0, total: 5, nextMultiplier: 2 });
+  expect(state.streak).toBe(0);
   state = roundReducer(state, { type: 'keyUp', code: 'KeyX' });
   state = press(state, 'ControlLeft', 'ShiftLeft', 'Digit5');
   expect(state.lastAward).toBe(20000);
-  expect(multiplierProgress(state.streak).filled).toBe(0);
+  expect(state.streak).toBe(0);
   state = tick(releaseAll(state), 1100);
   state = press(state, 'ControlLeft', 'ShiftLeft', 'Digit5');
-  expect(multiplierProgress(state.streak).filled).toBe(1);
+  expect(state.streak).toBe(1);
 });
 
 it('empties progress on timeout without changing the next prompt allowance', () => {
@@ -349,6 +307,6 @@ it('empties progress on timeout without changing the next prompt allowance', () 
   state = tick(releaseAll(state), 1100);
   state = tick(state, 5000);
   expect(state.timeouts).toBe(1);
-  expect(multiplierProgress(state.streak)).toEqual({ multiplier: 1, filled: 0, total: 5, nextMultiplier: 2 });
+  expect(state.streak).toBe(0);
   expect(state.promptRemainingMs).toBe(5000);
 });

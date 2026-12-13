@@ -3,8 +3,8 @@ Character authoring
 The website uses bundled SVG layers and sampled motion; Python is tooling
 only. All seven accepted figures and42signatures have editable source in
 scripts/character_art/. Current names/reward triggers remain authoritative
-in src/presentation/character.ts and character-reactions.ts. Planned trigger
-overrides and approved battle effects: ADR0012/0013, not yet integrated.
+in src/presentation/character.ts and character-reactions.ts. Five-clean signature triggers implement ADR0012 in source; approved battle
+effects in ADR0013 await integration.
 
 COMMANDS
 npm run characters -- inspect

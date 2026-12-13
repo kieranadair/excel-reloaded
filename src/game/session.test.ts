@@ -26,7 +26,6 @@ describe('arcade session journey', () => {
     session = sessionReducer(session, press('Enter'));
     expect(session.screen).toBe('round');
     expect(session.round.phase).toBe('countdown');
-    expect(session.round.countdownKind).toBe('start');
     session = sessionReducer(session, { type: 'tick', elapsedMs: 2999 });
     expect(session.round.roundRemainingMs).toBe(90000);
     expect(session.round.countdownRemainingMs).toBe(1);
@@ -74,23 +73,21 @@ describe('arcade session journey', () => {
     expect(session.round.roundRemainingMs).toBe(90000);
   });
 
-  it('pauses startup without consuming a prompt and restarts a safe countdown on resume', () => {
+  it('keeps countdown and gameplay time running away from the tab, without a resume countdown', () => {
     let session = sessionReducer(choosePlayer(), { type: 'tick', elapsedMs: 1200 });
-    session = sessionReducer(session, { type: 'pause' });
-    session = sessionReducer(session, { type: 'tick', elapsedMs: 60000 });
-    expect(session.round.phase).toBe('paused');
-    expect(session.round.roundRemainingMs).toBe(90000);
-    session = sessionReducer(session, { type: 'resume' });
-    expect(session.round.countdownKind).toBe('start');
-    session = sessionReducer(session, { type: 'tick', elapsedMs: 3000 });
+    session = sessionReducer(session, { type: 'blur' });
+    session = sessionReducer(session, { type: 'tick', elapsedMs: 1800 });
     expect(session.round.phase).toBe('playing');
     expect(session.round.roundRemainingMs).toBe(90000);
-    session = sessionReducer(session, { type: 'tick', elapsedMs: 100 });
-    session = sessionReducer(session, { type: 'pause' });
-    session = sessionReducer(session, { type: 'resume' });
-    expect(session.round.countdownKind).toBe('resume');
-    session = sessionReducer(session, { type: 'tick', elapsedMs: 3000 });
-    expect(session.round.roundRemainingMs).toBe(89900);
+    session = sessionReducer(session, { type: 'tick', elapsedMs: 90000 });
+    expect(session.round.phase).toBe('results');
+    expect(session.round.score).toBe(0);
+    expect(session.round.timeouts).toBeGreaterThan(0);
+    expect(session.resultsElapsedMs).toBe(0);
+    session = sessionReducer(session, { type: 'focus' });
+    session = sessionReducer(session, { type: 'tick', elapsedMs: 1000 });
+    expect(session.resultsElapsedMs).toBe(1000);
+    expect(session.round.phase).toBe('results');
   });
 
   it('blocks keys carried through menus and countdown until they are released', () => {
@@ -209,7 +206,7 @@ it('shows a one-second explosion and two-second count-up while freezing earned s
 it('freezes the results reveal on focus loss and continues the remaining reward on focus return', () => {
   let session = sessionReducer(choosePlayer(), { type: 'tick', elapsedMs: 93500 });
   expect(session.resultsElapsedMs).toBe(500);
-  session = sessionReducer(session, { type: 'pause' });
+  session = sessionReducer(session, { type: 'blur' });
   session = sessionReducer(session, { type: 'tick', elapsedMs: 60000 });
   expect(session.resultsElapsedMs).toBe(500);
   session = sessionReducer(session, { type: 'focus' });
@@ -222,4 +219,15 @@ it('freezes the results reveal on focus loss and continues the remaining reward 
   session = sessionReducer(session, release('Enter'));
   session = sessionReducer(session, press('Enter'));
   expect(session.screen).toBe('selection');
+});
+
+
+it('does not pause or abort active gameplay on Escape', () => {
+  let session = sessionReducer(choosePlayer(), { type: 'tick', elapsedMs: 3000 });
+  session = sessionReducer(session, press('Escape'));
+  session = sessionReducer(session, { type: 'tick', elapsedMs: 1000 });
+  expect(session.screen).toBe('round');
+  expect(session.round.phase).toBe('playing');
+  expect(session.round.roundRemainingMs).toBe(89000);
+  expect(session.round.errors).toBe(0);
 });

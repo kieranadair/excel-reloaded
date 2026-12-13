@@ -60,16 +60,15 @@ for (const [id, prefix, expected, result] of [
   }
 });
 
-it('keeps word progress after a mistake and pause, ignores repeats, and gives no unfinished award', () => {
+it('keeps word progress after a mistake and focus loss, ignores repeats, and gives no unfinished award', () => {
   let state = text(start('xlookup-rate'), '=xlo');
   state = roundReducer(state, { type: 'keyDown', code: 'KeyO', key: 'o', repeat: true });
   expect(state.acceptedKeys).toHaveLength(4);
   state = text(state, 'z');
   expect(state.errors).toBe(1);
   expect(state.acceptedKeys).toHaveLength(4);
-  state = roundReducer(state, { type: 'pause' });
-  state = roundReducer(state, { type: 'tick', elapsedMs: 20_000 });
-  state = roundReducer(state, { type: 'resume' });
+  state = roundReducer(state, { type: 'blur' });
+  state = roundReducer(state, { type: 'tick', elapsedMs: 2_000 });
   state = roundReducer(state, { type: 'tick', elapsedMs: 3_000 });
   state = text(state, 'okup');
   expect(state.score).toBe(0);

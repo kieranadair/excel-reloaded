@@ -11,6 +11,7 @@ export interface CharacterReaction {
   basicIndex?: number;
   signatureIndex?: number;
   catchphrase?: string;
+  reset?: boolean;
 }
 
 export function createCharacterReactions(random = createCosmeticRandom()) {
@@ -26,7 +27,7 @@ export function createCharacterReactions(random = createCosmeticRandom()) {
   return {
     reset(): CharacterReaction {
       completionsSinceCatchphrase = 0;
-      return { action: 'idle', id: ++id };
+      return { action: 'idle', id: ++id, reset: true };
     },
     observe(previous: RoundState, next: RoundState, characterId: CharacterId): CharacterReaction | null {
       let action: AvatarAction;
@@ -36,7 +37,7 @@ export function createCharacterReactions(random = createCosmeticRandom()) {
       if (next.completions > previous.completions) {
         completionsSinceCatchphrase += next.completions - previous.completions;
         action = next.milestones.length ? 'milestone' : 'success';
-        if (next.multiplier > previous.multiplier) {
+        if (next.lastStreakAward > 0) {
           signatureIndex = choose(characters[characterId].signatures.length, previousSignature.get(characterId));
           previousSignature.set(characterId, signatureIndex);
         } else {

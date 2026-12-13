@@ -11,22 +11,23 @@ export interface ArcadeSession {
   characterId: CharacterId;
   heldCodes: string[];
   resultsElapsedMs: number;
-  resultsSuspended: boolean;
+  visible: boolean;
   round: RoundState;
 }
 
 export function createSession(options: RoundOptions = {}): ArcadeSession {
-  return { screen: 'title', mode: 'single', characterId: 'max-cells', resultsElapsedMs: 0, resultsSuspended: false, heldCodes: [], round: createRound(options) };
+  return { screen: 'title', mode: 'single', characterId: 'max-cells', resultsElapsedMs: 0, visible: true, heldCodes: [], round: createRound(options) };
 }
 
 export function sessionReducer(session: ArcadeSession, event: SessionEvent): ArcadeSession {
-  if (event.type === 'focus') return session.resultsSuspended ? { ...session, resultsSuspended: false } : session;
-  if (event.type === 'pause' && session.screen === 'round' && session.round.phase === 'results') return { ...session, heldCodes: [], resultsSuspended: true };
+  if (event.type === 'focus') return session.visible ? session : { ...session, visible: true };
+  if (event.type === 'blur') return { ...session, visible: false, heldCodes: [], round: roundReducer(session.round, event) };
   if (event.type === 'keyUp') {
     return { ...session, heldCodes: session.heldCodes.filter(code => code !== event.code),
       round: roundReducer(session.round, event) };
   }
   if (event.type === 'keyDown') {
+    if (!session.visible) return session;
     const heldCodes = [...new Set([...session.heldCodes, event.code])];
     if (event.repeat || event.isComposing || session.heldCodes.includes(event.code)) return { ...session, heldCodes };
     if (session.screen === 'title') {
@@ -45,36 +46,32 @@ export function sessionReducer(session: ArcadeSession, event: SessionEvent): Arc
       }
       if (event.code !== 'Enter') return { ...session, heldCodes };
       const round = roundReducer(session.round, { type: 'start', countdown: true });
-      return { ...session, heldCodes, resultsElapsedMs: 0, resultsSuspended: false, screen: 'round', round: { ...round, heldCodes, blockedCodes: heldCodes } };
+      return { ...session, heldCodes, resultsElapsedMs: 0, visible: true, screen: 'round', round: { ...round, heldCodes, blockedCodes: heldCodes } };
     }
     if (session.round.phase === 'results') {
-      return { ...session, heldCodes, screen: event.code === 'Enter' && !session.resultsSuspended && session.resultsElapsedMs >= RESULTS_REVEAL_MS ? 'selection' : 'round' };
+      return { ...session, heldCodes, screen: event.code === 'Enter' && session.visible && session.resultsElapsedMs >= RESULTS_REVEAL_MS ? 'selection' : 'round' };
     }
-    if (event.code === 'Escape') return sessionReducer({ ...session, heldCodes }, { type: 'pause' });
-    if (session.round.phase === 'paused' && event.code === 'Enter') {
-      return { ...session, heldCodes, round: { ...roundReducer(session.round, { type: 'resume' }), heldCodes } };
-    }
+    if (event.code === 'Escape') return { ...session, heldCodes };
     return { ...session, heldCodes, round: roundReducer(session.round, event) };
   }
-  if (session.screen !== 'round') return event.type === 'pause' ? { ...session, heldCodes: [] } : session;
+  if (session.screen !== 'round') return session;
   if (event.type === 'tick') {
-    if (session.resultsSuspended && session.round.phase === 'results') return session;
     const round = roundReducer(session.round, event);
     let resultsElapsedMs = session.resultsElapsedMs;
-    if (round.phase === 'results' && Number.isFinite(event.elapsedMs) && event.elapsedMs > 0) {
+    if (session.visible && round.phase === 'results' && Number.isFinite(event.elapsedMs) && event.elapsedMs > 0) {
       const beforeResultsMs = session.round.phase === 'results' ? 0 : session.round.roundRemainingMs + (session.round.phase === 'countdown' ? session.round.countdownRemainingMs : 0);
       resultsElapsedMs = Math.min(RESULTS_REVEAL_MS, resultsElapsedMs + Math.max(0, event.elapsedMs - beforeResultsMs));
     }
     return round === session.round && resultsElapsedMs === session.resultsElapsedMs ? session : { ...session, round, resultsElapsedMs };
   }
-  return { ...session, heldCodes: event.type === 'pause' ? [] : session.heldCodes,
+  return { ...session,
     round: roundReducer(session.round, event) };
 }
 
 export function sessionPlayback(session: ArcadeSession) {
-  const { phase, countdownKind } = session.round;
+  const { phase } = session.round;
   return {
-    running: session.screen === 'round' && (phase === 'playing' || phase === 'success' || (phase === 'countdown' && countdownKind === 'start')),
+    running: session.visible && session.screen === 'round' && (phase === 'playing' || phase === 'success' || phase === 'countdown'),
     ending: session.screen === 'round' && phase === 'results',
   };
 }

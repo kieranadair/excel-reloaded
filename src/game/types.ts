@@ -119,10 +119,11 @@ export interface GamePrompt {
   callout: string;
 }
 
-export type RoundPhase = 'ready' | 'playing' | 'success' | 'paused' | 'countdown' | 'results';
+export type RoundPhase = 'ready' | 'playing' | 'success' | 'countdown' | 'results';
 
 export interface RoundOptions {
   random?: () => number;
+  rewardRandom?: () => number;
   themedRunChance?: number;
   durationMs?: number;
   prompts?: GamePrompt[];
@@ -131,13 +132,12 @@ export interface RoundOptions {
 export interface RoundAward {
   kind: 'run' | 'streak';
   name: string;
-  count: number;
+  id: string;
   bonus: number;
 }
 
 export interface RoundState {
   phase: RoundPhase;
-  pausedPhase: 'playing' | 'success';
   difficulty: 1 | 2 | 3;
   themedRun: ThemedRun | null;
   cleanRuns: number;
@@ -154,14 +154,14 @@ export interface RoundState {
   promptRemainingMs: number;
   successRemainingMs: number;
   countdownRemainingMs: number;
-  countdownKind: 'start' | 'resume';
   score: number;
   completions: number;
   errors: number;
   timeouts: number;
   streak: number;
   bestStreak: number;
-  multiplier: number;
+  scoringVersion: string;
+  lastStreakAward: number;
   lastAward: number;
   promptHadError: boolean;
   remainingBag: GamePrompt[];
@@ -171,7 +171,7 @@ export interface RoundState {
 
 export type RoundEvent =
   | { type: 'start'; countdown?: boolean }
-  | { type: 'pause' | 'resume' }
+  | { type: 'blur' }
   | { type: 'tick'; elapsedMs: number }
   | { type: 'keyDown'; code: string; key?: string; repeat?: boolean; isComposing?: boolean }
   | { type: 'keyUp'; code: string };

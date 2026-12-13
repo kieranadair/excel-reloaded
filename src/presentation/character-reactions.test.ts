@@ -5,13 +5,13 @@ import { createCharacterReactions } from './character-reactions';
 import { characterIds, characters } from './character';
 
 function playing() {
-  return roundReducer(createRound({ prompts: [CHORD_PROMPTS[0]], random: () => 0 }), { type: 'start' });
+  return roundReducer(createRound({ prompts: [CHORD_PROMPTS[0]], random: () => 0, rewardRandom: () => 0 }), { type: 'start' });
 }
 
-it('chooses a signature only on a multiplier increase and remembers each character across recovery/replay', () => {
+it('chooses a signature on every five-clean bonus and remembers each character across recovery/replay', () => {
   const reactions = createCharacterReactions(() => 0);
   const before = { ...playing(), completions: 4, streak: 4 };
-  const earned = { ...before, completions: 5, streak: 5, multiplier: 2 };
+  const earned = { ...before, completions: 5, streak: 5, lastStreakAward: 50_000 };
   for (const character of characterIds) {
     const first = reactions.observe(before, earned, character)!;
     expect(first.signatureIndex).toBe(0);
@@ -20,7 +20,7 @@ it('chooses a signature only on a multiplier increase and remembers each charact
     expect(reactions.reset().action).toBe('idle');
     const recovered = reactions.observe(before, earned, character)!;
     expect(recovered.signatureIndex).toBe(1);
-    const next = reactions.observe({ ...earned, multiplier: 2 }, { ...earned, completions: 10, multiplier: 3 }, character)!;
+    const next = reactions.observe({ ...earned, lastStreakAward: 50_000 }, { ...earned, completions: 10, lastStreakAward: 50_000 }, character)!;
     expect(next.signatureIndex).toBe(0);
   }
 });
@@ -37,14 +37,14 @@ it('varies basic reactions without turning ordinary/run/higher-streak successes 
   const second = reactions.observe(before, completed, 'max-cells')!;
   expect(first.basicIndex).not.toBe(second.basicIndex);
   expect(first.signatureIndex).toBeUndefined();
-  const milestone = { ...before, completions: 1, streak: 30, multiplier: 4, milestones: [{ id: '30', kind: 'streak' as const, text: 'UNSTOPPABLE', bonus: 0 }] };
-  expect(reactions.observe({ ...before, multiplier: 4 }, milestone, 'max-cells')).toMatchObject({ action: 'milestone' });
-  expect(reactions.observe({ ...before, multiplier: 4 }, milestone, 'max-cells')!.signatureIndex).toBeUndefined();
+  const milestone = { ...before, completions: 1, streak: 30, lastStreakAward: 0, milestones: [{ id: '30', kind: 'streak' as const, text: 'UNSTOPPABLE', bonus: 0 }] };
+  expect(reactions.observe({ ...before, lastStreakAward: 0 }, milestone, 'max-cells')).toMatchObject({ action: 'milestone' });
+  expect(reactions.observe({ ...before, lastStreakAward: 0 }, milestone, 'max-cells')!.signatureIndex).toBeUndefined();
 });
 
 it('uses an isolated default random source and never mutates authoritative gameplay', () => {
   const before = { ...playing(), completions: 4, streak: 4 };
-  const earned = { ...before, completions: 5, streak: 5, multiplier: 2 };
+  const earned = { ...before, completions: 5, streak: 5, lastStreakAward: 50_000 };
   const snapshot = JSON.stringify([before, earned]);
   const gameplayRandom = vi.spyOn(Math, 'random').mockImplementation(() => { throw new Error('Gameplay RNG consumed'); });
   try {
@@ -103,7 +103,7 @@ it('keeps speech optional, absent on individual keys and misses, and subordinate
   const eager = createCharacterReactions(() => 0);
   expect(eager.observe(base, { ...base, acceptedKeys: ['Control'] }, 'nia-array')!.catchphrase).toBeUndefined();
   expect(eager.observe(base, { ...base, errors: 1 }, 'nia-array')!.catchphrase).toBeUndefined();
-  const signature = eager.observe({ ...base, completions: 4, streak: 4 }, { ...base, completions: 5, streak: 5, multiplier: 2 }, 'nia-array')!;
+  const signature = eager.observe({ ...base, completions: 4, streak: 4 }, { ...base, completions: 5, streak: 5, lastStreakAward: 50_000 }, 'nia-array')!;
   expect(signature.signatureIndex).toBeDefined();
   expect(signature.catchphrase).toBeUndefined();
   eager.reset();

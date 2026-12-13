@@ -61,8 +61,9 @@ The 1.1-second display of the completed sheet before the next prompt.
 Round time continues; the next prompt's own deadline has not started.
 
 **Active time**:
-Elapsed gameplay time excluding pause and resume countdown. Drives round
-and prompt deadlines, difficulty bands and automatic background rotation.
+Elapsed gameplay time excluding initial countdown and results. Focus loss
+does not stop it. Drives round/prompt deadlines, difficulty bands and
+automatic background rotation.
 
 **Milestone**:
 An earned streak or achievement threshold with a major arcade callout.
@@ -81,13 +82,14 @@ A character-specific celebration earned at a streak reward threshold. Its visual
 **Timed Out**:
 A challenge whose execution window expired before completion. It is distinct from an incorrect keypress; there is no player-controlled skip.
 
-**Multiplier progress**:
-Progress from clean challenge completions towards the next streak multiplier. A miss or timeout clears it; finishing a challenge containing a miss does not rebuild it.
+**Five-clean progress**:
+Clean challenge completions toward the next **Five-clean reward**, always
+requiring five. A miss or timeout clears incomplete progress.
 
 **Round award**:
-A grouped record of an actually earned flawless-run bonus or streak
-milestone in the current round. Repeated achievements accumulate counts;
-only run awards carry bonus points, already included in the final score.
+An individual earned flawless-run or five-clean bonus in the current round.
+Its name and points appear as an accomplishment; the bonus is already in
+the final score. Repeated achievements remain separate earned occurrences.
 
 **Results reveal**:
 The unskippable end-of-round explosion and score count-up before statistics,

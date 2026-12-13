@@ -14,7 +14,7 @@ export function createCharacterPlayback(characterId: BlockCharacterId, initial: 
     observe(next: CharacterReaction) {
       if (next.id === lastEventId) return;
       lastEventId = next.id;
-      if (reaction.signatureIndex !== undefined && elapsedMs < getCharacterClip(characterId, reaction).durationMs && next.signatureIndex === undefined && next.action !== 'miss') return;
+      if (!next.reset && reaction.signatureIndex !== undefined && elapsedMs < getCharacterClip(characterId, reaction).durationMs && next.signatureIndex === undefined && next.action !== 'miss') return;
       reaction = next;
       elapsedMs = 0;
     },

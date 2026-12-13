@@ -15,7 +15,7 @@ export function RunIntroduction({ run, phase, bonus, suppressed }: { run: Themed
     return () => window.clearTimeout(timeout);
   }, [runKey]);
   useEffect(() => {
-    if (phase === 'paused' || phase === 'countdown' || phase === 'results' || phase === 'ready' || suppressed) setVisible(false);
+    if (phase === 'countdown' || phase === 'results' || phase === 'ready' || suppressed) setVisible(false);
   }, [phase, suppressed]);
   if (!run || !visible || !run.flawless || suppressed || bonus > 0 || (phase !== 'playing' && phase !== 'success')) return null;
   return <div className="run-introduction" role="status">

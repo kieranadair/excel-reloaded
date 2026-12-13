@@ -96,7 +96,7 @@ it('chooses a different lazy-loaded track for the next round', async () => {
   audio.dispose();
 });
 
-it('pauses immediately with the game, resumes the same track, and fades only at round end', async () => {
+it('mutes immediately when presentation stops, resumes the same track, and fades only at round end', async () => {
   vi.useFakeTimers();
   const audio = setup();
   const music = FakeAudio.instances[0];
@@ -159,7 +159,7 @@ it('ignores an old priming promise after the track changes', async () => {
 });
 
 
-it('plays from the initial countdown, stays silent in menus, and preserves pause and replay audio boundaries', async () => {
+it('plays from the initial countdown, stays silent in menus, and mutes while unfocused without pausing gameplay and preserves replay boundaries', async () => {
   vi.useFakeTimers();
   const audio = setup();
   const music = FakeAudio.instances[0];
@@ -180,24 +180,24 @@ it('plays from the initial countdown, stays silent in menus, and preserves pause
   expect(session.round.phase).toBe('countdown');
   expect(music.play.mock.calls.length).toBeGreaterThan(1);
   music.currentTime = 1;
-  session = sessionReducer(session, { type: 'pause' });
+  session = sessionReducer(session, { type: 'blur' });
   sync();
   const pausedCalls = music.play.mock.calls.length;
   session = sessionReducer(session, { type: 'tick', elapsedMs: 10000 });
   sync();
   expect(music.play.mock.calls.length).toBe(pausedCalls);
-  session = sessionReducer(session, { type: 'resume' });
+  session = sessionReducer(session, { type: 'focus' });
   sync();
   expect(music.play.mock.calls.length).toBeGreaterThan(pausedCalls);
   expect(music.currentTime).toBe(1);
   session = sessionReducer(session, { type: 'tick', elapsedMs: 3000 });
   sync();
-  session = sessionReducer(session, { type: 'pause' });
+  session = sessionReducer(session, { type: 'blur' });
   sync();
   const playingPauseCalls = music.play.mock.calls.length;
-  session = sessionReducer(session, { type: 'resume' });
+  session = sessionReducer(session, { type: 'focus' });
   sync();
-  expect(music.play.mock.calls.length).toBe(playingPauseCalls);
+  expect(music.play.mock.calls.length).toBeGreaterThan(playingPauseCalls);
   session = sessionReducer(session, { type: 'tick', elapsedMs: 3000 });
   sync();
   expect(music.play.mock.calls.length).toBeGreaterThan(playingPauseCalls);

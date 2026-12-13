@@ -1,6 +1,6 @@
 Repeatable five-clean streak rewards
 
-Status: Accepted planning, 2026-12-13; not implemented in the live game.
+Status: Implemented in source 2026-12-13; publication/user checks pending.
 
 Context
 The owner prefers frequent, understandable arcade rewards over escalating

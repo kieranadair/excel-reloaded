@@ -1,6 +1,6 @@
 Continuous play without pause
 
-Status: Accepted planning, 2026-12-13; not implemented.
+Status: Implemented in source 2026-12-13; publication/user checks pending.
 
 Context
 During battle planning the owner removed pause globally, including solo.
@@ -22,4 +22,4 @@ Do not change initial countdown, scoring, or music/sound preferences by
 inference. Hidden rendering may still suspend to save resources; elapsed
 gameplay time must be reconciled on return. Hidden audio and results reveal
 presentation policy should be specified explicitly when implementing this.
-The accepted runtime still uses pause until that implementation is delivered.
+The previously published release still uses pause until this source is deployed.

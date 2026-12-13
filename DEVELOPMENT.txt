@@ -32,8 +32,8 @@ Offline audits resolve generated asset URLs; they do not execute the game.
 NAVIGATION
 src/game/round.ts owns progression, recognition, timing and grouped awards.
 src/game/session.ts owns menus, selection, reveal clock and replay gating.
-src/game/results.ts configures score reveal phases; multiplier.ts owns the
-shared scoring/progress stages. character-selection.ts owns roster IDs/grid.
+src/game/results.ts configures score reveal phases; round-config.ts owns fixed
+five-clean reward size, bonus and scoring version. character-selection.ts owns roster IDs/grid.
 src/game/content.ts integrates finance-content.ts, formula-content.ts,
 audit-content.ts, workbook-content.ts and pivot-content.ts curriculum.
 PivotPresentation.tsx shows creation and automatic field setup. Scripted sheet
@@ -46,8 +46,8 @@ src/presentation/challenge-headlines.ts holds one headline per entry.
 src/presentation/background* owns patterns, palettes, worker and provenance.
 src/presentation/character.ts owns names, lines and signature configuration.
 character-reactions.ts owns character reaction/catchphrase cadence and repeat
-history; character-catchphrases.ts owns authored lines. announcer.ts owns
-ranked display ladders and themed popup variation. cosmetic-random.ts keeps
+history; character-catchphrases.ts owns authored lines. announcer.ts combines earned rewards for the popup; game/reward-callouts.ts
+selects and records their names without consuming challenge randomness. cosmetic-random.ts keeps
 these choices independent of gameplay sampling. CharacterFigure.tsx renders
 layered block geometry from assets/characters/block-motion.json; its
 block-provenance.json records adopted art/moves and approvals. character-motion.ts selects clips and owns timing metadata. The small

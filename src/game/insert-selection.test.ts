@@ -33,12 +33,11 @@ for (const column of [false, true]) describe(column ? 'insert one column through
     expect(state.phase).toBe('success');
     expect(state.errors).toBe(0);
   });
-  it('preserves the dialog path after a wrong key and pause', () => {
+  it('preserves the dialog path after a wrong key and focus loss', () => {
     let state = insertChord(start(column));
     state = releaseAll(press(state, 'Enter'));
     expect(state.acceptedKeys).toHaveLength(1);
-    state = roundReducer(state, { type: 'pause' });
-    state = roundReducer(state, { type: 'resume' });
+    state = roundReducer(state, { type: 'blur' });
     state = roundReducer(state, { type: 'tick', elapsedMs: 3000 });
     state = releaseAll(press(state, column ? 'KeyC' : 'KeyR'));
     state = press(state, 'Enter');

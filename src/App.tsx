@@ -12,7 +12,7 @@ import { createAnnouncer, type AnnouncerCallout } from './presentation/announcer
 import { ArcadeAvatar } from './components/ArcadeAvatar';
 import { ArcadeBackdrop } from './components/ArcadeBackdrop';
 import { advanceBackground, backgroundRenderLimits, type BackgroundSelection, type BackgroundReaction } from './presentation/backgrounds';
-import { MultiplierProgress } from './components/MultiplierProgress';
+import { StreakProgress } from './components/StreakProgress';
 import { AnimatedScore } from './components/AnimatedScore';
 import { createArcadeAudio } from './presentation/audio';
 import { loadPreferences, savePreferences } from './presentation/preferences';
@@ -22,27 +22,6 @@ const GO_DISPLAY_MS = 350;
 function formatClock(milliseconds: number) {
   const seconds = Math.ceil(milliseconds / 1000);
   return `${Math.floor(seconds / 60).toString().padStart(2, '0')}:${(seconds % 60).toString().padStart(2, '0')}`;
-}
-
-function RoundOverlay({ state, onResume }: {
-  state: RoundState;
-  onResume: () => void;
-}) {
-  if (state.phase !== 'paused') return null;
-
-  return (
-    <section className={`round-overlay overlay-${state.phase}`} aria-label="Round controls">
-      <div className="overlay-card">
-        {state.phase === 'paused' && <>
-          <p className="eyebrow">TAKE A BREATHER</p>
-          <h1>ROUND<br /><span>PAUSED</span></h1>
-          <p>Your time and progress are waiting for you.</p>
-          <button className="primary-button" onClick={onResume}>Resume <span aria-hidden="true">↗</span></button>
-          <p className="overlay-note">A three-second countdown gets you back in.</p>
-        </>}
-      </div>
-    </section>
-  );
 }
 
 type RibbonNumberFormat = 'currency' | 'percentage' | 'number' | 'accounting';
@@ -215,23 +194,28 @@ export default function App() {
     const nextState = nextSession.round;
     const starting = previousSession.screen === 'selection' && nextSession.screen === 'round';
     if (starting) {
-      announcer.startRound();
       const track = audioRef.current?.startRound();
       if (track) setMusicTitle(track.title ?? 'Music');
       lastTimeRef.current = performance.now();
       setErrorVisible(false);
       setCelebration(null);
     }
-    const reaction = starting ? characterReactions.reset() : characterReactions.observe(previous, nextState, nextSession.characterId);
-    if (nextState.completions > previous.completions) {
+    const reaction = starting ? characterReactions.reset() : nextSession.visible ? characterReactions.observe(previous, nextState, nextSession.characterId) : null;
+    if (event.type === 'blur') {
+      setCelebration(null);
+      setBackgroundReaction(null);
+      setAvatarFeedback(characterReactions.reset());
+      setErrorVisible(false);
+    }
+    if (nextSession.visible && nextState.completions > previous.completions) {
       setCelebration(announcer.callout(nextState));
       const milestone = nextState.milestones.find(item => item.kind === 'run') ?? nextState.milestones[0];
       backgroundReactionIdRef.current += 1;
       setBackgroundReaction({ id: backgroundReactionIdRef.current, kind: milestone?.kind ?? 'complete' });
       audioRef.current?.play(milestone?.kind ?? 'complete');
-    } else if (nextState.errors > previous.errors || nextState.timeouts > previous.timeouts) {
+    } else if (nextSession.visible && (nextState.errors > previous.errors || nextState.timeouts > previous.timeouts)) {
       audioRef.current?.play('miss');
-    } else if (nextState.acceptedKeys.length > previous.acceptedKeys.length) {
+    } else if (nextSession.visible && nextState.acceptedKeys.length > previous.acceptedKeys.length) {
       audioRef.current?.play('accepted');
     }
     if (reaction) setAvatarFeedback(reaction);
@@ -257,9 +241,9 @@ export default function App() {
     if (elapsedMs > 0) dispatch({ type: 'tick', elapsedMs });
   }, [dispatch]);
 
-  const pause = useCallback(() => {
+  const focusLost = useCallback(() => {
     syncTime();
-    dispatch({ type: 'pause' });
+    dispatch({ type: 'blur' });
   }, [dispatch, syncTime]);
 
   useEffect(() => {
@@ -294,32 +278,32 @@ export default function App() {
     };
     const focusReturned = () => {
       if (document.hidden || !document.hasFocus()) return;
-      lastTimeRef.current = performance.now();
+      syncTime();
       dispatch({ type: 'focus' });
     };
     const visibilityChanged = () => {
-      if (document.hidden) pause();
+      if (document.hidden) focusLost();
       else focusReturned();
     };
     window.addEventListener('keydown', keyDown);
     window.addEventListener('keyup', keyUp);
-    window.addEventListener('blur', pause);
+    window.addEventListener('blur', focusLost);
     window.addEventListener('focus', focusReturned);
     document.addEventListener('visibilitychange', visibilityChanged);
     return () => {
       window.removeEventListener('keydown', keyDown);
       window.removeEventListener('keyup', keyUp);
-      window.removeEventListener('blur', pause);
+      window.removeEventListener('blur', focusLost);
       window.removeEventListener('focus', focusReturned);
       document.removeEventListener('visibilitychange', visibilityChanged);
     };
-  }, [dispatch, pause, syncTime]);
+  }, [dispatch, focusLost, syncTime]);
 
   useEffect(() => {
     const misses = state.errors + state.timeouts;
     if (misses === seenMissesRef.current) return;
     seenMissesRef.current = misses;
-    if (misses === 0) return;
+    if (misses === 0 || !session.visible) return;
     setErrorVisible(true);
     const timeout = window.setTimeout(() => setErrorVisible(false), 300);
     return () => window.clearTimeout(timeout);
@@ -340,7 +324,7 @@ export default function App() {
   useEffect(() => {
     savePreferences(preferences);
     audioRef.current?.setPlayback({ musicEnabled, soundsEnabled, ...sessionPlayback(session) });
-  }, [preferences, musicEnabled, soundsEnabled, session.screen, state.phase, state.countdownKind]);
+  }, [preferences, musicEnabled, soundsEnabled, session.screen, session.visible, state.phase]);
 
   const togglePreference = (key: keyof typeof preferences) => {
     audioRef.current?.unlock();
@@ -348,25 +332,18 @@ export default function App() {
     (document.activeElement as HTMLElement | null)?.blur();
   };
 
-  const resumeRound = () => {
-    audioRef.current?.unlock();
-    lastTimeRef.current = performance.now();
-    dispatch({ type: 'resume' });
-    (document.activeElement as HTMLElement | null)?.blur();
-  };
-  const successfulSheet = state.phase === 'success' || (['paused', 'countdown'].includes(state.phase) && state.successRemainingMs > 0);
+  const successfulSheet = state.phase === 'success';
   const activeRound = ['playing', 'success', 'countdown'].includes(state.phase);
   const promptTimeFraction = Math.max(0, Math.min(1, state.promptRemainingMs / state.prompt.deadlineMs));
 
   return (
-    <div className={`game-shell${state.phase === 'paused' || state.phase === 'countdown' ? ' presentation-paused' : ''}`}>
-      <ArcadeBackdrop presetId={background.presetId} paletteIndex={background.paletteIndex} reaction={backgroundReaction} paused={session.screen === 'round' && state.phase !== 'playing' && state.phase !== 'success'} />
+    <div className={`game-shell${!session.visible || state.phase === 'countdown' ? ' presentation-paused' : ''}`}>
+      <ArcadeBackdrop presetId={background.presetId} paletteIndex={background.paletteIndex} reaction={backgroundReaction} paused={!session.visible || (session.screen === 'round' && state.phase !== 'playing' && state.phase !== 'success')} />
       <header className="site-header">
         <div className="brand" aria-label="EXCELRELOADED">EXCEL<span>RELOADED</span><small>EXCEL AT FULL THROTTLE</small></div>
         <nav className="header-controls" aria-label="Game controls">
           <button onClick={() => togglePreference('musicEnabled')} title={`Track: ${musicTitle}`} aria-pressed={musicEnabled}>Music: {musicEnabled ? 'ON' : 'OFF'}</button>
           <button onClick={() => togglePreference('soundsEnabled')} aria-pressed={soundsEnabled}>Sounds: {soundsEnabled ? 'ON' : 'OFF'}</button>
-          <button onClick={pause} disabled={!activeRound}>Pause <span className="keyboard-hint" aria-hidden="true">ESC</span></button>
         </nav>
       </header>
       {session.screen !== 'round' && <ArcadeMenu screen={session.screen} mode={session.mode} characterId={session.characterId} />}
@@ -390,24 +367,23 @@ export default function App() {
           <div className="right-column">
             <section className="score-panel" aria-label="Round score">
               <div className="score-label">SCORE</div>
-              <AnimatedScore score={state.score} paused={state.phase === 'paused' || state.phase === 'countdown'} />
+              <AnimatedScore score={state.score} paused={!session.visible || state.phase === 'countdown'} />
               <div className="round-stats">
-                <div><span>STREAK / MULTI</span><strong>{state.streak} / {state.multiplier}×</strong><MultiplierProgress streak={state.streak} /></div>
+                <div><span>CLEAN STREAK</span><strong>{state.lastStreakAward ? 5 : state.streak % 5} / 5</strong><StreakProgress streak={state.streak} awarded={state.lastStreakAward > 0} /></div>
                 <div><span>ROUND</span><strong className="round-clock">{formatClock(state.roundRemainingMs)}</strong></div>
               </div>
               <div className="live-stat-row"><span>{state.completions} COMPLETED</span></div>
             </section>
-            <ArcadeAvatar characterId={session.characterId} reaction={avatarFeedback} run={state.themedRun} runBonus={state.lastRunAward} award={state.lastAward + state.lastRunAward} streak={state.streak} paused={state.phase === 'paused' || state.phase === 'countdown'} />
+            <ArcadeAvatar characterId={session.characterId} reaction={avatarFeedback} run={state.themedRun} runBonus={state.lastRunAward} award={state.lastAward + state.lastRunAward + state.lastStreakAward} streak={state.streak} paused={!session.visible || state.phase === 'countdown'} />
           </div>
-          <RoundOverlay state={state} onResume={resumeRound} />
         </div>
       </main>}
-      {session.screen === 'round' && state.phase === 'results' && <ResultsScreen state={state} characterId={session.characterId} elapsedMs={session.resultsElapsedMs} paused={session.resultsSuspended} />}
+      {session.screen === 'round' && state.phase === 'results' && <ResultsScreen state={state} characterId={session.characterId} elapsedMs={session.resultsElapsedMs} paused={!session.visible} />}
       {session.screen === 'round' && (state.phase === 'countdown' || (state.phase === 'playing' && state.roundRemainingMs > (state.options.durationMs ?? 90_000) - GO_DISPLAY_MS)) && <div className="arcade-countdown" role="status" aria-live="assertive">
         <span>{state.phase === 'countdown' ? Math.max(1, Math.ceil(state.countdownRemainingMs / 1000)) : 'GO!'}</span>
       </div>}
       {session.screen === 'round' && <RunIntroduction suppressed={Boolean(celebration)} run={state.themedRun} phase={state.phase} bonus={state.lastRunAward} />}
-      {session.screen === 'round' && celebration && state.phase === 'success' && <div key={celebration.completion} className="screen-celebration" data-kind={celebration.kind} aria-hidden="true">{celebration.text}{celebration.detail && <span className="announcer-detail">{celebration.detail}</span>}{celebration.kind === 'run' && <small>FLAWLESS RUN · +{celebration.bonus.toLocaleString('en-US')} BONUS</small>}</div>}
+      {session.screen === 'round' && celebration && state.phase === 'success' && <div key={celebration.completion} className="screen-celebration" data-kind={celebration.kind} aria-hidden="true">{celebration.text}{celebration.detail && <span className="announcer-detail">{celebration.detail}</span>}<small>{celebration.kind === 'run' ? 'FLAWLESS RUN' : 'FIVE CLEAN'} · +{celebration.bonus.toLocaleString('en-US')} BONUS</small></div>}
       {errorVisible && activeRound && <div key={state.errors + state.timeouts} className="mistake-flash" aria-hidden="true">✕</div>}
     </div>
   );

@@ -103,27 +103,24 @@ describe('keyboard-built formulas', () => {
     expect(state.phase).toBe('success');
   });
 
-  it('ignores repeated/composing input and retains progress through pause while blocking stale modifiers', () => {
+  it('ignores repeated/composing input and retains progress through focus loss without extra time', () => {
     let state = tap(start(), 'Equal', '=');
     state = roundReducer(state, { type: 'keyDown', code: 'KeyA', key: 'a', isComposing: true });
     expect(state.acceptedKeys.length).toBe(1);
     state = down(state, 'KeyA', 'a');
     state = roundReducer(state, { type: 'keyDown', code: 'KeyA', key: 'a', repeat: true });
     expect(state.acceptedKeys.length).toBe(2);
-    state = roundReducer(state, { type: 'pause' });
+    state = roundReducer(state, { type: 'blur' });
     state = roundReducer(state, { type: 'tick', elapsedMs: 20_000 });
-    expect(state.promptRemainingMs).toBe(30_000);
-    state = roundReducer(state, { type: 'resume' });
-    state = down(state, 'ShiftLeft');
+    expect(state.promptRemainingMs).toBe(10_000);
+    state = up(state, 'KeyA');
     state = roundReducer(state, { type: 'tick', elapsedMs: 3_000 });
-    state = tap(state, 'KeyV', 'V');
     expect(state.acceptedKeys.length).toBe(2);
-    state = up(state, 'ShiftLeft');
     for (const letter of 'VERAGE') state = tap(state, `Key${letter}`, letter);
     state = tap(state, 'Digit9', '(');
     state = finish(selectRange(state));
     expect(state.phase).toBe('success');
-    expect(state.streak).toBe(0);
+    expect(state.streak).toBe(1);
   });
 
   it('uses the same input steps for a second function supplied entirely as content', () => {
@@ -152,10 +149,9 @@ describe('keyboard-built formulas', () => {
     expect(state.score).toBe(0);
   });
 
-  it('does not treat a previously accepted letter held during countdown as fresh rollover input', () => {
-    let state = tap(tap(start(), 'Equal', '='), 'KeyA', 'a');
-    state = roundReducer(state, { type: 'pause' });
-    state = roundReducer(state, { type: 'resume' });
+  it('does not treat a previously accepted letter held across focus loss as fresh rollover input', () => {
+    let state = down(tap(start(), 'Equal', '='), 'KeyA', 'a');
+    state = roundReducer(state, { type: 'blur' });
     state = down(state, 'KeyA', 'a');
     state = roundReducer(state, { type: 'tick', elapsedMs: 3_000 });
     state = tap(state, 'KeyV', 'v');

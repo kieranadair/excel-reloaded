@@ -54,24 +54,26 @@ automatic 20-second active-play rotation keeps it varied.
 Favourite references: Fractal overdose, Acid xerox, Seahorse spiral,
 Psychotropic ink and Chrome eclipse in the same fluorescent palette family.
 
-A slash-segment bar under streak/multiplier fills once per clean challenge.
-Stages require five, five and ten clean completions toward 2x, 3x and 4x;
-4x remains full MAX. Miss/timeout empties it; recovered mistaken prompts
-earn points without rebuilding.
+A five-segment bar and counter fill once per clean full challenge. Every five
+clean completions earn 50,000 points, a random solo callout and a character
+signature, then the next group starts. No multipliers or ranked streak tiers.
+Miss/timeout resets incomplete progress; recovered mistaken prompts earn
+ordinary points without rebuilding. Longest uninterrupted streak is retained.
+Ordinary score is base points times one plus the remaining-window fraction.
+Scoring version five-clean-v1 separates this from the older multiplier game.
 
 Characters share varied small reactions and have six individual signature
-moves triggered by multiplier increases, including rebuilding a streak.
-Signature choices are cosmetic and avoid immediate repeats per character;
-selection lasts for the current session only.
+moves triggered by each five-clean bonus, including rebuilding after a miss.
+Cosmetic choices avoid immediate repeats and do not affect challenge sampling.
+Character selection lasts for the current session only.
 
 Ordinary completions show sheet feedback, avatar reactions and large
 rising points. Eight character-specific pools supply occasional catchphrases,
 with at least three completions between lines and no immediate phrase repeat.
-Viewport-wide announcer callouts celebrate earned streak milestones and
-five-challenge themed runs. A per-round XL or CELL ladder escalates at
-5/10/20/30 clean completions, with higher ranks at 50/75. Random thematic
-run wording and occasional streak subtitles add variety without extra points.
-Canonical CELL ranks remain stable in results awards.
+Viewport-wide callouts celebrate every five clean completions and completed
+five-challenge themed runs. Names vary without a ranked ladder and are recorded
+when earned, so popups and result accomplishments match. A simultaneous ring
+and streak award grants each bonus once; both are already in the final score.
 A run introduces itself full-screen, docks near the avatar and fills a
 success counter/halo across five distinct challenges of one basic theme:
 formatting, sheet structure, navigation/references, copying/pasting or formulas.
@@ -82,17 +84,18 @@ finish earns the combined unmultiplied base points once and a major bonus effect
 
 Fourteen bundled Pixabay tracks play one at a time, randomly selected
 without immediate repeats when character selection starts the countdown.
-Menus remain silent. Pause retains position; results
+Menus remain silent. Unfocused presentation is muted without freezing the
+gameplay clock; returning resumes the same track if play remains. Results
 fade out over one second. Independent Music/Sounds preferences persist.
 No score history, personal best storage, accounts, backend, leaderboards
-or multiplayer. Online competition requires a future architecture decision.
+or multiplayer yet. Accepted online architecture remains pending implementation.
 
 Round end freezes scoring, shows a one-second explosion and a two-second
 count-up from zero to the final score. Statistics and named awards then
 appear with Play Again. Completed challenges, best streak, Misses and
-Timed Out are shown; no grade or Skip. Repeated flawless-run awards group
-counts and bonus totals already included in the score. Streak milestones
-show earned counts without extra bonuses. Award history lasts one round.
+Timed Out are shown; no grade or Skip. The accomplishments section lists each
+earned name and its bonus in massive text, including repeated occurrences.
+All amounts are already in the final score. Award history lasts one round.
 The reveal cannot be skipped; fresh Enter afterwards returns to character
 selection, and another fresh Enter starts the next countdown.
 
@@ -105,4 +108,15 @@ Seven additional characters share Max-like articulated block geometry
 in selection and play, with six approved two-second power performances
 each: distinct blasts, projectiles, in-plane spins, leaps and themed effects.
 Ordinary keypresses do not truncate a signature; misses interrupt it and
-pause/focus freezes its clock. Original Max remains unchanged.
+focus loss clears in-flight celebrations instead of replaying them on return.
+Original Max remains unchanged.
+
+There is no gameplay pause button, Escape pause or resume countdown. Round
+and prompt deadlines continue through focus loss/tab switching; held keys
+clear and stale keys require release before reuse. Hidden rendering/audio may
+suspend while elapsed time advances, including timeouts and round end. The
+results reveal waits while unfocused so the reward remains visible. Closing
+the page does not promise continued local execution or a recoverable round.
+
+Source implements the next solo revision; live release/owner acceptance remains
+recorded separately in deployment evidence until publication and user checks.

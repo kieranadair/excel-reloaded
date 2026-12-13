@@ -19,9 +19,9 @@
 .results-awards h2 { margin: 0 0 14px; color: var(--cyan); font: 1000 italic 20px Arial, sans-serif; letter-spacing: 2px; }
 .results-awards ul { list-style: none; padding: 0; margin: 0; max-height: min(28vh, 280px); overflow-y: auto; scrollbar-color: var(--cyan) #12182c; }
 .results-awards li { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 12px 0; border-top: 1px solid #414359; }
-.results-awards li strong { display: block; color: #f3f5ff; font: 1000 italic 19px Arial, sans-serif; }
+.results-awards li strong { display: block; color: #f3f5ff; font: 1000 italic clamp(24px, 2.3vw, 38px)/1.05 Arial, sans-serif; }
 .results-awards li small { display: block; color: #aebbd2; font-size: 10px; letter-spacing: .6px; margin-top: 5px; }
-.results-awards li > span { white-space: nowrap; text-align: right; color: var(--acid); font: 1000 italic 24px Arial, sans-serif; }
+.results-awards li > span { white-space: nowrap; text-align: right; color: var(--acid); font: 1000 italic clamp(26px, 2.4vw, 40px)/1 Arial, sans-serif; }
 .results-no-awards { margin: 24px 0; color: #aebbd2; font-size: 13px; letter-spacing: 1px; }
 .results-bonus-note { color: #96abc6; font-size: 10px; margin: 14px 0 0; }
 .results-replay { animation: results-panel-in .3s ease-out both; }
