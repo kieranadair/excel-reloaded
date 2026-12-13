@@ -78,3 +78,22 @@ Default ?variant=A1; arrows cycle trackers. Existing effect/palette controls
 remain. D source is retained only in branch history.
 Prototype branch at 24f8035, pushed. TypeScript/build/served HTML checks pass;
 user verdict pending, no browser checks or live game changes.
+
+## Iteration — simplified A and bounded checklist, 2026-12-13
+
+User prefers shared checklist (A1); discard A2/A3. Requested removals applied
+in prototype: bottom hit-status line, tiny challenge line under health bars,
+THEMED RUN indicator in input, character captions below both avatars, and
+Same Deck below VS. Health labels still identify players/characters. Avatars
+enlarged within existing arena. Hit callouts now appear over the target only
+occasionally (every sixth simulated completion), not each turn.
+
+Checklist has six fixed grid rows and no scroll container. It follows local
+position: three prior/current/two upcoming after enough progress. During the
+opening it starts at challenge one. Signed RIVAL +n/-n reports difference
+from local position, with an above/below-list cue when rival is outside the
+window. Two gap-demo controls simulate rival +10/-10 without needing a long
+match. No global rule changes inferred from removal of prototype run graphic.
+
+Current branch prototype/battle-presentation d85b5b2, pushed. TypeScript,
+build and served HTML passed; visual confirmation of this refinement pending.
