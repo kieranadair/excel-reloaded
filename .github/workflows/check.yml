@@ -4,15 +4,15 @@ on:
   pull_request:
 permissions:
   contents: read
+concurrency:
+  group: check-${{ github.ref }}
+  cancel-in-progress: false
 jobs:
   check:
     runs-on: ubuntu-latest
     permissions:
       contents: read
       actions: write
-    concurrency:
-      group: check-${{ github.ref }}
-      cancel-in-progress: false
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -24,14 +24,24 @@ jobs:
       - name: Stamp checked production artifact
         if: github.event_name == 'push' && github.ref == 'refs/heads/main' && vars.CF_DEPLOY_ENABLED == 'true' && vars.CF_FREE_PLAN_CONFIRMED == 'true'
         run: node scripts/cloudflare-release.mjs prepare dist
-      - name: Keep only one previous static artifact before upload
+      - name: Preserve the accepted or last published archive before upload
         if: github.event_name == 'push' && github.ref == 'refs/heads/main' && vars.CF_DEPLOY_ENABLED == 'true' && vars.CF_FREE_PLAN_CONFIRMED == 'true'
         uses: actions/github-script@v7
+        env:
+          ACCEPTED_RUN_ID: ${{ vars.CF_ACCEPTED_RUN_ID }}
         with:
           script: |
+            const {pathToFileURL} = require('node:url');
+            const {previousReleaseArtifact} = await import(pathToFileURL(`${process.env.GITHUB_WORKSPACE}/scripts/cloudflare-artifacts.mjs`).href);
             const artifacts = await github.paginate(github.rest.actions.listArtifactsForRepo, {...context.repo, per_page: 100});
-            const releases = artifacts.filter(a => a.name.startsWith('cloudflare-static-')).sort((a,b) => b.created_at.localeCompare(a.created_at));
-            for (const artifact of releases.slice(1)) {
+            const published = async id => {
+              const {data: run} = await github.rest.actions.getWorkflowRun({...context.repo, run_id: id});
+              if (run.conclusion !== 'success' || run.event !== 'push' || run.head_branch !== 'main' || run.path !== '.github/workflows/check.yml') return false;
+              const jobs = await github.paginate(github.rest.actions.listJobsForWorkflowRun, {...context.repo, run_id: id, per_page: 100});
+              return jobs.some(job => job.name === 'deploy' && job.steps?.some(step => step.name === 'Publish checked static game' && step.conclusion === 'success'));
+            };
+            const keep = await previousReleaseArtifact(artifacts, process.env.ACCEPTED_RUN_ID, published);
+            for (const artifact of artifacts.filter(a => a.name.startsWith('cloudflare-static-') && a.id !== keep)) {
               await github.rest.actions.deleteArtifact({...context.repo, artifact_id: artifact.id});
             }
       - uses: actions/upload-artifact@v4

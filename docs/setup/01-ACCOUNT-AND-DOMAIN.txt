@@ -33,7 +33,7 @@ non-billable operation, leave publishing disabled and resolve this first.
 
 Why: public CI and retained archives are different resources; archive storage
 can count against a shared account allowance. This workflow keeps only one
-previous static archive before each upload, then the new one: at most two
+accepted/last published static archive before each upload, then the new one: at most two
 normally, each capped at100MiB uncompressed. Expired artifacts disappear after
 30days. Other repositories may still use the same account's storage budget.
 A full allowance may stop uploads/deployment; that is preferable to a bill.

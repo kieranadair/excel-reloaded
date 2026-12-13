@@ -27,10 +27,12 @@ jobs:
         uses: actions/github-script@v7
         env:
           CHECKED_RUN_ID: ${{ inputs.checked_run_id }}
+          ACCEPTED_RUN_ID: ${{ vars.CF_ACCEPTED_RUN_ID }}
         with:
           script: |
             const id = process.env.CHECKED_RUN_ID;
             if (!/^\d+$/.test(id)) throw new Error('Use the numeric Check run ID');
+            if (id !== process.env.ACCEPTED_RUN_ID) throw new Error('Set CF_ACCEPTED_RUN_ID to this accepted Check run before restoring');
             const {data: run} = await github.rest.actions.getWorkflowRun({...context.repo, run_id: Number(id)});
             const repository = `${context.repo.owner}/${context.repo.repo}`;
             if (run.conclusion !== 'success' || run.event !== 'push' || run.head_branch !== 'main' ||

@@ -68,7 +68,7 @@ uploads the checked artifact. Pull requests cannot publish production.
 Expected stages:
 - check succeeds, including tests, both builds and offline asset audit;
 - release.json is stamped with source commit/run ID and SHA256 asset hashes;
-- only one earlier static archive is retained before the new archive upload;
+- the accepted/last successfully published archive is retained before upload;
 - deploy downloads that exact checked archive and verifies it;
 - superseded main commits skip publishing, preventing stale queued updates;
 - Wrangler publishes the static files to the selected Free account.
@@ -87,7 +87,17 @@ version/deployment identifier. These are release evidence, not player data.
 Run the concise public/browser checks in01; tell the agent the outcome so
 acceptance and deployment evidence can be updated accurately.
 
-8. Daily updates
+8. Pin your accepted release
+After your public checks pass, create/update repository variable
+CF_ACCEPTED_RUN_ID with that release's numeric Check run ID. This protects its
+archive from being displaced by later failed or unaccepted deployments.
+Publishing retains the pinned accepted archive plus the newest candidate.
+Without a pin it retains the latest successfully published archive instead.
+A missing/expired pin stops archive preparation safely; clear the variable or
+recreate the accepted release from Git before trying again. Retention is still
+30days, so the pin does not turn it into an indefinite archive.
+
+9. Daily updates
 Reviewed changes pushed to main run checks and publish only on success. A
 failed check leaves the live game unchanged. Preserve main branch protections
 and require the Check job for pull requests where your account supports it.
