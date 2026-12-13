@@ -52,3 +52,14 @@ https://790c20c046988191b2562d3d0164eda4--3000--preview.chatgpt.site/
 Temporary server; access requires environment ownership and a running machine.
 Checks: prototype TypeScript and Vite production build passed; HTTP HTML
 response checked. No agent browser checks. User appearance/ergonomics pending.
+
+## Iteration — right-hand battle panel, 2026-12-13
+
+User rejected B and C; removed them from the current prototype. Keep A for
+comparison and add D: retain the two-column sheet/input workbench on the left,
+with an A-style arena/health display in a separate panel on its right.
+D is now default (?variant=D), A/D switch with arrows. Both fighters remain
+in the right-hand panel, local left and rival right. Same effects/palette controls.
+Branch prototype/battle-presentation now at 0c79201 (pushed); earlier layouts
+remain in Git history only. TypeScript, build and served HTML checks passed.
+No user verdict on D yet; live game unchanged.
