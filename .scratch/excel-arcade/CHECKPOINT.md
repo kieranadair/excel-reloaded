@@ -2,8 +2,8 @@
 
 Updated 2026-12-13. Release35 accepted; live runtime unchanged.
 Active planning map: .scratch/online-play/map.md.
-Next: issues/11-solo-five-clean-bonus.md under .scratch/online-play/, then
-first-spec scope (09). Results/invitations (07/08) closed: ADR0014.
+Next: issues/09-first-spec-scope.md under .scratch/online-play/.
+Solo bonus (11) closed: ADR0012. Results/invitations (07/08): ADR0014.
 Ready-up links expire unused after 30min; 10s reconnect grace, no pause.
 Local standard CPU; replay same connection. Service failure: no failed result.
 Hosting, anonymous results, core battle and presentation decisions are complete.
@@ -14,7 +14,8 @@ Personal preview port3000 may need restarting; RUN.txt gives commands.
 ADR0013: A arena + solo-proportioned workbench/checklist; avatars stay on sides,
 original specials extend as tailored projectiles; contact popup, no recoil.
 ADR0012: next app round removes solo multiplier/tiered streak rewards for
-repeating five-clean fixed bonuses. Amount NOT chosen. Not implemented yet.
+repeating five-clean 50,000-point bonuses. Large named accomplishments,
+longest streak; separate ring bonuses. Not implemented yet.
 Solo-only shared boards/benchmarks; session battle counters human/CPU split; no saved battle records.
 Best-of-three default, single/best-of-five options; temporary 0–0 between HP.
 Friend link or explicit CPU only: no lobby/fill/takeover. After departure finish

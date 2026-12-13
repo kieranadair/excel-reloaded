@@ -18,11 +18,15 @@ category progression. Battle retains its separate fifteen-line attack pool.
 A miss or timeout resets incomplete clean-streak progress. Recovered prompts
 with mistakes do not count as clean. Incoming battle hits do not break streaks.
 
-The exact solo bonus amount is NOT chosen. Resolve it in the next spec along
-with score/stat/reward accounting and versioning; never silently invent it.
-No change to ordinary speed/base points or separate themed-ring sampling and
-bonus rules is authorized by this decision alone. Their integration must be
-explicit so simultaneous rewards do not double-count.
+Accepted follow-up: fixed bonus is 50,000 points for every group of five.
+Keep ordinary base/speed scoring without multipliers. Preserve separate
+themed-ring sampling and bonus rules. When both rewards occur on the same
+completion, add each once, already included in the final score.
+
+In the existing accomplishments section, list earned callouts in massive text
+with their bonus, for example MODEL MAYHEM +50,000. Use actual earned names
+and amounts rather than a generic Five-clean bonuses × N summary. Longest
+streak may remain a statistic. Remove multiplier statistics and ranked tiers.
 
 Consequences and supersession
 For the coming implementation this replaces ADR0002's score multiplier and

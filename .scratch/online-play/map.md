@@ -81,11 +81,11 @@ User constraints recorded 2026-12-12:
   arena A/shared checklist and move-specific projectile extensions approved;
   ADR0013 captures the result, prototype branch retained without merge.
 
-Next focused session: Choose the solo five-clean bonus amount and accounting. Resolve one human decision
+Next focused session: Choose the first specification scope. Resolve one human decision
 ticket per session. Research branches are backed up and never merged.
 
 Additional next-round solo direction: repeating five-clean fixed bonuses, no
-multiplier/tiered rewards; ADR0012. Bonus amount is a new decision child.
+multiplier/tiered rewards; ADR0012. Bonus amount and results treatment are settled in the decision below.
 
 Cloudflare Free selected for this build after source-backed comparison. User
 will register a custom domain (example excelreloaded.com; not yet purchased or
@@ -100,6 +100,10 @@ remain open. Domain and provider setup are future implementation work.
   ready-up friend links, local standard CPU, 10-second reconnect grace,
   30-minute unused links and replay on the same connection; service failure
   records no failed-battle result.
+
+- [Choose the solo five-clean bonus amount and accounting](issues/11-solo-five-clean-bonus.md):
+  fixed 50,000 each five clean; independent ring bonuses, large named
+  accomplishments and longest streak, separate scoring-rules version.
 
 ## Not yet specified
 
