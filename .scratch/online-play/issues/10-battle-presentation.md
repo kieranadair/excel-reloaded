@@ -4,7 +4,7 @@ Labels: wayfinder:prototype
 Parent: [Public launch, anonymous results and battle mode](../map.md)
 State: Open
 Status: ready-for-human
-Assignee: Unassigned
+Assignee: /root
 Blocked by: [Choose the battle experience](04-battle-experience.md)
 Completion: Not recorded
 
@@ -27,3 +27,28 @@ progress indication without assuming an opponent sheet is needed.
 User judges the prototype; cheap automated checks only, no agent browser QA.
 Temporary files belong in ignored .tmp/; preserve decisions and references in
 this ticket. Hosting/access follows the preview rules and user preference.
+
+## Prototype available — 2026-12-13
+
+Awaiting user verdict; no visual choice accepted yet.
+Branch prototype/battle-presentation, commit b41aa01. Never merge directly.
+Source: .tmp/battle-prototype/ on that branch; RUN.txt has run/build controls.
+Main keeps no prototype source. Local ignored working copy has built dist/.
+
+Three structural options, ?variant=A/B/C:
+A: arena above side-by-side sheet and input.
+B: fighters flank a central stacked workbench.
+C: side-by-side workbench above a lower arena.
+
+All use existing ArcadeAvatar/ArcadeBackdrop assets. Local player always left;
+all eight selectable, mirror switch shows equipment/clothing recolours while
+preserving human skin colours. Existing moves versus added battle projectiles,
+impacts and damage numbers can be switched independently of layout. The added
+battle treatment reuses existing rig moves; it does not claim new authored
+combat choreography. All hits/health/positions are simulated, not networked.
+
+Preview port 3000, hosted personal environment URL:
+https://790c20c046988191b2562d3d0164eda4--3000--preview.chatgpt.site/
+Temporary server; access requires environment ownership and a running machine.
+Checks: prototype TypeScript and Vite production build passed; HTTP HTML
+response checked. No agent browser checks. User appearance/ergonomics pending.
