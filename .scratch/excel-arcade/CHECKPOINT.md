@@ -5,10 +5,10 @@ Active: .scratch/online-play/map.md. Planning only; no implementation tickets.
 Research, hosting, anonymous results and core battle decisions complete.
 Next: Choose the battle presentation (issues/10-battle-presentation.md),
 then advance the map one human decision ticket per session.
-Prototype review: branch prototype/battle-presentation d85b5b2;
+Prototype review: branch prototype/battle-presentation 9ad979b;
 local .tmp/battle-prototype, preview port 3000. B/C/D rejected and removed.
 A layout/shared checklist preferred; labels stripped, avatars enlarged.
-Fixed six-row local-following tracker + signed rival gap; refinement to review.
+Fixed six-row tracker; rival +/-n in top/bottom rival cell, no gap footer.
 
 Accepted hosting: Cloudflare Free, owner-registered custom domain (exact name
 unconfirmed), checked automatic main publication. ADR0009 has full constraints.

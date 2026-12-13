@@ -97,3 +97,12 @@ match. No global rule changes inferred from removal of prototype run graphic.
 
 Current branch prototype/battle-presentation d85b5b2, pushed. TypeScript,
 build and served HTML passed; visual confirmation of this refinement pending.
+
+## Inline rival gap correction — 2026-12-13
+
+User rejects the separate gap section. Remove it. If rival is outside the
+visible window, replace their topmost cell with -n (behind), or bottommost
+cell with +n (ahead). Number remains relative to local current position.
+Other rows retain ticks/current markers; tracker still never scrolls.
+Branch prototype/battle-presentation 9ad979b pushed. TypeScript/build/HTTP
+HTML checks pass; latest appearance awaits user feedback.
