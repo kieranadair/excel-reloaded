@@ -63,3 +63,18 @@ in the right-hand panel, local left and rival right. Same effects/palette contro
 Branch prototype/battle-presentation now at 0c79201 (pushed); earlier layouts
 remain in Git history only. TypeScript, build and served HTML checks passed.
 No user verdict on D yet; live game unchanged.
+
+## Iteration — A with shared-pattern trackers, 2026-12-13
+
+User rejected D. Remove it; retain A's top half unchanged. Bottom sheet/input
+should mirror the solo widths/positions, with a shared-pattern tracker in the
+remaining sidebar space. Prototype now uses solo's 1:.98 sheet/input ratio,
+18–24px internal gap, 260–350px sidebar and 28–38px outer gap.
+Compare three tracker styles on the otherwise identical A layout:
+A1 shared checklist, A2 parallel progress lanes, A3 challenge timeline.
+Each shows the same numbered challenge order and independent completed/current
+markers per player. Demo hits advance the corresponding player's tracker.
+Default ?variant=A1; arrows cycle trackers. Existing effect/palette controls
+remain. D source is retained only in branch history.
+Prototype branch at 24f8035, pushed. TypeScript/build/served HTML checks pass;
+user verdict pending, no browser checks or live game changes.
