@@ -2,16 +2,16 @@
 
 Updated 2026-12-13. Release35 accepted; runtime unchanged.
 Active: .scratch/online-play/map.md. Planning only; no implementation tickets.
-Initial research, launch/operations and anonymous results decisions complete.
-Next: Choose the battle experience (issues/04-battle-experience.md),
+Research, hosting, anonymous results and core battle decisions complete.
+Next: Choose the battle presentation (issues/10-battle-presentation.md),
 then advance the map one human decision ticket per session.
 
 Accepted hosting: Cloudflare Free, owner-registered custom domain (exact name
 unconfirmed), checked automatic main publication. ADR0009 has full constraints.
 Hard A$20–25/month; no paid overage. Solo then ranking then battle priority.
 No accounts/services/domain/workflows provisioned; full spec scope still open.
-Q1–Q26 and remaining battle/lobby/bot decisions are captured in child tickets.
-Results policy: ADR0010 and the closed anonymous-results ticket.
+Q1–Q32 and remaining battle/lobby/bot decisions are captured in child tickets.
+Results: ADR0010. Planned no-pause override: ADR0011; runtime still unchanged.
 Research branches/commits are linked from research tickets; do not merge them.
 
 Start: WORKING_RULES.txt and DEVELOPMENT.txt.

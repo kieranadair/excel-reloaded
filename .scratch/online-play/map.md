@@ -72,7 +72,11 @@ User constraints recorded 2026-12-12:
   top 100, local history, 30-day observed quintile benchmarks and finer category
   splits accepted; basic validation and rate limiting, no player accounts.
 
-Next focused session: Choose the battle experience. Resolve one human decision
+- [Choose the battle experience](issues/04-battle-experience.md):
+  independent shared challenges, deterministic capped attacks and server KO;
+  no pause globally planned, visual layout/animation choice moves to prototype.
+
+Next focused session: Choose the battle presentation. Resolve one human decision
 ticket per session. Research branches are backed up and never merged.
 
 Cloudflare Free selected for this build after source-backed comparison. User
@@ -82,8 +86,7 @@ remain open. Domain and provider setup are future implementation work.
 
 ## Not yet specified
 
-Visual experiments needed to judge the battle spectacle; how public launch
-evidence will determine whether ranking and multiplayer enter the final spec;
+How public launch evidence will determine whether ranking and multiplayer enter the final spec;
 later launch/support lessons that may expose new decisions. Concrete questions
 already ticketed are discovered through open child issues, not repeated here.
 
