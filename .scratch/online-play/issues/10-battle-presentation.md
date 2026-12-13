@@ -147,3 +147,18 @@ HARD RECALC, WORKBOOK WALLOP. Final copy awaits user feedback.
 Controls: Enter/H clean completion for you/rival; X/J miss. D stops auto demo
 so five-completion and reset behaviour can be judged quickly. No browser QA.
 Prototype 749301c pushed. TypeScript/build/served HTML checks passed.
+
+## Contact-timed specials, no defender recoil — 2026-12-13
+
+User requests extending special moves into a clear hit rather than firing the
+ordinary projectile; popup should appear at contact. They explicitly reject
+additional defender recoil because it could confuse simultaneous attacks.
+Prototype now extends each existing signature with 2.4s approach/contact/return
+travel. No special projectile; only damage number and message at 1.0s contact.
+Incoming hits preserve the defender's own animation (normal and special).
+Each player's special presentation is retained independently; ordinary hits
+do not replace it. Own incorrect-input miss reaction remains distinct.
+Contact is cosmetic; accepted health/KO ordering is unchanged. No authored
+new character geometry or final battle choreography has been approved.
+TypeScript/build/served HTML pass; visual confirmation pending.
+Prototype branch f632b2a pushed.
