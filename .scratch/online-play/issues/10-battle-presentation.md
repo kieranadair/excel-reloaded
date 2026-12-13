@@ -122,3 +122,28 @@ global points boards; this revisits earlier eligibility, still tentative.
 Track in Compare scores across solo durations and battles, not a silent final
 change to leaderboard policy. No win/loss storage added in prototype.
 Current prototype ecfd56e pushed. TypeScript/build/HTTP checks pass.
+
+## Five-clean battle specials — 2026-12-13
+
+User likes current presentation and requests 15 random battle lines. They
+propose character specials/messages every five consecutive clean challenges,
+with a five-segment streak bar under each health bar (left/right aligned).
+Prototype now implements that battle cadence, replacing the every-sixth-hit
+callouts and manual special trigger. One segment per clean full challenge;
+5/10/15/etc trigger a random signature and message, avoiding each player's
+immediately previous signature/message. Miss resets own streak; receiving a
+hit never resets it. A fifth segment stays visibly full at a threshold until
+the next completion starts the next group, or a miss clears it.
+Production timeout reset follows existing clean-streak rule; this presentation
+prototype has simulated completions/misses, no actual prompt timeout clock.
+Solo special thresholds are unchanged. Do not infer battle multiplier or ring
+damage policy changes beyond this presentation trigger; specify them later.
+
+Callout pool: CELL STRIKE, GRID BREAKER, RANGE RUPTURE, DIRECT HIT,
+CRITICAL CELL, FULL SHEET FORCE, ABSOLUTE IMPACT, REFERENCE WRECKER,
+PIVOT PUNCH, ARRAY ASSAULT, COLUMN CRUSHER, ROW REAPER, SHEET SHATTER,
+HARD RECALC, WORKBOOK WALLOP. Final copy awaits user feedback.
+
+Controls: Enter/H clean completion for you/rival; X/J miss. D stops auto demo
+so five-completion and reset behaviour can be judged quickly. No browser QA.
+Prototype 749301c pushed. TypeScript/build/served HTML checks passed.
