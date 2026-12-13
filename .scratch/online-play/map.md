@@ -35,7 +35,8 @@ User constraints recorded 2026-12-12:
   Opponent departure should not interrupt play; bot takeover is a candidate.
   Explore both shared-link entry and a public lobby that tries humans first,
   then bot fill. Explicitly explain bot fill/takeover and why. Battles should
-  retain global points eligibility; fair cross-mode comparisons remain undecided.
+  have open records policy: later feedback suggests wins/losses instead of
+  points eligibility; see Compare scores across solo durations and battles.
   Other solo durations are deferred; first launch retains 90-second solo.
   Exact damage, bots, entry flow and network model remain open.
 - Managed, understandable operations; user has limited Railway/database
@@ -76,8 +77,15 @@ User constraints recorded 2026-12-12:
   independent shared challenges, deterministic capped attacks and server KO;
   no pause globally planned, visual layout/animation choice moves to prototype.
 
-Next focused session: Choose the battle presentation. Resolve one human decision
+- [Choose the battle presentation](issues/10-battle-presentation.md):
+  arena A/shared checklist and move-specific projectile extensions approved;
+  ADR0013 captures the result, prototype branch retained without merge.
+
+Next focused session: Compare scores across solo durations and battles. Resolve one human decision
 ticket per session. Research branches are backed up and never merged.
+
+Additional next-round solo direction: repeating five-clean fixed bonuses, no
+multiplier/tiered rewards; ADR0012. Bonus amount is a new decision child.
 
 Cloudflare Free selected for this build after source-backed comparison. User
 will register a custom domain (example excelreloaded.com; not yet purchased or

@@ -48,7 +48,7 @@ imply that Excel would perform that action automatically.
 
 **Clean completion / streak**:
 A prompt finished without mistakes. Consecutive clean completions build the
-streak multiplier; a recovered mistaken prompt earns points but is not clean.
+streak; a recovered mistaken prompt earns points but is not clean.
 
 **Themed run**:
 A sequence of five distinct prompts of one basic theme taken from the remaining bag.
@@ -76,7 +76,7 @@ and Sounds, but there is no visual-effects reduction setting.
 The player's cosmetic arcade persona, with a name, appearance and movement personality. Character choice never changes challenge difficulty, input requirements or scoring.
 
 **Signature move**:
-A character-specific celebration triggered by an increase in the streak multiplier. Its visual performance grants no additional gameplay advantage.
+A character-specific celebration earned at a streak reward threshold. Its visual performance grants no additional gameplay advantage.
 
 **Timed Out**:
 A challenge whose execution window expired before completion. It is distinct from an incorrect keypress; there is no player-controlled skip.
@@ -106,3 +106,8 @@ category; overall score retains the game's points system.
 **Quintile**:
 One of five equally sized portions of an ordered results population. Quintile
 boundaries reflect observed results rather than an assumed bell curve.
+
+**Five-clean reward**:
+A reward earned for each consecutive group of five clean challenge completions.
+After earning it, the next reward requires another five; the target does not
+increase. A mistake or timeout clears progress toward the next reward.

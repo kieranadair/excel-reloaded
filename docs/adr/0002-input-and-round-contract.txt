@@ -1,4 +1,7 @@
 ADR 0002 — Visible input and speed-driven rounds
+Planned overrides: ADR0011 removes pause; ADR0012 replaces multiplier/streak
+reward tiers. Both await implementation; this file still describes release35.
+
 Accepted during planning; final input revisions 2026-12-10.
 
 Context

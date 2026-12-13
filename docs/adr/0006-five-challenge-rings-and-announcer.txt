@@ -1,4 +1,7 @@
 ADR 0006 — Five-challenge rings and cosmetic announcer variety
+Planned override: ADR0012 replaces ranked streak progression with repeatable
+five-clean rewards. Separate themed-ring rules remain unless explicitly changed.
+
 Accepted: user change request 2026-12-11; supersedes ADR 0002 run length/failure handling.
 
 Context

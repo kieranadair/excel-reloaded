@@ -1,31 +1,24 @@
 # EXCELRELOADED resume
 
-Updated 2026-12-13. Release35 accepted; runtime unchanged.
-Active: .scratch/online-play/map.md. Planning only; no implementation tickets.
-Research, hosting, anonymous results and core battle decisions complete.
-Next: Choose the battle presentation (issues/10-battle-presentation.md),
-then advance the map one human decision ticket per session.
-Prototype review: branch prototype/battle-presentation 91dc2f0;
-local .tmp/battle-prototype, preview port 3000. B/C/D rejected and removed.
-A layout/shared checklist preferred; labels stripped, avatars enlarged.
-Fixed six-row tracker; rival +/-n in top/bottom rival cell, no gap footer.
-Legend under PATTERNS, no points header, battle-only occasional hit callouts.
-New bars/specials every 5 clean completions; 15 callouts, no immediate repeats.
-Enter/H completions; X/J misses; D auto-demo toggle. Refinement to review.
-Avatars stay on own side; original special + tailored travelling projectile.
-Damage/message at projectile arrival, no recoil. Move picker/Both specials.
-Battle wins/losses instead of point-board eligibility proposed; ticket07 open.
+Updated 2026-12-13. Release35 accepted; live runtime unchanged.
+Compact now. Active planning map: .scratch/online-play/map.md.
+Next: issues/07-mode-score-comparability.md under .scratch/online-play/.
+Then invitations/lobby/bots (08), solo bonus amount/accounting (11), scope (09).
+Hosting, anonymous results, core battle and presentation decisions are complete.
 
-Accepted hosting: Cloudflare Free, owner-registered custom domain (exact name
-unconfirmed), checked automatic main publication. ADR0009 has full constraints.
-Hard A$20–25/month; no paid overage. Solo then ranking then battle priority.
-No accounts/services/domain/workflows provisioned; full spec scope still open.
-Q1–Q32 and remaining battle/lobby/bot decisions are captured in child tickets.
-Results: ADR0010. Planned no-pause override: ADR0011; runtime still unchanged.
-Research branches/commits are linked from research tickets; do not merge them.
+Battle prototype APPROVED: branch prototype/battle-presentation 91dc2f0.
+Do not merge; source .tmp/battle-prototype/ on branch, local ignored copy.
+Personal preview port3000 may need restarting; RUN.txt gives commands.
+ADR0013: A arena + solo-proportioned workbench/checklist; avatars stay on sides,
+original specials extend as tailored projectiles; contact popup, no recoil.
+ADR0012: next app round removes solo multiplier/tiered streak rewards for
+repeating five-clean fixed bonuses. Amount NOT chosen. Not implemented yet.
+Battle wins/losses versus point boards remains a proposal (ticket07).
 
-Start: WORKING_RULES.txt and DEVELOPMENT.txt.
-Current deployed release/checks: docs/evidence/release.json.
-Product/terms/decisions: DESCRIPTION.txt, GLOSSARY.md, docs/adr/.
-Art workflow: docs/CHARACTERS.txt. Capture/purge: docs/WORKFLOW.txt.
-Full-screen Windows target; cheap automated checks; all browser QA by user.
+Cloudflare Free/custom domain/checked main publishing: ADR0009. Hard A$20–25,
+no paid overage. Anonymous results: ADR0010. No pause planned: ADR0011.
+No Cloudflare services/domain/deploy workflows provisioned. No final spec yet.
+WORKING_RULES.txt now includes visual preferences from this prototype round.
+Start: DEVELOPMENT.txt; product DESCRIPTION.txt; terms GLOSSARY.md; docs/adr/.
+Accepted release/checks: docs/evidence/release.json. Prototype approval is user
+feedback; agent checks were TypeScript/build/HTTP only. All browser QA by user.

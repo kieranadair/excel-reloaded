@@ -1,4 +1,7 @@
 ADR 0008 — Articulated block character direction
+Planned overrides: ADR0012 replaces multiplier-based solo signature triggers;
+ADR0013 adds approved battle presentation. Runtime integration is pending.
+
 Direction and all seven appearances/move sets accepted 2026-12-12.
 Implemented and accepted in public version35: “This looks great. all approved.”
 Supersedes ADR0004's pose-atlas rendering decision for seven additional

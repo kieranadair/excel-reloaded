@@ -1,0 +1,34 @@
+Repeatable five-clean streak rewards
+
+Status: Accepted planning, 2026-12-13; not implemented in the live game.
+
+Context
+The owner prefers frequent, understandable arcade rewards over escalating
+streak tiers. Battle prototype rewards already occur every five clean
+challenges; solo should use the same repeating cadence with a points bonus.
+
+Decision
+In the next implementation round, remove solo score multipliers and tiered
+streak categories. Show a straight counter toward five clean completions.
+Every completed group of five earns a popup, character signature celebration
+and a fixed additive points bonus. Then begin the next group of five:
+5/5/5/5, with no rising requirement or escalating multiplier.
+Reuse existing solo popup content where appropriate; retire ranked streak
+category progression. Battle retains its separate fifteen-line attack pool.
+A miss or timeout resets incomplete clean-streak progress. Recovered prompts
+with mistakes do not count as clean. Incoming battle hits do not break streaks.
+
+The exact solo bonus amount is NOT chosen. Resolve it in the next spec along
+with score/stat/reward accounting and versioning; never silently invent it.
+No change to ordinary speed/base points or separate themed-ring sampling and
+bonus rules is authorized by this decision alone. Their integration must be
+explicit so simultaneous rewards do not double-count.
+
+Consequences and supersession
+For the coming implementation this replaces ADR0002's score multiplier and
+5/10/20 reward ladder, ADR0006's ranked streak-category progression, and
+multiplier-increase signature triggers in ADR0008. Those describe the current
+accepted release until this change is delivered. Keep the game playable while
+planning. New scoring requires a new leaderboard/benchmark rules version;
+do not compare old multiplier scores with new fixed-bonus scores directly.
+No app code or deployment changed when this decision was recorded.

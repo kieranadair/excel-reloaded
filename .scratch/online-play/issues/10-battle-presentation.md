@@ -2,11 +2,11 @@
 
 Labels: wayfinder:prototype
 Parent: [Public launch, anonymous results and battle mode](../map.md)
-State: Open
+State: Closed
 Status: ready-for-human
 Assignee: /root
 Blocked by: [Choose the battle experience](04-battle-experience.md)
-Completion: Not recorded
+Completion: recorded 2026-12-13
 
 ## Question
 
@@ -186,3 +186,15 @@ Move selector and Preview special sample directly; Both specials previews
 overlap without changing progress/health. Five-clean triggers still work.
 Branch prototype/battle-presentation 91dc2f0 pushed. TypeScript/build/HTTP
 checks passed, no browser QA. User review pending; live game unchanged.
+
+## Resolution comment — owner approval, 2026-12-13
+
+User: "This is great" and "Multiplayer is approved." The final A checklist
+layout, original-signature projectile extensions, 15 callouts, repeating-five
+bars and no defender recoil are accepted. Durable policy: ADR0013. Prototype
+source is retained at 91dc2f0 on prototype/battle-presentation; never merge it.
+Approval covers this prototype/presentation, not unresolved records, bot,
+network/service provisioning or overall specification decisions. Live release35
+is unchanged. Owner also adds solo five-clean fixed bonuses for next app round;
+ADR0012 and Choose the solo five-clean bonus amount and accounting capture it.
+Stop for context compaction; next decision is battle versus solo records.

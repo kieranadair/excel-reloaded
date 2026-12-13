@@ -1,0 +1,53 @@
+Battle presentation preserves the solo workbench
+
+Status: Prototype approved by owner, 2026-12-13; production integration pending.
+
+Context
+Comparison of several throwaway layouts showed the owner preferred a shared
+arena above a familiar solo-style workbench, with a compact shared challenge
+tracker. Side-flanking fighters, a bottom arena and a right-hand arena were
+rejected. This is presentation approval, not a completed networked game.
+
+Decision
+Local player is always left and rival right on each client. Keep health bars
+above an arena with larger avatars; keep the solo sheet/input width ratio,
+positions and gaps beneath it. Use the former sidebar space for a checklist.
+Remove redundant character captions, tiny challenge labels under health,
+Same Deck under VS, input THEMED RUN graphic and top battle points display.
+Health labels already identify the characters. Do not repeat this information.
+
+Tracker: six fixed rows, no scrollbar, anchored to the local current pattern.
+After sufficient progress, show three previous, current and two upcoming.
+Both columns show completion/current/upcoming state in the same numbered list.
+If rival is outside the window, replace rival's top cell with -n when behind,
+or bottom cell with +n when ahead; n is relative to local current position.
+Legend MATCHED / PLAYING / NEXT sits immediately beneath PATTERNS, no subtitle
+or separate lead/gap section.
+
+Five-segment bars beneath health are aligned left/right with their players.
+Every five consecutive clean completions triggers a signature and random
+battle message, with no immediate per-player move/message repeat. Mistake or
+timeout clears progress; being hit does not. Keep cosmetic randomness separate
+from damage. Battle popup pool is recorded with the accepted prototype.
+
+Preserve each character's original solo signature on its own side. Enlarge
+and extend that move's effect into a travelling projectile suited to its
+identity: shockwave, card fan, blade arc, grid cage, sound rings, clone swarm,
+gadget pulse and so on. Never move the entire avatar across the arena to land
+a hit. Opposing effects run independently. Damage number/message appear at
+projectile arrival; do not add defender recoil or interrupt its own animation.
+Visual travel does not reverse server health or knockout decisions.
+
+Same-character opponents get an alternate equipment/clothing palette while
+preserving human skin colours and readable identity. No fake 3D inversion.
+
+Evidence and consequences
+Accepted source: Git branch prototype/battle-presentation, commit 91dc2f0,
+.tmp/battle-prototype/. This source has all 48 extension mappings, timing,
+fifteen callouts and controls. It is throwaway: never merge it directly into
+production. It uses simulated hits, fixed demo damage, no network/persistence.
+TypeScript/build/HTTP checks passed; owner approved appearance and direction.
+Author production timing/state/bounds against the final spec with cheap checks.
+Public matchmaking, bot/reconnect and battle records remain open decisions.
+Owner suggested wins/losses rather than global points for battles; that is
+still a proposal to settle, not authorization for account or record storage.
