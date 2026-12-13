@@ -1,11 +1,10 @@
 Online implementation queue
 
-Reference: ../online-play/spec.md. Spec synthesis complete; only tickets01/02
-explicitly authorized and published. Their code is implemented, user check
-pending. Remaining proposed breakdown from /to-tickets awaits approval:
+Reference: ../online-play/spec.md. Spec synthesis complete; tickets01–04 authorized and published.01/02/04 implemented, user check
+pending;03 prepared with owner setup/deployment pending.05–12 remain proposed:
 
-03 Publish public solo — blocked by01,02
-04 Local solo history — blocked by01
+03 Publish public solo — PREPARED; owner configuration/public URL pending
+04 Local solo history — IMPLEMENTED; user check pending
 05 Validated global top100 — blocked by03,04
 06 Leaderboard identity/moderation — blocked by05
 07 Performance benchmarks — blocked by05

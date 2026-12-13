@@ -1,9 +1,9 @@
 # 04: Local solo history
 
 Spec: [Online play](../../online-play/spec.md)
-Status: ready-for-agent
+Status: ready-for-human
 Assignee: /root
-Completion: Not recorded
+Completion: recorded (implementation)
 Owner acceptance: Pending
 Blocked by: 01 Repeatable five-clean rewards
 
@@ -13,8 +13,18 @@ Local solo history through user-visible behaviour and necessary deployment/stora
 
 ## Acceptance criteria
 
-- [ ] Browser-local personal best and last20 completed solo results.
-- [ ] Separate content/scoring/duration cohorts; no accounts or remote submissions.
-- [ ] Record a round once; retain personal best after it leaves recent history.
-- [ ] Storage unavailable/corrupt cannot block play.
-- [ ] Results show best and recent history without slowing replay.
+- [x] Browser-local personal best and last20 completed solo results.
+- [x] Separate content/scoring/duration cohorts; no accounts or remote submissions.
+- [x] Record a round once; retain personal best after it leaves recent history.
+- [x] Storage unavailable/corrupt cannot block play.
+- [x] Results show best and recent history without slowing replay.
+
+## Verification
+
+192 unit tests pass (18 files), eight Python tools tests, two Node deployment
+regressions, accepted asset checks, typecheck and root/prefix builds/audits.
+New history tests cover repeated completion capture, bounded recent history,
+retained bests, duration/version separation and corrupt/unavailable storage.
+Spec/Standards reviews found no remaining actionable issues. User checks only:
+finish rounds, inspect best/recent results, reload, try another round, confirm
+storage-disabled play still works. No browser verification by agent.
