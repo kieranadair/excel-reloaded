@@ -1,3 +1,15 @@
+PUBLIC CLOUDFLARE TARGET
+New public hosting is prepared as static-only Workers on Free. Start with
+setup/01-ACCOUNT-AND-DOMAIN.txt, then02-GITHUB-PUBLISHING.txt and
+03-RESTORE-AND-OPERATE.txt in the same directory. The GitHub Check workflow
+publishes only after checks and explicit owner budget/configuration gates;
+Restore public solo reuses a retained checked artifact. No Cloudflare account,
+actual domain or deployed release has been verified yet. Existing release.json
+still describes the accepted legacy Site until a real deployment is recorded.
+
+The following Site procedure is retained for the existing preview only; it is
+not the publication path for the new Cloudflare production game.
+
 Portable publishing
 
 Publish dist/ as a conventional static site preserving assets/ and audio/.

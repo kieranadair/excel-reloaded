@@ -1,3 +1,4 @@
+import { emptySoloHistory, recordSoloResult, type SoloHistory } from './solo-history';
 import { characterIds, characterColumns, type CharacterId } from './character-selection';
 import { RESULTS_REVEAL_MS } from './results';
 import { createRound, roundReducer } from './round';
@@ -13,10 +14,14 @@ export interface ArcadeSession {
   resultsElapsedMs: number;
   visible: boolean;
   round: RoundState;
+  roundId: string;
+  history: SoloHistory;
 }
 
-export function createSession(options: RoundOptions = {}): ArcadeSession {
-  return { screen: 'title', mode: 'single', characterId: 'max-cells', resultsElapsedMs: 0, visible: true, heldCodes: [], round: createRound(options) };
+let localRoundSequence = 0;
+
+export function createSession(options: RoundOptions = {}, history: SoloHistory = emptySoloHistory()): ArcadeSession {
+  return { screen: 'title', mode: 'single', roundId: '', history, characterId: 'max-cells', resultsElapsedMs: 0, visible: true, heldCodes: [], round: createRound(options) };
 }
 
 export function sessionReducer(session: ArcadeSession, event: SessionEvent): ArcadeSession {
@@ -46,7 +51,7 @@ export function sessionReducer(session: ArcadeSession, event: SessionEvent): Arc
       }
       if (event.code !== 'Enter') return { ...session, heldCodes };
       const round = roundReducer(session.round, { type: 'start', countdown: true });
-      return { ...session, heldCodes, resultsElapsedMs: 0, visible: true, screen: 'round', round: { ...round, heldCodes, blockedCodes: heldCodes } };
+      return { ...session, roundId: globalThis.crypto?.randomUUID?.() ?? `local-${Date.now()}-${++localRoundSequence}`, heldCodes, resultsElapsedMs: 0, visible: true, screen: 'round', round: { ...round, heldCodes, blockedCodes: heldCodes } };
     }
     if (session.round.phase === 'results') {
       return { ...session, heldCodes, screen: event.code === 'Enter' && session.visible && session.resultsElapsedMs >= RESULTS_REVEAL_MS ? 'selection' : 'round' };
@@ -62,7 +67,9 @@ export function sessionReducer(session: ArcadeSession, event: SessionEvent): Arc
       const beforeResultsMs = session.round.phase === 'results' ? 0 : session.round.roundRemainingMs + (session.round.phase === 'countdown' ? session.round.countdownRemainingMs : 0);
       resultsElapsedMs = Math.min(RESULTS_REVEAL_MS, resultsElapsedMs + Math.max(0, event.elapsedMs - beforeResultsMs));
     }
-    return round === session.round && resultsElapsedMs === session.resultsElapsedMs ? session : { ...session, round, resultsElapsedMs };
+    const history = session.round.phase !== 'results' && round.phase === 'results'
+      ? recordSoloResult(session.history, round, session.roundId, Date.now()) : session.history;
+    return round === session.round && resultsElapsedMs === session.resultsElapsedMs ? session : { ...session, round, resultsElapsedMs, history };
   }
   return { ...session,
     round: roundReducer(session.round, event) };

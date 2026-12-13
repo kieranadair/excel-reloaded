@@ -87,8 +87,11 @@ without immediate repeats when character selection starts the countdown.
 Menus remain silent. Unfocused presentation is muted without freezing the
 gameplay clock; returning resumes the same track if play remains. Results
 fade out over one second. Independent Music/Sounds preferences persist.
-No score history, personal best storage, accounts, backend, leaderboards
-or multiplayer yet. Accepted online architecture remains pending implementation.
+Personal best and the last20 completed solo results stay in this browser,
+separated by scoring/content rules and round duration. Results show personal
+best and expandable recent scores. Clearing site data loses history; storage
+failure keeps a session-only history and never blocks play. There are no
+accounts, backend, shared leaderboards or multiplayer yet.
 
 Round end freezes scoring, shows a one-second explosion and a two-second
 count-up from zero to the final score. Statistics and named awards then

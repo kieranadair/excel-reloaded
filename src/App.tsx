@@ -15,6 +15,7 @@ import { advanceBackground, backgroundRenderLimits, type BackgroundSelection, ty
 import { StreakProgress } from './components/StreakProgress';
 import { AnimatedScore } from './components/AnimatedScore';
 import { createArcadeAudio } from './presentation/audio';
+import { loadSoloHistory, saveSoloHistory } from './presentation/solo-history-storage';
 import { loadPreferences, savePreferences } from './presentation/preferences';
 
 const GO_DISPLAY_MS = 350;
@@ -167,8 +168,9 @@ export function ScriptedSheet({ state, completed }: { state: RoundState; complet
 }
 
 export default function App() {
-  const [session, setSession] = useState(() => createSession());
+  const [session, setSession] = useState(() => createSession({}, loadSoloHistory()));
   const sessionRef = useRef(session);
+  const [historySaved, setHistorySaved] = useState(true);
   const state = session.round;
   const [musicTitle, setMusicTitle] = useState('Acid Breaks');
   const [preferences, setPreferences] = useState(loadPreferences);
@@ -326,6 +328,10 @@ export default function App() {
     audioRef.current?.setPlayback({ musicEnabled, soundsEnabled, ...sessionPlayback(session) });
   }, [preferences, musicEnabled, soundsEnabled, session.screen, session.visible, state.phase]);
 
+  useEffect(() => {
+    setHistorySaved(saveSoloHistory(session.history));
+  }, [session.history]);
+
   const togglePreference = (key: keyof typeof preferences) => {
     audioRef.current?.unlock();
     setPreferences(value => ({ ...value, [key]: !value[key] }));
@@ -378,7 +384,7 @@ export default function App() {
           </div>
         </div>
       </main>}
-      {session.screen === 'round' && state.phase === 'results' && <ResultsScreen state={state} characterId={session.characterId} elapsedMs={session.resultsElapsedMs} paused={!session.visible} />}
+      {session.screen === 'round' && state.phase === 'results' && <ResultsScreen state={state} history={session.history} historySaved={historySaved} characterId={session.characterId} elapsedMs={session.resultsElapsedMs} paused={!session.visible} />}
       {session.screen === 'round' && (state.phase === 'countdown' || (state.phase === 'playing' && state.roundRemainingMs > (state.options.durationMs ?? 90_000) - GO_DISPLAY_MS)) && <div className="arcade-countdown" role="status" aria-live="assertive">
         <span>{state.phase === 'countdown' ? Math.max(1, Math.ceil(state.countdownRemainingMs / 1000)) : 'GO!'}</span>
       </div>}

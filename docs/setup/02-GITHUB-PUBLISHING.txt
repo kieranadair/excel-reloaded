@@ -1,0 +1,120 @@
+EXCELRELOADED — checked publishing from GitHub
+
+Purpose and prerequisites
+Complete01-ACCOUNT-AND-DOMAIN.txt through the plan/budget checks. This file
+connects GitHub to Cloudflare. It does not require a local terminal. Keep the
+repository public and paid Actions usage disabled if relying on Free limits.
+The game and all music remain static, with no player accounts or backend.
+
+1. Review the source configuration
+In the repository inspect wrangler.jsonc. The Worker name is excel-reloaded;
+it contains assets pointing to dist, workers_dev true and run_worker_first
+false. There is no main script, database binding or account secret. If your
+account already has a different app named excel-reloaded, choose another name
+in this config before deployment; do not overwrite an unrelated Worker.
+Optional custom-domain routes must contain only a hostname you own, never
+placeholder text. Do not replace this setup with a paid framework template.
+
+2. Create the deployment API token
+In Cloudflare, open your profile > API Tokens > Create Token. Use an Edit
+Cloudflare Workers token template or equivalent custom token, restricted to
+the specific owner account. Required publishing capability is Account >
+Workers Scripts > Edit. Preserve template permissions required for listing
+that account. For Custom Domain management, use the template's applicable
+zone/route permissions restricted to your exact zone; do not grant all zones
+or account billing administration just to publish files.
+
+Copy the token once and keep it private. It is a password-like capability.
+Never commit it, paste it in chat, put it in wrangler.jsonc, or print it in
+workflow steps. If exposed, revoke it and issue a replacement. Check the
+current provider template when configuring, as permission names can change.
+
+3. Create a protected deployment environment in GitHub
+Repository Settings > Environments > New environment: production.
+Restrict deployment branches to main. Optional required owner review can
+protect each publication if desired; it is not required by this workflow.
+Under that environment, create secret CLOUDFLARE_API_TOKEN with the token.
+Do not use an ordinary variable for the token.
+Expected: the secret name appears but GitHub does not show its value again.
+
+4. Add repository variables
+Repository Settings > Secrets and variables > Actions > Variables.
+Create these as REPOSITORY variables, not just environment variables, because
+GitHub evaluates deployment job conditions before entering the environment:
+
+CLOUDFLARE_ACCOUNT_ID = the actual account ID from Cloudflare
+CF_FREE_PLAN_CONFIRMED = true, only after both providers' budget checks
+CF_DEPLOY_ENABLED = true, only when ready for public publishing
+
+Unset/false gates keep deployment off. Never set a confirmation merely to
+bypass a failing check. Check both Cloudflare Free and GitHub no-paid-usage.
+No domain or account ID is guessed by the repository.
+
+5. Ensure no second publisher bypasses checks
+Do NOT connect this same Worker to Cloudflare Workers Builds for automatic
+Git publishing. If already connected, disable that separate auto-build/deploy
+integration. GitHub Actions is the single production publisher. Otherwise a
+push might go live before the repository checks pass. Avoid linking the old
+ChatGPT Site as an automatic publisher for this workflow.
+
+6. Trigger the first checked deployment
+If these files have not reached main, merge/push their reviewed commit. If
+already on main before configuration, go to Actions > Check, select the latest
+main push run, and choose Re-run all jobs AFTER setting the variables/secret.
+The check job runs npm ci and the standard check command. No paid Cloudflare
+build service is involved. Only a main push with both gates true prepares and
+uploads the checked artifact. Pull requests cannot publish production.
+
+Expected stages:
+- check succeeds, including tests, both builds and offline asset audit;
+- release.json is stamped with source commit/run ID and SHA256 asset hashes;
+- only one earlier static archive is retained before the new archive upload;
+- deploy downloads that exact checked archive and verifies it;
+- superseded main commits skip publishing, preventing stale queued updates;
+- Wrangler publishes the static files to the selected Free account.
+
+Wrangler is pinned to4.54.0, rather than silently executing a changing latest
+version. It is used only in the deploy job, not in the browser game.
+
+7. Locate and verify the public result
+In the successful Publish checked static game step, copy the actual URL
+Wrangler reports. It will be your account's workers.dev address; the guide
+cannot predict the account subdomain. In Cloudflare Workers & Pages, verify
+the expected Worker and current deployment. Open URL/release.json: its
+sourceCommit must match the main commit shown in the Check run.
+Record the public URL, source commit, numeric Check run ID and Cloudflare
+version/deployment identifier. These are release evidence, not player data.
+Run the concise public/browser checks in01; tell the agent the outcome so
+acceptance and deployment evidence can be updated accurately.
+
+8. Daily updates
+Reviewed changes pushed to main run checks and publish only on success. A
+failed check leaves the live game unchanged. Preserve main branch protections
+and require the Check job for pull requests where your account supports it.
+Experiments use other branches. A fresh main update after a restore will
+publish again; see03-RESTORE-AND-OPERATE.txt for a sustained rollback.
+
+Common failures
+- Deploy job skipped: check repository-level gates, branch/event and production
+  environment branch restrictions. This is the safe default before setup.
+- Token/authentication error: verify token account scope, environment secret
+  name and account ID. Do not paste token/error headers into chat.
+- No workers.dev subdomain: follow Cloudflare's free subdomain setup when
+  prompted in Workers & Pages, then rerun Check. Do not enroll in Paid.
+- Artifact missing: gates were off when Check ran, artifact expired after30days,
+  or retention pruned it. Rerun the latest main Check to produce a new one.
+- Artifact limit/upload failure: leave paid usage off. Remove stale unrelated
+  artifacts only after reviewing them or wait for allowance reset. Game already
+  deployed remains available; do not buy storage to bypass the hard budget.
+- Asset larger than25MiB or total above100MiB: the artifact preparation refuses
+  deployment. Review assets/hosting design; never deploy partial music builds.
+- Newer main commit warning: this run intentionally did not publish; inspect
+  the newer commit's Check run.
+- Provider now requires a paid feature: disable CF_DEPLOY_ENABLED and report
+  the exact non-secret limitation. Preserve the playable previous release.
+
+Restoration:03-RESTORE-AND-OPERATE.txt.
+Official references
+https://developers.cloudflare.com/workers/ci-cd/external-cicd/github-actions/
+https://developers.cloudflare.com/workers/wrangler/commands/general/#deploy
+https://docs.github.com/en/actions/managing-workflow-runs/re-running-workflows-and-jobs

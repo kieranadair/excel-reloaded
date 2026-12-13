@@ -1,0 +1,118 @@
+EXCELRELOADED — account, budget and domain setup
+
+Purpose
+Prepare your own accounts without enabling paid usage. You do not need to
+complete these actions one at a time in chat. Read this file, complete the
+checklist, then continue to02-GITHUB-PUBLISHING.txt. No service is configured
+merely by committing these files. Dashboard wording may change; official
+reference links are at the end.
+
+What exists already
+The game builds to static files. Cloudflare will serve those files directly;
+there is no database, API server or battle room in this stage. The repository
+has a static-only Wrangler configuration and disabled GitHub publishing gates.
+There are no account IDs, tokens or purchased hostnames in source.
+
+1. Confirm access to the repository
+Sign into GitHub and open:
+https://github.com/kieranadair/excel-reloaded
+You need permission to change repository Actions settings and create repository
+variables/secrets. Keep the repository public if you intend to rely on public
+repository Actions allowances. Private repository limits/pricing differ.
+Expected: Settings and Actions are available to you. If access is missing,
+resolve repository permissions before creating deployment credentials.
+
+2. Put a hard stop on GitHub paid usage
+In your GitHub account/organization Settings, open Billing and licensing
+(or Billing and plans) and inspect Actions and artifact-storage usage.
+Use a zero-paid-spend budget with Stop usage when budget limit is reached for
+Actions, or the equivalent enforced setting for your billing account. Disable
+paid usage rather than relying on an email alert. Verify the current included
+allowance and other repositories' consumption. If your account cannot enforce
+non-billable operation, leave publishing disabled and resolve this first.
+
+Why: public CI and retained archives are different resources; archive storage
+can count against a shared account allowance. This workflow keeps only one
+previous static archive before each upload, then the new one: at most two
+normally, each capped at100MiB uncompressed. Expired artifacts disappear after
+30days. Other repositories may still use the same account's storage budget.
+A full allowance may stop uploads/deployment; that is preferable to a bill.
+
+3. Create or select your Cloudflare account
+Open https://dash.cloudflare.com and sign in with your own account. Enable
+account two-factor authentication. Choose the account that will own the game.
+Record its Account ID privately; it is an identifier, not your API token.
+Workers & Pages normally exposes the account ID in its account details/sidebar.
+Expected: you can open Workers & Pages within the intended account.
+
+4. Verify the actual service plans
+Open account Billing/Subscriptions and Workers & Pages plan settings. Confirm
+Workers Free. Do not select Workers Paid, paid observability, paid storage,
+R2, paid build features or automatic upgrades. No D1, Durable Objects or other
+product needs activation for this stage. The intended Wrangler configuration
+has no Worker script and routes assets directly.
+
+Static requests are free/unlimited under the currently published model and
+asset storage has no separate charge. Dynamic Worker quotas are a different
+matter; this stage intentionally adds no dynamic handler. Alerts are not a
+substitute for checking the actual plan. If offered a paid-only onboarding
+path, stop and keep CF_DEPLOY_ENABLED unset rather than accepting it.
+
+5. Decide the actual domain
+You proposed a name like excelreloaded.com. No name has been purchased or
+availability checked by the agent. You can initially publish to the free
+workers.dev address without buying a domain. If buying one, inspect the
+registration AND renewal price in Australian dollars and decide explicitly
+whether that fits your budget. Registrar purchase/renewal is separate from
+Cloudflare usage; do not assume the proposed domain exists or is available.
+
+6. If using a custom domain, add its zone on Free
+For an existing/purchased domain, use Cloudflare's Add a domain onboarding,
+select the Free zone plan, and review imported DNS records before changing
+nameservers at the registrar. Preserve any existing email MX/TXT/SPF/DKIM and
+other website records. Use exactly the nameservers Cloudflare assigns, not
+example values from a tutorial. Follow the registrar's nameserver procedure.
+Expected: Cloudflare reports the zone Active. DNS changes can take time.
+Do not move an unrelated active site without reviewing its existing records.
+
+7. Connect the hostname AFTER the first workers.dev deployment
+Complete02-GITHUB-PUBLISHING.txt first. Then open Workers & Pages, select the
+excel-reloaded Worker, and go to Settings > Domains & Routes > Add > Custom
+Domain. Enter the exact hostname you own, e.g. the apex or a game subdomain.
+Cloudflare creates the DNS record and certificate. Existing conflicting CNAME
+records prevent this; review what they serve rather than deleting blindly.
+Do not enable Cloudflare Access or another sign-in wall for the public game.
+
+8. Record the domain in configuration
+Add a routes array to wrangler.jsonc with an object containing pattern equal
+to your actual hostname and custom_domain set to true. Use valid JSON, no
+placeholder hostname. For multiple hostnames add one object per hostname.
+Keep workers_dev true initially as a diagnostic fallback. Commit this change
+to GitHub main; checked publishing will reconcile the configuration. See the
+provider Custom Domains reference for the exact schema/example. Do not add
+wildcard routes to an unrelated origin server: this game is the origin.
+Expected: HTTPS works on your hostname and its certificate is active.
+
+9. Public checks you perform
+Open the public URL in a private window, without a Cloudflare or ChatGPT login.
+Confirm the title screen loads, a round starts, music works and no portal or
+Access login is requested. Try the same link on another device/network.
+This is your browser check; automated source checks did not perform it.
+The new domain has separate browser storage from the old preview, so local
+personal best/history will initially be empty. Nothing is transferred remotely.
+
+Completion checklist
+[ ] GitHub paid usage is disabled or an enforced zero budget stops it.
+[ ] Cloudflare account ID and intended owner account are confirmed.
+[ ] Workers Free and zone Free confirmed; no paid add-ons/upgrade enabled.
+[ ] Actual domain/registration cost chosen, or workers.dev used first.
+[ ] Zone Active before Custom Domain; existing DNS/email preserved.
+[ ] Public HTTPS game works without sign-in after publishing.
+
+References (provider source checked 2026-12-13)
+https://developers.cloudflare.com/workers/static-assets/get-started/
+https://developers.cloudflare.com/workers/static-assets/billing-and-limitations/
+https://developers.cloudflare.com/workers/configuration/routing/custom-domains/
+https://docs.github.com/en/billing/managing-billing-for-your-products/managing-billing-for-github-actions/about-billing-for-github-actions
+Cloudflare public docs rejected automated retrieval; their official
+cloudflare/cloudflare-docs repository supplied the corresponding source.

@@ -99,7 +99,7 @@ export function createRound(options: RoundOptions = {}): RoundState {
     prompt, acceptedKeys: [], heldCodes: [], blockedCodes: [], previousStepHeldCodes: [],
     roundRemainingMs: durationMs, promptRemainingMs: prompt.deadlineMs,
     successRemainingMs: 0, countdownRemainingMs: 0,
-    score: 0, completions: 0, errors: 0, timeouts: 0, streak: 0, bestStreak: 0, scoringVersion: SCORING_VERSION, lastStreakAward: 0,
+    score: 0, completions: 0, cleanCompletions: 0, errors: 0, timeouts: 0, streak: 0, bestStreak: 0, scoringVersion: SCORING_VERSION, lastStreakAward: 0,
     lastAward: 0, promptHadError: false, remainingBag, ordinaryCategories, options,
   };
 }
@@ -176,6 +176,7 @@ function completePrompt(state: RoundState): RoundState {
   return {
     ...state, themedRun: state.themedRun ? { ...state.themedRun, completed: state.themedRun.completed + 1 } : null, phase: 'success', successRemainingMs: SUCCESS_HOLD_MS,
     score: state.score + lastAward + lastRunAward + lastStreakAward, completions,
+    cleanCompletions: state.cleanCompletions + (state.promptHadError ? 0 : 1),
     streak, bestStreak: Math.max(state.bestStreak, streak), lastStreakAward, lastAward, lastRunAward, milestones, awards: retainAwards(state.awards, milestones),
     cleanRuns: state.cleanRuns + (lastRunAward > 0 ? 1 : 0),
     ordinaryPromptsSinceRun: state.themedRun ? 0 : state.ordinaryPromptsSinceRun + 1,

@@ -45,3 +45,14 @@
 .results-awards ul:focus-visible { outline: 2px solid var(--cyan); outline-offset: 5px; }
 
 .results-screen[data-paused="true"] *, .results-screen[data-paused="true"] *::before, .results-screen[data-paused="true"] *::after { animation-play-state: paused !important; }
+
+.results-history { padding: 12px 0; margin-bottom: 12px; border-top: 1px solid #414359; }
+.personal-best { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; color: var(--cyan); font-size: 12px; }
+.personal-best strong { color: var(--acid); font: 1000 italic 28px Arial, sans-serif; }
+.results-history details { margin-top: 10px; font-size: 12px; }
+.results-history summary { cursor: pointer; color: #dce3f6; }
+.results-history ol { padding: 0; list-style: none; max-height: 180px; overflow-y: auto; }
+.results-history li { display: grid; grid-template-columns: 1fr auto; gap: 5px 12px; padding: 8px 0; border-bottom: 1px solid #414359; }
+.results-history li span { grid-column: 1 / -1; color: #aebbd2; font-size: 10px; }
+.results-history p { margin: 8px 0 0; color: #aebbd2; font-size: 10px; }
+.results-history summary:focus-visible { outline: 2px solid var(--cyan); outline-offset: 4px; }

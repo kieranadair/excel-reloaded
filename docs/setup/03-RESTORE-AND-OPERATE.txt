@@ -1,0 +1,96 @@
+EXCELRELOADED — restore a checked release and operate safely
+
+Scope
+This procedure restores the static solo game. It does not roll back future
+D1 databases or multiplayer room schemas; those need their own migration
+procedures when introduced. Keep the source repository canonical.
+
+1. Identify the previous good release
+Use your recorded numeric Check run ID and source commit. In GitHub Actions,
+open that Check run and confirm it was a successful push on main from this
+repository, with a cloudflare-static-<commit>-<runID> artifact still present.
+The public release.json contains the identity of the currently deployed build.
+Do not use an untrusted fork artifact, pull-request run or manually altered zip.
+
+Retention is intentionally bounded for cost: normally current and one previous
+static archive, expiring after30days. This is a short recovery window, not an
+archive of every deployment. Older source remains in Git. If the desired
+archive is missing, use the source-revert route in step6.
+
+2. Prevent a conflicting new publication
+Ask collaborators to avoid main pushes during restoration. GitHub serializes
+production publish/restore jobs, but a later main push will still publish its
+new checked version. Do not set CF_DEPLOY_ENABLED false while expecting the
+restore job to run: that gate intentionally disables BOTH publication paths.
+
+3. Start the restore workflow
+GitHub > repository > Actions > Restore public solo > Run workflow.
+Choose branch main. Enter the numeric successful Check run ID, not the commit
+hash, artifact ID or a Cloudflare version ID. Click Run workflow.
+Expected: the workflow validates the run's repository, event, main branch and
+success, downloads its retained archive, verifies every asset against the
+checked manifest and publishes it without rebuilding the old source.
+
+The current main Wrangler configuration supplies the account/Worker/domain
+routing while the old checked archive supplies the game files. Therefore
+keep the Worker name/account consistent. If main routing changed incorrectly,
+fix that configuration first rather than restoring files to the wrong Worker.
+
+4. Confirm restoration
+Open the public URL/release.json. sourceCommit and workflowRunId must match
+the chosen earlier Check run. In Cloudflare confirm a new deployment containing
+that version of the static game. Run a short round and inspect audio/replay.
+Record the restored source, new provider deployment ID, URL and your result.
+Restoration changes the live app, not Git main. Personal history on that origin
+remains separate by scoring/content/duration; incompatible results are not
+combined. Private-window checks start with their own empty storage.
+
+5. If restore fails
+No artifact: its retention window expired or the next checked builds pruned
+it. Use step6. Wrong run type/repository: the workflow rejects it deliberately.
+Hash mismatch: stop; do not edit release.json to make it pass. Recreate a checked
+release from source instead. Authentication error: fix the scoped credential,
+never hardcode it or disable identity verification. Paid quota/plan prompt:
+leave paid usage disabled; fix only within the agreed Free setup.
+
+6. Restore from Git when the archive is unavailable
+Use GitHub's Revert action on the offending merged pull request, or ask the
+agent to prepare an isolated revert commit restoring the last accepted game.
+Review and merge it to main. The ordinary Check workflow rebuilds that source,
+runs all gates and publishes a new identifiable release. This is slower than
+artifact restoration but remains available after archive expiry. Do not use
+force-push, discard later unrelated work or blindly reset the branch.
+For a sustained fix, revert/fix the bad source even if you used step3 first.
+
+7. Stop future publishing without breaking the current site
+Set repository variable CF_DEPLOY_ENABLED to false. Existing static files stay
+served; later pushes still run code checks but skip release preparation and
+deployment. Restore public solo is also gated off. Re-enable only after fixing
+the problem and confirming the Free-plan/budget settings again.
+To revoke a compromised publisher, revoke its Cloudflare API token and replace
+the production environment secret. Revoking that token stops future writes;
+it does not remove the already deployed public game.
+
+8. Routine operating checks
+- Review actual Cloudflare subscriptions and GitHub paid-usage stop settings
+  after configuration/account changes. Alerts alone do not enforce the budget.
+- Keep only the intended static Worker/domain. There is no database or room
+  service in this stage. Never add paid products as an incidental fix.
+- Check certificate/domain renewal status and any registrar renewal charge.
+- Retain a record of the last accepted source/run/provider deployment identity.
+- Watch failed CI and asset size limits; no browser monitoring service is needed.
+- Local personal best/history belongs to each browser+origin. Clearing site data
+  loses it; no account recovery or server copy exists.
+
+9. Public access problems
+A workers.dev/custom domain URL should not ask for ChatGPT portal access.
+Confirm you shared the actual production URL rather than a Cloud preview URL.
+Check that Cloudflare Access has not been enabled on this public hostname.
+If HTTPS is pending, check the domain zone is Active and the certificate ready.
+Do not remove unrelated DNS/email records to troubleshoot the game.
+
+Optional conceptual video, separate from setup
+Harvard CS50 Web — Scalability and Security, Brian Yu, about1h28:
+https://youtu.be/6PWTxRGh_dk
+It explains useful server/database/cache/security concepts; it is not a recipe
+for enabling paid autoscaling or replacing this static deployment.

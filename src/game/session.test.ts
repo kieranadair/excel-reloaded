@@ -231,3 +231,25 @@ it('does not pause or abort active gameplay on Escape', () => {
   expect(session.round.roundRemainingMs).toBe(89000);
   expect(session.round.errors).toBe(0);
 });
+
+
+it('records completed solo results once and preserves best across the last 20 rounds', () => {
+  let session = createSession({ prompts: [CHORD_PROMPTS[0]], durationMs: 500, random: () => 0 });
+  const enter = () => {
+    session = sessionReducer(session, release('Enter'));
+    session = sessionReducer(session, press('Enter'));
+  };
+  enter();
+  for (let round = 0; round < 22; round++) {
+    enter();
+    session = sessionReducer(session, release('Enter'));
+    session = sessionReducer(session, { type: 'tick', elapsedMs: 3000 });
+    if (round === 0) for (const key of ['ControlLeft', 'ShiftLeft', 'Digit5']) session = sessionReducer(session, press(key));
+    session = sessionReducer(session, { type: 'tick', elapsedMs: 3500 });
+    session = sessionReducer(session, { type: 'tick', elapsedMs: 1000 });
+    enter();
+  }
+  expect(session.history.recent).toHaveLength(20);
+  expect(session.history.recent.every(result => result.score === 0)).toBe(true);
+  expect(Object.values(session.history.bests).map(result => result.score)).toEqual([20000]);
+});

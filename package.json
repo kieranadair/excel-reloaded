@@ -19,8 +19,9 @@
     "check": "npm run check:repo && npm run check:assets && npm run check:tools && npm test && npm run check:release",
     "scratch:report": "node scripts/check-repository.mjs --scratch-report",
     "check:assets": "node scripts/check-block-characters.mjs && python3 scripts/characters.py check",
-    "check:tools": "python3 -m unittest discover -s scripts -p 'test_*.py'",
-    "characters": "python3 scripts/characters.py"
+    "check:tools": "python3 -m unittest discover -s scripts -p 'test_*.py' && node --test scripts/test-cloudflare-release.mjs",
+    "characters": "python3 scripts/characters.py",
+    "deploy:check": "npx --yes wrangler@4.54.0 deploy --config wrangler.jsonc --dry-run"
   },
   "dependencies": {
     "react": "^19.2.0",

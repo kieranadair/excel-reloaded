@@ -156,6 +156,7 @@ export interface RoundState {
   countdownRemainingMs: number;
   score: number;
   completions: number;
+  cleanCompletions: number;
   errors: number;
   timeouts: number;
   streak: number;

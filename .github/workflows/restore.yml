@@ -1,0 +1,56 @@
+name: Restore public solo
+on:
+  workflow_dispatch:
+    inputs:
+      checked_run_id:
+        description: Successful main Check run ID whose retained artifact should be restored
+        required: true
+        type: string
+permissions:
+  contents: read
+  actions: read
+jobs:
+  restore:
+    if: github.ref == 'refs/heads/main' && vars.CF_DEPLOY_ENABLED == 'true' && vars.CF_FREE_PLAN_CONFIRMED == 'true'
+    runs-on: ubuntu-latest
+    environment: production
+    concurrency:
+      group: cloudflare-production
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Require a successful main production check from this repository
+        id: source
+        uses: actions/github-script@v7
+        env:
+          CHECKED_RUN_ID: ${{ inputs.checked_run_id }}
+        with:
+          script: |
+            const id = process.env.CHECKED_RUN_ID;
+            if (!/^\d+$/.test(id)) throw new Error('Use the numeric Check run ID');
+            const {data: run} = await github.rest.actions.getWorkflowRun({...context.repo, run_id: Number(id)});
+            const repository = `${context.repo.owner}/${context.repo.repo}`;
+            if (run.conclusion !== 'success' || run.event !== 'push' || run.head_branch !== 'main' ||
+                run.head_repository?.full_name !== repository || run.path !== '.github/workflows/check.yml') {
+              throw new Error('Only successful main Check artifacts from this repository may be restored');
+            }
+            core.setOutput('sha', run.head_sha);
+      - uses: actions/download-artifact@v4
+        with:
+          name: cloudflare-static-${{ steps.source.outputs.sha }}-${{ inputs.checked_run_id }}
+          path: dist/
+          github-token: ${{ github.token }}
+          run-id: ${{ inputs.checked_run_id }}
+      - name: Verify retained checked artifact
+        run: node scripts/cloudflare-release.mjs verify dist
+        env:
+          EXPECTED_SOURCE_SHA: ${{ steps.source.outputs.sha }}
+          EXPECTED_RUN_ID: ${{ inputs.checked_run_id }}
+      - name: Restore the checked static game without rebuilding
+        run: npx --yes wrangler@4.54.0 deploy --config wrangler.jsonc
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
