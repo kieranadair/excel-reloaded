@@ -1,0 +1,40 @@
+{
+  "sourceCommit": "6e7687f",
+  "status": "implemented; user acceptance and publication pending",
+  "scoringVersion": "five-clean-v1",
+  "scope": [
+    "repeatable five-clean 50000 bonuses",
+    "no gameplay pause",
+    "named accomplishments",
+    "continuous focus-loss deadlines"
+  ],
+  "automated": {
+    "command": "npm run check",
+    "unitTests": 189,
+    "unitFiles": 17,
+    "publishingToolTests": 8,
+    "characterAssets": "7 rigs and42signatures/source checks passed",
+    "typecheck": "passed",
+    "builds": [
+      "root passed",
+      "/excel-reloaded/ passed"
+    ],
+    "offlineAssetAudits": "36files/43references/1worker/14audio per build"
+  },
+  "browserChecks": "Not performed; user only",
+  "deployment": "Existing release35 unchanged",
+  "userCheck": [
+    "Earn two five-clean bonuses; each gives50000 and a signature, no multiplier.",
+    "Miss or timeout resets progress; recovered prompt is not clean.",
+    "Results show large earned names/amounts and longest streak.",
+    "Switch tabs briefly and return: timers advanced, no pause/countdown; held keys cleared.",
+    "Remain away until round expires: results reveal on return; music/sounds and replay work."
+  ],
+  "review": {
+    "fixedPoint": "3d2ad98",
+    "implementationCommit": "6e7687f",
+    "standards": "No actionable findings",
+    "spec": "No actionable findings",
+    "method": "Two independent read-only review agents; no browser checks"
+  }
+}

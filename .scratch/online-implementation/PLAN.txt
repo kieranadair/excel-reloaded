@@ -1,0 +1,20 @@
+Online implementation queue
+
+Reference: ../online-play/spec.md. Spec synthesis complete; only tickets01/02
+explicitly authorized and published. Their code is implemented, user check
+pending. Remaining proposed breakdown from /to-tickets awaits approval:
+
+03 Publish public solo — blocked by01,02
+04 Local solo history — blocked by01
+05 Validated global top100 — blocked by03,04
+06 Leaderboard identity/moderation — blocked by05
+07 Performance benchmarks — blocked by05
+08 Playable computer battles — blocked by01,02
+09 Spectacular battle specials — blocked by08
+10 Friend-link battle — blocked by03,08,09
+11 Battle series/rematches — blocked by10
+12 Reconnect/forfeit/public battle release — blocked by11
+
+Online endpoints include security/caps from inception. Friend battle is not
+publicly released before12. Detailed standalone owner guides ship with each
+relevant service. No Cloudflare provisioning or domain purchase yet.

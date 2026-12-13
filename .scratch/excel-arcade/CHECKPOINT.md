@@ -1,32 +1,30 @@
 # EXCELRELOADED resume
 
-Updated 2026-12-13. Release35 accepted; live runtime unchanged.
-Spec written: .scratch/online-play/spec.md (ready-for-agent; owner review
-pending). Next: review, then /to-tickets; no production code changed.
-All wayfinder decisions closed: .scratch/online-play/map.md.
+Updated 2026-12-13. Source now implements online tickets01/02 at6e7687f:
+repeating five-clean50,000 rewards, individual named accomplishments, longest
+streak, no multiplier/tiers; no pause/resume, continuous elapsed gameplay and
+safe held-key clearing. User checks/publication pending. Live release35 stays
+unchanged: docs/evidence/release.json. New check evidence:
+docs/evidence/solo-five-clean.json (189 unit tests/fullchecks passed).
 
-Scope: public solo, shared results, then CPU/friend battle in playable stages.
-Detailed standalone owner configuration guides, not chat-led setup.
-Delivery/guides/video: docs/ONLINE_DELIVERY.txt; rules: WORKING_RULES.txt.
+Active implementation: .scratch/online-implementation/; tickets01/02 ready for
+human check. PLAN.txt records proposed03–12, not yet approved/published.
+No Cloudflare account/domain/service configuration performed. Next: user checks
+01/02, then approved next ticket. Offer preview; do not open browsers.
 
-Battle prototype APPROVED: prototype/battle-presentation 91dc2f0.
-Never merge; source .tmp/battle-prototype/ on branch, ignored local copy.
-ADR0013: A arena, solo-proportioned workbench/checklist, avatars on own sides,
-move-specific projectile extensions, contact popup, no defender recoil.
+Spec: .scratch/online-play/spec.md. All wayfinder decisions closed, map.md.
+Delivery/config guides/video: docs/ONLINE_DELIVERY.txt. WORKING_RULES.txt.
+Architecture: ADR0009–0014; source/product: DEVELOPMENT.txt, DESCRIPTION.txt,
+GLOSSARY.md. User does all browser QA; agent cheap automated checks only.
 
-ADR0012: next app round removes solo multipliers/tiers for repeating five-clean
-50,000 bonuses, large named accomplishments and longest streak. Separate ring
-bonuses. Not implemented. ADR0011 removes pause globally; also pending.
+Approved battle prototype: prototype/battle-presentation91dc2f0. Never merge;
+.tmp/battle-prototype/ source on branch and ignored local copy. ADR0013 preserves
+A arena/shared checklist, local-left/rival-right, tailored travelling effects,
+contact popup/no recoil. Production battle not implemented.
 
-ADR0014: solo-only shared boards/benchmarks; session battle counters, no saved
-battle records. Best-of-three default, single/best-of-five; 0–0 between HP.
-Friend link or explicit local CPU only, no lobby/fill/takeover. After departure
-finish battle, series by forfeit; no unplayed wins. Ready-up links expire unused
-at 30min; reconnect grace 10s, no pause. Replay same connection. Service failure
-records no failed-battle result, offers solo/CPU.
-
-Cloudflare Free/custom domain/checked main publishing: ADR0009. Hard A$20–25,
-no paid overage. Anonymous solo results: ADR0010. Nothing provisioned; no final
-specification yet. Start DEVELOPMENT.txt; product DESCRIPTION.txt; terms
-GLOSSARY.md; docs/adr/. Accepted release/checks: docs/evidence/release.json.
-All browser QA by user; agent checks cheap automated only.
+ADR0014: solo-only shared rankings/benchmarks; temporary battle counters, no
+saved records. Best-of-three default, single/best-of-five. Friend link or CPU,
+no lobby/fill/takeover.30min unused links,10s reconnect, same-connection replay.
+After friend leaves finish battle, series by forfeit; no unplayed wins.
+Service failure yields no failed-battle result. Cloudflare Free only, hard
+A$20–25 ceiling. Preserve prototype/art/asset provenance and recorded decisions.
