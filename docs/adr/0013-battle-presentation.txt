@@ -50,7 +50,7 @@ TypeScript/build/HTTP checks passed; owner approved appearance and direction.
 Author production timing/state/bounds against the final spec with cheap checks.
 Accepted follow-up: temporary series score (initially 0–0) between health bars;
 best-of-three default, single/best-of-five alternatives. This is battle wins,
-not the removed points display. Battle records stay local, split human/computer;
+not the removed points display. Battle counters are session-only, split human/computer;
 shared rankings and benchmarks are solo-only. No public matchmaking or bot
 takeover: explicitly choose computer opponent or a friend invitation link.
 ADR0014 records series scoring, local records and departure by forfeit.

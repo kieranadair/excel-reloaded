@@ -76,3 +76,9 @@ series. Friend link or explicit CPU, no lobby/fill/takeover. Durable decision:
 docs/adr/0014-solo-rankings-and-battle-series.txt. Invitation readiness, brief
 connection-loss handling, computer difficulty and quota failures stay with
 Choose friend invitations and computer opponents. No production code changed.
+
+## Simplification after resolution — 2026-12-13
+
+Owner requests a simple counter rather than persisting individual player win
+records. Keep human/computer counters for current play session only; no saved
+battle history or cross-visit persistence. ADR0014 updated accordingly.

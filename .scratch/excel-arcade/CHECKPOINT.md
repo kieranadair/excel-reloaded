@@ -2,9 +2,10 @@
 
 Updated 2026-12-13. Release35 accepted; live runtime unchanged.
 Active planning map: .scratch/online-play/map.md.
-Next: issues/08-invitations-lobby-bots.md under .scratch/online-play/
-(retitled Choose friend invitations and computer opponents). Then solo bonus
-amount/accounting (11), scope (09). Results decision (07) is closed: ADR0014.
+Next: issues/11-solo-five-clean-bonus.md under .scratch/online-play/, then
+first-spec scope (09). Results/invitations (07/08) closed: ADR0014.
+Ready-up links expire unused after 30min; 10s reconnect grace, no pause.
+Local standard CPU; replay same connection. Service failure: no failed result.
 Hosting, anonymous results, core battle and presentation decisions are complete.
 
 Battle prototype APPROVED: branch prototype/battle-presentation 91dc2f0.
@@ -14,7 +15,7 @@ ADR0013: A arena + solo-proportioned workbench/checklist; avatars stay on sides,
 original specials extend as tailored projectiles; contact popup, no recoil.
 ADR0012: next app round removes solo multiplier/tiered streak rewards for
 repeating five-clean fixed bonuses. Amount NOT chosen. Not implemented yet.
-Solo-only shared boards/benchmarks; local battle wins/losses human/CPU split.
+Solo-only shared boards/benchmarks; session battle counters human/CPU split; no saved battle records.
 Best-of-three default, single/best-of-five options; temporary 0–0 between HP.
 Friend link or explicit CPU only: no lobby/fill/takeover. After departure finish
 current battle, series by forfeit; no invented wins for unplayed battles.

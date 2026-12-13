@@ -10,8 +10,10 @@ public matchmaking. A series tally does not need database result history.
 Decision
 Shared points rankings and performance benchmarks include solo only, initially
 90-second rounds. Battle results show victory/defeat and match statistics.
-Keep battle wins/losses in the player's browser, split human/computer; clearing
-storage may reset them. No global battle leaderboard or player accounts.
+Use simple human/computer win/loss counters for the current play session.
+Do not persist individual battle records or counters across visits. This
+simplification replaces the earlier local lifetime-record proposal. No global
+battle leaderboard or player accounts.
 
 Offer single battle, best-of-three and best-of-five; default best-of-three.
 Each battle starts with full health and a fresh shared challenge list.
@@ -31,8 +33,29 @@ stays classified as human; there is no computer takeover.
 
 Consequences
 Battle length does not distort solo leaderboard or benchmark populations.
-Local records are device-specific and not a verified global player rating.
+Session counters are temporary, not a verified global player rating.
 A series forfeit can differ from its numeric score; clearly label the result
-rather than fabricating remaining battle wins. Invitation readiness, brief
-connection-loss handling, computer difficulty and quota-failure policy remain
-for the next decision. This does not authorize service provisioning.
+rather than fabricating remaining battle wins. Invitation and failure policies are settled below. This does not authorize
+service provisioning.
+
+Invitation, replay and failure policy — accepted 2026-12-13
+Creator chooses series length and receives a share link. Both select characters
+and press Enter when ready; start countdown only when both are ready. Unused
+links expire after 30 minutes without a friend joining.
+
+Computer play runs locally without the multiplayer service. One standard
+opponent uses varied timing and occasional mistakes. Difficulty choices may
+be explored later; they are not required for this release.
+
+Allow 10 seconds to reconnect after connection loss while play continues.
+After that, apply the departure rule. Explicit Quit counts immediately.
+Service failure or exhausted multiplayer quota is not friend departure: show
+Connection lost — no result recorded, offering solo or local computer battle.
+Keep completed results; do not record a result for the failed battle.
+
+Between battles, both press Enter to continue. After a series, Fight again
+reuses the existing connection, retaining characters and format with an option
+to change them. Fresh series score, full health and fresh shared challenges;
+keep current play-session counters. No repeated links or database result
+history. Room authority/reconnection tokens and resource limits belong in the
+technical specification; no promise to retain rooms indefinitely.
