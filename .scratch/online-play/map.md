@@ -68,9 +68,12 @@ User constraints recorded 2026-12-12:
   Cloudflare Free, owner-registered custom domain and checked automatic main
   publishing selected; ADR0009 records the constraints.
 
-Next focused session: Choose anonymous results and benchmarking, prioritising
-ranking before battle per the user brief. Resolve one human decision ticket per
-session. Research branches are backed up and never merged. Compact now.
+- [Choose anonymous results and benchmarking](issues/05-anonymous-results.md):
+  top 100, local history, 30-day observed quintile benchmarks and finer category
+  splits accepted; basic validation and rate limiting, no player accounts.
+
+Next focused session: Choose the battle experience. Resolve one human decision
+ticket per session. Research branches are backed up and never merged.
 
 Cloudflare Free selected for this build after source-backed comparison. User
 will register a custom domain (example excelreloaded.com; not yet purchased or

@@ -93,3 +93,16 @@ only run awards carry bonus points, already included in the final score.
 The unskippable end-of-round explosion and score count-up before statistics,
 awards and Play Again become available. It cannot change the final score.
 Focus loss suspends it; returning continues the remaining reveal.
+
+**Submitted round**:
+A completed round accepted for shared results. It represents a play-through,
+not a unique player; one player may contribute multiple submitted rounds.
+
+**Performance benchmark**:
+A comparison with recent eligible submitted rounds under comparable rules.
+Category performance measures clean completions per active minute in that
+category; overall score retains the game's points system.
+
+**Quintile**:
+One of five equally sized portions of an ordered results population. Quintile
+boundaries reflect observed results rather than an assumed bell curve.

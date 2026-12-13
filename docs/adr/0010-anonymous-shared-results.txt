@@ -1,0 +1,47 @@
+Anonymous shared results without player accounts
+
+Status: Accepted planning, 2026-12-13; not implemented.
+
+Context
+Public arcade rankings should be fun and useful with minimal personal data,
+no login and a hard Free-plan operating ceiling. Unique-player ratings and
+strong anti-cheat would add identity, storage and operational complexity.
+
+Decision
+Keep personal best and the last 20 results in the player's browser. No
+server-owned personal history or cross-device identity. Clearing storage
+may lose these records.
+
+Accept one submission per server-issued round token for completed eligible
+current-rules rounds. Use basic server validation, rate limits and owner
+removal; apply proportionate security controls across public endpoints.
+This does not establish human play or prevent all determined cheating.
+Offline/unfinished rounds stay local; ordinary pause/resume remains supported.
+
+Store minimal anonymous round summaries for rolling 30-day benchmarks and
+delete older summaries. Retain top-100 records separately until displaced
+or scoring rules change. Multiple entries from a person are permitted.
+Only qualifying entries are offered optional three initials and a country
+selected from a list. Filter offensive initials and support owner removal.
+
+Show the top 10 prominently and the other 90 smaller on the same screen.
+Compare overall score and formula/shortcut performance, plus finer splits
+using existing classifications such as lookups and navigation. Category
+performance is clean completions per active minute spent in that category,
+including recovery time, independent of streak multipliers.
+
+Charts use observed distributions with five shaded quintiles and a player
+marker; no assumed normal distribution. Require at least 100 eligible rounds
+for each chart, otherwise show Benchmark building. Describe comparisons as
+submitted rounds, not unique players. Missing category exposure is no sample.
+
+Consequences
+Repeat players influence benchmarks and can occupy multiple leaderboard
+places. Initials are not unique identity. These are playful comparisons,
+not scientific skill ratings. Filtering needs owner moderation support.
+Free-quota failures must preserve solo play and local results.
+
+The specification must define taxonomy/time attribution, ties, validation,
+bounded ingestion/aggregation, transient security-data handling and failure
+behaviour. Battle score comparability and first-launch scope remain separate
+open decisions. This ADR does not authorize service provisioning.
