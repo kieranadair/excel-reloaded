@@ -1,0 +1,39 @@
+Public online delivery plan
+
+Status: Scope accepted 2026-12-13; specification and implementation pending.
+Decisions: ADR0009–0014. Working constraints: WORKING_RULES.txt.
+
+Delivery
+One specification, three stages, each leaving a playable release:
+1. Public solo on Cloudflare Free and owner domain; checked main publishing,
+   repeatable five-clean 50,000-point bonuses and removal of pause globally.
+2. Anonymous solo rankings/benchmarks and browser-local solo history.
+3. Local standard computer battle, then friend-link battles/series and the
+   approved arena, tracker and move-specific projectile effects.
+
+Keep solo and local computer play independent of online service availability.
+Hard A$20–25 monthly ceiling: no paid overage or automatic paid expansion.
+Owner account/domain/plan checks and infrastructure configuration belong to
+future implementation, not this planning acceptance.
+
+Owner configuration artifacts
+Provide separate, detailed TXT guides for actual deployment/configuration and
+operations. Exact steps, commands/settings, expected results, prerequisites,
+verification and recovery, with explanatory context beside relevant actions.
+Do not require the owner to progress one chat instruction at a time. Keep
+focus on deployment and its artifacts; explanations provide transparency,
+not a separate teaching project. Verify provider details at guide-authoring
+time. Do not include credentials or assume an unconfirmed domain/account.
+
+Separate optional conceptual learning
+Harvard CS50 Web Programming with Python and JavaScript, lecture 8:
+Scalability and Security, Brian Yu, approximately 1 hour 28 minutes.
+YouTube: https://youtu.be/6PWTxRGh_dk
+Official course: https://cs50.harvard.edu/web/2020/weeks/8/
+Official notes: https://cs50.harvard.edu/web/2020/notes/8/
+
+Why: public-app growth, databases, caching, server failure, HTTPS, APIs and
+secret handling explain the tradeoffs behind our Free-quota architecture.
+Examples use another stack; this is conceptual background, not a Cloudflare
+setup guide or a recommendation to enable paid autoscaling. Source and length
+verified 2026-12-13; official subtitles end at 01:27:45.

@@ -19,3 +19,9 @@ These instructions supersede older layout and verification guidance.
 8. Battle visual effects extend the original character move, rather than translating the whole avatar across the arena. Local avatar stays left, rival right; opposing projectiles can overlap independently. Damage/message appears at contact. No defender recoil or animation interruption from incoming hits. Vary dramatic effects by each move's identity, not one generic blast for every signature. Preserve skin colours when changing costume palettes. ADR0013 has the approved presentation.
 
 9. Next-round scoring direction: repeatable five-clean rewards, not escalating streak tiers or score multipliers. Solo uses a fixed 50,000-point additive bonus; battle uses a special/message each five clean completions. Keep modes' popup wording appropriate. ADR0012 records pending solo changes; do not mistake planning decisions for implemented behaviour.
+
+10. Deployment/configuration: provide separate detailed step-by-step TXT guides
+with exact actions, expected results and explanations for transparency. Avoid
+chat-led one-step-at-a-time setup. Keep implementation focused on deployment
+and its artifacts. Learning is a separate optional authoritative 1–2 hour
+YouTube lecture, not an embedded tutorial project; docs/ONLINE_DELIVERY.txt.

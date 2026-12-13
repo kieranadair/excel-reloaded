@@ -1,7 +1,7 @@
 # Public launch, anonymous results and battle mode
 
 Labels: wayfinder:map
-State: Open
+State: Closed
 
 ## Destination
 
@@ -81,8 +81,9 @@ User constraints recorded 2026-12-12:
   arena A/shared checklist and move-specific projectile extensions approved;
   ADR0013 captures the result, prototype branch retained without merge.
 
-Next focused session: Choose the first specification scope. Resolve one human decision
-ticket per session. Research branches are backed up and never merged.
+All decision children are complete. Next: consolidate the accepted decisions
+into the specification, then implementation tickets. Research and prototype
+branches remain backed up and are never merged.
 
 Additional next-round solo direction: repeating five-clean fixed bonuses, no
 multiplier/tiered rewards; ADR0012. Bonus amount and results treatment are settled in the decision below.
@@ -105,11 +106,15 @@ remain open. Domain and provider setup are future implementation work.
   fixed 50,000 each five clean; independent ring bonuses, large named
   accomplishments and longest streak, separate scoring-rules version.
 
+- [Choose the first specification scope](issues/09-first-spec-scope.md):
+  all three goals in playable stages; standalone configuration guides and one
+  optional authoritative conceptual video. See docs/ONLINE_DELIVERY.txt.
+
 ## Not yet specified
 
-How public launch evidence will determine whether ranking and multiplayer enter the final spec;
-later launch/support lessons that may expose new decisions. Concrete questions
-already ticketed are discovered through open child issues, not repeated here.
+No blocking product decisions remain. Technical specification defines protocol,
+validation, limits and concrete delivery tasks within the accepted choices.
+Later launch/support lessons belong to subsequent work.
 
 ## Out of scope
 
