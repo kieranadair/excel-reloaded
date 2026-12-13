@@ -48,6 +48,9 @@ fifteen callouts and controls. It is throwaway: never merge it directly into
 production. It uses simulated hits, fixed demo damage, no network/persistence.
 TypeScript/build/HTTP checks passed; owner approved appearance and direction.
 Author production timing/state/bounds against the final spec with cheap checks.
-Public matchmaking, bot/reconnect and battle records remain open decisions.
-Owner suggested wins/losses rather than global points for battles; that is
-still a proposal to settle, not authorization for account or record storage.
+Accepted follow-up: temporary series score (initially 0–0) between health bars;
+best-of-three default, single/best-of-five alternatives. This is battle wins,
+not the removed points display. Battle records stay local, split human/computer;
+shared rankings and benchmarks are solo-only. No public matchmaking or bot
+takeover: explicitly choose computer opponent or a friend invitation link.
+ADR0014 records series scoring, local records and departure by forfeit.

@@ -1,0 +1,38 @@
+Solo rankings and lightweight battle series
+
+Status: Accepted planning, 2026-12-13; not implemented.
+
+Context
+Untimed battles should feel like friendly fighting-game contests, without
+complicating solo score comparisons, adding player identities or requiring
+public matchmaking. A series tally does not need database result history.
+
+Decision
+Shared points rankings and performance benchmarks include solo only, initially
+90-second rounds. Battle results show victory/defeat and match statistics.
+Keep battle wins/losses in the player's browser, split human/computer; clearing
+storage may reset them. No global battle leaderboard or player accounts.
+
+Offer single battle, best-of-three and best-of-five; default best-of-three.
+Each battle starts with full health and a fresh shared challenge list.
+Show temporary series score, initially 0–0, between health bars. Count each
+completed battle in local records; show series winner separately without
+another lifetime counter. Do not store database series-result history.
+Transient shared room state is still needed to coordinate online play.
+
+Battle entry is computer opponent or friend invitation link. No public lobby,
+matchmaking, automatic computer fill or computer takeover. This replaces
+those earlier exploratory directions in the wayfinder map.
+
+If the friend leaves, allow the current battle to finish, then announce with
+funny copy that the friend quit and the remaining player wins the series by
+forfeit. Count the completed battle, not unplayed battles. A friend battle
+stays classified as human; there is no computer takeover.
+
+Consequences
+Battle length does not distort solo leaderboard or benchmark populations.
+Local records are device-specific and not a verified global player rating.
+A series forfeit can differ from its numeric score; clearly label the result
+rather than fabricating remaining battle wins. Invitation readiness, brief
+connection-loss handling, computer difficulty and quota-failure policy remain
+for the next decision. This does not authorize service provisioning.

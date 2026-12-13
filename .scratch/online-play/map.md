@@ -32,11 +32,11 @@ User constraints recorded 2026-12-12:
   shared content visible without streaming opponent keystrokes. Health depletion
   is a starting idea. Performance determines damage; cosmetic randomness
   supplies spectacle. Battle ends at opponent health zero with NO match timer.
-  Opponent departure should not interrupt play; bot takeover is a candidate.
-  Explore both shared-link entry and a public lobby that tries humans first,
-  then bot fill. Explicitly explain bot fill/takeover and why. Battles should
-  have open records policy: later feedback suggests wins/losses instead of
-  points eligibility; see Compare scores across solo durations and battles.
+  Battle entry is explicitly computer opponent or friend invitation link.
+  No public lobby, matchmaking, automatic computer fill or takeover. Friend
+  departure lets the current battle play out before a funny quit/winner notice.
+  Battle records are local wins/losses, human/computer split, not solo points
+  eligibility; see Compare scores across solo durations and battles.
   Other solo durations are deferred; first launch retains 90-second solo.
   Exact damage, bots, entry flow and network model remain open.
 - Managed, understandable operations; user has limited Railway/database
@@ -81,7 +81,7 @@ User constraints recorded 2026-12-12:
   arena A/shared checklist and move-specific projectile extensions approved;
   ADR0013 captures the result, prototype branch retained without merge.
 
-Next focused session: Compare scores across solo durations and battles. Resolve one human decision
+Next focused session: Choose friend invitations and computer opponents. Resolve one human decision
 ticket per session. Research branches are backed up and never merged.
 
 Additional next-round solo direction: repeating five-clean fixed bonuses, no
@@ -91,6 +91,10 @@ Cloudflare Free selected for this build after source-backed comparison. User
 will register a custom domain (example excelreloaded.com; not yet purchased or
 verified). No services provisioned. Launch/operations is resolved; other design tickets
 remain open. Domain and provider setup are future implementation work.
+
+- [Compare scores across solo durations and battles](issues/07-mode-score-comparability.md):
+  solo-only shared comparisons; local battle records and default best-of-three
+  series; friend departure ends the series by forfeit after the current battle.
 
 ## Not yet specified
 
@@ -102,3 +106,8 @@ already ticketed are discovered through open child issues, not repeated here.
 
 Implementation during this planning effort; player login/account systems and
 server-owned personal progress unless the user explicitly redraws this scope.
+
+Current records discussion: solo-only rankings/benchmarks; local battle
+wins/losses. Single/best-of-three/best-of-five, default best-of-three; temporary
+series score between health bars. See Compare scores across solo durations
+and battles for accepted detail and the resolved departure/series rule.

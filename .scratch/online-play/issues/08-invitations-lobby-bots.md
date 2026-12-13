@@ -1,4 +1,4 @@
-# Choose invitations, lobby matching and computer opponents
+# Choose friend invitations and computer opponents
 
 Labels: wayfinder:grilling
 Parent: [Public launch, anonymous results and battle mode](../map.md)
@@ -10,9 +10,9 @@ Completion: Not recorded
 
 ## Question
 
-How should shared invitations and a public lobby coexist, when should a computer opponent fill a slot, how is that opponent presented, and how does a computer take over if a human disconnects? Define a minimal party-game flow without account systems, waits or promised nonexistent live players. Consider hard quota failures separately from ordinary opponent departure.
+How should friend invitation links and explicitly chosen computer opponents work? Define invitation readiness/expiry, computer difficulty, brief connection-loss handling and hard quota failures. No public lobby, matchmaking, automatic computer fill or takeover. Preserve the owner’s departure rule: finish the current battle, then announce that the friend quit and the remaining player wins.
 
-## Discussion so far — Q14
+## Superseded discussion — Q14
 
 User accepts computer fill and takeover with explicit explanations. A public
 lobby should first try pairing real people; computer fill need not be instant.
@@ -22,3 +22,15 @@ continues; tell the remaining player why. Example intent: "Opponent has left
 is not fixed. Link invitations and public matching remain in exploration.
 Wait duration, computer difficulty, reconnect grace and quota failure policies
 remain open. No requirement to stream opponent keystroke progress.
+
+## Scope replacement — 2026-12-13
+
+User explicitly removed lobby matching, computer fill and computer takeover.
+Only play a computer or share a link with a friend. Best-of-three is default,
+with single/best-of-five alternatives. Current battle continues after friend
+leaves, then funny departure/winner message. Earlier Q14 policy above is
+historical only. Series record/departure accounting lives in Compare scores
+across solo durations and battles; do not reopen removed features here.
+
+Records decision resolved: finish current battle after departure, award series
+by forfeit, count only completed battles. No wins for unplayed battles.

@@ -43,5 +43,5 @@ Free-quota failures must preserve solo play and local results.
 
 The specification must define taxonomy/time attribution, ties, validation,
 bounded ingestion/aggregation, transient security-data handling and failure
-behaviour. Battle score comparability and first-launch scope remain separate
-open decisions. This ADR does not authorize service provisioning.
+behaviour. ADR0014 limits shared rankings and benchmarks to solo; battle records are
+local wins/losses. First-launch scope remains a separate open decision. This ADR does not authorize service provisioning.
