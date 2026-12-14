@@ -28,5 +28,18 @@
     "publishStep": "success",
     "url": "https://excel-reloaded.kieran-adair.workers.dev/",
     "method": "GitHub Actions jobs and Publish checked static game step; no browser automation"
+  },
+  "prototypeParityPatch": {
+    "source": "85feb78",
+    "cause": "Prototype ordinary projectile/impact lived outside BattleSpecial and was omitted; ordinary timing defaulted to immediate contact.",
+    "restored": [
+      "450ms directed ordinary shot and contact burst/damage",
+      "Arena floor grid",
+      "Special payload shimmer"
+    ],
+    "confirmed": "48 prototype shape/launch mappings remain paired with same-index solo avatar signatures; KO mechanics retained, wait includes ordinary flight",
+    "checks": "222tests/26files, tools/assets, TS and root/prefix builds passed; spec/standards reviews no findings",
+    "ownerFeedback": "KO working; ordinary shots and special appearance require owner verification",
+    "publication": "pending"
   }
 }

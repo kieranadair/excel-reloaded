@@ -2,7 +2,7 @@
 
 Status: ready-for-human
 Type: bug
-Completion: implemented; checks/reviews/publication pending
+Completion: implemented; 222tests/26files +tools/assets/TS/root+prefix builds passed; spec/standards reviews no findings; publication pending
 
 Owner reports normal successful patterns only reduce opponent health, without
 the approved projectile. KO works and must stay intact. Inspect the approved

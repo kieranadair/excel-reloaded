@@ -1,5 +1,9 @@
 # EXCELRELOADED resume
 
+14 parity patch85feb78: restore ordinary450ms shot/contact burst, floor,
+special shimmer.222tests/26files/fullcheck and both reviews pass. Publish pending.
+Owner confirms KO working; special/ordinary visual acceptance pending.
+
 09 implemented eca4510; review fixes b31f1d6. Home now BATTLE MODE.
 48 approved signature projectile mappings,15 per-seat non-repeating callouts;
 every five clean selects matching move/payload. Damage/message at contact;
