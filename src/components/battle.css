@@ -88,3 +88,5 @@
 .battle-workbench .key-hints .typed-word { display: flex; flex-wrap: wrap; justify-content: flex-start; align-items: center; gap: 3px 0; height: auto; min-height: 43px; max-width: 100%; font: inherit; padding: 7px 11px; }
 .battle-workbench .ribbon-font, .battle-workbench .ribbon-caption { display: none; }
 .battle-workbench .formula-bar { flex-direction: column; align-items: start; gap: 6px; }
+.battle-knockout { position: fixed; inset: 30% 0 auto; z-index: 10; pointer-events: none; text-align: center; font: 1000 italic clamp(100px,14vw,200px)/1 Arial,sans-serif; color: var(--acid); text-shadow: 7px 7px #ed48b5, 0 0 55px #ff64c4; animation: battle-knockout 2s ease-out both; }
+@keyframes battle-knockout { 0% { opacity: 0; transform: scale(3); filter: brightness(4); } 15%,75% { opacity: 1; transform: scale(1); filter: brightness(1); } 100% { opacity: 0; transform: scale(1.2); } }

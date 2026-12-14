@@ -32,11 +32,13 @@ export function ComputerBattle({ audioRef: audio, characterId, heldCodes, prefer
   const [reactions, setReactions] = useState<[CharacterReaction, CharacterReaction]>([idle, idle]);
   const [performers] = useState(() => [createCharacterReactions(), createCharacterReactions()]);
   const lastTime = useRef(performance.now());
-  const finishedAt = useRef(Infinity);
+  const resultElapsedMs = useRef(0);
+  const presenting = useRef(!document.hidden && document.hasFocus());
   const [visible, setVisible] = useState(!document.hidden && document.hasFocus());
   const [resultReady, setResultReady] = useState(false);
   const [background, setBackground] = useState<BackgroundSelection>({ presetId: 'fractal-overdose', paletteIndex: 0 });
   const rotation = useRef(0);
+  const hiddenAttackFloor = useRef(0);
   const [backgroundReaction, setBackgroundReaction] = useState<BackgroundReaction | null>(null);
   const menuHeld = useRef(new Set(heldCodes));
   const callbacks = useRef({ onComplete, onExit });
@@ -47,15 +49,17 @@ export function ComputerBattle({ audioRef: audio, characterId, heldCodes, prefer
     const next = battleReducer(previous, event);
     if (next === previous) return;
     if (previous.phase !== 'finished' && next.phase === 'finished') {
-      finishedAt.current = performance.now();
+      resultElapsedMs.current = 0;
       callbacks.current.onComplete(next.winner === 0);
     }
-    if (next.attackSequence !== previous.attackSequence) {
-      setBackgroundReaction({ id: next.attackSequence, kind: next.attacks.at(-1)?.special ? 'streak' : 'complete' });
-      audio.current?.play(next.attacks.at(-1)?.special ? 'streak' : 'complete');
-    } else if (next.players[0].errors > previous.players[0].errors || next.players[0].timeouts > previous.players[0].timeouts) audio.current?.play('miss');
-    else if (next.players[0].acceptedKeys.length > previous.players[0].acceptedKeys.length) audio.current?.play('accepted');
-    setReactions(existing => existing.map((reaction, side) => performers[side].observe(previous.players[side], next.players[side], side === 0 ? characterId : rivalId) ?? reaction) as typeof existing);
+    if (presenting.current && !document.hidden && document.hasFocus()) {
+      if (next.attackSequence !== previous.attackSequence) {
+        setBackgroundReaction({ id: next.attackSequence, kind: next.attacks.at(-1)?.special ? 'streak' : 'complete' });
+        audio.current?.play(next.attacks.at(-1)?.special ? 'streak' : 'complete');
+      } else if (next.players[0].errors > previous.players[0].errors || next.players[0].timeouts > previous.players[0].timeouts) audio.current?.play('miss');
+      else if (next.players[0].acceptedKeys.length > previous.players[0].acceptedKeys.length) audio.current?.play('accepted');
+      setReactions(existing => existing.map((reaction, side) => performers[side].observe(previous.players[side], next.players[side], side === 0 ? characterId : rivalId) ?? reaction) as typeof existing);
+    }
     rotation.current += next.elapsedMs - previous.elapsedMs;
     const rotations = Math.floor(rotation.current / backgroundRenderLimits.rotationMs);
     if (rotations) {
@@ -70,8 +74,12 @@ export function ComputerBattle({ audioRef: audio, characterId, heldCodes, prefer
     const now = performance.now();
     const elapsedMs = now - lastTime.current;
     lastTime.current = now;
+    const finished = current.current.phase === 'finished';
     dispatch({ type: 'tick', elapsedMs });
-    if (now - finishedAt.current >= 2000) setResultReady(true);
+    if (finished && presenting.current && !document.hidden && document.hasFocus()) {
+      resultElapsedMs.current = Math.min(2000, resultElapsedMs.current + elapsedMs);
+      if (resultElapsedMs.current >= 2000) setResultReady(true);
+    }
   }, [dispatch]);
 
   useEffect(() => {
@@ -93,7 +101,7 @@ export function ComputerBattle({ audioRef: audio, characterId, heldCodes, prefer
       menuHeld.current.add(event.code);
       sync();
       if (current.current.phase === 'finished') {
-        if (performance.now() - finishedAt.current < 2000) return;
+        if (resultElapsedMs.current < 2000) return;
         if (event.code === 'Enter' || event.code === 'Escape') callbacks.current.onExit(event.code === 'Enter');
         return;
       }
@@ -104,8 +112,20 @@ export function ComputerBattle({ audioRef: audio, characterId, heldCodes, prefer
       sync();
       dispatch({ type: 'keyUp', code: event.code });
     };
-    const blur = () => { sync(); menuHeld.current.clear(); dispatch({ type: 'blur' }); setVisible(false); };
-    const focus = () => { sync(); setVisible(!document.hidden && document.hasFocus()); };
+    const resetPresentation = () => {
+      setReactions([performers[0].reset(), performers[1].reset()]);
+      setBackgroundReaction(null);
+      hiddenAttackFloor.current = current.current.attackSequence;
+    };
+    const blur = () => {
+      sync(); presenting.current = false; menuHeld.current.clear(); dispatch({ type: 'blur' });
+      resetPresentation(); setVisible(false);
+    };
+    const focus = () => {
+      sync(); resetPresentation();
+      presenting.current = !document.hidden && document.hasFocus();
+      setVisible(presenting.current);
+    };
     const visibility = () => document.hidden ? blur() : focus();
     window.addEventListener('keydown', keyDown);
     window.addEventListener('keyup', keyUp);
@@ -150,7 +170,7 @@ export function ComputerBattle({ audioRef: audio, characterId, heldCodes, prefer
             <ArcadeAvatar characterId={id} reaction={reactions[index]} award={0} streak={battle.players[index].streak} paused={!visible || battle.phase === 'countdown'} />
           </div>)}
         </div>
-        {battle.attacks.filter(attack => battle.elapsedMs - attack.atMs < 900).map(attack => <span className={`battle-hit on-${attack.side === 0 ? 1 : 0}${attack.special ? ' special' : ''}`} key={attack.id}>−{attack.damage}</span>)}
+        {battle.attacks.filter(attack => visible && attack.id > hiddenAttackFloor.current && battle.elapsedMs - attack.atMs < 900).map(attack => <span className={`battle-hit on-${attack.side === 0 ? 1 : 0}${attack.special ? ' special' : ''}`} key={attack.id}>−{attack.damage}</span>)}
       </section>
       <div className="battle-lower">
         <div className="battle-workbench">
@@ -183,7 +203,8 @@ export function ComputerBattle({ audioRef: audio, characterId, heldCodes, prefer
       </div>
     </main>
     {(battle.phase === 'countdown' || battle.phase === 'playing' && battle.elapsedMs < 350) && <div className="arcade-countdown" role="status"><span>{battle.phase === 'countdown' ? Math.max(1, Math.ceil(battle.countdownMs / 1000)) : 'FIGHT!'}</span></div>}
-    {battle.phase === 'finished' && <section className="battle-result" role="dialog" aria-modal="true" aria-label="Battle result">
+    {battle.phase === 'finished' && !resultReady && <div className="battle-knockout" role="status">K.O.</div>}
+    {battle.phase === 'finished' && resultReady && <section className="battle-result" role="dialog" aria-modal="true" aria-label="Battle result">
       <p>KNOCKOUT</p><h1>{battle.winner === 0 ? 'VICTORY!' : 'DEFEAT!'}</h1>
       <ArcadeAvatar characterId={ids[battle.winner ?? 0]} reaction={reactions[battle.winner ?? 0]} award={0} streak={0} paused={!visible} />
       <div className="battle-result-stats"><span>{local.completions} COMPLETED</span><span>{local.errors} MISSES</span><span>{local.timeouts} TIMED OUT</span><span>LONGEST STREAK {local.bestStreak}</span></div>
