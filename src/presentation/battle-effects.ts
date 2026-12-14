@@ -31,9 +31,10 @@ export function createBattleCelebrations(random: () => number) {
     return { signatureIndex, callout: callout(side) };
   };
 }
+export function attackContactMs(launch = 0) { return launch + (launch ? 800 : 450); }
 export function attackFrame(age: number, launch = 0) {
-  const contact = launch + (launch ? 800 : 0);
-  return { flying: age >= launch && age < contact, progress: Math.max(0, Math.min(1, (age - launch) / 800)), contact: age >= contact && age < contact + 1000, done: age >= contact + 1000 };
+  const contact = attackContactMs(launch);
+  return { flying: age >= launch && age < contact, progress: Math.max(0, Math.min(1, (age - launch) / (contact - launch))), contact: age >= contact && age < contact + 1000, done: age >= contact + 1000 };
 }
 export const knockoutTiming = { charge: 650, exit: 1000, settle: 450 };
 export function knockoutFrame(elapsed: number, delay: number) {

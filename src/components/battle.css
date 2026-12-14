@@ -103,3 +103,8 @@
 .battle-ko-impact.on-1 { left: 67%; }
 .battle-ko-impact.on-0 { left: 17%; }
 @keyframes battle-ko-explosion { from { opacity: 1; transform: scale(.3) rotate(-30deg); } to { opacity: 0; transform: scale(3) rotate(160deg); } }
+.battle-normal-shot { position: absolute; top: 55%; width: 70px; height: 15px; background: white; border: 4px solid var(--power); box-shadow: 0 0 12px var(--power),-50px 0 20px var(--power); }
+.battle-normal-impact { position: absolute; left: -35px; top: 0; width: 70px; height: 70px; background: #fbff80; clip-path: polygon(50% 0,60% 35%,100% 25%,70% 55%,100% 85%,60% 70%,45% 100%,35% 65%,0 75%,25% 45%,0 15%,35% 30%); filter: drop-shadow(0 0 15px var(--power)); animation: battle-contact .7s ease-out both; }
+.battle-arena-floor { position: absolute; inset: 62% 0 0; background: repeating-linear-gradient(90deg,transparent 0 55px,#50e8d525 56px 57px),repeating-linear-gradient(0deg,transparent 0 26px,#50e8d525 27px 28px); transform: perspective(160px) rotateX(30deg); transform-origin: bottom; pointer-events: none; }
+.battle-payload svg { animation: battle-payload-shimmer 180ms linear infinite; }
+@keyframes battle-payload-shimmer { 0%,100% { opacity: 1; } 50% { opacity: .75; } }

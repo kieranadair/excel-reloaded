@@ -40,10 +40,12 @@ export function BattleSpecial({ effect, age }: { effect: BattleEffect; age: numb
   if (frame.done) return null;
   const target = effect.side === 0 ? 75 : 25;
   const x = effect.side === 0 ? 25 + frame.progress * 50 : 75 - frame.progress * 50;
-  return <div className={`battle-effect from-${effect.side}`} style={{ '--power': characters[effect.characterId].accent } as CSSProperties} aria-hidden="true">
+  return <div className={`battle-effect from-${effect.side}`} style={{ '--power': characters[effect.characterId].accent } as CSSProperties} aria-hidden="true" data-move={effect.signatureIndex === undefined ? undefined : characters[effect.characterId].signatures[effect.signatureIndex].name}>
+    {!extension && frame.flying && <div className="battle-normal-shot" style={{ left: `${x}%`, transform: `translate(-50%,-50%) rotate(${effect.side === 1 ? 180 : 0}deg)` }} />}
     {extension && frame.flying && <div className={`battle-payload shape-${extension.shape}`} style={{ left: `${x}%`, transform: `translate(-50%,-50%) scale(${.45 + frame.progress * .8})` }}><svg viewBox="0 0 240 200" fill="none" stroke="currentColor" strokeWidth="4" strokeLinejoin="miter" style={{ transform: effect.side === 1 ? 'rotate(180deg)' : undefined }}><Payload shape={extension.shape} /></svg></div>}
     {frame.contact && <div className="battle-contact" style={{ left: `${target}%` }}>
-      {extension && <><i className="battle-impact" /><strong className="battle-callout">{effect.callout}</strong></>}
+      <i className={extension ? "battle-impact" : "battle-normal-impact"} />
+      {extension && <><strong className="battle-callout">{effect.callout}</strong></>}
       <b className={`battle-damage${extension ? ' special' : ''}`}>−{effect.damage}</b>
     </div>}
   </div>;

@@ -21,3 +21,11 @@ Presentation uses a visible clock, separate from continuously advancing combat.
 Focus loss clears queued attacks rather than replaying hidden effects. A KO
 presentation already in progress resumes at its existing visible-clock pose.
 No new providers, multiplayer services, storage or scoring changes.
+
+Prototype parity correction,2026-12-14
+Ordinary completions also fire a450ms directed shot, followed by a small impact
+burst and damage at arrival. The prototype rendered these separately from its
+special payload component; initial production integration omitted that path.
+Special launch/800ms travel still extends the same-index solo signature.
+The arena floor grid and projectile shimmer are retained. Final charge waits
+for pending ordinary as well as special contacts; KO mechanics are unchanged.

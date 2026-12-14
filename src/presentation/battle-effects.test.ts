@@ -26,3 +26,9 @@ it('pairs each visible special with a non-repeating move and message even withou
   expect(choose(0, 'robocopy')).toEqual({ signatureIndex: 1, callout: 'GRIDBREAKER' });
   expect(choose(1, 'nia-array')).toEqual({ signatureIndex: 0, callout: 'CELLSTRIKE' });
 });
+
+it('sends an ordinary hit across the arena before revealing damage', () => {
+  expect(attackFrame(0)).toMatchObject({ flying: true, contact: false });
+  expect(attackFrame(225)).toMatchObject({ flying: true, progress: .5, contact: false });
+  expect(attackFrame(450)).toMatchObject({ flying: false, contact: true });
+});

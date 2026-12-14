@@ -9,7 +9,7 @@ import { ArcadeBackdrop } from './ArcadeBackdrop';
 import { CommandPanel } from './CommandPanel';
 import { ScriptedSheet } from './ScriptedSheet';
 import { BattleSpecial, type BattleEffect } from './BattleSpecial';
-import { createBattleCelebrations, extensions, knockoutFrame } from '../presentation/battle-effects';
+import { attackContactMs, createBattleCelebrations, extensions, knockoutFrame } from '../presentation/battle-effects';
 import { createCosmeticRandom } from '../presentation/cosmetic-random';
 import './battle.css';
 
@@ -84,8 +84,8 @@ export function ComputerBattle({ audioRef: audio, characterId, heldCodes, prefer
       setReactions(existing => existing.map((reaction, side) => observed[side] ?? reaction) as typeof existing);
     }
     if (previous.phase !== 'finished' && next.phase === 'finished') {
-      finishDelay.current = Math.max(0, ...activeEffects.current.map(effect => effect.signatureIndex === undefined ? 0
-        : effect.start + extensions[effect.characterId][effect.signatureIndex].launch + 800 - visualClock.current)) + 120;
+      finishDelay.current = Math.max(0, ...activeEffects.current.map(effect => effect.start + attackContactMs(effect.signatureIndex === undefined ? undefined
+        : extensions[effect.characterId][effect.signatureIndex].launch) - visualClock.current)) + 120;
     }
     rotation.current += next.elapsedMs - previous.elapsedMs;
     const rotations = Math.floor(rotation.current / backgroundRenderLimits.rotationMs);
@@ -199,6 +199,7 @@ export function ComputerBattle({ audioRef: audio, characterId, heldCodes, prefer
           </div>)}
           <span className="battle-versus">VS</span>
         </div>
+        <div className="battle-arena-floor" aria-hidden="true" />
         <div className="battle-fighters">
           {ids.map((id, index) => <div className={`battle-fighter${index === 1 && id === characterId ? ' battle-alternate' : ''}`} key={index} style={finishing ? {
             transform: index === battle.winner
