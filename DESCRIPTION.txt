@@ -176,3 +176,11 @@ before results. Normal hits leave both players' movement and input untouched.
 Equal-time lethal attacks draw: both fighters collide at centre and bounce
 back. DRAW! leaves wins/losses unchanged; Enter returns to character selection
 for a rematch. Incorrect battle keys briefly show an X over the inputs.
+
+Friend battle preparation (not publicly enabled)
+Two-seat invitations, character/readiness setup and an authoritative shared
+challenge battle are implemented behind a service availability gate. Public
+Friend Link remains Coming Soon until series/reconnection/release tickets11/12.
+Each player sees their own avatar left. Keys light locally; a temporary room
+referee owns deadlines, health and knockout. No key stream, account, lobby,
+bot takeover or solo ranking submission. Setup guide08 covers local preview.

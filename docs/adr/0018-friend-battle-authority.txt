@@ -1,0 +1,46 @@
+Private friend rooms share combat authority
+
+Status: Implemented for ticket10; production friend battles remain disabled.
+
+One SQLite-backed Durable Object owns each anonymous two-seat invitation.
+A separate admission object bounds new rooms to128/day and4/minute32/hour per
+short-lived salted network digest. Actual daily Free quotas remain the hard
+non-billable ceiling; this is not a capacity guarantee. No paid fallback.
+
+Host and guest get independent256-bit seat capabilities. The128-bit room ID
+is an invitation capability in the URL fragment. Seat credentials travel in
+the WebSocket subprotocol, never a URL/query, storage preference or log.
+Only the application protocol is echoed. Require the exact same Origin for
+creation, joining and socket upgrade; only two seats/sockets. No accounts/chat.
+
+Clients recognise keys immediately with the existing round reducer and send
+only sequenced miss/completion claims naming the current prepared prompt.
+Authority checks version, current index, phase and minimum100ms execution;
+health, five-clean progress, timeouts and outcomes are server-owned. This is
+plausibility checking, not proof of human play. Invalid/out-of-order claims
+end the private connection without inventing results. Duplicates never damage.
+No raw key stream is transmitted or retained. Server inputs are reconstructed
+from the authored prompt solely to reuse the existing recognition/combat rules.
+
+All same-millisecond server claims form an atomic timestamp: provisional
+health changes settle on the next timestamp/alarm. Equal lethal claims draw;
+later arrivals cannot reverse an earlier knockout. No client timestamp or
+cosmetic contact decides combat. This implements ADR0017 for friend rooms.
+
+Snapshots acknowledge claims, carry authoritative revisions and32 explicit
+prepared prompts around the receiving player's current position. Local input
+can light immediately, but prompt boundaries and health wait for authority.
+Each client maps its own seat left and its opponent right. Original projectiles,
+signatures, contact messages and finishing clock use the same battle renderer.
+
+Persist the bounded room before broadcast; restore functions from the seed
+and current shared rules after hibernation. Hibernating sockets carry only the
+seat index. Deadline/countdown/terminal alarms replace a permanent frame loop.
+Invitations expire30min, inactive started rooms5min, all rooms4h maximum.
+Cleanup/resource failure never creates a winner. Store no durable battle
+history; admission digests purge daily and room state purges at expiry.
+
+Ticket11 adds series/rematches. Ticket12 adds reconnect/forfeit semantics,
+additional public controls and final Free-plan verification. Public configuration
+has no room binding/enabling flag. Separate local-only wrangler.friend.jsonc
+has no D1/shared-results binding and is not used by main publishing.

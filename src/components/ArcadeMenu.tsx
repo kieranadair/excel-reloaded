@@ -2,8 +2,9 @@ import { characterIds, characters, characterColumns } from '../presentation/char
 import { ArcadeAvatar } from './ArcadeAvatar';
 import type { ArcadeSession } from '../game/session';
 
-export function ArcadeMenu({ screen, mode, characterId, opponent }: {
-  screen: Exclude<ArcadeSession['screen'], 'round' | 'battle'>;
+export function ArcadeMenu({ screen, mode, characterId, opponent, friendAvailable }: {
+  screen: Exclude<ArcadeSession['screen'], 'round' | 'battle' | 'friend-battle'>;
+  friendAvailable?: boolean;
   mode: ArcadeSession['mode'];
   opponent: ArcadeSession['opponent'];
   characterId: ArcadeSession['characterId'];
@@ -23,7 +24,7 @@ export function ArcadeMenu({ screen, mode, characterId, opponent }: {
       <h1 className="selection-title">CHOOSE YOUR <span>OPPONENT</span></h1>
       <div className="mode-options" role="listbox" aria-label="Opponent">
         <div role="option" aria-selected={opponent === 'computer'} className={`menu-option${opponent === 'computer' ? ' selected' : ''}`}>▶ COMPUTER OPPONENT</div>
-        <div role="option" aria-selected={opponent === 'friend'} aria-disabled="true" className={`menu-option unavailable${opponent === 'friend' ? ' selected' : ''}`}>▶ FRIEND LINK <small>COMING SOON</small></div>
+        <div role="option" aria-selected={opponent === 'friend'} aria-disabled={!friendAvailable} className={`menu-option${friendAvailable ? '' : ' unavailable'}${opponent === 'friend' ? ' selected' : ''}`}>▶ FRIEND LINK {!friendAvailable && <small>COMING SOON</small>}</div>
       </div>
     </> : <>
       <p className="menu-kicker">{mode === 'single' ? 'SOLO SCORE ATTACK' : 'COMPUTER BATTLE'}</p>

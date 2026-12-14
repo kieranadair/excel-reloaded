@@ -5,6 +5,7 @@ import { Leaderboard, SharedResult } from './components/Leaderboard';
 import { useSharedResults } from './presentation/use-shared-results';
 import { ScriptedSheet } from './components/ScriptedSheet';
 import { recordBattleResult, type BattleResult } from './game/battle';
+import { FriendBattle } from './components/FriendBattle';
 import { ComputerBattle } from './components/ComputerBattle';
 import { RunIntroduction } from './components/RunPresentation';
 import { useCallback, useEffect, useRef, useState } from 'react';
@@ -49,6 +50,9 @@ export default function App() {
   const [historySaved, setHistorySaved] = useState(true);
   const [battleRecord, setBattleRecord] = useState({ wins: 0, losses: 0 });
   const battleFinished = useCallback((result: BattleResult) => setBattleRecord(record => recordBattleResult(record, result)), []);
+  const [friendRecord, setFriendRecord] = useState({ wins: 0, losses: 0 });
+  const friendFinished = useCallback((result: BattleResult) => setFriendRecord(record => recordBattleResult(record, result)), []);
+  const [invitation] = useState(() => /^#battle=([a-f0-9]{32})$/.exec(location.hash)?.[1] ?? null);
   const state = session.round;
   const [musicTitle, setMusicTitle] = useState('Acid Breaks');
   const [preferences, setPreferences] = useState(loadPreferences);
@@ -147,7 +151,7 @@ export default function App() {
       if (leaderboardOpenRef.current || resultsBlockedRef.current) return;
       if (event.target instanceof HTMLElement && event.target.closest('.shared-results')) return;
       const current = sessionRef.current;
-      if (current.screen === 'battle') return;
+      if (current.screen === 'battle' || current.screen === 'friend-battle') return;
       if (event.target instanceof HTMLElement && event.target.closest('.header-controls') && ['Enter', 'Space'].includes(event.code)) return;
       const activeGameplay = current.screen === 'round' && ['playing', 'success', 'countdown'].includes(current.round.phase);
       const showingResults = current.screen === 'round' && current.round.phase === 'results';
@@ -162,7 +166,7 @@ export default function App() {
       dispatch({ type: 'keyDown', code: event.code, key: event.key, repeat: event.repeat, isComposing: event.isComposing });
     };
     const keyUp = (event: KeyboardEvent) => {
-      if (sessionRef.current.screen === 'battle') return;
+      if (sessionRef.current.screen === 'battle' || sessionRef.current.screen === 'friend-battle') return;
       if (['playing', 'success', 'countdown'].includes(sessionRef.current.round.phase)) event.preventDefault();
       syncTime();
       dispatch({ type: 'keyUp', code: event.code });
@@ -214,12 +218,19 @@ export default function App() {
 
   useEffect(() => {
     savePreferences(preferences);
-    if (session.screen !== 'battle') audioRef.current?.setPlayback({ musicEnabled, soundsEnabled, ...sessionPlayback(session) });
+    if (session.screen !== 'battle' && session.screen !== 'friend-battle') audioRef.current?.setPlayback({ musicEnabled, soundsEnabled, ...sessionPlayback(session) });
   }, [preferences, musicEnabled, soundsEnabled, session.screen, session.visible, state.phase]);
 
   useEffect(() => {
     setHistorySaved(saveSoloHistory(session.history));
   }, [session.history]);
+
+  useEffect(() => {
+    const controller = new AbortController();
+    void fetch('/api/battle/status', { signal: controller.signal }).then(response => response.ok ? response.json() : null)
+      .then(body => { if (!controller.signal.aborted && body?.enabled === true) dispatch({ type: 'friendAvailable', enabled: true, invitation: Boolean(invitation) }); }).catch(() => {});
+    return () => controller.abort();
+  }, [dispatch, invitation]);
 
   const togglePreference = (key: keyof typeof preferences) => {
     audioRef.current?.unlock();
@@ -232,16 +243,17 @@ export default function App() {
 
   return (
     <div className={`game-shell${!session.visible || state.phase === 'countdown' ? ' presentation-paused' : ''}`}>
-      {session.screen !== 'battle' && <ArcadeBackdrop presetId={background.presetId} paletteIndex={background.paletteIndex} reaction={backgroundReaction} paused={!session.visible || (session.screen === 'round' && state.phase !== 'playing' && state.phase !== 'success')} />}
+      {session.screen !== 'battle' && session.screen !== 'friend-battle' && <ArcadeBackdrop presetId={background.presetId} paletteIndex={background.paletteIndex} reaction={backgroundReaction} paused={!session.visible || (session.screen === 'round' && state.phase !== 'playing' && state.phase !== 'success')} />}
       <header className="site-header">
         <div className="brand" aria-label="EXCELRELOADED">EXCEL<span>RELOADED</span><small>EXCEL AT FULL THROTTLE</small></div>
         <nav className="header-controls" aria-label="Game controls">
-          <button disabled={session.screen === 'battle' || qualifying || shared.pending || (session.screen === 'round' && state.phase !== 'results')} onClick={() => setLeaderboardOpen(true)}>Top 100 · L</button>
+          <button disabled={session.screen === 'battle' || session.screen === 'friend-battle' || qualifying || shared.pending || (session.screen === 'round' && state.phase !== 'results')} onClick={() => setLeaderboardOpen(true)}>Top 100 · L</button>
           <button onClick={() => togglePreference('musicEnabled')} title={`Track: ${musicTitle}`} aria-pressed={musicEnabled}>Music: {musicEnabled ? 'ON' : 'OFF'}</button>
           <button onClick={() => togglePreference('soundsEnabled')} aria-pressed={soundsEnabled}>Sounds: {soundsEnabled ? 'ON' : 'OFF'}</button>
         </nav>
       </header>
-      {session.screen !== 'round' && session.screen !== 'battle' && <ArcadeMenu screen={session.screen} mode={session.mode} characterId={session.characterId} opponent={session.opponent} />}
+      {session.screen !== 'round' && session.screen !== 'battle' && session.screen !== 'friend-battle' && <ArcadeMenu screen={session.screen} mode={session.mode} characterId={session.characterId} opponent={session.opponent} friendAvailable={session.friendAvailable} />}
+      {session.screen === 'friend-battle' && <FriendBattle invitation={invitation} audioRef={audioRef} characterId={session.characterId} heldCodes={session.heldCodes} preferences={preferences} record={friendRecord} onComplete={friendFinished} onExit={leaveBattle} />}
       {session.screen === 'battle' && <ComputerBattle audioRef={audioRef} characterId={session.characterId} heldCodes={session.heldCodes} preferences={preferences} record={battleRecord} onComplete={battleFinished} onExit={leaveBattle} />}
       {session.screen === 'round' && state.phase !== 'results' && <main className="play-area">
         <div className="arena" data-phase={state.phase} data-prompt-kind={state.prompt.kind} data-difficulty={state.difficulty} data-run-award={state.lastRunAward}>

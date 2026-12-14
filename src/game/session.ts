@@ -4,10 +4,11 @@ import { RESULTS_REVEAL_MS } from './results';
 import { createRound, roundReducer } from './round';
 import type { RoundEvent, RoundOptions, RoundState } from './types';
 
-export type SessionEvent = RoundEvent | { type: 'focus' } | { type: 'leaveBattle'; selection: boolean };
+export type SessionEvent = RoundEvent | { type: 'focus' } | { type: 'leaveBattle'; selection: boolean } | { type: 'friendAvailable'; enabled: boolean; invitation?: boolean };
 
 export interface ArcadeSession {
-  screen: 'title' | 'selection' | 'round' | 'battle-options' | 'battle';
+  screen: 'title' | 'selection' | 'round' | 'battle-options' | 'battle' | 'friend-battle';
+  friendAvailable: boolean;
   opponent: 'computer' | 'friend';
   mode: 'single' | 'multiplayer';
   characterId: CharacterId;
@@ -22,10 +23,11 @@ export interface ArcadeSession {
 let localRoundSequence = 0;
 
 export function createSession(options: RoundOptions = {}, history: SoloHistory = emptySoloHistory()): ArcadeSession {
-  return { screen: 'title', opponent: 'computer', mode: 'single', roundId: '', history, characterId: 'max-cells', resultsElapsedMs: 0, visible: true, heldCodes: [], round: createRound(options) };
+  return { screen: 'title', friendAvailable: false, opponent: 'computer', mode: 'single', roundId: '', history, characterId: 'max-cells', resultsElapsedMs: 0, visible: true, heldCodes: [], round: createRound(options) };
 }
 
 export function sessionReducer(session: ArcadeSession, event: SessionEvent): ArcadeSession {
+  if (event.type === 'friendAvailable') return { ...session, friendAvailable: event.enabled, ...(event.invitation && event.enabled ? { screen: 'friend-battle' as const, mode: 'multiplayer' as const, opponent: 'friend' as const } : {}) };
   if (event.type === 'leaveBattle') return { ...session, screen: event.selection ? 'selection' : 'title', heldCodes: [] };
   if (event.type === 'focus') return session.visible ? session : { ...session, visible: true };
   if (event.type === 'blur') return { ...session, visible: false, heldCodes: [], round: roundReducer(session.round, event) };
@@ -37,10 +39,10 @@ export function sessionReducer(session: ArcadeSession, event: SessionEvent): Arc
     if (!session.visible) return session;
     const heldCodes = [...new Set([...session.heldCodes, event.code])];
     if (event.repeat || event.isComposing || session.heldCodes.includes(event.code)) return { ...session, heldCodes };
-    if (session.screen === 'battle') return session;
+    if (session.screen === 'battle' || session.screen === 'friend-battle') return session;
     if (session.screen === 'battle-options') {
       const opponent = ['ArrowDown', 'ArrowRight'].includes(event.code) ? 'friend' : ['ArrowUp', 'ArrowLeft'].includes(event.code) ? 'computer' : session.opponent;
-      return { ...session, opponent, heldCodes, screen: event.code === 'Escape' ? 'title' : event.code === 'Enter' && opponent === 'computer' ? 'selection' : 'battle-options' };
+      return { ...session, opponent, heldCodes, screen: event.code === 'Escape' ? 'title' : event.code === 'Enter' ? opponent === 'computer' ? 'selection' : session.friendAvailable ? 'friend-battle' : 'battle-options' : 'battle-options' };
     }
     if (session.screen === 'title') {
       const mode = ['ArrowRight', 'ArrowDown'].includes(event.code) ? 'multiplayer'

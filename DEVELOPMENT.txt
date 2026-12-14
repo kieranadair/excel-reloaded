@@ -134,3 +134,15 @@ at the same combat timestamp. Earlier boundaries resolve first. outcome is
 explicit draw/knockout/null; winner null alone no longer identifies completion.
 recordBattleResult leaves visit-only counters untouched for a draw. Draw and
 KO share the finishing/replay clock, with separate bounce/ejection poses.
+
+FRIEND BATTLE PREPARATION (TICKET10)
+Production capability /api/battle/status reports disabled until12 activation.
+server/battle-room.ts owns message/clock validation over shared battle rules;
+battle-object.ts persists SQLite room state and hibernating sockets. Separate
+admission object caps room creation. server/friend-battle.ts gates same-origin
+HTTP/socket requests. src/shared/friend-battle.ts owns wire contracts/limits.
+FriendBattle.tsx owns invite/ready setup; presentation/friend-battle.ts reconciles
+local input with server snapshots, remapping own seat left. ComputerBattle's
+optional channel reuses approved visual effects without local health authority.
+Local-only config: wrangler.friend.jsonc. Owner guide08-FRIEND-BATTLE-PREPARATION.
+No production binding/plan changes, accounts or solo-result writes.

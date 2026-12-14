@@ -19,6 +19,7 @@ export interface BattleState {
   outcome: 'knockout' | 'draw' | null;
   attacks: BattleAttack[];
   attackSequence: number;
+  computer: boolean;
   cpuRemainingMs: number;
   cpuMistake: boolean;
   cpuRandomState: number;
@@ -39,14 +40,14 @@ function cpuPlan(round: RoundState, seed: number) {
   return { cpuRemainingMs: round.prompt.deadlineMs * (battleRules.cpuMinimumFraction + first / 4294967296 * battleRules.cpuFractionRange),
     cpuMistake: second / 4294967296 < battleRules.cpuErrorChance, cpuRandomState: second };
 }
-export function createBattle({ seed = Math.floor(Math.random() * 4294967296), promptAt }: { seed?: number; promptAt?: (index: number) => GamePrompt } = {}): BattleState {
+export function createBattle({ seed = Math.floor(Math.random() * 4294967296), promptAt, computer = true }: { seed?: number; computer?: boolean; promptAt?: (index: number) => GamePrompt } = {}): BattleState {
   const schedule = createBattleSchedule(seed);
   const at = promptAt ?? ((index: number) => schedule.at(index));
   const makeRound = () => roundReducer(createRound({ untimed: true, promptAt: at, themedRunChance: 0 }), { type: 'start' });
   const players: [RoundState, RoundState] = [makeRound(), makeRound()];
   const cpuRandomState = (seed ^ 0x7252AB19) >>> 0;
   return { phase: 'countdown', countdownMs: battleRules.countdownMs, elapsedMs: 0,
-    players, health: [battleRules.health, battleRules.health], winner: null, outcome: null, attacks: [], attackSequence: 0,
+    players, computer, health: [battleRules.health, battleRules.health], winner: null, outcome: null, attacks: [], attackSequence: 0,
     scheduleVersion: BATTLE_SCHEDULE_VERSION, promptAt: at, ...cpuPlan(players[1], cpuRandomState) };
 }
 
@@ -78,14 +79,14 @@ function updatePlayer(state: BattleState, side: BattleSide, event: RoundEvent): 
   return next;
 }
 
-function completeComputer(state: BattleState): BattleState {
+function completePlayer(state: BattleState, side: BattleSide, mistake = false): BattleState {
   let next = state;
-  const press = (code: string, key?: string) => { next = updatePlayer(next, 1, { type: 'keyDown', code, key }); };
-  const release = (code: string) => { next = updatePlayer(next, 1, { type: 'keyUp', code }); };
-  if (state.cpuMistake) {
+  const press = (code: string, key?: string) => { next = updatePlayer(next, side, { type: 'keyDown', code, key }); };
+  const release = (code: string) => { next = updatePlayer(next, side, { type: 'keyUp', code }); };
+  if (mistake) {
     press('Unidentified'); release('Unidentified');
   }
-  const prompt = next.players[1].prompt;
+  const prompt = next.players[side].prompt;
   if (prompt.kind === 'chord') {
     for (const key of prompt.keys) press(key.code);
     for (const key of prompt.keys) release(key.code);
@@ -123,7 +124,7 @@ function advanceBattle(state: BattleState, elapsedMs: number, deferEndpoint = fa
     if (next.countdownMs === 0) next = { ...next, phase: 'playing' };
   }
   while (remainingMs > 0 && next.phase === 'playing') {
-    const cpuPlaying = next.players[1].phase === 'playing';
+    const cpuPlaying = next.computer && next.players[1].phase === 'playing';
     const boundary = (round: RoundState) => round.phase === 'success' ? round.successRemainingMs : round.promptRemainingMs;
     const step = Math.min(remainingMs, boundary(next.players[0]), boundary(next.players[1]), cpuPlaying ? next.cpuRemainingMs : Infinity);
     next = { ...next, elapsedMs: next.elapsedMs + step,
@@ -131,7 +132,7 @@ function advanceBattle(state: BattleState, elapsedMs: number, deferEndpoint = fa
     remainingMs -= step;
     next = updatePlayer(next, 0, { type: 'tick', elapsedMs: step });
     next = updatePlayer(next, 1, { type: 'tick', elapsedMs: step });
-    if (next.players[1].phase === 'playing' && next.cpuRemainingMs <= 0 && !(deferEndpoint && remainingMs === 0)) next = completeComputer(next);
+    if (next.computer && next.players[1].phase === 'playing' && next.cpuRemainingMs <= 0 && !(deferEndpoint && remainingMs === 0)) next = completePlayer(next, 1, next.cpuMistake);
     next = finishTimestamp(next);
   }
   return next;
@@ -150,6 +151,18 @@ export function battleReducer(state: BattleState, event: BattleEvent): BattleSta
   if (next.phase === 'finished') return next;
   const inputs = event.type === 'inputs' ? event.inputs : [{ side: 0 as const, event }];
   for (const input of inputs) next = applyInput(next, input.side, input.event);
-  if (next.phase === 'playing' && next.players[1].phase === 'playing' && next.cpuRemainingMs <= 0) next = completeComputer(next);
+  if (next.computer && next.phase === 'playing' && next.players[1].phase === 'playing' && next.cpuRemainingMs <= 0) next = completePlayer(next, 1, next.cpuMistake);
   return finishTimestamp(next);
+}
+
+export function battleClaims(state: BattleState, elapsedMs: number, claims: { side: BattleSide; kind: 'complete' | 'miss' }[], resolve = true): BattleState {
+  if (state.computer || state.phase === 'finished') return state;
+  let next = advanceBattle(state, elapsedMs, true);
+  if (next.phase !== 'playing') return next;
+  for (const claim of claims) {
+    next = claim.kind === 'complete' ? completePlayer(next, claim.side)
+      : updatePlayer(next, claim.side, { type: 'keyDown', code: 'Unidentified' });
+    next = updatePlayer(next, claim.side, { type: 'blur' });
+  }
+  return resolve ? finishTimestamp(next) : next;
 }

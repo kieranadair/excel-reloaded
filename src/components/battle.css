@@ -114,3 +114,8 @@
 .battle-ko-impact.draw { left: calc(50% - 70px); }
 .battle-result-cast { display: flex; justify-content: center; }
 .battle-result-cast.draw .avatar-zone { width: 220px; }
+
+.friend-invitation { display: flex; gap: 12px; align-items: end; width: min(760px, 90vw); }
+.friend-invitation label { flex: 1; color: var(--yellow, #f4ff00); }
+.friend-invitation input { display: block; width: 100%; padding: 12px; background: #071321dc; color: white; border: 1px solid #54fafa; font: inherit; }
+.friend-invitation button { padding: 12px; background: #f4ff00; color: #071321; border: 0; font: inherit; }

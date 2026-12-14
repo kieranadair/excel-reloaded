@@ -11,9 +11,11 @@ import { ScriptedSheet } from './ScriptedSheet';
 import { BattleSpecial, type BattleEffect } from './BattleSpecial';
 import { attackContactMs, createBattleCelebrations, extensions, knockoutFrame } from '../presentation/battle-effects';
 import { createCosmeticRandom } from '../presentation/cosmetic-random';
+import type { FriendBattleChannel } from '../shared/friend-battle';
 import './battle.css';
 
 interface Props {
+  channel?: FriendBattleChannel;
   audioRef: RefObject<ReturnType<typeof createArcadeAudio> | null>;
   characterId: CharacterId;
   heldCodes: string[];
@@ -24,14 +26,14 @@ interface Props {
 }
 const idle: CharacterReaction = { action: 'idle', id: 0 };
 
-export function ComputerBattle({ audioRef: audio, characterId, heldCodes, preferences, record, onComplete, onExit }: Props) {
+export function ComputerBattle({ channel, audioRef: audio, characterId, heldCodes, preferences, record, onComplete, onExit }: Props) {
   const [battle, setBattle] = useState(() => {
-    const initial = createBattle();
+    const initial = channel?.initial ?? createBattle();
     initial.players[0] = { ...initial.players[0], heldCodes: [...heldCodes], blockedCodes: [...heldCodes] };
     return initial;
   });
   const current = useRef(battle);
-  const [rivalId] = useState(() => characterIds[Math.floor(Math.random() * characterIds.length)]);
+  const [rivalId] = useState(() => channel?.rivalId ?? characterIds[Math.floor(Math.random() * characterIds.length)]);
   const [reactions, setReactions] = useState<[CharacterReaction, CharacterReaction]>([idle, idle]);
   const [performers] = useState(() => [createCharacterReactions(), createCharacterReactions()]);
   const lastTime = useRef(performance.now());
@@ -50,12 +52,12 @@ export function ComputerBattle({ audioRef: audio, characterId, heldCodes, prefer
   const [chooseCelebration] = useState(() => createBattleCelebrations(createCosmeticRandom()));
   const [backgroundReaction, setBackgroundReaction] = useState<BackgroundReaction | null>(null);
   const menuHeld = useRef(new Set(heldCodes));
+  const signatureReactionId = useRef(1000000);
   const callbacks = useRef({ onComplete, onExit });
   callbacks.current = { onComplete, onExit };
 
-  const dispatch = useCallback((event: BattleEvent) => {
+  const applyState = useCallback((next: typeof battle) => {
     const previous = current.current;
-    const next = battleReducer(previous, event);
     if (next === previous) return;
     if (previous.phase !== 'finished' && next.phase === 'finished') {
       resultElapsedMs.current = 0;
@@ -75,8 +77,8 @@ export function ComputerBattle({ audioRef: audio, characterId, heldCodes, prefer
           const id = attack.side === 0 ? characterId : rivalId;
           const celebration = attack.special ? chooseCelebration(attack.side, id) : undefined;
           const reaction = observed[attack.side];
-          if (celebration && reaction && (reaction.action === 'milestone' || reaction.action === 'success')) {
-            observed[attack.side] = { ...reaction, ...celebration, action: 'milestone' };
+          if (celebration) {
+            observed[attack.side] = { ...reaction, ...celebration, id: ++signatureReactionId.current, action: 'milestone' };
           }
           return { ...attack, start: visualClock.current, characterId: id, ...celebration };
         });
@@ -98,6 +100,11 @@ export function ComputerBattle({ audioRef: audio, characterId, heldCodes, prefer
     current.current = next;
     setBattle(next);
   }, [characterId, rivalId, performers, chooseCelebration]);
+
+  const dispatch = useCallback((event: BattleEvent) => {
+    applyState(channel ? channel.reduce(current.current, event) : battleReducer(current.current, event));
+  }, [channel, applyState]);
+  useEffect(() => channel?.subscribe(applyState), [channel, applyState]);
 
   const sync = useCallback((input?: BattleInput) => {
     const now = performance.now();
@@ -203,12 +210,12 @@ export function ComputerBattle({ audioRef: audio, characterId, heldCodes, prefer
   return <>
     <ArcadeBackdrop presetId={background.presetId} paletteIndex={background.paletteIndex} reaction={backgroundReaction} paused={!visible || battle.phase !== 'playing'} />
     <main className="battle-play-area" data-battle-phase={battle.phase}>
-      <section className="battle-stage" aria-label="Computer battle arena">
+      <section className="battle-stage" aria-label={channel ? 'Friend battle arena' : 'Computer battle arena'}>
         <div className="battle-health-row">
           {ids.map((id, index) => <div className={`battle-health side-${index}`} key={index}>
-            <div className="battle-health-label"><strong>{index === 0 ? 'YOU' : 'COMPUTER'} · {characters[id].name}</strong><span>{battle.health[index]}</span></div>
-            <div className="battle-health-meter" role="progressbar" aria-label={`${index === 0 ? 'Your' : 'Computer'} health`} aria-valuemin={0} aria-valuemax={battleRules.health} aria-valuenow={battle.health[index]}><i style={{ transform: `scaleX(${battle.health[index] / battleRules.health})` }} /></div>
-            <div className="battle-clean" role="progressbar" aria-label={`${index === 0 ? 'Your' : 'Computer'} clean challenges toward special`} aria-valuemin={0} aria-valuemax={5} aria-valuenow={progress(index as BattleSide)}>
+            <div className="battle-health-label"><strong>{index === 0 ? 'YOU' : channel ? 'FRIEND' : 'COMPUTER'} · {characters[id].name}</strong><span>{battle.health[index]}</span></div>
+            <div className="battle-health-meter" role="progressbar" aria-label={`${index === 0 ? 'Your' : channel ? 'Friend' : 'Computer'} health`} aria-valuemin={0} aria-valuemax={battleRules.health} aria-valuenow={battle.health[index]}><i style={{ transform: `scaleX(${battle.health[index] / battleRules.health})` }} /></div>
+            <div className="battle-clean" role="progressbar" aria-label={`${index === 0 ? 'Your' : channel ? 'Friend' : 'Computer'} clean challenges toward special`} aria-valuemin={0} aria-valuemax={5} aria-valuenow={progress(index as BattleSide)}>
               <span>{progress(index as BattleSide)} / 5</span><div>{[0, 1, 2, 3, 4].map(segment => <i className={segment < progress(index as BattleSide) ? 'filled' : ''} key={segment} />)}</div>
             </div>
           </div>)}
@@ -231,7 +238,7 @@ export function ComputerBattle({ audioRef: audio, characterId, heldCodes, prefer
         <section className="battle-tracker" aria-label="Shared challenge progress">
           <h2>PATTERNS</h2>
           <p className="battle-tracker-key">✓ MATCHED　▶ PLAYING　· NEXT　× TIMED OUT</p>
-          <div className="battle-tracker-head"><span>PATTERN</span><b>YOU</b><b>CPU</b></div>
+          <div className="battle-tracker-head"><span>PATTERN</span><b>YOU</b><b>{channel ? 'FRIEND' : 'CPU'}</b></div>
           <div className="battle-checklist">
             {Array.from({ length: 6 }, (_, offset) => {
               const index = first + offset;
@@ -261,7 +268,7 @@ export function ComputerBattle({ audioRef: audio, characterId, heldCodes, prefer
         {(draw ? ids : [ids[battle.winner ?? 0]]).map((id, index) => <ArcadeAvatar key={index} characterId={id} award={0} streak={0} paused={!visible} />)}
       </div>
       <div className="battle-result-stats"><span>{local.completions} COMPLETED</span><span>{local.errors} MISSES</span><span>{local.timeouts} TIMED OUT</span><span>LONGEST STREAK {local.bestStreak}</span></div>
-      <p className="battle-session-record">VS COMPUTER · {record.wins} WINS / {record.losses} LOSSES</p>
+      <p className="battle-session-record">VS {channel ? 'FRIEND' : 'COMPUTER'} · {record.wins} WINS / {record.losses} LOSSES</p>
       <p className="battle-replay">{resultReady ? 'ENTER · FIGHT AGAIN　　 ESC · TITLE' : 'FINISHING MOVE…'}</p>
     </section>}
   </>;

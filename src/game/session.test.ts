@@ -260,3 +260,20 @@ it('records completed solo results once and preserves best across the last 20 ro
   expect(session.history.recent.every(result => result.score === 0)).toBe(true);
   expect(Object.values(session.history.bests).map(result => result.score)).toEqual([20000]);
 });
+
+it('opens friend setup only when the room service explicitly advertises availability', () => {
+  const choose = (enabled: boolean) => {
+    let session = createSession();
+    session = sessionReducer(session, { type: 'friendAvailable', enabled });
+    for (const code of ['ArrowRight', 'Enter', 'ArrowDown', 'Enter']) {
+      session = sessionReducer(session, { type: 'keyDown', code });
+      session = sessionReducer(session, { type: 'keyUp', code });
+    }
+    return session;
+  };
+  expect(choose(false).screen).toBe('battle-options');
+  expect(choose(true).screen).toBe('friend-battle');
+  const invited = sessionReducer(createSession(), { type: 'friendAvailable', enabled: true, invitation: true });
+  expect(invited.screen).toBe('friend-battle');
+  expect(invited.opponent).toBe('friend');
+});

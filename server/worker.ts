@@ -1,3 +1,5 @@
+export { BattleRoom } from './battle-object';
+import { handleFriendRequest } from './friend-battle';
 import { rebuildBenchmarks } from './benchmarks';
 import { cleanupResults, handleResultsRequest } from './results';
 import type { ResultsEnv } from './env';
@@ -7,6 +9,7 @@ type Lifetime = { waitUntil(promise: Promise<unknown>): void };
 export default {
   async fetch(request: Request, env: ResultsEnv, context: Lifetime) {
     const url = new URL(request.url);
+    if (url.pathname.startsWith('/api/battle/')) return handleFriendRequest(request, env);
     const cacheable = ['/api/leaderboard', '/api/benchmarks'].includes(url.pathname);
     const readKey = new Request(`${url.origin}${url.pathname}`);
     const boardKey = new Request(`${url.origin}/api/leaderboard`);

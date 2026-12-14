@@ -1,28 +1,25 @@
 # EXCELRELOADED resume
 
-13 draw + input miss X implemented337e8e0. DEPLOYED770c682/run49418100035;
-check/deploy/publish success; owner visual acceptance pending.
-226tests/26files/fullcheck tools/assets/TS/root+prefix builds passed.
-Spec/standards reviews no findings. Browser QA owner; visual acceptance pending.
-Reducer inputs event batches endpoint key events and CPU completion due exactly
-then. Earlier boundaries resolve first; both health0 => outcome draw,winnernull.
-Prior KO stays final. UI keyboard includes elapsed clock in same atomic input.
-No win/loss increment on draw. Both fighters charge centre/bounce; DRAW! results
-show both, freshEnter returns selection/rematch. No series feature yet.
-Wrong local key overlays X for600visible ms; release not miss; focus clears.
-Evidence battle-draw-preparation.json; ADR0017. Next10friend links,11series,
-12reconnect/public friend release. No provider setup for13.
+10 private/local friend-link battles implemented; checks/reviews in progress.
+Production Friend Link stays disabled until12: no new binding/plan/provisioning.
+Next11series/rematches, then12reconnect/forfeit/public activation.
+Ticket .scratch/online-implementation/issues/10-friend-link-battle.md.
+ADR0018 and guide08-FRIEND-BATTLE-PREPARATION.txt capture protocol/local setup.
+Separate wrangler.friend.jsonc is LOCAL ONLY; production wrangler unchanged.
+Server battle-room owns claims/clock/health, battle-object SQLite/hibernation,
+friend-battle request gate. Shared battleRules reused, no raw keys/network log.
+FriendBattle invite/ready UI; optional channel on ComputerBattle reuses arena.
+Client partial input local, authority owns damage/prompt boundaries; own seatleft.
+Equal server-ms claims settle next timestamp, both lethal=>draw. No fake winners
+on failure. No series/reconnect/public activation yet. Cheap tests, no browsers.
 
-14 prototype parity ACCEPTED by owner looks good. Deployed980334e/run49413974187.
-Ordinary450ms shot/contact burst;48 solo-index signatures with tailored launch
-+800ms blast,15battlecallouts, floor/shimmer. Normal hits no recoil/interruption.
-KO winner charges, loser spins offscreen; waits pending shots before finish.
-Health/winner authoritative immediately; visible finishing clock gates replay.
-Hidden gameplay advances; effects cleared/no backlog. Prototype91dc2f0 NEVERmerge.
-08 CPU shared prepared schedule/recognizer, independent progress;1000HP.
-Solo history/results remain isolated.07 RESULTS_SECRET underscore fixed; reads200.
-Fallback pin49291272719 retained. Never inspect secret value.
+13 draw + input miss X published770c682/run49418100035; owner visual check pending.
+226tests passed for13.14projectile parity accepted;48 original solo extensions,
+ordinary450ms shot, tailored800ms specials/contact messages. Preserve KO charge,
+planar loser spin and draw centre bounce. No normal hit recoil/interruption.
+07RESULTS_SECRET underscore fixed; reads200. Never inspect secret value.
 Public https://excel-reloaded.kieran-adair.workers.dev/
-Read WORKING_RULES.txt, DEVELOPMENT.txt; tracker .scratch/online-implementation/.
-Cheap automated checks only; browsers owner. Free services;hard A$20–25.
-Codex WEB. Restore never rolls D1 schema/data back. Preserve assets.
+Fallback accepted run49291272719 retained; don't change without artifact check.
+Read WORKING_RULES.txt, DEVELOPMENT.txt; active tracker online-implementation.
+Cheap automated checks only; browsers owner. Free only;hard A$20–25. Codex WEB.
+Restore never rolls D1 schema/data back. Preserve assets/prototype91dc2f0nevermerge.
