@@ -1,269 +1,51 @@
 {
-  "project_id": "appgprj_6b19ee91adc88191b16ee6b2317f64e2",
-  "version_id": "appgprj_6b19ee91adc88191b16ee6b2317f64e2~appgver_8ab7b046695081919726a39e3035fd54",
-  "deployment_id": "appgdep_6b1caf93d6ac81918f4c3da9f81a50ca",
-  "url": "https://excel-reloaded-arcade-preview.kieran-adair324288.chatgpt.site",
+  "hosting_provider": "Cloudflare Workers Static Assets",
+  "url": "https://excel-reloaded.kieran-adair.workers.dev/",
   "audience": "public",
-  "status": "succeeded",
-  "published_at": "2026-12-12",
-  "hosting_source_commit": "cc89544a8e410a00cd6fd9908b1b756de3a3c6fb",
+  "status": "published",
+  "published_at": "2026-12-14",
+  "game_source_commit": "18de8edbb2f087e5718b270ef549417c822a0c00",
   "github_repository": "https://github.com/kieranadair/excel-reloaded",
-  "game_source_commit": "a4ef634d0206630cc92bcd9f7f28b04851b140c9",
-  "note": "Seven approved articulated block characters,42two-second power signatures, pause-aware20fps playback; Max retained; spy display0.07. Version35 accepted.",
-  "version_number": 35,
-  "chosenLayout": "split",
+  "checked_workflow_run_id": "49267804910",
+  "checked_workflow_run_url": "https://github.com/kieranadair/excel-reloaded/actions/runs/49267804910",
+  "workflow_verification": {
+    "conclusion": "success",
+    "deploy_job": "success",
+    "publish_step": "success",
+    "method": "GitHub public API read"
+  },
   "currentVersionAcceptance": "accepted",
-  "previousUserAcceptance": {
-    "date": "2026-12-11",
-    "quote": "Looks good",
-    "appliesToVersion": 34,
-    "scope": "Overall release acceptance; no additional detailed native/browser results claimed."
-  },
-  "verification": {
-    "ticket19": {
-      "status": "passed",
-      "date": "2026-12-10",
-      "question": "Replay after a round, switch away and back then resume, reload to confirm Music/Sounds/FX settings persist; Windows Edge plus Chrome if available.",
-      "reply": "Passed in Edge and Chrome",
-      "versions": "Not supplied for this final report",
-      "priorAcceptance": "Publicversion24 accepted: All looking good. Finish this ticket.",
-      "keyboardBaseline": {
-        "path": "docs/evidence/windows-edge-input-check.json",
-        "trials": 12,
-        "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0",
-        "date": "2026-12-09T04:13:15.132Z"
-      },
-      "scope": "Records actual user feedback and earlier research; no exhaustive OS/locale/native Excel certification."
-    },
-    "music": {
-      "status": "accepted",
-      "criteria": [
-        "Start plays a selected track; hover Music for title.",
-        "Pause stops immediately; resume continues same track and position.",
-        "Round end fades for about one second, then stops. Replay chooses a different track.",
-        "Music/Sounds switches remain independent; compare loudness across a few random selections."
-      ],
-      "questionAsked": "Playback/volume feedback requested after publication; user accepted the release.",
-      "acceptance": {
-        "date": "2026-12-11",
-        "quote": "Looks great",
-        "appliesToVersion": 25,
-        "scope": "Overall release acceptance; no additional detailed browser results claimed."
-      }
-    },
-    "automatedMusicChecks": {
-      "fullSuite": "112 passed before review cleanup",
-      "afterReview": "7 audio lifecycle tests passed",
-      "typecheckBuild": "passed",
-      "rootAndSubdirectoryAudits": "41files,9runtime textfiles,50references,1worker,14audio; passed both",
-      "assets": "13new source pages/licenseURLs verified, all13derivatives ffprobe-decode metadata checked, per-file SHA256matches",
-      "reviews": "Spec and standards clear after cleanup",
-      "browserAutomation": "None per WORKING_RULES.txt"
-    },
-    "arcadeOpening": {
-      "automated": "119 tests across nine files; typecheck, builds, offline root/subdirectory audits passed. Post-review identity/GO refinement rebuilt and audited both mounts.",
-      "review": "Standards and spec reviewed against 528d3b0; no blocking findings; maintainability suggestions addressed.",
-      "browserAutomation": "None per WORKING_RULES.txt",
-      "pendingUserChecks": [
-        "Arrows select modes; Multiplayer unavailable; menus do not activate by mouse.",
-        "Fresh Enter selects Max Cells then starts music and 3,2,1,GO before full90seconds; held Enter does not advance twice.",
-        "Focus loss during startup preserves time; gameplay pause stops music and resume continues same position after countdown.",
-        "Results fade music; Enter returns to silent selection; fresh Enter starts new track/countdown; Esc returns selection to title."
-      ],
-      "userAcceptance": "Looks great. Overall release acceptance; detailed individual pass results not supplied."
-    },
-    "firstCharacterGroup": {
-      "automated": "125 tests across11files passed; TypeScript, builds and offline root/prefix asset audits passed. Final subtitle-only change rebuilt/audited at root; prefix build passed immediately before it.",
-      "review": "Standards and spec static reviews; reduced-mode finding addressed then superseded by explicit user removal of Reduced FX. Always-on removal reviewed; no dangling reduced behavior.",
-      "browserAutomation": "None per WORKING_RULES.txt",
-      "artApproval": "Recast approved by user: Looks good /implement. Thematic moves previously approved for all. Runtime motion acceptance pending.",
-      "pendingUserChecks": [
-        "Arrows choose all four; chosen character appears in gameplay/results and remains on replay; reload defaults to Max Cells.",
-        "Correct keys/completions react; multiplier increases and recovery show varied signatures without consecutive repeats; gameplay remains responsive.",
-        "Artwork has no rectangular matte, clipping or adjacent pose leakage.",
-        "FX/Scene controls and title subtitle absent; effects always on; automatic scene rotation after20active seconds; pause/focus recovery still work."
-      ],
-      "userFeedback": {
-        "quote": "One issue that can be fixed in next round alongside next ticket, make all the character boxes the same size.",
-        "additionalRequest": "More title-to-mode space and title/kicker slightly higher; implement with next ticket.",
-        "scope": "User supplied screenshot and authorised progression with these follow-ups; no detailed move pass claimed."
-      }
-    },
-    "completeRoster": {
-      "automated": "129tests across11files; TypeScript, production builds and offline root/prefix audits passed, including7character atlases.",
-      "reviews": "Standards and spec static reviews clear against23088c6; no browser/native/art inspection.",
-      "pendingUserChecks": [
-        "Eight characters available; four new appearances/signature moves match approved themes without matte/clipping/pose leakage.",
-        "All card boxes have equal width/height including selection; title/kicker placement and title-to-mode gap feel right.",
-        "Selected character carries through gameplay/results/replay; reload defaults to Max Cells."
-      ],
-      "browserAutomation": "None per WORKING_RULES.txt",
-      "userAcceptance": {
-        "date": "2026-12-11",
-        "quote": "Looks great.",
-        "appliesToVersion": 30,
-        "scope": "Overall roster/layout acceptance; no additional detailed browser results claimed."
-      }
-    },
-    "multiplierProgress": {
-      "automated": "138tests across11files; TypeScript, root/prefix builds and offline audits passed.",
-      "reviews": "Standards/spec static reviews clear against352a050.",
-      "browserAutomation": "None per WORKING_RULES.txt",
-      "pendingUserChecks": [
-        "Bar is readable below streak/multiplier without crowding score/avatar.",
-        "One segment per clean completion;2x/3x transitions reset stage;3x has10segments;4x fullMAX.",
-        "Miss/timeout empties bar; recovered mistaken completion earns points but does not rebuild."
-      ],
-      "userAcceptance": {
-        "date": "2026-12-11",
-        "quote": "Looks great.",
-        "appliesToVersion": 31,
-        "scope": "Overall release acceptance; no additional detailed browser outcomes claimed."
-      }
-    },
-    "results": {
-      "automated": "143tests across11files pass; TypeScript, root/prefix builds and offline asset audits passed.",
-      "reviews": "Standards/spec review clear againstaa6728e; focus-suspension and shared-duration follow-up reviewed.",
-      "browserAutomation": "None per WORKING_RULES.txt",
-      "pendingUserChecks": [
-        "End explosion about1s then zero-to-final score count-up about2s; awards/stats/Play Again appear afterwards.",
-        "Final score matches gameplay total; stats/awards readable, run bonuses already included, no grade/Skip; empty awards state plausible.",
-        "Enter during reveal cannot skip/queue replay; fresh Enter afterwards returns to selected character; another fresh Enter starts countdown.",
-        "Switch away during reveal and return: remaining reveal continues; existing music fade still works."
-      ]
-    },
-    "arcadePolish": {
-      "automated": "144 tests across12files;3 asset-guard cases,7 real atlas inspections,5 helper cases, TypeScript, root/prefix builds and offline audits passed. Both audits:43files,4runtime textfiles,50references,1worker,14audio.",
-      "reviews": "Independent Standards and Spec reviews against10761bc clear after documentation-only timeout and branding-evidence corrections in3fd6064. Timeout continues to advance normally; misses remain recoverable.",
-      "browserChecks": "None performed by agents. Native Site deployment succeeded; appearance and feel unverified.",
-      "tickets": ".scratch/arcade-polish/issues/01\u201304; implementation complete",
-      "pendingUserChecks": [
-        "EXCELRELOADED appears capitalised with existing white/yellow split in title and gameplay header.",
-        "Rings have five related challenges; each success fills one fifth. A miss or timeout collapses the ring, gives no ring bonus, and preserves earned points. Missed prompt remains recoverable; timeout advances.",
-        "Occasional themed character catchphrases replace generic success captions; no line on every completion or individual key.",
-        "Major callouts remain milestone-only. XL/CELL ranks escalate, themed ring rewards vary and simultaneous rank/ring earns one combined popup; wording remains readable."
-      ]
-    },
-    "curriculumExpansion": {
-      "version": 34,
-      "date": "2026-12-11",
-      "implementation": "complete; native deployment succeeded",
-      "automated": "193tests across16files; three asset guard cases, seven atlas checks, five helper tests, TypeScript, root/prefix builds/offline audits and repository checks passed.",
-      "reviews": {
-        "spec": "clear",
-        "standards": "clear after stale-checkpoint correction9014a35",
-        "base": "539136e329a44acdf5e42bba940b6287b6d1971a"
-      },
-      "browser": "No agent browser checks. Existing input/sheet functionality trusted per user; no up-front manual verification gate.",
-      "user": "Accepted version34: Looks good (2026-12-11); overall release feedback.",
-      "archive": {
-        "sha256": "93046bd4ff6b593d47cb3cb91267ee3e2611fa301b88ba76a2cb8fcb34bb84b4",
-        "files": 44,
-        "bytes": 102277120
-      },
-      "publication": "Native save version34 and deployment returned succeeded; public audience retained."
-    },
-    "articulatedCharacters": {
-      "automated": "196unit tests across17files; assets/provenance guards;5publishing-helper tests; TypeScript and root/prefix builds/offline audits passed. Post-review9focused tests and rebuilt/audited both paths.",
-      "review": "Spec clear; Standards timing-ownership finding fixed and confirmed clear.",
-      "artApproval": {
-        "appearance": "Approved",
-        "niaRhea": "Hell yeah. Approved.",
-        "remainingFive": "Haha. Awesome. Approved."
-      },
-      "browserAutomation": "None; all visual/browser checks by user.",
-      "publication": {
-        "status": "succeeded",
-        "updated_at": "2026-12-12T02:21:22.063926+00:00",
-        "archive": "/tmp/excel-reloaded-block-characters.tar.gz",
-        "sha256": "9c9f78bcc5fd656f8bdf490d602f0176c0c1801546de792ab6f046485d3551e6",
-        "sizeBytes": 89948160,
-        "files": 37
-      },
-      "criteriaRequested": [
-        "Choose a new character and play a round; selection/gameplay figures should match, including0.07.",
-        "Check a multiplier power move continues through ordinary inputs and freezes/resumes on pause; report any visual overlap or awkward movement."
-      ],
-      "userAcceptance": {
-        "date": "2026-12-12",
-        "quote": "This looks great. all approved.",
-        "appliesToVersion": 35,
-        "scope": "Overall release acceptance; no separate detailed browser/native results supplied."
-      }
-    }
-  },
-  "completedTickets": [
-    11,
-    12,
-    13,
-    14,
-    15,
-    16,
-    17,
-    18,
-    19,
-    20,
-    21,
-    22,
-    23
-  ],
-  "historyCommit": "8e5f43008ed2e122d1fa2d6774c471e8e6a86826",
-  "userAcceptance": {
-    "date": "2026-12-12",
-    "quote": "This looks great. all approved.",
-    "appliesToVersion": 35,
-    "scope": "Overall release acceptance; no separate detailed browser/native results supplied."
-  },
-  "arcadeFeatureCompletion": {
-    "date": "2026-12-11",
-    "tickets": [
-      1,
-      2,
-      3,
-      4,
-      5,
-      6,
-      7,
-      8
+  "acceptance": {
+    "date": "2026-12-14",
+    "quote": "1. Confirmed; 2. Saved here as a repository variable; 3. I do not mind the workers.dev one for now",
+    "scope": [
+      "Private-window public access",
+      "Round play and five-clean bonus",
+      "Personal best/recent history persists after reload"
     ],
-    "acceptedVersions": [
-      26,
-      30,
-      31,
-      32
-    ],
-    "acceptanceScope": "Overall release feedback; no detailed unperformed browser outcomes claimed.",
-    "implementationHistory": "5909229",
-    "closeout": "Durable product/domain/asset approval records captured; completed scratch purged. Retro decisions authorised: Implement all decisions.",
-    "retroImprovements": [
-      "Complete cast/theme/identity preflight before poses",
-      "Required atlas mapping plus dimensions/transparency/checksum/provenance CI guards",
-      "Consolidated safe source preparation/package/push helper",
-      "Updated navigation and completed active-feature purge"
-    ],
-    "livePublication": "Version32 was accepted at arcade-feature closeout; the current release fields above track subsequent polish."
+    "additionalBrowserChecks": "No additional browser checks claimed; focus-loss acceptance not separately reported"
   },
-  "repositoryCloseout": {
-    "date": "2026-12-12",
-    "scope": "Approved retro: reusable character authoring, targeted checks, variety-proof workflow and remaining documentation closeout.",
-    "sourceRecoveryCommit": "f0a633ba0803e9f6075f42a48772ef8c8f86cb96",
-    "closedPlanning": {
-      "curriculum": "Version34 accepted: Looks good; durable scope/limits in ADR0007 and curriculum-paths.json.",
-      "arcadePolish": "Current ring/caption/announcer behavior included in overall accepted version35; no retroactive individual version33 check claims."
-    },
-    "tooling": "scripts/characters.py; editable source scripts/character_art; commands docs/CHARACTERS.txt",
-    "guardrails": "CI source reproduction and attachments; focused frozen-effect/prop/compact-inspection regressions; full raster expiry check before each GIF preview.",
-    "scratch": "Only permanent resume checkpoint remains.",
-    "runtime": "Accepted block-motion.json bytes unchanged; version35 stays live.",
-    "checks": "196unit tests/17files;8Python tool regressions; source reproduces accepted runtime bytes;7rigs/42signature asset validation;42native raster expiry checks and GIF smoke generation; TypeScript/root+prefix build audits; scratch inventory and hygiene passed. No browser checks.",
-    "publication": "No redeployment for tooling/documentation-only changes.",
-    "review": "Spec and Standards clear after preview-only trails were removed and transitive aliases replaced. Preview reads compiled frames; runtime bytes remain identical."
+  "recovery": {
+    "accepted_run_id": "49267804910",
+    "variable": "CF_ACCEPTED_RUN_ID",
+    "location": "GitHub repository variable",
+    "saved": "User confirmed; not independently inspected"
   },
-  "characterMotionCompletion": {
-    "tickets01to03": "approved",
-    "ticket04": "accepted version35",
-    "ticket05": "complete; obsolete atlases, PNG-only guards and temporary character studies purged after durable capture",
-    "stableSpyId": "0-08",
-    "spyDisplayName": "0.07"
-  }
+  "custom_domain": "Deferred by owner until remaining tickets are complete; workers.dev accepted for now",
+  "direct_http_verification": {
+    "result": "403 from this execution environment for root and release.json",
+    "scope": "Does not override owner-confirmed browser access; no bot-block cause established"
+  },
+  "provider_version_id": null,
+  "previous_hosting": {
+    "provider": "Codex Sites",
+    "url": "https://excel-reloaded-arcade-preview.kieran-adair324288.chatgpt.site",
+    "version_number": 35,
+    "source_commit": "a4ef634d0206630cc92bcd9f7f28b04851b140c9",
+    "archived_evidence": "Git18de8ed:docs/evidence/release.json",
+    "project_id": "appgprj_6b19ee91adc88191b16ee6b2317f64e2",
+    "version_id": "appgprj_6b19ee91adc88191b16ee6b2317f64e2~appgver_8ab7b046695081919726a39e3035fd54",
+    "deployment_id": "appgdep_6b1caf93d6ac81918f4c3da9f81a50ca"
+  },
+  "checks": "docs/evidence/public-solo-preparation.json; docs/evidence/solo-five-clean.json"
 }

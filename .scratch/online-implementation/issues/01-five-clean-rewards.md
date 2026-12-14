@@ -5,7 +5,7 @@ Spec: [Public launch, anonymous solo results and battle mode](../../online-play/
 Status: ready-for-human
 Assignee: /root
 Completion: recorded (implementation)
-Owner acceptance: Pending
+Owner acceptance: Accepted 2026-12-14
 Blocked by: None
 
 ## What to build
@@ -28,3 +28,6 @@ build audits. No browser checks performed. Source commit6e7687f; user
 appearance/keyboard/audio acceptance pending. Existing live site unchanged.
 
 Independent Standards and Spec reviews found no actionable issues.
+
+Owner confirmed the public round/five-clean bonus and reload history checks
+on2026-12-14. Acceptance captured in docs/evidence/release.json.

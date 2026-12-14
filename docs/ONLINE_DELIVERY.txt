@@ -37,3 +37,9 @@ secret handling explain the tradeoffs behind our Free-quota architecture.
 Examples use another stack; this is conceptual background, not a Cloudflare
 setup guide or a recommendation to enable paid autoscaling. Source and length
 verified 2026-12-13; official subtitles end at 01:27:45.
+
+Publication accepted2026-12-14
+Public solo: https://excel-reloaded.kieran-adair.workers.dev/ . Owner confirmed
+round/bonus/history checks and repository recovery pin49267804910. Use this
+workers.dev address for now; custom domain deferred until remaining tickets
+are complete. Exact deployment/acceptance evidence: docs/evidence/release.json.

@@ -4,7 +4,7 @@ Spec: [Online play](../../online-play/spec.md)
 Status: ready-for-human
 Assignee: /root
 Completion: recorded (implementation)
-Owner acceptance: Pending
+Owner acceptance: Accepted 2026-12-14
 Blocked by: 01 Repeatable five-clean rewards
 
 ## What to build
@@ -28,3 +28,6 @@ retained bests, duration/version separation and corrupt/unavailable storage.
 Spec/Standards reviews found no remaining actionable issues. User checks only:
 finish rounds, inspect best/recent results, reload, try another round, confirm
 storage-disabled play still works. No browser verification by agent.
+
+Owner confirmed the public round/five-clean bonus and reload history checks
+on2026-12-14. Acceptance captured in docs/evidence/release.json.

@@ -57,3 +57,8 @@ https://developers.cloudflare.com/durable-objects/platform/pricing/
 https://supabase.com/docs/guides/platform/cost-control
 Research verifies published Free plans/quotas; no current account settings or
 working multiplayer implementation have been inspected.
+
+Owner update2026-12-14: workers.dev publication accepted. Custom domain
+registration/setup deferred until remaining implementation tickets are done;
+the existing workers.dev address is sufficient now. Current release evidence
+records the public URL and checked workflow identity.
