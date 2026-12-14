@@ -1,0 +1,35 @@
+{
+  "ticket": "08 Playable computer battles",
+  "implementationCommit": "6edbb20",
+  "reviewFixCommit": "e414af7",
+  "state": "Implemented and reviewed; owner play-through pending",
+  "publication": "See latest main Check workflow; no publication claim made by this preparation artifact",
+  "checks": {
+    "full": "215 Vitest tests in24files,8 Python tool checks, Node release checks, assets, TypeScript, root/prefix builds passed",
+    "afterReviewFixes": "22 battle/session tests and typecheck passed",
+    "browser": "Not performed; user-owned"
+  },
+  "contracts": {
+    "mode": "Local single CPU battle only; no network or shared results submissions",
+    "schedule": "Versioned32entry chunks with resolved scenarios/sheets;3cached chunks; identical independent position lookup",
+    "timing": "3second countdown; untimed battle with normal prompt deadlines/success hold; hidden gameplay reconciled without reaction backlog",
+    "health": 1000,
+    "damage": {
+      "quick": 15,
+      "ordered": 25,
+      "formula": 40,
+      "cleanBonus": 5,
+      "fiveCleanBonus": 40,
+      "reservedRingBonus": 20,
+      "maximum": 105
+    },
+    "records": "Visit-only computer wins/losses; no solo history writes",
+    "bounds": "64recent summaries/awards per seat,12attacks; no raw keylog",
+    "deferred": "09 travelling effects/contact callouts;10friend links;11series formats. Rings not scheduled in08."
+  },
+  "reviews": {
+    "standards": "No hard findings; optional shared orchestration hook deferred",
+    "spec": "Two findings fixed: hidden reaction backlog, results covering finishing move. Targeted rereview confirms resolved."
+  },
+  "ownerCheck": "Multiplayer > Computer opponent > choose character; play to knockout, confirm keyboard feel/layout, five-clean reactions and KO then results/replay. No configuration needed."
+}

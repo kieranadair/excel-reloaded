@@ -1,8 +1,8 @@
 # 08: Playable computer battles
 
-Status: ready-for-agent
+Status: ready-for-human
 Assignee: /root
-Completion: In progress
+Completion: Implemented in source; checked publication follows commit
 Owner acceptance: Pending
 Blocked by: None;01/02 implemented,07 runtime restored
 Spec: ../../online-play/spec.md
@@ -30,3 +30,14 @@ sampling still balances shortcuts/formulas. No solo history/leaderboard writes.
 ## Checks
 Cheap battle/event/clock/menu tests, existing tests/type/build/asset checks.
 Owner checks fullscreen visual layout and keyboard feel; no agent browser QA.
+
+## Delivery
+Core6edbb20; presentation review fixes e414af7. Fullcheck215tests/24files,
+assets/tools/typecheck/root+prefix builds passed. After review fixes,22focused
+battle/session tests and typecheck passed. Spec review found hidden reaction
+backlog and premature results; both fixed and re-reviewed. Standards had no
+hard findings; optional clock/lifecycle extraction deferred because input
+ownership differs by mode. No agent browser checks.
+Owner: Multiplayer > Computer opponent > choose player. Play to knockout;
+confirm layout/keyboard feel, five-clean moves and KO-before-results/replay.
+No Cloudflare configuration required. Friend link stays visibly unavailable.
