@@ -1,12 +1,11 @@
 import { rewardCallout } from './reward-callouts';
 import { canonicalKey } from './key-labels';
 import { GAME_PROMPTS } from './content';
-import { DEFAULT_THEMED_RUN_CHANCE, ORDINARY_PROMPTS_BETWEEN_RUNS, CLEAN_GROUP_SIZE, CLEAN_GROUP_BONUS, SCORING_VERSION } from './round-config';
+import { DEFAULT_THEMED_RUN_CHANCE, ORDINARY_PROMPTS_BETWEEN_RUNS, CLEAN_GROUP_SIZE, CLEAN_GROUP_BONUS, SCORING_VERSION, SUCCESS_HOLD_MS } from './round-config';
 import type { GamePrompt, PresentationMilestone, PromptInput, RoundEvent, RoundOptions, RoundState, RoundAward, ThemedRun } from './types';
 
 export type { GamePrompt, RoundEvent, RoundOptions, RoundState } from './types';
 
-const SUCCESS_HOLD_MS = 1_100;
 const START_COUNTDOWN_MS = 3_000;
 const THEMED_RUN_LENGTH = 5;
 

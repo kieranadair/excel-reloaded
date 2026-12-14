@@ -1,0 +1,52 @@
+{
+  "updated": "2026-12-14",
+  "tickets": [
+    "05 Validated global top100",
+    "06 Leaderboard identity/moderation"
+  ],
+  "implementationCommit": "ab50c2b",
+  "state": "Source implemented; shared service disabled pending real D1 binding, schema and runtime secret",
+  "automated": {
+    "npmRunCheck": "passed: 202 Vitest tests across20 files,8 Python tool tests, Node publishing/restoration tests, asset checks, TypeScript, root/prefix build audits",
+    "requestDatabaseBoundary": "Real production SQLite schema, request handlers, atomic rollback, eligibility/acceptance caps, summary expiry, board retention, naming capability/filter and protected removal",
+    "workerDryRun": "passed with pinned Wrangler4.54.0:82.80KiB bundle, ASSETS binding, RESULTS_ENABLED=false; no remote provisioning",
+    "browser": "Not performed by agent; owner-only"
+  },
+  "activation": {
+    "databaseCreated": false,
+    "databaseBound": false,
+    "schemaAppliedRemotely": false,
+    "runtimeSecretConfiguredByAgent": false,
+    "sharedResultsEnabled": false,
+    "ownerAcceptance": "Pending after docs/setup/05-SHARED-RESULTS.txt",
+    "moderationGuide": "docs/setup/06-MODERATION-AND-RESULTS-OPERATIONS.txt"
+  },
+  "limits": {
+    "startsPerUtcDay": 2048,
+    "acceptedPerUtcDay": 1024,
+    "startsPerNetworkMinute": 8,
+    "startsPerNetworkHour": 120,
+    "unusedTokenMinutes": 15,
+    "acceptedReplayHours": 24,
+    "namingMinutes": 15,
+    "namingAttempts": 10,
+    "summaryDays": 30,
+    "cleanupBatch": 256,
+    "bodyBytes": 32768,
+    "boardRows": 100,
+    "boardCacheSeconds": 30
+  },
+  "limitations": [
+    "Plausibility checks do not establish human play or prevent determined cheating",
+    "Initials exact blocklist needs owner moderation; not a universal abuse filter",
+    "Free quotas can fail earlier than application caps; no paid fallback",
+    "Release restoration does not roll D1 schema/data back",
+    "Benchmark charts and battle modes remain future tickets"
+  ],
+  "review": {
+    "fixedPoint": "ab759486f69f6a9c5bd471a846b37d9fc1b71fdc",
+    "standards": "Two findings fixed: obsolete board-cohort cleanup and shared success-hold configuration",
+    "spec": "No additional findings for tickets05/06",
+    "fixVerification": "31 focused tests, TypeScript and repository hygiene passed; no browser checks"
+  }
+}

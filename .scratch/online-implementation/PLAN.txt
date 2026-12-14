@@ -1,12 +1,13 @@
 Online implementation queue
 
-Reference: ../online-play/spec.md. Spec synthesis complete; tickets01–04 authorized and published.01/03/04 accepted on Cloudflare;02 implemented (focus-loss browser feedback
-not separately reported).05–12 remain proposed:
+Reference: ../online-play/spec.md. Spec synthesis complete; tickets01–06 authorized and implemented in source.
+01/03/04 accepted on Cloudflare;02 focus-loss feedback not separately reported.
+05/06 shared service activation pending owner D1 setup.07–12 remain proposed:
 
 03 Publish public solo — ACCEPTED; workers.dev; recovery run pinned by owner
 04 Local solo history — ACCEPTED; owner reload check passed
-05 Validated global top100 — blocked by03,04
-06 Leaderboard identity/moderation — blocked by05
+05 Validated global top100 — source complete; owner D1 setup/acceptance pending
+06 Leaderboard identity/moderation — source complete; acceptance pending05 setup
 07 Performance benchmarks — blocked by05
 08 Playable computer battles — blocked by01,02
 09 Spectacular battle specials — blocked by08

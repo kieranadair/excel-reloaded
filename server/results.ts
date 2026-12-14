@@ -52,6 +52,7 @@ function reserve(db: Database, key: string, limit: number, expiresAt: number, no
 
 function cleanupStatements(db: Database, now: number) {
   return [
+    db.prepare('DELETE FROM leaderboard WHERE id IN(SELECT id FROM leaderboard WHERE cohort<>? LIMIT ?)').bind(RESULTS_COHORT, resultsLimits.cleanupBatch),
     db.prepare('DELETE FROM result_tokens WHERE token_hash IN(SELECT token_hash FROM result_tokens WHERE expires_at<? LIMIT ?)').bind(now, resultsLimits.cleanupBatch),
     db.prepare('DELETE FROM removed_results WHERE id IN(SELECT id FROM removed_results WHERE removed_at<? LIMIT ?)').bind(now - resultsLimits.replayLifetimeMs, resultsLimits.cleanupBatch),
     db.prepare('DELETE FROM rate_windows WHERE key IN(SELECT key FROM rate_windows WHERE expires_at<? LIMIT ?)').bind(now, resultsLimits.cleanupBatch),

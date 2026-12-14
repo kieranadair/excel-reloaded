@@ -1,5 +1,5 @@
 import { GAME_PROMPTS } from '../src/game/content';
-import { CLEAN_GROUP_BONUS, CLEAN_GROUP_SIZE, CONTENT_VERSION, SCORING_VERSION } from '../src/game/round-config';
+import { CLEAN_GROUP_BONUS, CLEAN_GROUP_SIZE, CONTENT_VERSION, SCORING_VERSION, SUCCESS_HOLD_MS } from '../src/game/round-config';
 import { RESULTS_DURATION_MS, type RoundSubmission } from '../src/shared/results-contract';
 import type { GamePrompt } from '../src/game/types';
 
@@ -76,7 +76,7 @@ export function validateRound(value: unknown): ValidatedRound {
   requireValid(Math.abs(workMs + round.successHoldMs - RESULTS_DURATION_MS) < 1);
   const finalStatus = round.prompts.at(-1)!.status;
   const completeHolds = finalStatus === 'clean' || finalStatus === 'recovered' ? totals.completions - 1 : totals.completions;
-  requireValid(round.successHoldMs >= completeHolds * 1100 && round.successHoldMs <= totals.completions * 1100 + 0.001);
+  requireValid(round.successHoldMs >= completeHolds * SUCCESS_HOLD_MS && round.successHoldMs <= totals.completions * SUCCESS_HOLD_MS + 0.001);
   for (const key of ['score', 'completions', 'cleanCompletions', 'errors', 'timeouts', 'bestStreak'] as const) requireValid(round[key] === totals[key]);
   requireValid(totals.errors <= 2000);
   return totals;

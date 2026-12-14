@@ -111,7 +111,7 @@ Only completed current-content/current-scoring90second solo is eligible.
 Tokens expire15minutes after issue. Accepted replay/dedup records last24hours;
 naming expires15minutes after acceptance with at most10 authenticated attempts.
 Anonymous benchmark summaries expire after30days, cleaned in indexed batches
-of256. Top100 display rows persist separately until displaced or removed.
+of256. Top100 display rows persist separately until displaced, removed or rules change.
 Maximum retained summary population is approximately30days of1024/day; cleanup
 may lag until the cron/next start. No unbounded queued submissions exist.
 Public reads use a30second edge cache, with no polling. Static assets stay

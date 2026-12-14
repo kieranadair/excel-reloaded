@@ -33,6 +33,7 @@ it('enforces daily capacity, rolls failed acceptance back, and retains the board
     expect((await handleResultsRequest(request('/api/results', body), env)).status).toBe(200);
     expect((await handleResultsRequest(request('/api/results', { ...body, extra: true }), env)).status).toBe(409);
     now += 30 * 86_400_000 + 1;
+    db.sqlite.prepare('INSERT INTO leaderboard(id,cohort,accepted_at,score) VALUES(?,?,?,?)').run('obsolete', 'old-scoring-version', now, 999);
     await cleanupResults(env);
     expect(db.sqlite.prepare('SELECT COUNT(*) AS n FROM round_summaries').get()!.n).toBe(0);
     expect(db.sqlite.prepare('SELECT COUNT(*) AS n FROM result_tokens').get()!.n).toBe(0);

@@ -74,6 +74,7 @@ rate_windows retain daily global counters until UTC reset and network hashes
 up to2hours; removed_results tombstones expire after24hours. Expired rows
 may remain until a cleanup pass. round_summaries expire30days after acceptance.
 Top100 rows are separate and stay until displaced, removed or a cohort change.
+Obsolete board cohorts are removed by the same bounded cleanup.
 No raw keystrokes, raw IPs, account profiles or personal history are stored.
 Naming capabilities/round tokens stay in browser memory and are never stored
 as plaintext in D1. The app hashes tokens and signs daily network identifiers.
