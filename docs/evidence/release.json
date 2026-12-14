@@ -4,17 +4,17 @@
   "audience": "public",
   "status": "published",
   "published_at": "2026-12-14",
-  "game_source_commit": "f0c124159c09499edabe42cb4b6fa901efc0f1aa",
+  "game_source_commit": "31251a739ea7caf4d4da9c3d68fab71b0006339e",
   "github_repository": "https://github.com/kieranadair/excel-reloaded",
-  "checked_workflow_run_id": "49291272719",
-  "checked_workflow_run_url": "https://github.com/kieranadair/excel-reloaded/actions/runs/49291272719",
+  "checked_workflow_run_id": "49296261316",
+  "checked_workflow_run_url": "https://github.com/kieranadair/excel-reloaded/actions/runs/49296261316",
   "workflow_verification": {
     "conclusion": "success",
     "deploy_job": "success",
     "publish_step": "success",
     "method": "GitHub public API read"
   },
-  "currentVersionAcceptance": "accepted",
+  "currentVersionAcceptance": "Runtime configuration check pending; shared APIs return503",
   "acceptance": {
     "date": "2026-12-14",
     "quote": "All checks pass",
@@ -25,19 +25,19 @@
     ],
     "method": "Owner-reported acceptance; no agent browser checks",
     "previousSoloAcceptance": "Private-window access, five-clean bonus and reload history previously confirmed",
-    "releaseIdentityNote": "This release differs from the previously accepted3e3b33d only in acceptance/checkpoint documentation; latest successfully published retained archive verified via GitHub API."
+    "releaseIdentityNote": "Prior acceptance covers f0c1241 solo/leaderboard. Current benchmark release published successfully but shared runtime gate now returns503; no renewed live acceptance claimed."
   },
   "recovery": {
     "accepted_run_id": "49291272719",
     "variable": "CF_ACCEPTED_RUN_ID",
     "location": "GitHub repository variable",
-    "saved": "Owner action pending: previous49289854357 pin has no retained archive and blocks publishing",
-    "priorOwnerConfirmation": "Owner had confirmed changing the pin; latest check annotations show the referenced archive is missing"
+    "saved": "Owner confirmed replacement pin; subsequent retention and deployment succeeded",
+    "priorOwnerConfirmation": "Earlier missing archive issue resolved"
   },
   "custom_domain": "Deferred by owner until remaining tickets are complete; workers.dev accepted for now",
   "direct_http_verification": {
-    "result": "403 from this execution environment for root and release.json",
-    "scope": "Does not override owner-confirmed browser access; no bot-block cause established"
+    "result": "GET /api/leaderboard and /api/benchmarks return503: Shared results unavailable. Solo play is ready.",
+    "scope": "Pre-query configuration gate; exact runtime setting unknown. See guide07 runtime check; no browser automation."
   },
   "provider_version_id": null,
   "previous_hosting": {

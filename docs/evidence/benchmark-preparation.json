@@ -2,7 +2,7 @@
   "updated": "2026-12-14",
   "ticket": "07 Performance benchmarks",
   "implementationCommit": "edf1224",
-  "state": "Owner reports setup checks successful; benchmark publication blocked by missing recovery archive",
+  "state": "Published; runtime configuration gate blocks shared endpoints",
   "automated": {
     "fullCheck": "Passed208 Vitest tests across23 files;8 Python tool checks, Node deployment checks, assets, TypeScript and root/prefix build audits",
     "focusedAfterSqlPlanRefinement": "2 request/SQL tests passed",
@@ -47,7 +47,17 @@
     "missingPin": "49289854357",
     "retainedPublishedFallback": "49291272719",
     "fallbackSource": "f0c124159c09499edabe42cb4b6fa901efc0f1aa",
-    "nextAction": "Owner sets CF_ACCEPTED_RUN_ID to49291272719; retry current-main Check after this checkpoint is pushed",
-    "method": "GitHub Actions job/check-run annotations and retained-artifact API reads"
+    "nextAction": "Resolved; retain49291272719 fallback pending runtime acceptance",
+    "method": "GitHub Actions job/check-run annotations and retained-artifact API reads",
+    "resolution": "Owner confirmed updated pin; Check49296261316/source31251a7 check, deploy and Publish checked static game all succeeded"
+  },
+  "runtimeCheck": {
+    "date": "2026-12-14",
+    "method": "Direct HTTP GET; no browser automation",
+    "leaderboard": 503,
+    "benchmarks": 503,
+    "response": "Shared results unavailable. Solo play is ready.",
+    "meaning": "Pre-query configuration gate: enabled flag, database binding or secret absent/invalid; exact missing setting not inspectable",
+    "ownerGuide": "docs/setup/07-PERFORMANCE-BENCHMARKS.txt runtime configuration check"
   }
 }

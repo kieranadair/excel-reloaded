@@ -116,3 +116,40 @@ npx wrangler d1 migrations apply excel-reloaded-results --remote
 Use scoped environment credentials, never command arguments or chat. This
 may record/reapply migration0001 when the original setup used Console; its
 IF NOT EXISTS statements are safe. Do not run reset/drop or create another DB.
+
+Runtime configuration check (2026-12-14)
+Check49296261316 successfully published source31251a7. The recovery-pin
+blocker is cleared. Direct GETs to both /api/leaderboard and /api/benchmarks
+returned503 with "Shared results unavailable. Solo play is ready."
+That exact response occurs BEFORE database queries. Waiting for the cron or
+reapplying migration0002 will not fix it. One of these runtime conditions is
+false: RESULTS_ENABLED equals string true, RESULTS_DB is bound, RESULTS_SECRET
+exists with at least32characters. The source already supplies the first two;
+this session cannot inspect deployed bindings or secrets.
+
+1. Open Cloudflare Dashboard and select the account containing this Worker.
+2. Workers & Pages > excel-reloaded > Settings > Variables and Secrets.
+   Confirm RESULTS_ENABLED is true. Confirm a Secret named RESULTS_SECRET
+   exists exactly, including capitalization. GitHub Actions secrets do not
+   supply this runtime secret. Do not reveal its value or send screenshots
+   containing it. If absent, follow guide05 step5 to create it and Deploy.
+   If present but uncertain, check your original password-manager entry has
+   at least32characters. Prefer restoring that original value; replacing it
+   invalidates outstanding round/naming capabilities, so wait for active
+   rounds to finish before replacement. Never replace a valid secret just
+   to troubleshoot a database issue.
+3. On this Worker open Bindings (some dashboards place it under Settings).
+   Confirm D1 binding name RESULTS_DB points to excel-reloaded-results.
+   Do not create another database. If the runtime flag/binding differs from
+   wrangler.jsonc, confirm you are inspecting the correct account/Worker and
+   production deployment before editing anything.
+4. Save and Deploy any staged configuration changes. Open:
+   https://excel-reloaded.kieran-adair.workers.dev/api/leaderboard
+   Expected: JSON with entries, even if empty. No need to play a test round.
+5. Open /api/benchmarks. A snapshot JSON response means refresh is ready.
+   "Benchmarks updating. Your local score is safe." means the runtime gate
+   passed; continue step3 of this guide for the next scheduled snapshot.
+   "Shared results unavailable. Your result remains local." means a later
+   database/request operation failed; check migration tables, not the secret.
+   If the original "Solo play is ready" response persists, report which of
+   the three binding NAMES/settings above is missing; never send values.

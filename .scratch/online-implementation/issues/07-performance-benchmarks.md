@@ -2,8 +2,8 @@
 
 Status: ready-for-human
 Assignee: /root
-Completion: Source implemented; publication blocked by missing recovery archive
-Owner acceptance: Setup reported successful2026-12-14; live benchmark deployment pending
+Completion: Source implemented and published; runtime configuration check pending
+Owner acceptance: Setup reported successful2026-12-14; runtime endpoints currently503
 Blocked by: None;05/06 accepted
 Spec: ../../online-play/spec.md
 
@@ -40,3 +40,11 @@ Owner: “All successful.” Record as reported setup/check success. GitHub Chec
 skipped. Retained successful release49291272719 (f0c1241) is the replacement
 pin. Owner must set CF_ACCEPTED_RUN_ID to49291272719, then rerun latest-main
 Check. No code defect indicated. Live benchmark acceptance remains distinct.
+
+## Follow-up2026-12-14
+Owner confirmed pin fix. Check49296261316/source31251a7 check, deploy and
+Publish checked static game succeeded. Direct HTTP GETs to leaderboard and
+benchmarks return503 "Shared results unavailable. Solo play is ready."
+This is the pre-query configuration gate, not a missing snapshot diagnostic.
+Runtime secret/bindings cannot be inspected by this agent. Exact owner steps
+added to guide07; no resource provision, secret change or browser automation.
