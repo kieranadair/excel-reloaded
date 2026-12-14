@@ -1,13 +1,13 @@
 {
-  "hosting_provider": "Cloudflare Workers Static Assets",
+  "hosting_provider": "Cloudflare Workers Assets + D1 results API",
   "url": "https://excel-reloaded.kieran-adair.workers.dev/",
   "audience": "public",
   "status": "published",
   "published_at": "2026-12-14",
-  "game_source_commit": "18de8edbb2f087e5718b270ef549417c822a0c00",
+  "game_source_commit": "3e3b33dc204e9a85acfcff83961c2d88ce18d9fa",
   "github_repository": "https://github.com/kieranadair/excel-reloaded",
-  "checked_workflow_run_id": "49267804910",
-  "checked_workflow_run_url": "https://github.com/kieranadair/excel-reloaded/actions/runs/49267804910",
+  "checked_workflow_run_id": "49289854357",
+  "checked_workflow_run_url": "https://github.com/kieranadair/excel-reloaded/actions/runs/49289854357",
   "workflow_verification": {
     "conclusion": "success",
     "deploy_job": "success",
@@ -17,19 +17,21 @@
   "currentVersionAcceptance": "accepted",
   "acceptance": {
     "date": "2026-12-14",
-    "quote": "1. Confirmed; 2. Saved here as a repository variable; 3. I do not mind the workers.dev one for now",
+    "quote": "All checks pass",
     "scope": [
-      "Private-window public access",
-      "Round play and five-clean bonus",
-      "Personal best/recent history persists after reload"
+      "Live shared leaderboard",
+      "Top100 celebration and required initials/country",
+      "Named entry display and return-to-results/replay flow"
     ],
-    "additionalBrowserChecks": "No additional browser checks claimed; focus-loss acceptance not separately reported"
+    "method": "Owner-reported acceptance; no agent browser checks",
+    "previousSoloAcceptance": "Private-window access, five-clean bonus and reload history previously confirmed"
   },
   "recovery": {
-    "accepted_run_id": "49267804910",
+    "accepted_run_id": "49289854357",
     "variable": "CF_ACCEPTED_RUN_ID",
     "location": "GitHub repository variable",
-    "saved": "User confirmed; not independently inspected"
+    "saved": "New accepted run identified; variable read returned integration403, so current pin value is unverified",
+    "previous_confirmed_pin": "49267804910"
   },
   "custom_domain": "Deferred by owner until remaining tickets are complete; workers.dev accepted for now",
   "direct_http_verification": {

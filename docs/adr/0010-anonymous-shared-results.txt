@@ -1,7 +1,8 @@
 Anonymous shared results without player accounts
 
 Status: Accepted2026-12-13. Local history and shared-results source implemented;
-D1 activation/owner acceptance pending. Benchmark charts remain planned.
+D1 activated by owner; shared results/qualification accepted2026-12-14.
+Benchmark charts remain planned.
 
 Context
 Public arcade rankings should be fun and useful with minimal personal data,

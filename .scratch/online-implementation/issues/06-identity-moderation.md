@@ -2,8 +2,8 @@
 
 Status: ready-for-human
 Assignee: /root
-Completion: Implemented in source; D1 activation pending
-Owner acceptance: Pending
+Completion: Implemented and live
+Owner acceptance: Accepted2026-12-14 — “All checks pass”
 Blocked by: 05 Validated global top100
 Spec: [Online play](../../online-play/spec.md)
 
@@ -38,3 +38,9 @@ Amendment verification: full check203 tests plus extra focused naming test
 passed (204 total in source). Review: standards no findings; spec outage
 recovery fixed and confirmed, pending submission cannot bypass qualification.
 27 affected tests and typecheck passed after fixes. Browser feedback pending.
+
+## Acceptance2026-12-14
+
+Owner: “All checks pass.” Live source3e3b33d, checked/published run49289854357.
+Earlier pending-setup notes above are superseded. Current evidence:
+docs/evidence/shared-results-preparation.json and release.json.

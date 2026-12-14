@@ -5,7 +5,7 @@
     "06 Leaderboard identity/moderation"
   ],
   "implementationCommit": "ab50c2b",
-  "state": "Source implemented; shared service disabled pending real D1 binding, schema and runtime secret",
+  "state": "Live shared results accepted by owner",
   "automated": {
     "npmRunCheck": "passed: 202 Vitest tests across20 files,8 Python tool tests, Node publishing/restoration tests, asset checks, TypeScript, root/prefix build audits",
     "requestDatabaseBoundary": "Real production SQLite schema, request handlers, atomic rollback, eligibility/acceptance caps, summary expiry, board retention, naming capability/filter and protected removal",
@@ -13,12 +13,17 @@
     "browser": "Not performed by agent; owner-only"
   },
   "activation": {
-    "databaseCreated": false,
-    "databaseBound": false,
-    "schemaAppliedRemotely": false,
+    "databaseCreated": "Owner setup; all checks pass reported2026-12-14",
+    "databaseBound": "RESULTS_DB present in accepted source3e3b33d",
+    "schemaAppliedRemotely": "Owner setup and accepted functional checks; not independently queried",
     "runtimeSecretConfiguredByAgent": false,
-    "sharedResultsEnabled": false,
-    "ownerAcceptance": "Pending after docs/setup/05-SHARED-RESULTS.txt",
+    "runtimeSecret": "Owner confirmed entered in Cloudflare; never inspected",
+    "sharedResultsEnabled": true,
+    "ownerAcceptance": {
+      "date": "2026-12-14",
+      "quote": "All checks pass",
+      "scope": "Live leaderboard and top100 qualification flow"
+    },
     "moderationGuide": "docs/setup/06-MODERATION-AND-RESULTS-OPERATIONS.txt"
   },
   "limits": {
@@ -61,5 +66,10 @@
       "spec": "Outage recovery finding fixed and reviewer confirmed resolution; pending submission also gates replay/header/keyboard before receipt",
       "fixVerification": "27 focused event/clock/request tests and TypeScript passed; no browser checks"
     }
+  },
+  "acceptedRelease": {
+    "source": "3e3b33dc204e9a85acfcff83961c2d88ce18d9fa",
+    "runId": "49289854357",
+    "publish": "GitHub API verified Check/deploy/Publish step success"
   }
 }
