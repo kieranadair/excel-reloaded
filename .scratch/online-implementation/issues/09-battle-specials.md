@@ -8,3 +8,5 @@ Blockers: 08 implemented and deployed; owner explicitly authorized09.
 Verification: cheap event/clock/reaction tests, TypeScript and existing full check. Owner visual play-through.
 
 Completion: implemented eca4510. Full check218tests/25files, assets/tools, TypeScript and root/prefix builds passed. Review fixes b31f1d6: preserve visible delayed attacks; independent non-repeating special metadata; distinct rockets/exhaustive payloads.16focused checks and TS passed. Spec rereview passed; standards rocket rereview passed. No browser checks or owner acceptance claimed.
+
+Publication: source87db6c9, Check49411745079 check/deploy/Publish checked static game succeeded. Owner visual acceptance pending. No configuration changes.

@@ -1,7 +1,7 @@
 {
   "ticket": "09 Spectacular battle specials and knockout finish",
   "implementationCommit": "eca4510",
-  "state": "Implemented and checked; publication pending; owner acceptance pending",
+  "state": "Published; owner visual acceptance pending",
   "checks": {
     "full": "218 tests/25files; assets/tools, TypeScript, root/prefix builds passed",
     "browser": "Not performed; user-owned",
@@ -19,5 +19,14 @@
   "reviews": {
     "spec": "Visible delayed-frame cutoff removed; per-attack special metadata independent of skipped avatar transitions. Focused rereview passed.",
     "standards": "Distinct rocket payload and exhaustive switch added; rocket defect rereview resolved"
+  },
+  "publication": {
+    "source": "87db6c9293cb6245d593e94a5ed67eb38f3b1dac",
+    "runId": "49411745079",
+    "check": "success",
+    "deploy": "success",
+    "publishStep": "success",
+    "url": "https://excel-reloaded.kieran-adair.workers.dev/",
+    "method": "GitHub Actions jobs and Publish checked static game step; no browser automation"
   }
 }

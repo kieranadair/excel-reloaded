@@ -10,7 +10,8 @@ offscreen; wait for pending special contact, then finish before results/replay.
 Visible presentation clock; combat health/winner remain immediately final.
 Fullcheck218tests/25files +tools/assets/TS/root+prefix builds passed. Review
 fixes16focused tests+TS passed. Spec and standards focused rereviews passed.
-Publication pending; owner visual acceptance pending. No browser QA.
+DEPLOYED source87db6c9/Check49411745079: check/deploy/publish succeeded.
+Owner visual acceptance pending. No browser QA.
 Evidence docs/evidence/battle-specials-preparation.json; ADR0016.
 Next10friend links;11series/rematches;12reconnect/public friend release.
 Prototype91dc2f0 reference only, NEVER merge. No provider setup for09.
