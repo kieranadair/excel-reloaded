@@ -71,7 +71,7 @@ Cached board responses have at most30seconds lifetime. Disabling the flag
 bypasses the cache. Re-enable only after configuration/budget checks.
 
 6. Cleanup, privacy and retention
-Cron03:17UTC and token issuance delete indexed batches of up to256expired
+Cron03:17UTC (also15:17UTC with ticket07) and token issuance delete indexed batches of up to256expired
 records per table. result_tokens expire15minutes unused or24hours accepted;
 rate_windows retain daily global counters until UTC reset and network hashes
 up to2hours; removed_results tombstones expire after24hours. Expired rows

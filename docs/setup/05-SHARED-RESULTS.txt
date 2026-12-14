@@ -153,3 +153,7 @@ https://developers.cloudflare.com/d1/platform/limits/
 https://developers.cloudflare.com/d1/platform/pricing/
 https://developers.cloudflare.com/workers/configuration/secrets/
 https://developers.cloudflare.com/workers/static-assets/binding/
+
+Ticket07 follow-on:07-PERFORMANCE-BENCHMARKS.txt adds migration0002 and
+changes cleanup/benchmark refresh to03:17 and15:17UTC. Keep its newer schedule
+when the benchmark source is deployed.

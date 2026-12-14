@@ -1,0 +1,36 @@
+{
+  "updated": "2026-12-14",
+  "ticket": "07 Performance benchmarks",
+  "implementationCommit": "edf1224",
+  "state": "Source complete; owner migration0002 and first scheduled refresh pending",
+  "automated": {
+    "fullCheck": "Passed208 Vitest tests across23 files;8 Python tool checks, Node deployment checks, assets, TypeScript and root/prefix build audits",
+    "focusedAfterSqlPlanRefinement": "2 request/SQL tests passed",
+    "workerDryRun": "Passed88.58KiB Worker bundle with existing RESULTS_DB/ASSETS bindings; no remote migration or provisioning",
+    "browser": "Not performed; user-only"
+  },
+  "contract": {
+    "population": "Completed current-content/current-scoring90second solo submitted rounds",
+    "window": "Preceding30days AS OF snapshot updatedAt",
+    "refreshUtc": "03:17 and15:17",
+    "maximumSnapshotAgeHours": 24,
+    "maximumSourceRows": 31744,
+    "overflow": "Refuse rebuild without truncating/deleting accepted samples",
+    "binsPerMetric": 64,
+    "scoreBinWidth": 200000,
+    "rateBinWidth": 1,
+    "minimumSamplesPerChart": 100,
+    "percentiles": "Bucket-midrank estimates; exact ties share placement; quintiles interpolated within bins",
+    "noExposure": "No category sample",
+    "moderation": "Atomic revision invalidation; racing rebuild cannot republish removed population",
+    "readPath": "One cached snapshot row,30second edge cache; never scans source on a results request"
+  },
+  "ownerGuide": "docs/setup/07-PERFORMANCE-BENCHMARKS.txt",
+  "ownerAcceptance": "Pending",
+  "review": {
+    "fixedPoint": "f0c1241",
+    "standards": "No findings",
+    "spec": "No-exposure category cards omitted after review finding; other requirements passed read-only review",
+    "browser": "Not performed"
+  }
+}

@@ -1,8 +1,8 @@
 # 07: Performance benchmarks
 
-Status: ready-for-agent
+Status: ready-for-human
 Assignee: /root
-Completion: In progress
+Completion: Source implemented; migration and owner acceptance pending
 Owner acceptance: Pending
 Blocked by: None;05/06 accepted
 Spec: ../../online-play/spec.md
@@ -22,3 +22,13 @@ Scheduled bounded aggregation to a cached snapshot; reads never rebuild or
 scan raw history. Thirty-day summary retention and protected removal apply.
 Owner gets one standalone migration/setup TXT guide. Cheap existing event/
 request/aggregation tests; all browser appearance/keyboard checks owner-only.
+
+## Evidence and handoff
+
+Source edf1224. Full check208 unit tests +tools/assets/builds passed; Worker
+dry run passed. Evidence docs/evidence/benchmark-preparation.json.
+Owner follows docs/setup/07-PERFORMANCE-BENCHMARKS.txt for migration0002 and
+first scheduled refresh; no remote migration or browser checks by agent.
+
+Review: Standards no findings. Spec found no-exposure main category cards
+should be omitted; filtered by positive local work time before finalizing.

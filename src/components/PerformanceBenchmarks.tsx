@@ -32,7 +32,7 @@ export function PerformanceBenchmarks({ client, round, accepted }: { client: Cli
       {error ? <p role="status">Benchmarks unavailable or updating. Your score and replay are ready. <button onClick={() => setAttempt(value => value + 1)}>Try again</button></p>
         : !snapshot ? <p role="status">Loading benchmarks…</p> : <>
           <p className="benchmark-window">{new Date(snapshot.windowStart).toLocaleDateString()} – {new Date(snapshot.updatedAt).toLocaleDateString()} · Updated {new Date(snapshot.updatedAt).toLocaleString()} · {snapshot.cohort}</p>
-          <div className="benchmark-grid">{['score', 'formula', 'shortcut'].map(id => <Distribution key={id} metric={snapshot.metrics.find(metric => metric.id === id)!} value={playerValue(id)} />)}
+          <div className="benchmark-grid">{['score', 'formula', 'shortcut'].filter(id => id === 'score' || exposures[id]?.workMs > 0).map(id => <Distribution key={id} metric={snapshot.metrics.find(metric => metric.id === id)!} value={playerValue(id)} />)}
             <section className="benchmark-detail"><label>EXPLORE YOUR CATEGORIES<select value={detailId ?? ''} onChange={event => setSelected(event.target.value)}>{choices.map(choice => <option key={choice.id} value={choice.id}>{choice.label}</option>)}</select></label>
               {detailId ? <Distribution metric={snapshot.metrics.find(metric => metric.id === detailId)!} value={playerValue(detailId)} /> : <p>No category exposure this round.</p>}
             </section>

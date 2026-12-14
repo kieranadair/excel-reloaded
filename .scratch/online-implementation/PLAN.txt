@@ -3,13 +3,14 @@ Online implementation queue
 Reference: ../online-play/spec.md. Spec synthesis complete; tickets01–06 authorized and implemented in source.
 01/03/04 accepted on Cloudflare;02 focus-loss feedback not separately reported.
 05/06 live and ACCEPTED2026-12-14; owner reports all checks pass.
-07–12 remain proposed:
+07 authorized/implemented in source; migration and acceptance pending.
+08–12 remain proposed:
 
 03 Publish public solo — ACCEPTED; workers.dev; recovery run pinned by owner
 04 Local solo history — ACCEPTED; owner reload check passed
 05 Validated global top100 — ACCEPTED; Cloudflare + D1 enabled
 06 Leaderboard identity/moderation — ACCEPTED; celebration/required naming/board flow
-07 Performance benchmarks — NEXT;05 dependency cleared
+07 Performance benchmarks — source complete; owner migration0002/refresh/checks pending
 08 Playable computer battles — blocked by01,02
 09 Spectacular battle specials — blocked by08
 10 Friend-link battle — blocked by03,08,09
