@@ -1,30 +1,25 @@
 # EXCELRELOADED resume
 
-08 CPU battles DEPLOYED: sourced43331e, Check49408277186 check/deploy/
-Publish checked static game all succeeded. Core6edbb20; review fixese414af7.
-Owner play-through pending (no acceptance yet). Evidence computer-battle-preparation.json.
-Fullcheck215tests/24files +tools/assets/TS/root+prefix builds passed. Review
-fixes22focused tests+TS passed. Standards no hard findings; spec fixed hidden
-reaction backlog and premature results, rereview passed. No browser QA.
-
-Multiplayer -> Computer opponent -> character ->3s countdown ->untimed KO.
-Same explicit prepared schedule, independent progress, existing recognizer/
-deadlines/holds.1000HP,15/25/40base,+5clean,+40each five; firstKO final.
-Incoming damage preserves input. Hidden clocks run; effects do not backlog.
-2visible seconds finishing KO before results/replay. Visit-only CPU win/loss
-counter; no solo history/ranking submissions. Six-row fixed tracker with
-inline rival +/-n, solo-proportioned workbench under larger fighters.
-ScriptedSheet/CommandPanel now shared components. Existing audio instance.
-08 schedules ordinary prompts only; no themed rings. No provider setup.
-09 special travelling effects/contact callouts next proposed;10friend links,
-11series formats/rematches,12reconnect/public friend release remain future.
-
-07 runtime blocker RESOLVED: owner had RESULTS-SECRET; corrected to
-RESULTS_SECRET and deployed. Live leaderboard and benchmarks HTTP200;
-empty board/zero-sample valid snapshot. Never inspect secret value. Snapshot
-100samples/chart,30days,03:17/15:17UTC. Fallback pin49291272719 retained.
+09 implemented eca4510; review fixes b31f1d6. Home now BATTLE MODE.
+48 approved signature projectile mappings,15 per-seat non-repeating callouts;
+every five clean selects matching move/payload. Damage/message at contact;
+ordinary hits preserve defender input/movement. Dedicated rockets added.
+Visible delayed frames retain effects; hidden effects cleared/no backlog.
+KO exception approved: winner charges across, collision, loser spins planar
+offscreen; wait for pending special contact, then finish before results/replay.
+Visible presentation clock; combat health/winner remain immediately final.
+Fullcheck218tests/25files +tools/assets/TS/root+prefix builds passed. Review
+fixes16focused tests+TS passed. Spec and standards focused rereviews passed.
+Publication pending; owner visual acceptance pending. No browser QA.
+Evidence docs/evidence/battle-specials-preparation.json; ADR0016.
+Next10friend links;11series/rematches;12reconnect/public friend release.
+Prototype91dc2f0 reference only, NEVER merge. No provider setup for09.
+08 CPU battles deployed sourced43331e/Check49408277186; acceptance pending.
+1000HP,15/25/40base,+5clean,+40each five. No solo history/results writes.
+Same explicit prepared schedule, normal recognizer, independent progress.
+07 secret blocker RESOLVED: RESULTS_SECRET (underscore); API reads200.
+Fallback pin49291272719 retained. Never inspect secret value.
 Public https://excel-reloaded.kieran-adair.workers.dev/
-Read WORKING_RULES.txt, DEVELOPMENT.txt; tracker .scratch/online-implementation/;
-spec .scratch/online-play/spec.md. Cheap automated checks only; browsers owner.
-Free products;hard A$20–25. Codex WEB. Restore never rolls D1 schema/data back.
-Prototype prototype/battle-presentation91dc2f0 NEVER merge. Preserve assets.
+Read WORKING_RULES.txt, DEVELOPMENT.txt; tracker .scratch/online-implementation/.
+Cheap automated checks only; browsers owner. Free products;hard A$20–25.
+Codex WEB. Restore never rolls D1 schema/data back. Preserve assets.

@@ -26,6 +26,8 @@ function Payload({shape}:{shape:Shape}) {
  case 'chart':return <><path d="M15 175V20M15 175h210"/>{[45,80,125,155].map((h,i)=><rect key={i} x={40+i*44} y={175-h} width="28" height={h} fill="currentColor" fillOpacity=".3"/>)}<path d="M15 150L75 110l40 15L210 15l-4 40M210 15l-42 8" stroke="white"/></>;
  case 'pulse':return <><circle cx="135" cy="100" r="65"/><circle cx="135" cy="100" r="42"/><path d="M135 5v50M135 145v50M40 100h50M180 100h55M65 30l35 35M175 135l35 35M65 170l35-35M175 65l35-35"/><circle cx="135" cy="100" r="15" fill="white"/></>;
  }
+ const unhandled: never = shape;
+ throw new Error(`Unhandled battle payload: ${unhandled}`);
 }
 
 export interface BattleEffect {

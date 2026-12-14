@@ -1,0 +1,23 @@
+{
+  "ticket": "09 Spectacular battle specials and knockout finish",
+  "implementationCommit": "eca4510",
+  "state": "Implemented and checked; publication pending; owner acceptance pending",
+  "checks": {
+    "full": "218 tests/25files; assets/tools, TypeScript, root/prefix builds passed",
+    "browser": "Not performed; user-owned",
+    "afterReview": "16 focused battle/reaction/presentation tests and TypeScript passed"
+  },
+  "scope": [
+    "Home Battle Mode",
+    "48 original signature projectile mappings; contact-timed damage and15 per-seat non-repeating callouts",
+    "Independent opposing projectiles; no normal hit recoil/input interruption",
+    "Final winner crosses arena, collision burst, loser spins offscreen; results/replay gated until finish",
+    "Visible presentation clock; hidden effects cleared; combat authority unchanged"
+  ],
+  "ownerCheck": "Earn five clean challenges and play to KO: confirm projectile/contact timing, winner charge and loser spin, then results/replay. No configuration.",
+  "reviewFixCommit": "b31f1d6",
+  "reviews": {
+    "spec": "Visible delayed-frame cutoff removed; per-attack special metadata independent of skipped avatar transitions. Focused rereview passed.",
+    "standards": "Distinct rocket payload and exhaustive switch added; rocket defect rereview resolved"
+  }
+}
