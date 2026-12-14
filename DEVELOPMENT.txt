@@ -73,11 +73,11 @@ docs/PUBLISHING.txt.
 Capturing decisions and purging temporary work: docs/WORKFLOW.txt.
 
 CLOUDFLARE PUBLICATION
-Static-only configuration: wrangler.jsonc. Main Check workflow can publish its
+Assets plus optional API configuration: wrangler.jsonc. Main Check workflow can publish its
 verified artifact only after owner config/budget gates. Restore public solo
 reuses a checked artifact; scripts/cloudflare-release.mjs validates identity
 and hashes. No Cloudflare provisioning is implied by these files.
-Owner guides: docs/setup/01-ACCOUNT-AND-DOMAIN.txt through03-RESTORE-AND-OPERATE.txt.
+Owner guides: docs/setup/01-ACCOUNT-AND-DOMAIN.txt through06-MODERATION-AND-RESULTS-OPERATIONS.txt.
 npm run deploy:check is a pinned Wrangler offline/dry-run preparation check,
 not a deployment. Never put tokens in source or command arguments.
 
@@ -86,3 +86,19 @@ Cloudflare agent tools installed2026-12-14 in this Cloud environment:
 registered in/home/agent/.codex/config.toml. OAuth timed out; Codex WEB has no
 working browser handoff here. Use secure Cloud token settings for Wrangler/API.
 Status/scope: docs/setup/04-CLOUDFLARE-AGENT.txt. Do not assume desktop setup.
+
+SHARED RESULTS
+server/worker.ts routes the same-origin API; results.ts owns atomic token,
+submission, board and naming operations. validate-round.ts recomputes totals
+against the shipped catalogue. env.ts centralizes caps; migrations/ owns D1
+schema. src/shared/ owns wire contracts/country codes; shared-results.ts and
+use-shared-results.ts keep optional network work outside gameplay timing.
+Leaderboard.tsx owns top100 and optional naming. SQLite request tests use the
+production SQL without a remote database. No raw keys enter the submission.
+Default RESULTS_ENABLED false: guide05 creates/binds the actual database and
+secret before activation. Never invent resource IDs or enable paid fallback.
+npm run types:worker regenerates env types after binding changes.
+npm run results:remove -- UUID is the authenticated operator alternative to
+guide06 dashboard removal; never pass credentials as arguments. Restore uses
+checked assets and matching Worker source, keeping current resource bindings.
+D1 schema/data do not roll back with a release.

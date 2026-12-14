@@ -136,6 +136,18 @@ export interface RoundAward {
   bonus: number;
 }
 
+export interface PromptSummary {
+  entryId: string;
+  variantId?: string;
+  status: 'clean' | 'recovered' | 'timeout' | 'unfinished';
+  workMs: number;
+  remainingMs: number;
+  errors: number;
+  points: number;
+  streakBonus: number;
+  runBonus: number;
+}
+
 export interface RoundState {
   phase: RoundPhase;
   difficulty: 1 | 2 | 3;
@@ -165,6 +177,9 @@ export interface RoundState {
   lastStreakAward: number;
   lastAward: number;
   promptHadError: boolean;
+  promptErrors: number;
+  promptSummaries: PromptSummary[];
+  successHoldMs: number;
   remainingBag: GamePrompt[];
   ordinaryCategories: ('shortcut' | 'formula')[];
   options: RoundOptions;

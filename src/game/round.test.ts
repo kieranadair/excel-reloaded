@@ -310,3 +310,18 @@ it('empties progress on timeout without changing the next prompt allowance', () 
   expect(state.streak).toBe(0);
   expect(state.promptRemainingMs).toBe(5000);
 });
+
+it('provides a bounded completion summary including recovery, timeout and final partial work without keystrokes', () => {
+  let state = startRound(9000);
+  state = press(tick(state, 1000), 'ControlLeft', 'ShiftLeft', 'Digit5');
+  state = tick(releaseAll(state), 1100);
+  state = press(state, 'KeyX');
+  state = tick(releaseAll(state), 5000);
+  state = tick(state, 1900);
+  expect(state.phase).toBe('results');
+  expect(state.promptSummaries.map(prompt => [prompt.status, prompt.workMs, prompt.errors, prompt.points])).toEqual([
+    ['clean', 1000, 0, 18000], ['timeout', 5000, 1, 0], ['unfinished', 1900, 0, 0],
+  ]);
+  expect(state.successHoldMs).toBe(1100);
+  expect(JSON.stringify(state.promptSummaries)).not.toContain('Control');
+});

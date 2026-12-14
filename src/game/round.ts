@@ -100,7 +100,7 @@ export function createRound(options: RoundOptions = {}): RoundState {
     roundRemainingMs: durationMs, promptRemainingMs: prompt.deadlineMs,
     successRemainingMs: 0, countdownRemainingMs: 0,
     score: 0, completions: 0, cleanCompletions: 0, errors: 0, timeouts: 0, streak: 0, bestStreak: 0, scoringVersion: SCORING_VERSION, lastStreakAward: 0,
-    lastAward: 0, promptHadError: false, remainingBag, ordinaryCategories, options,
+    lastAward: 0, promptHadError: false, promptErrors: 0, promptSummaries: [], successHoldMs: 0, remainingBag, ordinaryCategories, options,
   };
 }
 
@@ -151,7 +151,7 @@ function nextPrompt(state: RoundState): RoundState {
   return {
     ...state, phase: 'playing', difficulty, themedRun, ordinaryPromptsSinceRun,
     prompt, remainingBag, ordinaryCategories, promptRemainingMs: prompt.deadlineMs,
-    successRemainingMs: 0, acceptedKeys: [], blockedCodes: [...state.heldCodes], previousStepHeldCodes: [], promptHadError: false,
+    successRemainingMs: 0, acceptedKeys: [], blockedCodes: [...state.heldCodes], previousStepHeldCodes: [], promptHadError: false, promptErrors: 0,
     lastRunAward: 0, lastStreakAward: 0, milestones: [],
   };
 }
@@ -160,6 +160,12 @@ function retainAwards(previous: RoundAward[], milestones: PresentationMilestone[
   return [...previous, ...milestones.map(milestone => ({
     id: milestone.id, kind: milestone.kind, name: milestone.text, bonus: milestone.bonus,
   }))];
+}
+
+function promptSummary(state: RoundState, status: 'clean' | 'recovered' | 'timeout' | 'unfinished', points = 0, streakBonus = 0, runBonus = 0) {
+  return { entryId: state.prompt.id, ...(state.prompt.variantId ? { variantId: state.prompt.variantId } : {}),
+    status, workMs: state.prompt.deadlineMs - state.promptRemainingMs, remainingMs: state.promptRemainingMs, errors: state.promptErrors,
+    points, streakBonus, runBonus };
 }
 
 function completePrompt(state: RoundState): RoundState {
@@ -175,6 +181,7 @@ function completePrompt(state: RoundState): RoundState {
   if (lastRunAward > 0) milestones.push({ id: `${completions}-run`, kind: 'run', text: rewardCallout('run', state.awards, state.themedRun!.theme, state.options.rewardRandom), bonus: lastRunAward });
   return {
     ...state, themedRun: state.themedRun ? { ...state.themedRun, completed: state.themedRun.completed + 1 } : null, phase: 'success', successRemainingMs: SUCCESS_HOLD_MS,
+    promptSummaries: [...state.promptSummaries, promptSummary(state, state.promptHadError ? 'recovered' : 'clean', lastAward, lastStreakAward, lastRunAward)],
     score: state.score + lastAward + lastRunAward + lastStreakAward, completions,
     cleanCompletions: state.cleanCompletions + (state.promptHadError ? 0 : 1),
     streak, bestStreak: Math.max(state.bestStreak, streak), lastStreakAward, lastAward, lastRunAward, milestones, awards: retainAwards(state.awards, milestones),
@@ -194,7 +201,7 @@ function recogniseChord(state: RoundState): RoundState {
 
 function recordMistake(state: RoundState, heldCodes: string[]): RoundState {
   return {
-    ...state, heldCodes, errors: state.errors + 1, streak: 0, promptHadError: true,
+    ...state, heldCodes, errors: state.errors + 1, streak: 0, promptHadError: true, promptErrors: state.promptErrors + 1,
     themedRun: null, ordinaryPromptsSinceRun: state.themedRun ? 0 : state.ordinaryPromptsSinceRun,
   };
 }
@@ -291,13 +298,15 @@ function advanceTime(state: RoundState, elapsedMs: number): RoundState {
     next = {
       ...next,
       roundRemainingMs: next.roundRemainingMs - consumedMs,
+      successHoldMs: next.successHoldMs + (next.phase === 'success' ? consumedMs : 0),
       promptRemainingMs: next.phase === 'playing' ? next.promptRemainingMs - consumedMs : next.promptRemainingMs,
       successRemainingMs: next.phase === 'success' ? next.successRemainingMs - consumedMs : next.successRemainingMs,
     };
-    if (next.roundRemainingMs === 0) return { ...next, phase: 'results', heldCodes: [], blockedCodes: [] };
+    if (next.roundRemainingMs === 0) return { ...next, phase: 'results', heldCodes: [], blockedCodes: [],
+      promptSummaries: next.phase === 'playing' ? [...next.promptSummaries, promptSummary(next, 'unfinished')] : next.promptSummaries };
     if (next.phase === 'success' && next.successRemainingMs === 0) next = nextPrompt(next);
     else if (next.phase === 'playing' && next.promptRemainingMs === 0) {
-      next = nextPrompt({ ...next, timeouts: next.timeouts + 1, streak: 0,
+      next = nextPrompt({ ...next, promptSummaries: [...next.promptSummaries, promptSummary(next, 'timeout')], timeouts: next.timeouts + 1, streak: 0,
         ordinaryPromptsSinceRun: next.themedRun ? 0 : next.ordinaryPromptsSinceRun + 1,
         themedRun: null });
     }

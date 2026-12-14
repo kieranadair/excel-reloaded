@@ -91,7 +91,8 @@ Personal best and the last20 completed solo results stay in this browser,
 separated by scoring/content rules and round duration. Results show personal
 best and expandable recent scores. Clearing site data loses history; storage
 failure keeps a session-only history and never blocks play. There are no
-accounts, backend, shared leaderboards or multiplayer yet.
+player accounts or multiplayer. Optional shared solo results are implemented
+in source and disabled until the owner configures the database (guide05).
 
 Round end freezes scoring, shows a one-second explosion and a two-second
 count-up from zero to the final score. Statistics and named awards then
@@ -123,3 +124,12 @@ the page does not promise continued local execution or a recoverable round.
 
 Source implements the next solo revision; live release/owner acceptance remains
 recorded separately in deployment evidence until publication and user checks.
+
+Shared results, when enabled, accept current90second solo submissions using
+server-issued tokens and catalogue/elapsed/award plausibility checks. Top100
+shows10large entries and90compact entries. Qualifiers may leave an anonymous
+score or add three permitted ASCII initials and an allowlisted country. L
+opens the board from menus/results; no requests delay gameplay or replay.
+Unavailable service leaves local results playable. Anonymous summaries last
+30days for future benchmarks; top100 display rows persist until displaced or
+removed. Basic checks do not prove human play. Benchmark charts remain pending.

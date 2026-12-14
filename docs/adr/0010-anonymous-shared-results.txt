@@ -1,6 +1,7 @@
 Anonymous shared results without player accounts
 
-Status: Accepted planning, 2026-12-13; not implemented.
+Status: Accepted2026-12-13. Local history and shared-results source implemented;
+D1 activation/owner acceptance pending. Benchmark charts remain planned.
 
 Context
 Public arcade rankings should be fun and useful with minimal personal data,
@@ -47,3 +48,15 @@ bounded ingestion/aggregation, transient security-data handling and failure
 behaviour. ADR0014 limits shared rankings and benchmarks to solo; battle counters are
 session-only. All three goals are in the accepted staged delivery scope. This
 ADR does not authorize service provisioning.
+
+Implementation boundary2026-12-14
+D1 single-transaction batches reserve a round once and write summary/board
+atomically. SHA256 token records expire separately from result rows. HMAC
+capabilities permit short-lived naming; provider access controls full removal
+through an atomic SQL trigger. Initials use a checked-in exact blocklist and
+country-code allowlist. Daily keyed network hashes are transient rate data.
+App caps2048starts/1024accepted per day bound retained data below Free storage;
+provider request/CPU/read/write caps may fail earlier. Assets route first, and
+shared results default disabled until explicit real binding/secret setup.
+No provisioning is authorized merely by code being present. Guides05/06 own
+configuration and retention/operator details.

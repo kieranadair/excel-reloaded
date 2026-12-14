@@ -21,18 +21,24 @@
     "check:assets": "node scripts/check-block-characters.mjs && python3 scripts/characters.py check",
     "check:tools": "python3 -m unittest discover -s scripts -p 'test_*.py' && node --test scripts/test-cloudflare-release.mjs",
     "characters": "python3 scripts/characters.py",
-    "deploy:check": "npx --yes wrangler@4.54.0 deploy --config wrangler.jsonc --dry-run"
+    "deploy:check": "wrangler deploy --config wrangler.jsonc --dry-run",
+    "results:remove": "node scripts/remove-result.mjs",
+    "deploy:cloudflare": "wrangler deploy --config wrangler.jsonc",
+    "types:worker": "wrangler types server/worker-configuration.d.ts --env-interface CloudflareEnv --include-runtime false --strict-vars false"
   },
   "dependencies": {
     "react": "^19.2.0",
     "react-dom": "^19.2.0"
   },
   "devDependencies": {
+    "@cloudflare/workers-types": "4.20251210.0",
+    "@types/node": "22.20.8",
     "@types/react": "^19.2.0",
     "@types/react-dom": "^19.2.0",
     "@vitejs/plugin-react": "^5.1.0",
     "typescript": "^5.9.3",
     "vite": "^7.2.0",
-    "vitest": "^4.0.0"
+    "vitest": "^4.0.0",
+    "wrangler": "4.54.0"
   }
 }

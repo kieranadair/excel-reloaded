@@ -1,5 +1,5 @@
 import { roundCohort, soloCohort, type SoloHistory } from '../game/solo-history';
-import type { CSSProperties } from 'react';
+import type { CSSProperties, ReactNode } from 'react';
 import type { CharacterId } from '../game/character-selection';
 import type { RoundState } from '../game/types';
 import { resultsPresentation, RESULTS_EXPLOSION_MS } from '../game/results';
@@ -7,7 +7,7 @@ import { characters } from '../presentation/character';
 import { ArcadeAvatar } from './ArcadeAvatar';
 import './results.css';
 
-export function ResultsScreen({ state, characterId, elapsedMs, paused, history, historySaved }: { state: RoundState; characterId: CharacterId; elapsedMs: number; paused: boolean; history: SoloHistory; historySaved: boolean }) {
+export function ResultsScreen({ state, characterId, elapsedMs, paused, history, historySaved, sharedResult }: { state: RoundState; characterId: CharacterId; elapsedMs: number; paused: boolean; history: SoloHistory; historySaved: boolean; sharedResult?: ReactNode }) {
   const { phase, displayedScore } = resultsPresentation(state.score, elapsedMs);
   const cohort = roundCohort(state);
   const best = history.bests[cohort];
@@ -38,6 +38,7 @@ export function ResultsScreen({ state, characterId, elapsedMs, paused, history, 
             <div><dt>MISSES</dt><dd>{state.errors}</dd></div>
             <div><dt>TIMED OUT</dt><dd>{state.timeouts}</dd></div>
           </dl>
+          {sharedResult}
           <section className="results-history" aria-label="Your solo history">
             <div className="personal-best"><span>{newBest ? 'NEW PERSONAL BEST' : 'PERSONAL BEST'}</span><strong>{best?.score.toLocaleString('en-US') ?? '—'}</strong></div>
             <details><summary>RECENT ROUNDS · {recent.length}</summary>

@@ -1,5 +1,7 @@
 PUBLIC CLOUDFLARE TARGET
-New public hosting is prepared as static-only Workers on Free. Start with
+Public hosting uses Workers Assets on Free with optional results API code.
+Shared results stay disabled until setup/05-SHARED-RESULTS.txt is complete.
+Owner moderation is in setup/06-MODERATION-AND-RESULTS-OPERATIONS.txt. Start with
 setup/01-ACCOUNT-AND-DOMAIN.txt, then02-GITHUB-PUBLISHING.txt and
 03-RESTORE-AND-OPERATE.txt in the same directory. The GitHub Check workflow
 publishes only after checks and explicit owner budget/configuration gates;

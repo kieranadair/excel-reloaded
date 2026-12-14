@@ -1,9 +1,9 @@
 EXCELRELOADED — restore a checked release and operate safely
 
 Scope
-This procedure restores the static solo game. It does not roll back future
-D1 databases or multiplayer room schemas; those need their own migration
-procedures when introduced. Keep the source repository canonical.
+This procedure restores checked static game assets and matching Worker source.
+It does not roll back D1 schema/data or future multiplayer room state; those
+need backward-compatible migrations and their own recovery procedures. Keep the source repository canonical.
 
 1. Identify the previous good release
 Use your recorded numeric Check run ID and source commit. In GitHub Actions,
@@ -35,10 +35,15 @@ Choose branch main. Enter the numeric successful Check run ID, not the commit
 hash, artifact ID or a Cloudflare version ID. Click Run workflow.
 Expected: the workflow validates the run's repository, event, main branch and
 success, downloads its retained archive, verifies every asset against the
-checked manifest and publishes it without rebuilding the old source.
+checked manifest, checks out the matching commit and installs its locked
+dependencies. Static files are not rebuilt. Wrangler bundles the matching
+Worker source when that release has a Worker script.
 
 The current main Wrangler configuration supplies the account/Worker/domain
-routing while the old checked archive supplies the game files. Therefore
+routing and database bindings while the checked archive supplies game files
+and the matching source supplies Worker code/compatibility date. An older
+static-only release disables the results API without deleting the database.
+D1 schema/data are never rolled back by this workflow. Therefore
 keep the Worker name/account consistent. If main routing changed incorrectly,
 fix that configuration first rather than restoring files to the wrong Worker.
 
@@ -80,8 +85,9 @@ it does not remove the already deployed public game.
 8. Routine operating checks
 - Review actual Cloudflare subscriptions and GitHub paid-usage stop settings
   after configuration/account changes. Alerts alone do not enforce the budget.
-- Keep only the intended static Worker/domain. There is no database or room
-  service in this stage. Never add paid products as an incidental fix.
+- Keep only the intended Worker/domain. There is no database or room
+  service before guide05 is configured. With shared results, retain only the
+  intended D1 database/binding/cleanup cron. Never add paid products as a fix.
 - Check certificate/domain renewal status and any registrar renewal charge.
 - Retain a record of the last accepted source/run/provider deployment identity.
 - Watch failed CI and asset size limits; no browser monitoring service is needed.

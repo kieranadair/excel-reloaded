@@ -36,3 +36,26 @@ test('retention preserves a published fallback rather than a newer failed or ski
   await assert.rejects(previousReleaseArtifact(artifacts, '999', async () => true), /Pinned accepted artifact/);
   await assert.rejects(previousReleaseArtifact(artifacts, '20', async run => run === 10), /not successfully published/);
 });
+
+import { restoreWorkerConfig } from './restore-worker-config.mjs';
+import { mkdirSync } from 'node:fs';
+
+test('restore pairs checked Worker code with the old assets and keeps current database/domain targets', () => {
+  const folder = mkdtempSync(join(tmpdir(), 'excel-worker-'));
+  try {
+    mkdirSync(join(folder, 'server'));
+    writeFileSync(join(folder, 'server/worker.ts'), 'export default {}');
+    const current = { name: 'excel-reloaded', main: 'server/worker.ts', compatibility_date: '2026-12-14', assets: { directory: './dist', binding: 'ASSETS' }, vars: { RESULTS_ENABLED: 'true' }, d1_databases: [{ database_id: 'current-db' }], routes: [{ pattern: 'current.example' }] };
+    const previous = { ...current, compatibility_date: '2026-12-13', d1_databases: [{ database_id: 'old-db' }] };
+    const restored = restoreWorkerConfig(current, previous, folder, 'dist');
+    assert.equal(restored.main, join(folder, 'server/worker.ts'));
+    assert.equal(restored.compatibility_date, '2026-12-13');
+    assert.deepEqual(restored.d1_databases, [{ database_id: 'current-db' }]);
+    assert.deepEqual(restored.routes, [{ pattern: 'current.example' }]);
+    const staticOnly = restoreWorkerConfig(current, { name: 'excel-reloaded' }, folder, 'dist');
+    assert.equal(staticOnly.main, undefined);
+    assert.equal(staticOnly.vars.RESULTS_ENABLED, 'false');
+    assert.throws(() => restoreWorkerConfig(current, { name: 'other' }, folder, 'dist'), /same Worker/);
+    assert.throws(() => restoreWorkerConfig(current, { ...previous, main: '../outside.ts' }, folder, 'dist'), /outside checkout/);
+  } finally { rmSync(folder, { recursive: true, force: true }); }
+});

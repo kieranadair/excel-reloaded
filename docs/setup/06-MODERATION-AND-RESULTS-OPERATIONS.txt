@@ -1,0 +1,107 @@
+EXCELRELOADED — owner moderation and shared-results operations
+
+Prerequisite
+Shared results are configured using05-SHARED-RESULTS.txt. There are no player
+accounts, public administrator endpoints or client-shipped operator secrets.
+Use your authenticated Cloudflare account to operate the database.
+
+1. Identify the entry
+The public GET /api/leaderboard response contains each entry's opaque id,
+score, acceptedAt, initials and country. Open that URL in a browser and locate
+the offending row using the score/name/time; copy its id exactly. An id is a
+public identifier, not an edit credential. Check the intended entry carefully:
+repeat names and multiple entries by one person are allowed. An entry id is
+a UUID:36hex/hyphen characters, for example the format xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx.
+Do not paste the example or invent an id. Do not ask a player for their token.
+
+2. Remove the whole result atomically using the dashboard
+Cloudflare > correct account > Storage & databases > D1 SQL database >
+excel-reloaded-results > Console. Replace ONLY PUBLIC-RESULT-UUID below with
+the actual checked id, preserving the quotes, then Execute:
+
+INSERT OR IGNORE INTO removed_results(id,removed_at) VALUES('PUBLIC-RESULT-UUID',unixepoch()*1000);
+
+The remove_result_atomically trigger removes the board row AND the anonymous
+round summary, and marks any remaining token removed/unqualified in the same
+transaction. It prevents a normal identical retry restoring the entry. A
+repeat command is harmless. This is not just hiding the initials.
+Confirm with the same actual id:
+SELECT id FROM leaderboard WHERE id='PUBLIC-RESULT-UUID';
+SELECT id FROM round_summaries WHERE id='PUBLIC-RESULT-UUID';
+Expected: no rows in either. Public edge caches expire within30seconds.
+Accepted local browser history is not altered; the server has no ownership
+of it. The next-best displaced score is not automatically restored: only
+future qualifying submissions fill a vacant top100 place.
+
+3. Optional protected operator CLI
+If using an agent/local terminal, first configure an explicitly scoped D1
+write API credential for this account and CLOUDFLARE_ACCOUNT_ID as environment
+values through the environment's secret mechanism. Never send the value in
+chat or put it in shell arguments, source, .env committed files or evidence.
+Normal deployment credentials may deliberately lack D1 administration rights.
+Run from repository root with the real public id:
+npm run results:remove -- PUBLIC-RESULT-UUID
+The command reads the actual RESULTS_DB database_id from wrangler.jsonc and
+sends parameterized moderation.sql to Cloudflare's authenticated D1 API. It
+prints only the public id/database name and cache notice. No browser-facing
+admin service is deployed. Dashboard step2 is sufficient; this CLI is optional.
+
+4. Filter maintenance
+Initials must be exactly3ASCII letters and normalize uppercase. Country must
+be selected from the checked-in ISO code allowlist; there is no free-text
+location or chat. server/initials.ts owns the small exact blocked-code list.
+This list cannot detect every offensive abbreviation or cultural reference.
+Add a clearly inappropriate3letter code to that list through a reviewed
+source change and focused tests. Remove existing offending results separately
+with step2. Never add player names, identities or raw input surveillance to
+solve moderation. Naming is optional and expires15minutes after acceptance;
+a failed naming request must leave the accepted anonymous score and replay.
+
+5. Stop writes and reads while preserving solo
+Edit source wrangler.jsonc vars RESULTS_ENABLED to "false", commit and let
+Check publish. No D1 deletion is needed. Normal static gameplay/music/local
+history continue. Setting CF_DEPLOY_ENABLED false stops future deployment,
+not the already-running API. Never enable Paid to work around app caps.
+If the publisher is broken, Cloudflare can make an emergency variable change;
+then make the matching source edit before another deployment overwrites it.
+Cached board responses have at most30seconds lifetime. Disabling the flag
+bypasses the cache. Re-enable only after configuration/budget checks.
+
+6. Cleanup, privacy and retention
+Cron03:17UTC and token issuance delete indexed batches of up to256expired
+records per table. result_tokens expire15minutes unused or24hours accepted;
+rate_windows retain daily global counters until UTC reset and network hashes
+up to2hours; removed_results tombstones expire after24hours. Expired rows
+may remain until a cleanup pass. round_summaries expire30days after acceptance.
+Top100 rows are separate and stay until displaced, removed or a cohort change.
+No raw keystrokes, raw IPs, account profiles or personal history are stored.
+Naming capabilities/round tokens stay in browser memory and are never stored
+as plaintext in D1. The app hashes tokens and signs daily network identifiers.
+Worker observability is disabled. Do not add body/token logging, analytics or
+persist full requests while investigating. Provider-owned security processing
+is governed by Cloudflare policies; application retention is not a promise
+about Cloudflare's internal security records. No app log bucket is configured.
+
+7. Secret rotation and recovery
+Replace RESULTS_SECRET using Workers Settings > Variables and Secrets with
+a new random value. This invalidates outstanding naming capabilities and
+changes network-window hashes; already accepted board entries remain.
+The restore workflow pairs checked static assets with that release's Worker
+source while keeping current database/domain bindings. It DOES NOT roll back
+D1 schema or data. Restoring the original static-only release removes the
+Worker script and disables shared results; the database itself remains.
+Keep future migrations backward compatible with every retained recovery
+release, or disable shared results before restoring. Do not drop columns or
+rewrite score cohorts casually. See03-RESTORE-AND-OPERATE.txt for exact flow.
+
+8. Quotas and support
+Start issuance is globally capped at2048/day, acceptance1024/day, plus network
+limits8/minute120/hour. Naming has10authenticated attempts per accepted result.
+Provider Free limits may stop requests earlier, including under rejected or
+malicious traffic; no application counter can guarantee API availability.
+The protected fallback is playable static solo with local results, not a paid
+upgrade, expanding retention or unbounded retry queue. Do not erase unexpired
+accepted benchmark summaries to make room. Describe the public board honestly:
+submitted rounds, repeated players allowed, basic plausibility checks.
+Benchmark charts arrive in ticket07; this implementation stores their bounded
+anonymous inputs but does not claim charts or battle services are live.

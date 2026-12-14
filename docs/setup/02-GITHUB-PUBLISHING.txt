@@ -5,12 +5,14 @@ Purpose and prerequisites
 Complete01-ACCOUNT-AND-DOMAIN.txt through the plan/budget checks. This file
 connects GitHub to Cloudflare. It does not require a local terminal. Keep the
 repository public and paid Actions usage disabled if relying on Free limits.
-The game and all music remain static, with no player accounts or backend.
+The game and all music remain static, with no player accounts. Optional
+results APIs are disabled until guide05 configures the D1 service.
 
 1. Review the source configuration
 In the repository inspect wrangler.jsonc. The Worker name is excel-reloaded;
 it contains assets pointing to dist, workers_dev true and run_worker_first
-false. There is no main script, database binding or account secret. If your
+false. The main script serves optional /api/ operations; RESULTS_ENABLED is
+false by default. There is no database binding or account secret initially. If your
 account already has a different app named excel-reloaded, choose another name
 in this config before deployment; do not overwrite an unrelated Worker.
 Optional custom-domain routes must contain only a hostname you own, never
@@ -186,7 +188,8 @@ Expected stages:
 - Wrangler publishes the static files to the selected Free account.
 
 Wrangler is pinned to4.54.0, rather than silently executing a changing latest
-version. It is used only in the deploy job, not in the browser game.
+version. npm ci installs the locked CLI in CI; npm run deploy:cloudflare
+uses it. Wrangler is never shipped in the browser game.
 
 7. Locate and verify the public result
 In the successful Publish checked static game step, copy the actual URL

@@ -125,3 +125,12 @@ series score counts battle wins; a series may also end by forfeit.
 **Series forfeit**:
 A series awarded to the remaining player after their friend leaves and the
 current battle finishes. It does not create wins for unplayed battles.
+
+**Eligible round token** — Short-lived opaque server-issued permission to
+submit one compatible completed solo round; not proof of human play.
+
+**Naming capability** — Private expiring permission to mark one qualifying
+score with initials/country. Its public result ID cannot edit the score.
+
+**Submitted rounds** — The shared ranking population. Repeat rounds from
+one player are allowed; entries are not unique people.

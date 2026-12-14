@@ -1,0 +1,153 @@
+EXCELRELOADED — enable shared solo results on Cloudflare Free
+
+Scope and current state
+The checked source includes the results Worker and a global top100. It ships
+with RESULTS_ENABLED false and no database binding. Publishing that source
+keeps solo/local history playable; shared scores remain unavailable until this
+guide is complete. No database has been created by the agent. This guide uses
+GitHub and Cloudflare dashboards; no desktop Codex or local terminal is needed.
+Custom domains can wait. Continue using the accepted workers.dev address.
+
+1. Preserve recovery and confirm Free
+Keep CF_ACCEPTED_RUN_ID pinned to a browser-accepted successful Check run (see
+02-GITHUB-PUBLISHING.txt). In Cloudflare check Workers remains on Free and D1
+is available on Free; do not upgrade for a quota or setup error. Keep GitHub
+paid Actions usage disabled. Alerts are not spending caps. Cloudflare Free
+limits can stop shared requests independently of our lower application caps.
+A hard ceiling means accepting that shared results may become unavailable.
+Static game/music requests use Workers Assets, not D1.
+
+2. Create one database in the correct account
+Open Cloudflare Dashboard and select the account owning excel-reloaded.
+In the left sidebar open Storage & databases > D1 SQL database.
+Select Create database. Enter excel-reloaded-results and select Create.
+If the location/jurisdiction options are offered, leave the default automatic
+location; this is not a promise of Australian-only residency. Do not buy a
+paid plan or create replicas/products to proceed.
+Open the created database. Copy its Database ID (UUID) from its Overview.
+It is not your Account ID, Worker ID or API token. Database ID is a resource
+identifier and can be committed; credentials cannot.
+
+3. Apply the schema before enabling writes
+In GitHub open migrations/0001_results.sql and use Raw / Copy raw file to copy
+the entire SQL file. In Cloudflare open this D1 database > Console. Paste the
+complete file into the query editor and select Execute. Do not copy Markdown
+fences, change names or paste this into a Worker code editor.
+Expected: the statements succeed. Open Tables and confirm result_tokens,
+rate_windows, round_summaries, leaderboard and removed_results exist.
+For an explicit check execute:
+SELECT name,type FROM sqlite_master WHERE type IN ('table','index','trigger') ORDER BY type,name;
+Expected includes remove_result_atomically (trigger), board_rank, summary_expiry,
+token_expiry and rate_expiry (indexes). Consult the SQL file for exact names.
+The migration uses IF NOT EXISTS and can be executed again after an ambiguous
+response. Future migrations must be applied in order; never drop tables just
+to retry. No production result data exists in this initial setup.
+
+4. Add the REAL binding to source
+In GitHub open wrangler.jsonc > Edit. Keep the existing name, main, assets,
+workers_dev and compatibility_date. Add these top-level properties, inserting
+your actual Database ID in place of the label below:
+
+  "d1_databases": [
+    {
+      "binding": "RESULTS_DB",
+      "database_name": "excel-reloaded-results",
+      "database_id": "PASTE-YOUR-ACTUAL-DATABASE-UUID",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "triggers": { "crons": ["17 3 * * *"] }
+
+Keep RESULTS_ENABLED "false" at this step. Use commas between properties and
+avoid a duplicate vars/assets/triggers block. Never commit the placeholder.
+The daily cron runs bounded expiry cleanup at03:17UTC; token requests also
+clean up bounded batches. The database must exist before publishing this
+binding; do not omit database_id and rely on automatic provisioning.
+Commit the edit to main and let Check publish it. Expected: successful deploy
+and Workers & Pages > excel-reloaded > Settings > Bindings lists RESULTS_DB.
+A binding connects the existing Worker to the existing database. Runtime D1
+access uses the binding, not a browser API token. The publisher does not need
+a general D1 administration token just to deploy a binding to an existing DB.
+Keep deployment scope narrow; if authorization fails, inspect the exact role
+rather than enabling unrelated permissions. Run npm run types:worker when
+next working on source to regenerate environment declarations for the binding.
+
+5. Add the runtime secret in Cloudflare, not GitHub public variables
+Generate a new random64-character value using a password manager. It must be
+at least32characters, unique to this app, and never a memorable password.
+Open Workers & Pages > excel-reloaded > Settings > Variables and Secrets.
+Select Add, choose Secret, name RESULTS_SECRET exactly, paste the value, and
+save/deploy the change. If the interface stages changes, finish Deploy.
+Never send it in chat, commit it, print it in logs or put it in wrangler.jsonc.
+Do not reuse CLOUDFLARE_API_TOKEN: that is a publisher credential with a
+completely different purpose. The app secret signs private naming capabilities
+and daily network hashes. Existing Worker secrets survive normal deploys;
+check its NAME exists after publication, without reading its value back.
+
+6. Enable only after tables, binding and secret exist
+In GitHub edit wrangler.jsonc vars so RESULTS_ENABLED is "true" (a string).
+Keep the same real binding and cron. Commit to main and wait for Check and
+Publish checked static game to succeed. Git source is canonical: toggling a
+plain variable only in the dashboard can be overwritten by the next deploy.
+Do not put database credentials or the secret in the vars section.
+
+7. Short owner acceptance
+Open the current public URL. Top100 / L opens the board; initially it is empty.
+Play a normal90second round. Your score/history should work regardless of the
+service. If the score qualifies, optionally enter three letters and select a
+country; accepted lowercase letters normalize uppercase. Replay is available
+without naming. Open Top100 again to see the entry; edge caches can take30s.
+Try a blocked initials example such as KKK: it must reject without removing
+the accepted score. Do not flood the API or perform load tests.
+Tell the agent what passed and record the new source/run identity. Only after
+acceptance update CF_ACCEPTED_RUN_ID to that numeric successful Check run.
+The previous accepted static game remains the recovery choice until then.
+
+8. Limits and failure behaviour
+Shared ingestion:2048 start attempts/day globally;8/minute and120/hour per
+daily network hash;1024 accepted rounds/day. Windows use UTC. Multiple people
+sharing a network may share those limits; IP is not treated as identity.
+Only completed current-content/current-scoring90second solo is eligible.
+Tokens expire15minutes after issue. Accepted replay/dedup records last24hours;
+naming expires15minutes after acceptance with at most10 authenticated attempts.
+Anonymous benchmark summaries expire after30days, cleaned in indexed batches
+of256. Top100 display rows persist separately until displaced or removed.
+Maximum retained summary population is approximately30days of1024/day; cleanup
+may lag until the cron/next start. No unbounded queued submissions exist.
+Public reads use a30second edge cache, with no polling. Static assets stay
+available when D1/rate quotas fail. Worker Free request/CPU limits can still
+reject API calls before app checks; no paid fallback is configured.
+
+Plausibility checks recompute catalogue scoring, five-clean/ring awards and
+elapsed totals; they do not prove a human played. No raw keystrokes are sent
+or stored. A transient daily HMAC of the provider-supplied network address is
+stored only in rate_windows, up to2hours plus bounded cleanup delay. No raw
+address is stored by the app. Worker observability is disabled in source;
+do not enable request/body/token logging or analytics to debug this feature.
+Cloudflare still processes requests under its own privacy/security policies;
+app cleanup cannot promise deletion of provider-controlled security records.
+
+9. Troubleshooting without compromising solo
+503 while disabled/unconfigured: expected. Check flag, binding, schema and
+secret NAME. Missing secret/table: complete the relevant step, never log the
+secret or public request body. 429: wait for the window or keep playing local.
+A slow start-token response is discarded rather than delaying the countdown;
+that round stays local. Network failures are not queued for a future visit.
+D1 quota exhausted: wait for reset; do not enable Paid. To stop shared access,
+commit RESULTS_ENABLED "false" and let Check publish. Do not delete the DB.
+To stop all future publications use CF_DEPLOY_ENABLED false (guide03); that
+does not disable an already-live API. Guide06 covers owner removal/recovery.
+
+Optional terminal equivalent for the same existing database
+For an agent/local CLI with explicitly configured scoped credentials, use:
+npx wrangler d1 migrations apply excel-reloaded-results --remote
+This is an alternative to Console, not an additional required step. Do not
+run automatic database creation or paste credentials into terminal arguments.
+
+Official references, consulted2026-12-14
+https://developers.cloudflare.com/d1/get-started/
+https://developers.cloudflare.com/d1/wrangler-commands/
+https://developers.cloudflare.com/d1/platform/limits/
+https://developers.cloudflare.com/d1/platform/pricing/
+https://developers.cloudflare.com/workers/configuration/secrets/
+https://developers.cloudflare.com/workers/static-assets/binding/
