@@ -2,8 +2,8 @@
 
 Status: ready-for-human
 Assignee: /root
-Completion: Source implemented and published; runtime configuration check pending
-Owner acceptance: Setup reported successful2026-12-14; runtime endpoints currently503
+Completion: Implemented, published; live read endpoints verified200
+Owner acceptance: Setup reported successful; secret-name correction completed; no new visual acceptance claimed
 Blocked by: None;05/06 accepted
 Spec: ../../online-play/spec.md
 
@@ -54,3 +54,9 @@ return RESULTS_SIGNING_UNAVAILABLE. Enabled flag/D1 presence pass; active
 runtime secret absent/short. Owner must save/deploy original runtime secret
 per guide07; no secret value inspected, no database modification.209 tests,
 fullcheck and two independent reviews passed; no browser QA.
+
+## Runtime resolution
+Owner identified secret name RESULTS-SECRET (hyphen), corrected it to
+RESULTS_SECRET (underscore), and deployed. Fresh live HTTP reads now200 for
+leaderboard (empty entries) and benchmarks (valid zero-sample snapshot).
+No secret value inspected; no additional migration or browser checks.

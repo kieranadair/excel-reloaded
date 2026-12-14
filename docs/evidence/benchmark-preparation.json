@@ -2,7 +2,7 @@
   "updated": "2026-12-14",
   "ticket": "07 Performance benchmarks",
   "implementationCommit": "edf1224",
-  "state": "Published; active Worker reports RESULTS_SIGNING_UNAVAILABLE",
+  "state": "Published; live leaderboard and benchmark reads restored",
   "automated": {
     "fullCheck": "Passed208 Vitest tests across23 files;8 Python tool checks, Node deployment checks, assets, TypeScript and root/prefix build audits",
     "focusedAfterSqlPlanRefinement": "2 request/SQL tests passed",
@@ -64,5 +64,17 @@
     "diagnosticRun": "49402357081",
     "diagnosticPublish": "Check/deploy/Publish checked static game succeeded",
     "code": "RESULTS_SIGNING_UNAVAILABLE"
+  },
+  "runtimeResolution": {
+    "checkedAtUtc": "2026-12-14T22:03:55.038000+00:00",
+    "cause": "Owner supplied secret name RESULTS-SECRET (hyphen); application expects RESULTS_SECRET (underscore)",
+    "ownerAction": "Corrected runtime secret name and deployed; no secret value shared",
+    "leaderboardHttpStatus": 200,
+    "leaderboardEntries": 0,
+    "benchmarksHttpStatus": 200,
+    "snapshotUpdatedAtUtc": "2026-12-14T15:17:10.937000+00:00",
+    "samples": 0,
+    "method": "Direct public HTTP GETs; no browser automation",
+    "remaining": "Visual acceptance not newly claimed; populated benchmark charts require100 real samples per chart"
   }
 }
