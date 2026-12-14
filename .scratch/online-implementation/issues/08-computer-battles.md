@@ -2,7 +2,7 @@
 
 Status: ready-for-human
 Assignee: /root
-Completion: Implemented in source; checked publication follows commit
+Completion: Published sourced43331e via successful Check49408277186
 Owner acceptance: Pending
 Blocked by: None;01/02 implemented,07 runtime restored
 Spec: ../../online-play/spec.md
@@ -41,3 +41,7 @@ ownership differs by mode. No agent browser checks.
 Owner: Multiplayer > Computer opponent > choose player. Play to knockout;
 confirm layout/keyboard feel, five-clean moves and KO-before-results/replay.
 No Cloudflare configuration required. Friend link stays visibly unavailable.
+
+Publication verified: Check49408277186 check/deploy/publish succeeded.
+Post-deployment leaderboard and benchmarks HTTP200. Owner play-through
+remains pending; checkpoint request is not acceptance or ticket09 authorization.

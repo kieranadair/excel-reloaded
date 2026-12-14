@@ -1,8 +1,8 @@
 # EXCELRELOADED resume
 
-08 CPU battles implemented6edbb20; review fixes e414af7. User /implement
- authorized this slice. Ready-for-human play-through; check latest main Check
-for actual published source/run. Evidence computer-battle-preparation.json.
+08 CPU battles DEPLOYED: sourced43331e, Check49408277186 check/deploy/
+Publish checked static game all succeeded. Core6edbb20; review fixese414af7.
+Owner play-through pending (no acceptance yet). Evidence computer-battle-preparation.json.
 Fullcheck215tests/24files +tools/assets/TS/root+prefix builds passed. Review
 fixes22focused tests+TS passed. Standards no hard findings; spec fixed hidden
 reaction backlog and premature results, rereview passed. No browser QA.

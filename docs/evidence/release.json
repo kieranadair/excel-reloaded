@@ -4,17 +4,17 @@
   "audience": "public",
   "status": "published",
   "published_at": "2026-12-14",
-  "game_source_commit": "31251a739ea7caf4d4da9c3d68fab71b0006339e",
+  "game_source_commit": "d43331ea0c879b233bc0491c6e50fffc5a8eeca6",
   "github_repository": "https://github.com/kieranadair/excel-reloaded",
-  "checked_workflow_run_id": "49296261316",
-  "checked_workflow_run_url": "https://github.com/kieranadair/excel-reloaded/actions/runs/49296261316",
+  "checked_workflow_run_id": "49408277186",
+  "checked_workflow_run_url": "https://github.com/kieranadair/excel-reloaded/actions/runs/49408277186",
   "workflow_verification": {
     "conclusion": "success",
     "deploy_job": "success",
     "publish_step": "success",
     "method": "GitHub public API read"
   },
-  "currentVersionAcceptance": "Shared API runtime blocker resolved; owner visual acceptance remains separate",
+  "currentVersionAcceptance": "08 CPU battles published; owner play-through pending",
   "acceptance": {
     "date": "2026-12-14",
     "quote": "All checks pass",
@@ -25,7 +25,7 @@
     ],
     "method": "Owner-reported acceptance; no agent browser checks",
     "previousSoloAcceptance": "Private-window access, five-clean bonus and reload history previously confirmed",
-    "releaseIdentityNote": "Historical solo/leaderboard acceptance retained. Benchmark and leaderboard reads now HTTP200 after owner corrected runtime secret name; no new visual acceptance claimed."
+    "releaseIdentityNote": "Historical solo/leaderboard acceptance retained. CPU battle source published successfully; owner play-through not yet reported. Shared leaderboard/benchmark reads verified200 after deployment."
   },
   "recovery": {
     "accepted_run_id": "49291272719",

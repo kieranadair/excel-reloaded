@@ -2,8 +2,16 @@
   "ticket": "08 Playable computer battles",
   "implementationCommit": "6edbb20",
   "reviewFixCommit": "e414af7",
-  "state": "Implemented and reviewed; owner play-through pending",
-  "publication": "See latest main Check workflow; no publication claim made by this preparation artifact",
+  "state": "Published; owner play-through pending",
+  "publication": {
+    "source": "d43331ea0c879b233bc0491c6e50fffc5a8eeca6",
+    "runId": "49408277186",
+    "check": "success",
+    "deploy": "success",
+    "publishStep": "success",
+    "url": "https://excel-reloaded.kieran-adair.workers.dev/",
+    "method": "GitHub Actions job/step verification; no browser automation"
+  },
   "checks": {
     "full": "215 Vitest tests in24files,8 Python tool checks, Node release checks, assets, TypeScript, root/prefix builds passed",
     "afterReviewFixes": "22 battle/session tests and typecheck passed",
@@ -31,5 +39,9 @@
     "standards": "No hard findings; optional shared orchestration hook deferred",
     "spec": "Two findings fixed: hidden reaction backlog, results covering finishing move. Targeted rereview confirms resolved."
   },
-  "ownerCheck": "Multiplayer > Computer opponent > choose character; play to knockout, confirm keyboard feel/layout, five-clean reactions and KO then results/replay. No configuration needed."
+  "ownerCheck": "Multiplayer > Computer opponent > choose character; play to knockout, confirm keyboard feel/layout, five-clean reactions and KO then results/replay. No configuration needed.",
+  "postDeployReadChecks": {
+    "leaderboard": 200,
+    "benchmarks": 200
+  }
 }
