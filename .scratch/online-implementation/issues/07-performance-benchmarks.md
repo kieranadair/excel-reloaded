@@ -48,3 +48,9 @@ benchmarks return503 "Shared results unavailable. Solo play is ready."
 This is the pre-query configuration gate, not a missing snapshot diagnostic.
 Runtime secret/bindings cannot be inspected by this agent. Exact owner steps
 added to guide07; no resource provision, secret change or browser automation.
+
+Diagnostic7197c1e/Check49402357081 published successfully. Both live endpoints
+return RESULTS_SIGNING_UNAVAILABLE. Enabled flag/D1 presence pass; active
+runtime secret absent/short. Owner must save/deploy original runtime secret
+per guide07; no secret value inspected, no database modification.209 tests,
+fullcheck and two independent reviews passed; no browser QA.

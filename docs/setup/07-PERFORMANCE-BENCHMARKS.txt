@@ -165,3 +165,18 @@ No new endpoint, logging, secret access or automatic reconfiguration is added.
 Use the returned code to target the relevant step above rather than repeating
 all configuration. An old response without a code can mean the diagnostic
 source has not deployed yet; confirm its successful Check publication first.
+
+Confirmed runtime finding
+After successful diagnostic publication7197c1e/Check49402357081, both shared
+GET endpoints return code RESULTS_SIGNING_UNAVAILABLE. The enabled flag and
+D1 binding presence gates pass. The active runtime sees RESULTS_SECRET absent
+or shorter than32characters. The agent did not inspect its value. No migration
+or new database is needed for this finding.
+On Workers & Pages > excel-reloaded > Settings > Variables and Secrets,
+edit/re-add the Secret named RESULTS_SECRET, using your original saved random
+64character value where available. Complete Save/Deploy, not just a draft or
+preview-version update. If replacement is necessary, let current rounds finish
+first because pending naming/round capabilities become invalid. Reopen the
+leaderboard API URL in step4; it should return entries JSON. Do not send the
+secret value. If it still reports this code, report only whether the dashboard
+shows the change as deployed to the active Worker version.

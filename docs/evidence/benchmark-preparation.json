@@ -2,12 +2,13 @@
   "updated": "2026-12-14",
   "ticket": "07 Performance benchmarks",
   "implementationCommit": "edf1224",
-  "state": "Published; runtime configuration gate blocks shared endpoints",
+  "state": "Published; active Worker reports RESULTS_SIGNING_UNAVAILABLE",
   "automated": {
     "fullCheck": "Passed208 Vitest tests across23 files;8 Python tool checks, Node deployment checks, assets, TypeScript and root/prefix build audits",
     "focusedAfterSqlPlanRefinement": "2 request/SQL tests passed",
     "workerDryRun": "Passed88.58KiB Worker bundle with existing RESULTS_DB/ASSETS bindings; no remote migration or provisioning",
-    "browser": "Not performed; user-only"
+    "browser": "Not performed; user-only",
+    "diagnosticChange": "209 tests/fullcheck passed; spec and standards reviews no findings"
   },
   "contract": {
     "population": "Completed current-content/current-scoring90second solo submitted rounds",
@@ -57,7 +58,11 @@
     "leaderboard": 503,
     "benchmarks": 503,
     "response": "Shared results unavailable. Solo play is ready.",
-    "meaning": "Pre-query configuration gate: enabled flag, database binding or secret absent/invalid; exact missing setting not inspectable",
-    "ownerGuide": "docs/setup/07-PERFORMANCE-BENCHMARKS.txt runtime configuration check"
+    "meaning": "Enabled flag and database presence gates pass. Active runtime RESULTS_SECRET is absent or shorter than32characters; actual secret not inspected. Owner confirms dashboard setup; active runtime differs from expectation.",
+    "ownerGuide": "docs/setup/07-PERFORMANCE-BENCHMARKS.txt runtime configuration check",
+    "diagnosticSource": "7197c1e38963f367e8decc22b133aadb8dd176ee",
+    "diagnosticRun": "49402357081",
+    "diagnosticPublish": "Check/deploy/Publish checked static game succeeded",
+    "code": "RESULTS_SIGNING_UNAVAILABLE"
   }
 }

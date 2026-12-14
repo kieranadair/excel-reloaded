@@ -3,13 +3,13 @@
 Updated2026-12-14. User confirmed recovery pin fix and /implement.
 Publishing UNBLOCKED: Check49296261316/source31251a7 check, deploy and
 Publish checked static game all succeeded. Retain fallback49291272719.
-IMPORTANT: direct HTTP GETs to /api/leaderboard and /api/benchmarks both
-return503 "Shared results unavailable. Solo play is ready." This exact text
-is the pre-query gate in server/results.ts: RESULTS_ENABLED stringtrue,
-RESULTS_DB binding, RESULTS_SECRET >=32chars. Source has first two. Agent
-cannot inspect deployed runtime config/secret. Do not blame missing snapshot
-or migration for this response. Detailed owner runtime check appended to
- docs/setup/07-PERFORMANCE-BENCHMARKS.txt. No browser automation.
+IMPORTANT: owner confirmed all runtime settings but live503 persisted.
+Diagnostic7197c1e/Check49402357081 successfully published. Both shared GETs
+now return code RESULTS_SIGNING_UNAVAILABLE: flag and D1 presence pass;
+active runtime secret absent or <32chars. No value inspected. Owner must
+re-save original64char RESULTS_SECRET on active excel-reloaded Worker and
+complete Deploy. Detailed guide07 appended. No new DB/migration needed.
+Diagnostic fullcheck209tests +spec/standards reviews passed. No browser QA.
 
 Public https://excel-reloaded.kieran-adair.workers.dev/
 07 source edf1224+9230a85,208 tests/fullcheck passed. Benchmark snapshots
