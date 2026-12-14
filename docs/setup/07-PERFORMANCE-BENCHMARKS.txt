@@ -9,8 +9,10 @@ population data or assumed bell curve. This uses the existing D1 database,
 RESULTS_SECRET and Free Worker. No new service, secret or subscription.
 
 1. Preserve the accepted release
-The owner confirmed CF_ACCEPTED_RUN_ID changed to49289854357 on2026-12-14.
-Keep that known-good recovery pin until this version passes your checks.
+Checkpoint correction2026-12-14: the49289854357 archive is no longer retained.
+Set repository variable CF_ACCEPTED_RUN_ID to49291272719, the retained
+successfully published f0c1241 release, then rerun the latest-main Check.
+Keep this fallback pin until the benchmark publication passes your checks.
 Normal checked publication installs the benchmark code and new cron schedule;
 existing gameplay and leaderboard continue before the new migration is applied.
 The benchmark API alone returns unavailable until configured.

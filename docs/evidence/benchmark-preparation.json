@@ -2,7 +2,7 @@
   "updated": "2026-12-14",
   "ticket": "07 Performance benchmarks",
   "implementationCommit": "edf1224",
-  "state": "Source complete; owner migration0002 and first scheduled refresh pending",
+  "state": "Owner reports setup checks successful; benchmark publication blocked by missing recovery archive",
   "automated": {
     "fullCheck": "Passed208 Vitest tests across23 files;8 Python tool checks, Node deployment checks, assets, TypeScript and root/prefix build audits",
     "focusedAfterSqlPlanRefinement": "2 request/SQL tests passed",
@@ -26,11 +26,28 @@
     "readPath": "One cached snapshot row,30second edge cache; never scans source on a results request"
   },
   "ownerGuide": "docs/setup/07-PERFORMANCE-BENCHMARKS.txt",
-  "ownerAcceptance": "Pending",
+  "ownerAcceptance": {
+    "date": "2026-12-14",
+    "quote": "All successful.",
+    "scope": "Owner-reported setup/check success",
+    "qualification": "Latest benchmark source did not deploy; live benchmark appearance/refresh cannot be confirmed from this report"
+  },
   "review": {
     "fixedPoint": "f0c1241",
     "standards": "No findings",
     "spec": "No-exposure category cards omitted after review finding; other requirements passed read-only review",
     "browser": "Not performed"
+  },
+  "publicationBlocker": {
+    "runId": "49294781957",
+    "source": "9230a8573d274fcb159b2ddda4f26dd81d3f7ac0",
+    "check": "Code checks passed; Preserve the accepted or last published archive before upload failed",
+    "deploy": "Skipped",
+    "annotation": "Pinned accepted artifact expired or is missing; recreate it or clear CF_ACCEPTED_RUN_ID before publishing",
+    "missingPin": "49289854357",
+    "retainedPublishedFallback": "49291272719",
+    "fallbackSource": "f0c124159c09499edabe42cb4b6fa901efc0f1aa",
+    "nextAction": "Owner sets CF_ACCEPTED_RUN_ID to49291272719; retry current-main Check after this checkpoint is pushed",
+    "method": "GitHub Actions job/check-run annotations and retained-artifact API reads"
   }
 }

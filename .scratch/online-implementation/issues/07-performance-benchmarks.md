@@ -2,8 +2,8 @@
 
 Status: ready-for-human
 Assignee: /root
-Completion: Source implemented; migration and owner acceptance pending
-Owner acceptance: Pending
+Completion: Source implemented; publication blocked by missing recovery archive
+Owner acceptance: Setup reported successful2026-12-14; live benchmark deployment pending
 Blocked by: None;05/06 accepted
 Spec: ../../online-play/spec.md
 
@@ -32,3 +32,11 @@ first scheduled refresh; no remote migration or browser checks by agent.
 
 Review: Standards no findings. Spec found no-exposure main category cards
 should be omitted; filtered by positive local work time before finalizing.
+
+## Checkpoint2026-12-14
+
+Owner: “All successful.” Record as reported setup/check success. GitHub Check
+49294781957 (9230a85) failed retention: pinned archive expired/missing, deploy
+skipped. Retained successful release49291272719 (f0c1241) is the replacement
+pin. Owner must set CF_ACCEPTED_RUN_ID to49291272719, then rerun latest-main
+Check. No code defect indicated. Live benchmark acceptance remains distinct.

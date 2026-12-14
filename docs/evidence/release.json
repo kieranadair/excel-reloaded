@@ -4,10 +4,10 @@
   "audience": "public",
   "status": "published",
   "published_at": "2026-12-14",
-  "game_source_commit": "3e3b33dc204e9a85acfcff83961c2d88ce18d9fa",
+  "game_source_commit": "f0c124159c09499edabe42cb4b6fa901efc0f1aa",
   "github_repository": "https://github.com/kieranadair/excel-reloaded",
-  "checked_workflow_run_id": "49289854357",
-  "checked_workflow_run_url": "https://github.com/kieranadair/excel-reloaded/actions/runs/49289854357",
+  "checked_workflow_run_id": "49291272719",
+  "checked_workflow_run_url": "https://github.com/kieranadair/excel-reloaded/actions/runs/49291272719",
   "workflow_verification": {
     "conclusion": "success",
     "deploy_job": "success",
@@ -24,14 +24,15 @@
       "Named entry display and return-to-results/replay flow"
     ],
     "method": "Owner-reported acceptance; no agent browser checks",
-    "previousSoloAcceptance": "Private-window access, five-clean bonus and reload history previously confirmed"
+    "previousSoloAcceptance": "Private-window access, five-clean bonus and reload history previously confirmed",
+    "releaseIdentityNote": "This release differs from the previously accepted3e3b33d only in acceptance/checkpoint documentation; latest successfully published retained archive verified via GitHub API."
   },
   "recovery": {
-    "accepted_run_id": "49289854357",
+    "accepted_run_id": "49291272719",
     "variable": "CF_ACCEPTED_RUN_ID",
     "location": "GitHub repository variable",
-    "saved": "Owner confirmed Changed on2026-12-14; agent variable access still unavailable",
-    "previous_confirmed_pin": "49267804910"
+    "saved": "Owner action pending: previous49289854357 pin has no retained archive and blocks publishing",
+    "priorOwnerConfirmation": "Owner had confirmed changing the pin; latest check annotations show the referenced archive is missing"
   },
   "custom_domain": "Deferred by owner until remaining tickets are complete; workers.dev accepted for now",
   "direct_http_verification": {
