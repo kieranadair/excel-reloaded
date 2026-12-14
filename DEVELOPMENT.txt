@@ -83,5 +83,6 @@ not a deployment. Never put tokens in source or command arguments.
 
 Cloudflare agent tools installed2026-12-14 in this Cloud environment:
 /home/agent/.agents/skills/ (Cloudflare25skills); official cloudflare MCP
-registered in/home/agent/.codex/config.toml. OAuth owner approval pending.
+registered in/home/agent/.codex/config.toml. OAuth timed out; Codex WEB has no
+working browser handoff here. Use secure Cloud token settings for Wrangler/API.
 Status/scope: docs/setup/04-CLOUDFLARE-AGENT.txt. Do not assume desktop setup.

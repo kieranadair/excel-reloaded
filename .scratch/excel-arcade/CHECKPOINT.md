@@ -4,7 +4,8 @@ Updated2026-12-14. Source implements tickets01/02/04;03 deployment PREPARED,
 owner setup pending. Current source c675282 + recovery fix5d6c011. Existing live
 Site release35 unchanged; docs/evidence/release.json. No Cloudflare provisioning.
 
-Agent tools installed; OAuth owner approval pending in Cloud browser.
+Codex WEB: skills installed, MCP registered but OAuth timed out. No popup.
+Use secure Cloud environment token settings, not desktop/browser handoff.
 See docs/setup/04-CLOUDFLARE-AGENT.txt. Then owner follows
 docs/setup/01-ACCOUNT-AND-DOMAIN.txt,02-GITHUB-PUBLISHING.txt,
 03-RESTORE-AND-OPERATE.txt. Verify Free/no-paid usage, scoped token/account ID,

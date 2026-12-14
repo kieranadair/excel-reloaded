@@ -1,34 +1,82 @@
-Cloudflare agent setup — 2026-12-14
+Cloudflare agent setup in Codex WEB — updated2026-12-14
 
-Official prompt requested by owner:
+Important correction
+This project is being developed in Codex on the web. A CLI OAuth flow running
+inside its Cloud computer does NOT create a popup in the owner's web browser.
+Do not ask the owner to use a desktop viewer or an invisible Cloud browser tab.
+The earlier CLI OAuth attempt timed out and its expired browser tab was closed.
+MCP authentication has NOT completed.
+
+What was installed successfully
+25 official Cloudflare skills: /home/agent/.agents/skills/ (Cloud computer).
+The official MCP server is registered and enabled in the Cloud computer's
+/home/agent/.codex/config.toml at https://mcp.cloudflare.com/mcp . Its registration
+is not a connected Cloudflare integration in this web conversation. Skills and
+configuration have not been installed on the owner's personal computer.
+
+Official requested prompt
 https://developers.cloudflare.com/agent-setup/prompt.md
-The endpoint returned403 from this Cloud environment. Identical official
-source was retrieved from cloudflare/cloudflare-docs, production branch:
-src/content/agent-setup/prompt.md. Codex-specific guidance was also read.
-
-Executed in this Cloud computer, not the owner's personal desktop:
+Its endpoint returned403 here; official source was retrieved from
+cloudflare/cloudflare-docs, production branch, src/content/agent-setup/prompt.md.
+Executed:
 npx -y skills add cloudflare/skills --skill '*' --yes --global
 codex mcp add cloudflare --url https://mcp.cloudflare.com/mcp
+The add command started OAuth automatically, but the owner could not access the
+handoff. Its127.0.0.1 callback belongs to this Cloud computer, not their laptop.
+CLI --no-browser also needs a callback transfer; do not ask for OAuth callback
+URLs, authorization codes, passwords or API tokens in chat.
 
-Verified:25 Cloudflare skills installed under/home/agent/.agents/skills/,
-including cloudflare and wrangler. Server cloudflare registered and enabled
-in/home/agent/.codex/config.toml, streamable HTTP endpoint above. No credentials
-or OAuth URLs/codes are recorded here. Existing app source/assets unchanged.
+Web-compatible access for this project
+Use the existing Wrangler/Cloudflare API path with a scoped token supplied
+through Codex Cloud secure settings. This enables API/CLI operations; it does
+not pretend to authenticate the OAuth-only MCP server. No extra cf CLI needed.
+GitHub publication still needs its separate environment secret/variables as
+specified in02-GITHUB-PUBLISHING.txt.
 
-The add command detected OAuth support and started authentication automatically,
-so a duplicate login command is unnecessary while that flow is running.
-Owner OAuth approval remains pending. The Cloud browser holds the authorization
-page with Minimal base scopes selected; owner completes sign-in/approval there.
-The127.0.0.1 callback belongs to this Cloud computer, so use its browser, not a
-personal-browser callback to a different computer. Never paste credentials
-or authorization codes into chat. After approval, verify CLI success and
-restart/reload the agent to make newly registered MCP tools available.
+1. Create your scoped Cloudflare API token
+Follow02-GITHUB-PUBLISHING.txt step2: Cloudflare profile > API Tokens, use the
+Edit Cloudflare Workers template, restrict it to the intended account and only
+its intended zone when domain permissions are needed. Do not grant billing or
+all-account administration. Keep the token out of chat and tracked files.
+Do not enable Paid products to create or use it.
 
-The optional cf CLI was not installed: this project already has Wrangler,
-and the provider prompt requires a separate choice for that optional tool.
-Nothing upgraded to Paid; no domain, Worker, database or room was provisioned.
-MCP authorization does not configure GitHub deployment secrets/variables or
-confirm account billing plans. Existing setup guides still apply to publishing.
+2. Store the token securely in Codex WEB
+Open Settings > Codex Cloud. In Personal vault, add a Network secret with key
+CLOUDFLARE_API_TOKEN and the token value. Limit it to the intended environment
+when that choice is available. Save it in the secure form, never in chat.
+The official Cloud guide distinguishes direct variables from network secrets:
+network secrets provide programs with a placeholder and substitute the real
+value only in HTTPS requests to allowed destinations.
 
-This setup is environment-specific. Do not assume it also installed skills or
-MCP configuration in the owner's local Codex app or another Cloud computer.
+3. Bind it to the intended environment
+In Settings > Codex Cloud > Environments, edit the environment for this project.
+Under HTTP secrets/Network secrets choose Manage. Bind the personal secret to
+environment variable CLOUDFLARE_API_TOKEN and allow only api.cloudflare.com.
+Keep unrelated existing settings and secrets. Review its network policy; the
+allowed destination must also be permitted by that policy. Do not use the same
+key for an additional direct environment variable.
+
+Add CLOUDFLARE_ACCOUNT_ID as an ordinary environment variable with the actual
+account ID, if needed. It is an identifier; do not put the token in this field.
+Follow the setup UI's Save/Publish controls. If an Apply-to-running-task option
+is offered, use it; otherwise a new task in the published environment receives
+the updated bindings. Existing tasks can retain their earlier settings.
+The repository and checkpoint preserve this work for a resumed task.
+
+4. Verify before deploying
+Tell the agent the secure configuration is saved; do not send its value. The
+agent should inspect environment binding metadata and make a read-only token/
+account verification request without printing authorization headers or token
+values. Confirm actual Free plan configuration separately using01. Only then
+perform authorized publication. If permissions are missing, report the exact
+missing capability instead of asking for a full-access token.
+
+No live deployment, paid plan, domain purchase, database or battle room has
+been enabled by agent-tool installation. The current accepted public Site
+remains unchanged. Token setup is an owner action still pending.
+
+Codex Cloud reference, read2026-12-14
+https://learn.chatgpt.com/codex/environments/cloud-environments
+Section: Configure environment variables and network secrets.
+The official developers.openai.com/codex/cloud/ page redirects to the Cloud
+learning documentation and links this environment setup guide.
