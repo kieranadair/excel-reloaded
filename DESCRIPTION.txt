@@ -173,3 +173,6 @@ Battle Mode: every five clean completions extends the selected character's
 signature across the arena, with a battle callout and damage at contact.
 Knockout finishes with the winner charging and the loser spinning offscreen
 before results. Normal hits leave both players' movement and input untouched.
+Equal-time lethal attacks draw: both fighters collide at centre and bounce
+back. DRAW! leaves wins/losses unchanged; Enter returns to character selection
+for a rematch. Incorrect battle keys briefly show an X over the inputs.

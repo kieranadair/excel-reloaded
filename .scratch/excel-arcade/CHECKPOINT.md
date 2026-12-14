@@ -1,30 +1,27 @@
 # EXCELRELOADED resume
 
-14 parity patch85feb78: restore ordinary450ms shot/contact burst, floor,
-special shimmer.222tests/26files/fullcheck and both reviews pass. Live980334e/run49413974187.
-Owner confirms KO working; special/ordinary visual acceptance pending.
+13 draw + input miss X implemented337e8e0; publication pending.
+226tests/26files/fullcheck tools/assets/TS/root+prefix builds passed.
+Spec/standards reviews no findings. Browser QA owner; visual acceptance pending.
+Reducer inputs event batches endpoint key events and CPU completion due exactly
+then. Earlier boundaries resolve first; both health0 => outcome draw,winnernull.
+Prior KO stays final. UI keyboard includes elapsed clock in same atomic input.
+No win/loss increment on draw. Both fighters charge centre/bounce; DRAW! results
+show both, freshEnter returns selection/rematch. No series feature yet.
+Wrong local key overlays X for600visible ms; release not miss; focus clears.
+Evidence battle-draw-preparation.json; ADR0017. Next10friend links,11series,
+12reconnect/public friend release. No provider setup for13.
 
-09 implemented eca4510; review fixes b31f1d6. Home now BATTLE MODE.
-48 approved signature projectile mappings,15 per-seat non-repeating callouts;
-every five clean selects matching move/payload. Damage/message at contact;
-ordinary hits preserve defender input/movement. Dedicated rockets added.
-Visible delayed frames retain effects; hidden effects cleared/no backlog.
-KO exception approved: winner charges across, collision, loser spins planar
-offscreen; wait for pending special contact, then finish before results/replay.
-Visible presentation clock; combat health/winner remain immediately final.
-Fullcheck218tests/25files +tools/assets/TS/root+prefix builds passed. Review
-fixes16focused tests+TS passed. Spec and standards focused rereviews passed.
-DEPLOYED source87db6c9/Check49411745079: check/deploy/publish succeeded.
-Owner visual acceptance pending. No browser QA.
-Evidence docs/evidence/battle-specials-preparation.json; ADR0016.
-Next13 simultaneous-KO draw (queued before10); then10friend links,
-11series/rematches,12reconnect/public friend release.13 not implemented.
-Prototype91dc2f0 reference only, NEVER merge. No provider setup for09.
-08 CPU battles deployed sourced43331e/Check49408277186; acceptance pending.
-1000HP; shared prepared schedule/recognizer, independent progress.
-07 secret blocker RESOLVED: RESULTS_SECRET (underscore); API reads200.
+14 prototype parity ACCEPTED by owner looks good. Deployed980334e/run49413974187.
+Ordinary450ms shot/contact burst;48 solo-index signatures with tailored launch
++800ms blast,15battlecallouts, floor/shimmer. Normal hits no recoil/interruption.
+KO winner charges, loser spins offscreen; waits pending shots before finish.
+Health/winner authoritative immediately; visible finishing clock gates replay.
+Hidden gameplay advances; effects cleared/no backlog. Prototype91dc2f0 NEVERmerge.
+08 CPU shared prepared schedule/recognizer, independent progress;1000HP.
+Solo history/results remain isolated.07 RESULTS_SECRET underscore fixed; reads200.
 Fallback pin49291272719 retained. Never inspect secret value.
 Public https://excel-reloaded.kieran-adair.workers.dev/
 Read WORKING_RULES.txt, DEVELOPMENT.txt; tracker .scratch/online-implementation/.
-Cheap automated checks only; browsers owner. Free products;hard A$20–25.
+Cheap automated checks only; browsers owner. Free services;hard A$20–25.
 Codex WEB. Restore never rolls D1 schema/data back. Preserve assets.

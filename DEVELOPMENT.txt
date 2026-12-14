@@ -128,3 +128,9 @@ owns move/launch mappings, contact frames, per-seat callout choices and KO
 presentation timing. ComputerBattle keeps a separate visible effect clock;
 combat remains authoritative immediately while results wait for contact and
 terminal charge/ejection. Normal attacks never displace fighters.
+
+Battle inputs events batch endpoint key events with a computer completion due
+at the same combat timestamp. Earlier boundaries resolve first. outcome is
+explicit draw/knockout/null; winner null alone no longer identifies completion.
+recordBattleResult leaves visit-only counters untouched for a draw. Draw and
+KO share the finishing/replay clock, with separate bounce/ejection poses.

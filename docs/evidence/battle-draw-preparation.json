@@ -1,0 +1,17 @@
+{
+  "ticket": "13 Simultaneous knockout draw and input miss marker",
+  "implementationCommit": "337e8e0",
+  "state": "Implemented and checked; publication/owner visual verification pending",
+  "contracts": {
+    "combat": "Atomic endpoint input batch includes due computer completion; earlier KO final; draw when both health zero at same timestamp",
+    "records": "Draw adds no win/loss; no series or storage implementation",
+    "presentation": "Both fighters meet centre and bounce back; DRAW and both avatars on results; finishing clock gates replay",
+    "miss": "Incorrect local key overlays X for600visible ms; repeated errors retrigger; clears on focus loss; releases alone not misses"
+  },
+  "checks": {
+    "full": "226 Vitest tests/26files plus tools/assets/TS/root and prefix builds passed",
+    "reviews": "Spec and standards no findings",
+    "browser": "Not performed; user-owned"
+  },
+  "ownerCheck": "Try a wrong key: brief X over inputs, recovery still works. Normal KO/projectiles retained. Draw verified through deterministic event/clock tests; exact equal-time hits are rare in real play."
+}
