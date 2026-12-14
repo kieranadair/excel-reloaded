@@ -1,6 +1,6 @@
 # Friend-link battle authority and private preparation
 
-Status: ready-for-agent
+Status: ready-for-human
 Type: feature
 Scope: bounded anonymous invitation/create/join, two seats, character/ready setup,
 shared explicit schedule, sequenced completion/miss claims, server-owned health,
@@ -14,4 +14,8 @@ local/private configuration and exact setup guide; no provisioning/paid changes.
 Verification: agreed cheap request/message/event-clock seams, TypeScript/build;
 owner handles any browser checks. Reject invalid origin/capability/version,
 extra seats, replayed/out-of-order claims and impossible completion timing.
-Completion: in progress.
+Completion: implemented45a081b, review fix e5b152a.234tests/28files fullcheck
+passed; production/private config dryruns passed.27focused+TS afterfix passed.
+Spec review keyboard copying fixed/reviewed; standards admission-effect risk
+fixed/reviewed; both axes clear afterfix. No browser/provider checks or public friend activation.
+Owner action: none required now; optional local guide08.11next.

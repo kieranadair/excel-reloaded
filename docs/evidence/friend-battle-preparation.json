@@ -1,0 +1,23 @@
+{
+  "ticket": "10 Friend-link battle preparation",
+  "implementationCommit": "45a081b",
+  "reviewFixCommit": "e5b152a",
+  "state": "Implemented; production friend capability disabled pending11/12",
+  "checks": {
+    "full": "234 Vitest tests/28files;8 Python helper tests; Node release checks; assets/tools/TypeScript/root and prefix builds passed",
+    "focusedAfterFix": "27 focused tests and TypeScript passed",
+    "dryRuns": "Production and separate friend Wrangler configs package successfully; no provisioning",
+    "browser": "Not performed; user-owned"
+  },
+  "reviews": {
+    "spec": "Keyboard copying finding fixed; rereview resolved",
+    "standards": "Admission-effect risk fixed; rereview resolved"
+  },
+  "boundaries": [
+    "Production wrangler.jsonc has no room binding or enabling flag",
+    "Local-only wrangler.friend.jsonc enables SQLite-backed temporary room authority without D1",
+    "11series/rematches and12reconnect/forfeit/public activation deferred",
+    "No browser checks, accounts, raw key stream, bot takeover or solo-ranking writes"
+  ],
+  "ownerAction": "None required for this ticket. Optional local preparation guide08; public friend activation later."
+}

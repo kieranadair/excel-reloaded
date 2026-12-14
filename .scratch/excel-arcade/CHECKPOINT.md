@@ -1,6 +1,7 @@
 # EXCELRELOADED resume
 
-10 private/local friend-link battles implemented; checks/reviews in progress.
+10 private/local friend-link battles implemented45a081b/fixe5b152a.
+234tests/28files/fullcheck passed;27focused+TS afterfix. Both reviews clear afterfix.
 Production Friend Link stays disabled until12: no new binding/plan/provisioning.
 Next11series/rematches, then12reconnect/forfeit/public activation.
 Ticket .scratch/online-implementation/issues/10-friend-link-battle.md.
@@ -11,7 +12,7 @@ friend-battle request gate. Shared battleRules reused, no raw keys/network log.
 FriendBattle invite/ready UI; optional channel on ComputerBattle reuses arena.
 Client partial input local, authority owns damage/prompt boundaries; own seatleft.
 Equal server-ms claims settle next timestamp, both lethal=>draw. No fake winners
-on failure. No series/reconnect/public activation yet. Cheap tests, no browsers.
+on failure. No series/reconnect/public activation yet. Evidence friend-battle-preparation.json. No browsers.
 
 13 draw + input miss X published770c682/run49418100035; owner visual check pending.
 226tests passed for13.14projectile parity accepted;48 original solo extensions,
