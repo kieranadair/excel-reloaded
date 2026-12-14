@@ -23,37 +23,42 @@ export function FriendBattle({ invitation, ...props }: Props) {
   const ready = useRef(false);
   const latest = useRef(snapshot); latest.current = snapshot;
   const failure = useRef(false);
+  const admission = useRef<Promise<{ id?: string; capability: string }> | null>(null);
 
   useEffect(() => {
     let cancelled = false;
-    const controller = new AbortController();
+    let connection: WebSocket | null = null;
     const fail = () => {
-      if (cancelled) return;
+      if (cancelled || latest.current?.phase === 'finished') return;
       failure.current = true;
       setFailed('CONNECTION LOST — NO RESULT RECORDED. Enter returns to title.');
     };
     const open = async () => {
       try {
-        const response = await fetch(invitation ? `/api/battle/rooms/${invitation}/join` : '/api/battle/rooms', { method: 'POST', signal: controller.signal });
-        if (!response.ok) throw new Error('Room unavailable');
-        const body = await response.json() as { id?: string; capability: string };
+        admission.current ??= fetch(invitation ? `/api/battle/rooms/${invitation}/join` : '/api/battle/rooms', { method: 'POST' })
+          .then(async response => {
+            if (!response.ok) throw new Error('Room unavailable');
+            return await response.json() as { id?: string; capability: string };
+          });
+        const body = await admission.current;
         if (cancelled) return;
         const id = invitation ?? body.id!;
         const share = new URL(location.href); share.hash = `battle=${id}`;
         if (!invitation) setLink(share.href);
         const url = new URL(`/api/battle/rooms/${id}/socket`, location.origin);
         url.protocol = location.protocol === 'https:' ? 'wss:' : 'ws:';
-        const connection = new WebSocket(url, ['excel-reloaded', `seat.${body.capability}`]);
+        connection = new WebSocket(url, ['excel-reloaded', `seat.${body.capability}`]);
         socket.current = connection;
         connection.onmessage = event => {
           try {
             const next = JSON.parse(event.data) as FriendSnapshot;
             if (next.type !== 'snapshot' || next.version !== BATTLE_SCHEDULE_VERSION || next.phase === 'expired') { fail(); return; }
+            latest.current = next;
             setSnapshot(next);
             if (next.battle && next.characters.every(Boolean)) {
               if (active.current) active.current.receive(next);
               else {
-                const created = createFriendChannel(next, message => connection.send(JSON.stringify(message)));
+                const created = createFriendChannel(next, message => connection?.send(JSON.stringify(message)));
                 active.current = created; setChannel(created);
                 props.audioRef.current?.startRound();
               }
@@ -64,14 +69,14 @@ export function FriendBattle({ invitation, ...props }: Props) {
       } catch { fail(); }
     };
     void open();
-    return () => { cancelled = true; controller.abort(); socket.current?.close(); };
+    return () => { cancelled = true; connection?.close(); };
   }, [invitation]);
 
   useEffect(() => {
     if (channel && !failed) return;
     const held = new Set(props.heldCodes);
     const down = (event: KeyboardEvent) => {
-      if (event.target instanceof HTMLElement && event.target.closest('.header-controls')) return;
+      if (event.code === 'Tab' || event.target instanceof HTMLElement && event.target.closest('.header-controls, .friend-invitation')) return;
       if (document.hidden || !document.hasFocus() || event.isComposing || event.repeat || held.has(event.code)) return;
       held.add(event.code); event.preventDefault();
       if (event.code === 'Escape' || failure.current && event.code === 'Enter') { props.onExit(false); return; }
@@ -88,6 +93,10 @@ export function FriendBattle({ invitation, ...props }: Props) {
     window.addEventListener('keydown', down); window.addEventListener('keyup', up);
     return () => { window.removeEventListener('keydown', down); window.removeEventListener('keyup', up); };
   }, [channel, failed]);
+
+  useEffect(() => {
+    if (failed) props.audioRef.current?.setPlayback({ ...props.preferences, running: false, ending: true });
+  }, [failed, props.preferences]);
 
   if (failed) return <main className="arcade-menu"><h1>BATTLE UNAVAILABLE</h1><p role="status">{failed}</p></main>;
   if (channel) return <ComputerBattle {...props} characterId={chosen.current} channel={channel} onExit={() => props.onExit(false)} />;

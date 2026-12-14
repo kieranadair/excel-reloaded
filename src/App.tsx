@@ -52,7 +52,7 @@ export default function App() {
   const battleFinished = useCallback((result: BattleResult) => setBattleRecord(record => recordBattleResult(record, result)), []);
   const [friendRecord, setFriendRecord] = useState({ wins: 0, losses: 0 });
   const friendFinished = useCallback((result: BattleResult) => setFriendRecord(record => recordBattleResult(record, result)), []);
-  const [invitation] = useState(() => /^#battle=([a-f0-9]{32})$/.exec(location.hash)?.[1] ?? null);
+  const [invitation, setInvitation] = useState(() => /^#battle=([a-f0-9]{32})$/.exec(location.hash)?.[1] ?? null);
   const state = session.round;
   const [musicTitle, setMusicTitle] = useState('Acid Breaks');
   const [preferences, setPreferences] = useState(loadPreferences);
@@ -118,7 +118,13 @@ export default function App() {
     setSession(nextSession);
   }, [announcer, characterReactions]);
 
-  const leaveBattle = useCallback((selection: boolean) => dispatch({ type: 'leaveBattle', selection }), [dispatch]);
+  const leaveBattle = useCallback((selection: boolean) => {
+    if (sessionRef.current.screen === 'friend-battle') {
+      setInvitation(null);
+      if (/^#battle=/.test(location.hash)) history.replaceState(null, '', location.pathname + location.search);
+    }
+    dispatch({ type: 'leaveBattle', selection });
+  }, [dispatch]);
 
   const syncTime = useCallback(() => {
     const now = performance.now();
