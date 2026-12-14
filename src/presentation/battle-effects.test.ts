@@ -1,5 +1,5 @@
 import { expect, it } from 'vitest';
-import { attackFrame, createBattleCallouts, knockoutFrame } from './battle-effects';
+import { attackFrame, createBattleCallouts, createBattleCelebrations, knockoutFrame } from './battle-effects';
 it('shows travelling effects before contact and damage only after arrival', () => {
   expect(attackFrame(700, 720)).toMatchObject({ flying: false, contact: false });
   expect(attackFrame(1000, 720)).toMatchObject({ flying: true, contact: false });
@@ -18,4 +18,11 @@ it('avoids immediate battle callout repeats independently for each fighter', () 
   expect(choose(1)).toBe('CELLSTRIKE');
   expect(choose(0)).toBe('GRIDBREAKER');
   expect(choose(1)).toBe('GRIDBREAKER');
+});
+
+it('pairs each visible special with a non-repeating move and message even without a live avatar reaction', () => {
+  const choose = createBattleCelebrations(() => 0);
+  expect(choose(0, 'robocopy')).toEqual({ signatureIndex: 0, callout: 'CELLSTRIKE' });
+  expect(choose(0, 'robocopy')).toEqual({ signatureIndex: 1, callout: 'GRIDBREAKER' });
+  expect(choose(1, 'nia-array')).toEqual({ signatureIndex: 0, callout: 'CELLSTRIKE' });
 });

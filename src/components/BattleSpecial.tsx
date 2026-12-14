@@ -6,6 +6,7 @@ function Payload({shape}:{shape:Shape}) {
  case 'shockwave': return <>{[0,1,2,3].map(i=><rect key={i} x={28+i*14} y={26+i*10} width={172-i*28} height={148-i*20} transform={`rotate(${i%2?12:-12} 114 100)`}/>)}<path d="M0 170h240M25 185h180"/></>;
  case 'blade':return <><path d="M60 12 Q222 28 210 100 Q222 172 60 188 Q148 139 160 100 Q148 61 60 12Z" fill="currentColor" fillOpacity=".24"/><path d="M35 22Q185 100 35 178M10 40Q135 100 10 160"/><path d="M192 68l35 32-35 32" stroke="white"/></>;
  case 'net':return <><path d="M30 35L190 10 235 155 55 192Z" fill="currentColor" fillOpacity=".12"/>{[0,1,2,3,4,5].map(i=><g key={i}><path d={`M${30+i*32} ${35-i*5}L${55+i*36} ${192-i*7}`}/><path d={`M${30+i*5} ${35+i*31}L${190+i*9} ${10+i*29}`}/></g>)}{[[30,35],[190,10],[235,155],[55,192]].map(([x,y])=><rect key={x} x={x-7} y={y-7} width="14" height="14" fill="white"/>)}</>;
+ case 'rocket':return <><path d="M35 65H145L225 100 145 135H35L60 100Z" fill="currentColor" fillOpacity=".55"/><path d="M105 65L65 20 155 65M105 135L65 180 155 135" fill="currentColor"/><path d="M60 100L5 65 25 100 5 135Z" fill="white"/><circle cx="160" cy="100" r="15" stroke="white"/><path d="M0 35h70M0 165h70"/></>;
  case 'beam':return <><path d="M0 75h195l40 25-40 25H0" fill="currentColor" fillOpacity=".3"/><path d="M0 100h235" stroke="white" strokeWidth="13"/><path d="M20 55l165 10M20 145l165-10M65 40l110 10M65 160l110-10"/></>;
  case 'cards':return <>{Array.from({length:6},(_,i)=><g key={i} transform={`translate(${70+i%3*43} ${30+Math.floor(i/3)*95}) rotate(${i*14-30} 20 28)`}><rect width="35" height="55" fill="currentColor" fillOpacity=".3"/><path d="M5 10h25M5 18h20M5 41h25" stroke="white"/></g>)}<path d="M0 70h55M10 100h40M0 130h55"/></>;
  case 'storm':return <>{Array.from({length:16},(_,i)=><path key={i} d={`M${20+(i*41)%190} ${(i*29)%180}l-22 30`} stroke={i%3===0?'white':'currentColor'} strokeWidth={4+i%4}/>)}<path d="M20 130L200 65 160 150"/></>;
@@ -23,7 +24,7 @@ function Payload({shape}:{shape:Shape}) {
  case 'flame':return <><path d="M0 100L60 60l-10 30L130 15l-15 50 75-30-20 40 65 25-65 25 20 40-75-30 15 50-80-75 10 30Z" fill="currentColor" fillOpacity=".45"/><path d="M40 100l90-40-15 30 75 10-75 10 15 30Z" fill="white"/></>;
  case 'diamonds':return <>{Array.from({length:7},(_,i)=><path key={i} d="M0-25L20 0 0 30-20 0Z" transform={`translate(${35+i%4*52} ${55+Math.floor(i/4)*85})`} fill="currentColor" fillOpacity=".3"/>)}<path d="M0 100h30M10 25l25 10M10 170l25-10" stroke="white"/></>;
  case 'chart':return <><path d="M15 175V20M15 175h210"/>{[45,80,125,155].map((h,i)=><rect key={i} x={40+i*44} y={175-h} width="28" height={h} fill="currentColor" fillOpacity=".3"/>)}<path d="M15 150L75 110l40 15L210 15l-4 40M210 15l-42 8" stroke="white"/></>;
- default:return <><circle cx="135" cy="100" r="65"/><circle cx="135" cy="100" r="42"/><path d="M135 5v50M135 145v50M40 100h50M180 100h55M65 30l35 35M175 135l35 35M65 170l35-35M175 65l35-35"/><circle cx="135" cy="100" r="15" fill="white"/></>;
+ case 'pulse':return <><circle cx="135" cy="100" r="65"/><circle cx="135" cy="100" r="42"/><path d="M135 5v50M135 145v50M40 100h50M180 100h55M65 30l35 35M175 135l35 35M65 170l35-35M175 65l35-35"/><circle cx="135" cy="100" r="15" fill="white"/></>;
  }
 }
 

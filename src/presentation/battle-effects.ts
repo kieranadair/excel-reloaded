@@ -1,4 +1,4 @@
-import type { CharacterId } from './character';
+import { characters, type CharacterId } from './character';
 export type Shape = 'shockwave'|'beam'|'cards'|'storm'|'skyline'|'fault'|'clones'|'shield'|'orbit'|'net'|'rocket'|'blade'|'cells'|'symbols'|'keyboard'|'sound'|'cable'|'checker'|'flame'|'diamonds'|'chart'|'pulse';
 export const extensions: Record<CharacterId, {shape:Shape;launch:number}[]> = {
  'max-cells':[{shape:'cells',launch:450},{shape:'blade',launch:500},{shape:'sound',launch:400},{shape:'fault',launch:550},{shape:'checker',launch:400},{shape:'pulse',launch:500}],
@@ -19,6 +19,16 @@ export function createBattleCallouts(random: () => number) {
     const line = choices[Math.min(choices.length - 1, Math.floor(random() * choices.length))];
     previous[side] = battleCallouts.indexOf(line);
     return line;
+  };
+}
+export function createBattleCelebrations(random: () => number) {
+  const callout = createBattleCallouts(random);
+  const previous: [number, number] = [-1, -1];
+  return (side: 0 | 1, character: CharacterId) => {
+    const choices = characters[character].signatures.map((_, index) => index).filter(index => index !== previous[side]);
+    const signatureIndex = choices[Math.min(choices.length - 1, Math.floor(random() * choices.length))];
+    previous[side] = signatureIndex;
+    return { signatureIndex, callout: callout(side) };
   };
 }
 export function attackFrame(age: number, launch = 0) {

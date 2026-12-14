@@ -9,7 +9,7 @@ import { ArcadeBackdrop } from './ArcadeBackdrop';
 import { CommandPanel } from './CommandPanel';
 import { ScriptedSheet } from './ScriptedSheet';
 import { BattleSpecial, type BattleEffect } from './BattleSpecial';
-import { createBattleCallouts, extensions, knockoutFrame } from '../presentation/battle-effects';
+import { createBattleCelebrations, extensions, knockoutFrame } from '../presentation/battle-effects';
 import { createCosmeticRandom } from '../presentation/cosmetic-random';
 import './battle.css';
 
@@ -46,7 +46,7 @@ export function ComputerBattle({ audioRef: audio, characterId, heldCodes, prefer
   const visualClock = useRef(0);
   const [visualTime, setVisualTime] = useState(0);
   const finishDelay = useRef(0);
-  const [chooseCallout] = useState(() => createBattleCallouts(createCosmeticRandom()));
+  const [chooseCelebration] = useState(() => createBattleCelebrations(createCosmeticRandom()));
   const [backgroundReaction, setBackgroundReaction] = useState<BackgroundReaction | null>(null);
   const menuHeld = useRef(new Set(heldCodes));
   const callbacks = useRef({ onComplete, onExit });
@@ -67,16 +67,21 @@ export function ComputerBattle({ audioRef: audio, characterId, heldCodes, prefer
       } else if (next.players[0].errors > previous.players[0].errors || next.players[0].timeouts > previous.players[0].timeouts) audio.current?.play('miss');
       else if (next.players[0].acceptedKeys.length > previous.players[0].acceptedKeys.length) audio.current?.play('accepted');
       const observed = performers.map((performer, side) => performer.observe(previous.players[side], next.players[side], side === 0 ? characterId : rivalId));
-      setReactions(existing => existing.map((reaction, side) => observed[side] ?? reaction) as typeof existing);
-      const fresh = next.attacks.filter(attack => attack.id > previous.attackSequence && next.elapsedMs - attack.atMs < 100);
+      const fresh = next.attacks.filter(attack => attack.id > previous.attackSequence);
       if (fresh.length) {
-        const additions = fresh.map(attack => ({ ...attack, start: visualClock.current,
-          characterId: attack.side === 0 ? characterId : rivalId,
-          signatureIndex: attack.special ? observed[attack.side]?.signatureIndex : undefined,
-          callout: attack.special ? chooseCallout(attack.side) : undefined }));
+        const additions = fresh.map(attack => {
+          const id = attack.side === 0 ? characterId : rivalId;
+          const celebration = attack.special ? chooseCelebration(attack.side, id) : undefined;
+          const reaction = observed[attack.side];
+          if (celebration && reaction && (reaction.action === 'milestone' || reaction.action === 'success')) {
+            observed[attack.side] = { ...reaction, ...celebration, action: 'milestone' };
+          }
+          return { ...attack, start: visualClock.current, characterId: id, ...celebration };
+        });
         activeEffects.current = [...activeEffects.current, ...additions].slice(-12);
         setEffects(activeEffects.current);
       }
+      setReactions(existing => existing.map((reaction, side) => observed[side] ?? reaction) as typeof existing);
     }
     if (previous.phase !== 'finished' && next.phase === 'finished') {
       finishDelay.current = Math.max(0, ...activeEffects.current.map(effect => effect.signatureIndex === undefined ? 0
@@ -90,7 +95,7 @@ export function ComputerBattle({ audioRef: audio, characterId, heldCodes, prefer
     }
     current.current = next;
     setBattle(next);
-  }, [characterId, rivalId, performers, chooseCallout]);
+  }, [characterId, rivalId, performers, chooseCelebration]);
 
   const sync = useCallback(() => {
     const now = performance.now();
