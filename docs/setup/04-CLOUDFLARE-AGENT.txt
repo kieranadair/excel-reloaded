@@ -1,0 +1,34 @@
+Cloudflare agent setup — 2026-12-14
+
+Official prompt requested by owner:
+https://developers.cloudflare.com/agent-setup/prompt.md
+The endpoint returned403 from this Cloud environment. Identical official
+source was retrieved from cloudflare/cloudflare-docs, production branch:
+src/content/agent-setup/prompt.md. Codex-specific guidance was also read.
+
+Executed in this Cloud computer, not the owner's personal desktop:
+npx -y skills add cloudflare/skills --skill '*' --yes --global
+codex mcp add cloudflare --url https://mcp.cloudflare.com/mcp
+
+Verified:25 Cloudflare skills installed under/home/agent/.agents/skills/,
+including cloudflare and wrangler. Server cloudflare registered and enabled
+in/home/agent/.codex/config.toml, streamable HTTP endpoint above. No credentials
+or OAuth URLs/codes are recorded here. Existing app source/assets unchanged.
+
+The add command detected OAuth support and started authentication automatically,
+so a duplicate login command is unnecessary while that flow is running.
+Owner OAuth approval remains pending. The Cloud browser holds the authorization
+page with Minimal base scopes selected; owner completes sign-in/approval there.
+The127.0.0.1 callback belongs to this Cloud computer, so use its browser, not a
+personal-browser callback to a different computer. Never paste credentials
+or authorization codes into chat. After approval, verify CLI success and
+restart/reload the agent to make newly registered MCP tools available.
+
+The optional cf CLI was not installed: this project already has Wrangler,
+and the provider prompt requires a separate choice for that optional tool.
+Nothing upgraded to Paid; no domain, Worker, database or room was provisioned.
+MCP authorization does not configure GitHub deployment secrets/variables or
+confirm account billing plans. Existing setup guides still apply to publishing.
+
+This setup is environment-specific. Do not assume it also installed skills or
+MCP configuration in the owner's local Codex app or another Cloud computer.

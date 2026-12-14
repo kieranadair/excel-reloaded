@@ -80,3 +80,8 @@ and hashes. No Cloudflare provisioning is implied by these files.
 Owner guides: docs/setup/01-ACCOUNT-AND-DOMAIN.txt through03-RESTORE-AND-OPERATE.txt.
 npm run deploy:check is a pinned Wrangler offline/dry-run preparation check,
 not a deployment. Never put tokens in source or command arguments.
+
+Cloudflare agent tools installed2026-12-14 in this Cloud environment:
+/home/agent/.agents/skills/ (Cloudflare25skills); official cloudflare MCP
+registered in/home/agent/.codex/config.toml. OAuth owner approval pending.
+Status/scope: docs/setup/04-CLOUDFLARE-AGENT.txt. Do not assume desktop setup.
