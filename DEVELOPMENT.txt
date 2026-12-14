@@ -103,3 +103,12 @@ npm run results:remove -- UUID is the authenticated operator alternative to
 guide06 dashboard removal; never pass credentials as arguments. Restore uses
 checked assets and matching Worker source, keeping current resource bindings.
 D1 schema/data do not roll back with a release.
+
+BENCHMARKS
+shared/benchmarks.ts freezes current leaf keys and derived metric definitions,
+local exposure, histogram placement and snapshot validation. server/benchmarks.ts
+aggregates bounded30day current-cohort summaries twice daily into one cached
+snapshot; GET reads only that row. Migration0002 installs snapshot/revision
+tables and invalidates aggregates on protected removal. PerformanceBenchmarks
+is the collapsible results panel; opening it fetches once, never polls. Setup
+and exact owner migration instructions: docs/setup/07-PERFORMANCE-BENCHMARKS.txt.

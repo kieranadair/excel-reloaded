@@ -107,8 +107,8 @@ The protected fallback is playable static solo with local results, not a paid
 upgrade, expanding retention or unbounded retry queue. Do not erase unexpired
 accepted benchmark summaries to make room. Describe the public board honestly:
 submitted rounds, repeated players allowed, basic plausibility checks.
-Benchmark charts arrive in ticket07; this implementation stores their bounded
-anonymous inputs but does not claim charts or battle services are live.
+Ticket07 adds scheduled benchmark snapshots (guide07); its migration makes
+removal invalidate those snapshots atomically as well. Battle remains pending.
 
 Qualification failure recovery2026-12-14: server validation errors keep the
 required naming form open for correction. Service/network failure offers retry

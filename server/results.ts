@@ -1,3 +1,4 @@
+import { readBenchmarks } from './benchmarks';
 import type { D1PreparedStatement } from '@cloudflare/workers-types';
 import { CONTENT_VERSION, SCORING_VERSION } from '../src/game/round-config';
 import { RESULTS_BODY_LIMIT, RESULTS_COHORT, RESULTS_DURATION_MS, type AcceptedResult, type BoardEntry } from '../src/shared/results-contract';
@@ -152,6 +153,11 @@ export async function handleResultsRequest(request: Request, env: ResultsEnv): P
   if (env.RESULTS_ENABLED !== 'true' || !env.RESULTS_DB || !env.RESULTS_SECRET || env.RESULTS_SECRET.length < 32) return json({ error: 'Shared results unavailable. Solo play is ready.' }, 503);
   const db = env.RESULTS_DB;
   try {
+    if (url.pathname === '/api/benchmarks' && request.method === 'GET') {
+      const snapshot = await readBenchmarks(db);
+      if (!snapshot) return json({ error: 'Benchmarks updating. Your local score is safe.' }, 503);
+      return json(snapshot, 200, 'public, max-age=30');
+    }
     if (url.pathname === '/api/leaderboard' && request.method === 'GET') {
       return json(await readLeaderboard(db, Date.now()), 200, 'public, max-age=30');
     }

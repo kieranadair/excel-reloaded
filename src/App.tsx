@@ -1,3 +1,4 @@
+import { PerformanceBenchmarks } from './components/PerformanceBenchmarks';
 import { Top100Qualification } from './components/Top100Qualification';
 import { RESULTS_REVEAL_MS } from './game/results';
 import { Leaderboard, SharedResult } from './components/Leaderboard';
@@ -409,7 +410,7 @@ export default function App() {
           </div>
         </div>
       </main>}
-      {session.screen === 'round' && state.phase === 'results' && <ResultsScreen state={state} history={session.history} historySaved={historySaved} replayReady={!qualifying && !shared.pending} sharedResult={<SharedResult key={session.roundId} receipt={shared.receipt} status={shared.status} />} characterId={session.characterId} elapsedMs={session.resultsElapsedMs} paused={!session.visible} />}
+      {session.screen === 'round' && state.phase === 'results' && <ResultsScreen state={state} history={session.history} historySaved={historySaved} replayReady={!qualifying && !shared.pending} benchmarks={<PerformanceBenchmarks key={session.roundId} client={shared.client} round={state} accepted={shared.status === 'accepted'} />} sharedResult={<SharedResult key={session.roundId} receipt={shared.receipt} status={shared.status} />} characterId={session.characterId} elapsedMs={session.resultsElapsedMs} paused={!session.visible} />}
       {session.screen === 'round' && (state.phase === 'countdown' || (state.phase === 'playing' && state.roundRemainingMs > (state.options.durationMs ?? 90_000) - GO_DISPLAY_MS)) && <div className="arcade-countdown" role="status" aria-live="assertive">
         <span>{state.phase === 'countdown' ? Math.max(1, Math.ceil(state.countdownRemainingMs / 1000)) : 'GO!'}</span>
       </div>}

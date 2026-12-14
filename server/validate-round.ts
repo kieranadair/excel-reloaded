@@ -1,3 +1,4 @@
+import { benchmarkLeaf } from '../src/shared/benchmarks';
 import { GAME_PROMPTS } from '../src/game/content';
 import { CLEAN_GROUP_BONUS, CLEAN_GROUP_SIZE, CONTENT_VERSION, SCORING_VERSION, SUCCESS_HOLD_MS } from '../src/game/round-config';
 import { RESULTS_DURATION_MS, type RoundSubmission } from '../src/shared/results-contract';
@@ -41,7 +42,7 @@ export function validateRound(value: unknown): ValidatedRound {
     requireValid(Number.isFinite(item.workMs) && item.workMs >= 0 && item.workMs <= prompt.deadlineMs);
     requireValid(Number.isSafeInteger(item.errors) && item.errors >= 0 && item.errors <= 500);
     requireValid([item.points, item.streakBonus, item.runBonus].every(number => Number.isSafeInteger(number) && number >= 0));
-    const category = entry.kind === 'formula' ? `formula:${entry.family ?? entry.id}` : `shortcut:${entry.family ?? entry.theme?.id ?? entry.id}`;
+    const category = benchmarkLeaf(entry);
     const exposure = totals.categories[category] ??= { clean: 0, workMs: 0 };
     exposure.workMs += item.workMs;
     workMs += item.workMs;

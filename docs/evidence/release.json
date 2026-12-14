@@ -30,7 +30,7 @@
     "accepted_run_id": "49289854357",
     "variable": "CF_ACCEPTED_RUN_ID",
     "location": "GitHub repository variable",
-    "saved": "New accepted run identified; variable read returned integration403, so current pin value is unverified",
+    "saved": "Owner confirmed Changed on2026-12-14; agent variable access still unavailable",
     "previous_confirmed_pin": "49267804910"
   },
   "custom_domain": "Deferred by owner until remaining tickets are complete; workers.dev accepted for now",

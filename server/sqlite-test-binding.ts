@@ -1,10 +1,11 @@
 import { DatabaseSync, type SQLInputValue } from 'node:sqlite';
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
 import type { D1PreparedStatement, D1Result } from '@cloudflare/workers-types';
 
 export function sqliteTestBinding() {
   const sqlite = new DatabaseSync(':memory:');
-  sqlite.exec(readFileSync(new URL('../migrations/0001_results.sql', import.meta.url), 'utf8'));
+  const migrations = new URL('../migrations/', import.meta.url);
+  for (const file of readdirSync(migrations).filter(file => file.endsWith('.sql')).sort()) sqlite.exec(readFileSync(new URL(file, migrations), 'utf8'));
   function prepare(sql: string, values: SQLInputValue[] = []): D1PreparedStatement {
     async function all<T>(): Promise<D1Result<T>> {
       const results = sqlite.prepare(sql).all(...values) as T[];

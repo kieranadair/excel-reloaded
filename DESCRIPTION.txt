@@ -134,7 +134,13 @@ a fresh Enter follows the normal replay path. L
 opens the board from menus/results; no requests delay gameplay or replay.
 Unavailable service leaves local results playable. Anonymous summaries last
 30days for future benchmarks; top100 display rows persist until displaced or
-removed. Basic checks do not prove human play. Benchmark charts remain pending.
+removed. Basic checks do not prove human play. Performance benchmark charts are implemented in source (ticket07), pending
+the owner migration/refresh and visual acceptance. The results panel compares
+overall score, formulas, shortcuts and categories played that round. Charts
+use observed fixed-bin distributions, five shaded quintiles and a player
+marker, with estimated percentile/sample/window labels. Each comparison needs
+100 eligible submitted rounds; otherwise Benchmark building. Snapshot reads
+do not scan history; scheduled aggregation refreshes twice daily.
 
 Qualification failure recovery2026-12-14: server validation errors keep the
 required naming form open for correction. Service/network failure offers retry

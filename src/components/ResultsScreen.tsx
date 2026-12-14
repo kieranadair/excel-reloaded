@@ -7,7 +7,7 @@ import { characters } from '../presentation/character';
 import { ArcadeAvatar } from './ArcadeAvatar';
 import './results.css';
 
-export function ResultsScreen({ state, characterId, elapsedMs, paused, history, historySaved, sharedResult, replayReady = true }: { state: RoundState; characterId: CharacterId; elapsedMs: number; paused: boolean; history: SoloHistory; historySaved: boolean; sharedResult?: ReactNode; replayReady?: boolean }) {
+export function ResultsScreen({ state, characterId, elapsedMs, paused, history, historySaved, sharedResult, benchmarks, replayReady = true }: { state: RoundState; characterId: CharacterId; elapsedMs: number; paused: boolean; history: SoloHistory; historySaved: boolean; sharedResult?: ReactNode; benchmarks?: ReactNode; replayReady?: boolean }) {
   const { phase, displayedScore } = resultsPresentation(state.score, elapsedMs);
   const cohort = roundCohort(state);
   const best = history.bests[cohort];
@@ -46,6 +46,7 @@ export function ResultsScreen({ state, characterId, elapsedMs, paused, history, 
             </details>
             <p>{historySaved ? 'Saved on this browser. Clearing site data removes your history.' : 'Browser storage unavailable. History lasts for this visit only.'}</p>
           </section>
+          {benchmarks}
           <div className="results-awards">
             <h2>ACCOMPLISHMENTS</h2>
             {state.awards.length === 0 ? <p className="results-no-awards">NO AWARDS THIS ROUND</p> : <ul tabIndex={0} aria-label="Earned awards">{state.awards.map(award => <li key={award.id} data-kind={award.kind}>

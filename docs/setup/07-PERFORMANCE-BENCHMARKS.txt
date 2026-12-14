@@ -1,0 +1,116 @@
+EXCELRELOADED — enable performance benchmarks
+
+What changes
+This adds read-only comparisons to the normal score screen. Open PERFORMANCE
+BENCHMARKS to compare overall score, formulas, shortcuts and categories played
+that round. Each chart needs100 submitted rounds with relevant exposure;
+otherwise it says BENCHMARK BUILDING with the real sample count. No made-up
+population data or assumed bell curve. This uses the existing D1 database,
+RESULTS_SECRET and Free Worker. No new service, secret or subscription.
+
+1. Preserve the accepted release
+The owner confirmed CF_ACCEPTED_RUN_ID changed to49289854357 on2026-12-14.
+Keep that known-good recovery pin until this version passes your checks.
+Normal checked publication installs the benchmark code and new cron schedule;
+existing gameplay and leaderboard continue before the new migration is applied.
+The benchmark API alone returns unavailable until configured.
+
+2. Apply exactly the new migration to the existing database
+In GitHub open migrations/0002_benchmarks.sql. Copy the entire Raw file.
+Cloudflare Dashboard > correct account > Storage & databases > D1 SQL database
+> excel-reloaded-results > Console. Paste the full SQL and select Execute.
+Do not recreate the database, delete existing scores, or alter RESULTS_SECRET.
+Expected: benchmark_state and benchmark_snapshots appear in Tables. Run:
+SELECT name,type FROM sqlite_master WHERE name IN ('benchmark_state','benchmark_snapshots','remove_result_atomically');
+Expected: two tables and one trigger. Then:
+SELECT id,revision FROM benchmark_state;
+Expected: one row id1 (revision initially0, higher if moderation occurred).
+The script is repeatable, but applying it again is not a snapshot refresh.
+It replaces the removal trigger so future moderation invalidates benchmarks
+as well as removing the source round and board entry atomically.
+
+3. Confirm the scheduled refresh
+Workers & Pages > excel-reloaded > Settings > Trigger Events > Cron Triggers.
+Source wrangler.jsonc should supply:17 3,15 * * *
+This is03:17 and15:17UTC every day, not local Australian time. Do not change
+it to every minute. Publication controls the schedule; avoid dashboard-only
+changes that the next checked deployment would overwrite.
+No manual HTTP rebuild endpoint is exposed. Wait for the next scheduled run.
+Before then, the panel may say benchmarks unavailable or updating. Cloudflare
+can take several minutes to propagate a new cron schedule.
+After the run, this Console query should show the current cohort snapshot:
+SELECT cohort,datetime(updated_at/1000,'unixepoch') AS updated_utc,length(payload) AS payload_bytes FROM benchmark_snapshots;
+No player identity or secret is present in the snapshot payload. An empty
+population still yields a valid snapshot of zero real samples, so the charts
+show BENCHMARK BUILDING rather than fabricated rankings.
+
+4. Short checks after the first refresh
+Finish a normal round and open PERFORMANCE BENCHMARKS on its score page.
+- Overall/formulas/shortcuts show real sample counts or Benchmark building.
+- Category selection includes categories worked in this round. Categories with
+  no active time are not counted as zero-performance population samples.
+- With100 samples, the chart uses the observed distribution, five shaded
+  quintiles and a magenta player marker. Percentiles are explicitly estimates.
+- The date window, snapshot update time and compatible cohort are visible.
+- Replay, mandatory top100 naming and leaderboard flow continue normally.
+You do not need to manufacture100 rounds or stress-test the service. The small
+fixture tests verify the populated case; visual feedback can wait for real
+population growth. Local rounds can compare against the snapshot without
+being falsely described as accepted submissions.
+Report any visual/keyboard issue briefly. After acceptance update the GitHub
+repository CF_ACCEPTED_RUN_ID variable to that successful Check run's number.
+
+5. Data meaning and operating bounds
+Snapshots cover the preceding30days AS OF their displayed refresh time and
+refresh twice daily. They are not a live-updating player rating. Each qualifying
+round counts once per chart, with repeated players allowed. A snapshot older
+than24hours is unavailable rather than presented as current. Public snapshot
+reads cache30seconds and never scan raw summaries or rebuild an aggregate.
+
+Overall compares score. Category values are clean completions per minute of
+active work in that category. Recovery/mistakes, timeouts and partial final
+prompts contribute work time. Countdown, success holds and results animation
+do not. Parent charts sum clean counts and work time within each round before
+dividing; they do not average child rates or count one round several times.
+Leaves keep existing finance-55-v1 catalogue keys; group charts follow existing
+navigation/formatting/structure/pasting classifications, alongside individual
+formula/family charts. Empty exposure gives no category sample.
+
+The SQL job reads at most31745 current-cohort rows, the first overflow beyond
+31days of1024/day. If it sees overflow it refuses the rebuild instead of
+sampling/truncating or deleting unexpired accepted data. A bounded catalogue
+and64bins/metric bound the stored snapshot. SQL aggregates the source; the
+Worker handles only the small final histogram. Score bins are200000points;
+rate bins are1clean/minute. The final bin includes its upper tail. Percentiles
+use bucket midrank, so exact ties share placement; nearby unequal values can
+also share an estimate. Quintile boundaries interpolate inside bins. The
+shaded shape represents observed frequency, not a normal-distribution fit.
+
+The existing1024accepted/day and2048starts/day caps remain; no additional
+per-round write is needed for benchmarks. Source history is scanned only by
+the twice-daily job. Provider Free read/write/CPU quotas can still stop a
+refresh or API call early; no paid fallback or retry backlog is configured.
+One snapshot per scoring/content cohort is kept; rebuild removes obsolete
+snapshot cohorts. Expired raw summaries retain their existing indexed cleanup.
+
+6. Moderation, failures and rollback
+Guide06 removal now atomically increments a revision and deletes cached DB
+snapshots, preventing a rebuild that raced removal from republishing its
+stale population. Edge reads may retain their snapshot for at most30seconds.
+Until the next scheduled rebuild the panel reports unavailable/updating.
+Do not reconstruct the deleted score to fill a gap in the charts.
+
+If the migration is missing or refresh fails, solo/local results and the
+leaderboard remain usable. Check the two tables, revision row and cron first;
+never add raw request/body/secret logging to troubleshoot. Wait for a Free
+quota reset rather than upgrading or deleting unexpired results.
+To roll back, use guide03's checked release restoration. Leave the new tables
+and revised compatible trigger in place; the old results API still works.
+RESULTS_ENABLED false disables all shared results when needed. No automatic
+resource provisioning, schema rollback or provider log retention is implied.
+
+Optional configured operator terminal alternative
+npx wrangler d1 migrations apply excel-reloaded-results --remote
+Use scoped environment credentials, never command arguments or chat. This
+may record/reapply migration0001 when the original setup used Console; its
+IF NOT EXISTS statements are safe. Do not run reset/drop or create another DB.

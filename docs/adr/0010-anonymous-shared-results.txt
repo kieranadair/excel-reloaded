@@ -2,7 +2,7 @@ Anonymous shared results without player accounts
 
 Status: Accepted2026-12-13. Local history and shared-results source implemented;
 D1 activated by owner; shared results/qualification accepted2026-12-14.
-Benchmark charts remain planned.
+Benchmark source implemented in ticket07; migration/owner acceptance pending.
 
 Context
 Public arcade rankings should be fun and useful with minimal personal data,
@@ -77,3 +77,18 @@ and an explicit return to local results; healthy naming has no skip. Expired,
 revoked or exhausted naming access explains the failure before returning.
 Replay is blocked only during the bounded pending submission/qualification
 flow, never during gameplay.
+
+Benchmark implementation2026-12-14
+Read-only results comparisons use64-bin histograms from a twice-daily bounded
+SQL aggregation of the preceding30days as of the displayed refresh time.
+GET reads one materialized snapshot, never raw history. Score uses200000point
+bins; category rates use1clean/minute bins with an overflow tail. Placements
+are bucket-midrank estimates; quintile boundaries interpolate. Parent rates
+sum clean counts/work time per round before dividing. Missing exposure is not
+a sample.100sample minimum applies separately to every metric.
+A global moderation revision invalidates snapshots atomically with removal;
+a racing rebuild cannot publish its stale revision. Database and edge caches
+may be unavailable until refresh; reads expire after24hours with30second edge
+TTL. Explicit31744round cap preserves existing accepted data on overflow by
+refusing a rebuild. No paid services, request-time rebuild or fake populations.
+Guide07 provides manual compatible migration; no agent provisioning implied.

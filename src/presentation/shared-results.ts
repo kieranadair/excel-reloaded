@@ -1,3 +1,4 @@
+import { validBenchmarkSnapshot, type BenchmarkSnapshot } from '../shared/benchmarks';
 import { isCountryCode } from '../shared/countries';
 import { CONTENT_VERSION, SCORING_VERSION } from '../game/round-config';
 import { RESULTS_DURATION_MS, type AcceptedResult, type LeaderboardSnapshot, type RoundSubmission } from '../shared/results-contract';
@@ -43,6 +44,11 @@ export function createResultsClient(transport: Transport = fetch) {
     async name(id: string, capability: string, initials: string, country: string): Promise<LeaderboardSnapshot> {
       const result = await call(`results/${id}/name`, { capability, initials, country });
       if (!validBoard(result) || !result.entries.some(entry => entry.id === id && entry.initials === initials.toUpperCase() && entry.country === country)) throw new Error('Could not confirm your leaderboard entry. Try again.');
+      return result;
+    },
+    async benchmarks(): Promise<BenchmarkSnapshot> {
+      const result = await call('benchmarks');
+      if (!validBenchmarkSnapshot(result)) throw new Error('Benchmarks unavailable');
       return result;
     },
     async board(): Promise<LeaderboardSnapshot> {
