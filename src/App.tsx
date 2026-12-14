@@ -1,3 +1,5 @@
+import { Top100Qualification } from './components/Top100Qualification';
+import { RESULTS_REVEAL_MS } from './game/results';
 import { Leaderboard, SharedResult } from './components/Leaderboard';
 import { useSharedResults } from './presentation/use-shared-results';
 import { PivotPresentation } from './components/PivotPresentation';
@@ -173,6 +175,15 @@ export default function App() {
   const [session, setSession] = useState(() => createSession({}, loadSoloHistory()));
   const sessionRef = useRef(session);
   const shared = useSharedResults(session);
+  const [qualificationDone, setQualificationDone] = useState<string | null>(null);
+  const qualifying = Boolean(session.screen === 'round' && session.round.phase === 'results' && shared.receipt?.qualified && shared.receipt.editCapability && qualificationDone !== shared.receipt.id);
+  const qualifyingRef = useRef(false);
+  qualifyingRef.current = qualifying;
+  const completeQualification = useCallback(() => {
+    setLeaderboardOpen(false);
+    setQualificationDone(shared.receipt?.id ?? null);
+    (document.activeElement as HTMLElement | null)?.blur();
+  }, [shared.receipt?.id]);
   const [leaderboardOpen, setLeaderboardOpen] = useState(false);
   const leaderboardOpenRef = useRef(false);
   leaderboardOpenRef.current = leaderboardOpen;
@@ -270,7 +281,7 @@ export default function App() {
 
   useEffect(() => {
     const keyDown = (event: KeyboardEvent) => {
-      if (leaderboardOpenRef.current) return;
+      if (leaderboardOpenRef.current || qualifyingRef.current) return;
       if (event.target instanceof HTMLElement && event.target.closest('.shared-results')) return;
       const current = sessionRef.current;
       if (event.target instanceof HTMLElement && event.target.closest('.header-controls') && ['Enter', 'Space'].includes(event.code)) return;
@@ -361,7 +372,7 @@ export default function App() {
       <header className="site-header">
         <div className="brand" aria-label="EXCELRELOADED">EXCEL<span>RELOADED</span><small>EXCEL AT FULL THROTTLE</small></div>
         <nav className="header-controls" aria-label="Game controls">
-          <button disabled={session.screen === 'round' && state.phase !== 'results'} onClick={() => setLeaderboardOpen(true)}>Top 100 · L</button>
+          <button disabled={qualifying || (session.screen === 'round' && state.phase !== 'results')} onClick={() => setLeaderboardOpen(true)}>Top 100 · L</button>
           <button onClick={() => togglePreference('musicEnabled')} title={`Track: ${musicTitle}`} aria-pressed={musicEnabled}>Music: {musicEnabled ? 'ON' : 'OFF'}</button>
           <button onClick={() => togglePreference('soundsEnabled')} aria-pressed={soundsEnabled}>Sounds: {soundsEnabled ? 'ON' : 'OFF'}</button>
         </nav>
@@ -398,13 +409,14 @@ export default function App() {
           </div>
         </div>
       </main>}
-      {session.screen === 'round' && state.phase === 'results' && <ResultsScreen state={state} history={session.history} historySaved={historySaved} sharedResult={<SharedResult key={session.roundId} client={shared.client} receipt={shared.receipt} status={shared.status} />} characterId={session.characterId} elapsedMs={session.resultsElapsedMs} paused={!session.visible} />}
+      {session.screen === 'round' && state.phase === 'results' && <ResultsScreen state={state} history={session.history} historySaved={historySaved} replayReady={!qualifying} sharedResult={<SharedResult key={session.roundId} receipt={shared.receipt} status={shared.status} />} characterId={session.characterId} elapsedMs={session.resultsElapsedMs} paused={!session.visible} />}
       {session.screen === 'round' && (state.phase === 'countdown' || (state.phase === 'playing' && state.roundRemainingMs > (state.options.durationMs ?? 90_000) - GO_DISPLAY_MS)) && <div className="arcade-countdown" role="status" aria-live="assertive">
         <span>{state.phase === 'countdown' ? Math.max(1, Math.ceil(state.countdownRemainingMs / 1000)) : 'GO!'}</span>
       </div>}
       {session.screen === 'round' && <RunIntroduction suppressed={Boolean(celebration)} run={state.themedRun} phase={state.phase} bonus={state.lastRunAward} />}
       {session.screen === 'round' && celebration && state.phase === 'success' && <div key={celebration.completion} className="screen-celebration" data-kind={celebration.kind} aria-hidden="true">{celebration.text}{celebration.detail && <span className="announcer-detail">{celebration.detail}</span>}<small>{celebration.kind === 'run' ? 'FLAWLESS RUN' : 'FIVE CLEAN'} · +{celebration.bonus.toLocaleString('en-US')} BONUS</small></div>}
-      {leaderboardOpen && <Leaderboard client={shared.client} onClose={() => { setLeaderboardOpen(false); (document.activeElement as HTMLElement | null)?.blur(); }} />}
+      {qualifying && shared.receipt && session.resultsElapsedMs >= RESULTS_REVEAL_MS && <Top100Qualification key={shared.receipt.id} client={shared.client} receipt={shared.receipt} characterId={session.characterId} onComplete={completeQualification} />}
+      {!qualifying && leaderboardOpen && <Leaderboard client={shared.client} onClose={() => { setLeaderboardOpen(false); (document.activeElement as HTMLElement | null)?.blur(); }} />}
       {errorVisible && activeRound && <div key={state.errors + state.timeouts} className="mistake-flash" aria-hidden="true">✕</div>}
     </div>
   );

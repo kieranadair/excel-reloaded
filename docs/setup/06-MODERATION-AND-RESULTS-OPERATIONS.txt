@@ -54,8 +54,11 @@ This list cannot detect every offensive abbreviation or cultural reference.
 Add a clearly inappropriate3letter code to that list through a reviewed
 source change and focused tests. Remove existing offending results separately
 with step2. Never add player names, identities or raw input surveillance to
-solve moderation. Naming is optional and expires15minutes after acceptance;
-a failed naming request must leave the accepted anonymous score and replay.
+solve moderation. Naming is required in the qualifying results flow and expires15minutes after
+acceptance. Recoverable errors keep the form open; expired/revoked/capped
+access explains the failure and permits return to the local score page. An
+abandoned page can leave an accepted anonymous row; no anonymous skip is
+offered in the ordinary flow.
 
 5. Stop writes and reads while preserving solo
 Edit source wrangler.jsonc vars RESULTS_ENABLED to "false", commit and let

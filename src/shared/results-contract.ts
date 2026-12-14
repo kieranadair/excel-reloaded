@@ -42,3 +42,5 @@ export function roundSubmission(round: RoundState): RoundSubmission {
     errors: round.errors, timeouts: round.timeouts, bestStreak: round.bestStreak,
     successHoldMs: round.successHoldMs, prompts: round.promptSummaries };
 }
+
+export interface LeaderboardSnapshot { entries: BoardEntry[]; updatedAt: number }

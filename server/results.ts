@@ -126,6 +126,11 @@ async function submitRound(db: Database, secret: string, value: Record<string, u
   return json(await acceptedResponse(accepted, secret));
 }
 
+async function readLeaderboard(db: Database, now: number) {
+  const rows = await db.prepare('SELECT id,score,accepted_at AS acceptedAt,initials,country FROM leaderboard WHERE cohort=? ORDER BY score DESC,accepted_at,id LIMIT 100').bind(RESULTS_COHORT).all<BoardEntry>();
+  return { entries: rows.results, cohort: RESULTS_COHORT, updatedAt: now };
+}
+
 async function nameResult(db: Database, secret: string, id: string, value: Record<string, unknown>, now: number) {
   const token = await db.prepare('SELECT * FROM result_tokens WHERE result_id=?').bind(id).first<TokenRow>();
   if (!token || token.accepted_at === null || token.removed || !token.qualified || now > token.accepted_at + resultsLimits.nameLifetimeMs) throw new HttpError(410, 'Naming window closed');
@@ -136,7 +141,9 @@ async function nameResult(db: Database, secret: string, id: string, value: Recor
   if (!initials || !isCountryCode(value.country)) throw new HttpError(400, 'Choose three permitted letters and a country from the list');
   const updated = await db.prepare('UPDATE leaderboard SET initials=?,country=? WHERE id=?').bind(initials, value.country, id).run();
   if (!updated.meta.changes) throw new HttpError(410, 'Entry is no longer in the top 100');
-  return json({ id, initials, country: value.country });
+  const board = await readLeaderboard(db, now);
+  if (!board.entries.some(entry => entry.id === id)) throw new HttpError(410, 'Entry is no longer in the top 100');
+  return json({ id, initials, country: value.country, ...board });
 }
 
 export async function handleResultsRequest(request: Request, env: ResultsEnv): Promise<Response> {
@@ -146,8 +153,7 @@ export async function handleResultsRequest(request: Request, env: ResultsEnv): P
   const db = env.RESULTS_DB;
   try {
     if (url.pathname === '/api/leaderboard' && request.method === 'GET') {
-      const rows = await db.prepare('SELECT id,score,accepted_at AS acceptedAt,initials,country FROM leaderboard WHERE cohort=? ORDER BY score DESC,accepted_at,id LIMIT 100').bind(RESULTS_COHORT).all<BoardEntry>();
-      return json({ entries: rows.results, cohort: RESULTS_COHORT, updatedAt: Date.now() }, 200, 'public, max-age=30');
+      return json(await readLeaderboard(db, Date.now()), 200, 'public, max-age=30');
     }
     if (request.method !== 'POST') throw new HttpError(405, 'Method not allowed');
     if (request.headers.get('Origin') !== url.origin) throw new HttpError(403, 'Origin not allowed');

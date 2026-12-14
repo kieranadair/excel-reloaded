@@ -7,7 +7,7 @@ import { characters } from '../presentation/character';
 import { ArcadeAvatar } from './ArcadeAvatar';
 import './results.css';
 
-export function ResultsScreen({ state, characterId, elapsedMs, paused, history, historySaved, sharedResult }: { state: RoundState; characterId: CharacterId; elapsedMs: number; paused: boolean; history: SoloHistory; historySaved: boolean; sharedResult?: ReactNode }) {
+export function ResultsScreen({ state, characterId, elapsedMs, paused, history, historySaved, sharedResult, replayReady = true }: { state: RoundState; characterId: CharacterId; elapsedMs: number; paused: boolean; history: SoloHistory; historySaved: boolean; sharedResult?: ReactNode; replayReady?: boolean }) {
   const { phase, displayedScore } = resultsPresentation(state.score, elapsedMs);
   const cohort = roundCohort(state);
   const best = history.bests[cohort];
@@ -56,7 +56,7 @@ export function ResultsScreen({ state, characterId, elapsedMs, paused, history, 
           </div>
         </section>}
       </div>
-      {phase === 'ready' && <footer className="results-replay"><strong>PLAY AGAIN <kbd>Enter</kbd></strong><p>Back to character selection</p></footer>}
+      {phase === 'ready' && replayReady && <footer className="results-replay"><strong>PLAY AGAIN <kbd>Enter</kbd></strong><p>Back to character selection</p></footer>}
     </>}
   </main>;
 }

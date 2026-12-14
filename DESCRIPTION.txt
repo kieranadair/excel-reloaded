@@ -127,8 +127,10 @@ recorded separately in deployment evidence until publication and user checks.
 
 Shared results, when enabled, accept current90second solo submissions using
 server-issued tokens and catalogue/elapsed/award plausibility checks. Top100
-shows10large entries and90compact entries. Qualifiers may leave an anonymous
-score or add three permitted ASCII initials and an allowlisted country. L
+shows10large entries and90compact entries. Qualifiers get a dedicated full-screen celebration, then must enter three
+permitted ASCII initials and an allowlisted country. A fresh leaderboard
+animates/highlights their named entry; Enter returns to the score page, and
+a fresh Enter follows the normal replay path. L
 opens the board from menus/results; no requests delay gameplay or replay.
 Unavailable service leaves local results playable. Anonymous summaries last
 30days for future benchmarks; top100 display rows persist until displaced or

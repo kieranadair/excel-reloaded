@@ -1,4 +1,4 @@
-# 06: Leaderboard identity and moderation
+# 06: Leaderboard identity, celebration and moderation
 
 Status: ready-for-human
 Assignee: /root
@@ -9,13 +9,13 @@ Spec: [Online play](../../online-play/spec.md)
 
 ## What to build
 
-Leaderboard identity and moderation end-to-end, with service failure preserving solo/local records.
+Leaderboard identity, celebration and moderation end-to-end, with service failure preserving solo/local records.
 
 ## Acceptance criteria
 
-- [x] Qualifiers optionally submit three uppercase ASCII initials and allowlisted country.
+- [x] Qualifiers must submit three uppercase ASCII initials and allowlisted country.
 - [x] Offensive initials rejected; edit capability expires and is never a public ID.
-- [x] Anonymous results/replay survive naming failures.
+- [x] Dedicated celebration precedes required naming; a fresh highlighted board follows saving. Enter returns to results, then normal replay; service failure cannot trap local results.
 - [x] Protected owner removal affects board and benchmark population, not only label.
 - [x] Focused API tests and exact moderation instructions.
 
@@ -26,3 +26,10 @@ Leaderboard identity and moderation end-to-end, with service failure preserving 
 - Follow docs/setup/05-SHARED-RESULTS.txt, then concise acceptance there.
 - Owner removal/configuration: docs/setup/06-MODERATION-AND-RESULTS-OPERATIONS.txt.
 - Browser acceptance pending; no agent browser checks.
+
+## Owner amendment2026-12-14
+
+Big top100 celebration, mandatory initials/country, animated named board
+entry, Enter closes to standard results, fresh Enter replays. Replaces the
+optional inline naming form. Cheap event/clock + request checks only; browser
+feel/appearance remain owner checks.

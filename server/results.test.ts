@@ -99,7 +99,9 @@ it('requires a live private capability for permitted initials/country and suppor
     for (const [initials, country] of [['KKK', 'AU'], ['A1B', 'AU'], ['ßA', 'AU'], ['ABC', 'Australia']]) {
       expect((await handleResultsRequest(request(path, { initials, country, capability: accepted.editCapability }), env)).status).toBe(400);
     }
-    expect((await handleResultsRequest(request(path, { initials: 'abc', country: 'AU', capability: accepted.editCapability }), env)).status).toBe(200);
+    const named = await handleResultsRequest(request(path, { initials: 'abc', country: 'AU', capability: accepted.editCapability }), env);
+    expect(named.status).toBe(200);
+    expect((await named.json()).entries).toEqual([{ id: accepted.id, score: 0, acceptedAt: now, initials: 'ABC', country: 'AU' }]);
     const board = await (await handleResultsRequest(new Request(origin + '/api/leaderboard'), env)).json();
     expect(board.entries[0]).toMatchObject({ initials: 'ABC', country: 'AU' });
     const { readFileSync } = await import('node:fs');

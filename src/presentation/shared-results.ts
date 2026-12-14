@@ -1,7 +1,18 @@
+import { isCountryCode } from '../shared/countries';
 import { CONTENT_VERSION, SCORING_VERSION } from '../game/round-config';
-import { RESULTS_DURATION_MS, type AcceptedResult, type BoardEntry, type RoundSubmission } from '../shared/results-contract';
+import { RESULTS_DURATION_MS, type AcceptedResult, type LeaderboardSnapshot, type RoundSubmission } from '../shared/results-contract';
 
 type Transport = typeof fetch;
+
+export class ResultsServiceError extends Error {
+  constructor(message: string, readonly status: number) { super(message); }
+}
+
+function validBoard(result: LeaderboardSnapshot): result is LeaderboardSnapshot {
+  return result && Number.isFinite(result.updatedAt) && Array.isArray(result.entries) && result.entries.length <= 100 && result.entries.every(entry =>
+    entry && typeof entry.id === 'string' && Number.isSafeInteger(entry.score) && entry.score >= 0 && Number.isFinite(entry.acceptedAt) &&
+    (entry.initials === null || /^[A-Z]{3}$/.test(entry.initials)) && (entry.country === null || isCountryCode(entry.country)));
+}
 
 export function createResultsClient(transport: Transport = fetch) {
   async function call(path: string, body?: unknown) {
@@ -13,7 +24,7 @@ export function createResultsClient(transport: Transport = fetch) {
         body: body === undefined ? undefined : JSON.stringify(body), signal: controller.signal,
         cache: body === undefined ? 'default' : 'no-store' });
       const result = await response.json();
-      if (!response.ok) throw new Error(typeof result.error === 'string' ? result.error : 'Shared results unavailable');
+      if (!response.ok) throw new ResultsServiceError(typeof result.error === 'string' ? result.error : 'Shared results unavailable', response.status);
       return result;
     } finally { clearTimeout(timeout); }
   }
@@ -29,14 +40,14 @@ export function createResultsClient(transport: Transport = fetch) {
         || (result.qualified && (typeof result.editCapability !== 'string' || !/^[a-f0-9]{64}$/.test(result.editCapability)))) throw new Error('Shared results unavailable');
       return result;
     },
-    async name(id: string, capability: string, initials: string, country: string): Promise<{ id: string; initials: string; country: string }> {
-      return call(`results/${id}/name`, { capability, initials, country });
+    async name(id: string, capability: string, initials: string, country: string): Promise<LeaderboardSnapshot> {
+      const result = await call(`results/${id}/name`, { capability, initials, country });
+      if (!validBoard(result) || !result.entries.some(entry => entry.id === id && entry.initials === initials.toUpperCase() && entry.country === country)) throw new Error('Could not confirm your leaderboard entry. Try again.');
+      return result;
     },
-    async board(): Promise<{ entries: BoardEntry[]; updatedAt: number }> {
+    async board(): Promise<LeaderboardSnapshot> {
       const result = await call('leaderboard');
-      if (!Array.isArray(result.entries) || result.entries.length > 100 || result.entries.some((entry: BoardEntry) =>
-        typeof entry.id !== 'string' || !Number.isSafeInteger(entry.score) || entry.score < 0 ||
-        !(entry.initials === null || typeof entry.initials === 'string') || !(entry.country === null || typeof entry.country === 'string'))) throw new Error('Leaderboard unavailable');
+      if (!validBoard(result)) throw new Error('Leaderboard unavailable');
       return result;
     },
   };

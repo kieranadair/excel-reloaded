@@ -55,7 +55,7 @@ artifacts; the optional conceptual learning video is separate.
 14. As a player, I want my personal best and last 20 solo results kept locally so I can notice improvement without registering.
 15. As a player, I want storage failure to leave the game playable so privacy settings do not block play.
 16. As a player, I want a prominent top 10 and a compact remaining 90 so I can see the global top 100 together.
-17. As a qualifying player, I want optional three initials and a country so I can mark my result without an identity profile.
+17. As a qualifying player, I want required three initials and a country so I can mark a qualifying result without an identity profile.
 18. As a player, I want offensive initials filtered so the public board remains welcoming.
 19. As a player, I want repeated qualifying runs permitted so no account-based identity enforcement is needed.
 20. As a player, I want an overall comparison and formula/shortcut/category splits so feedback reflects different Excel skills.
@@ -188,7 +188,7 @@ artifacts; the optional conceptual learning video is separate.
 
 - Same-origin JSON service with logical operations: issue an eligible-round
   token, submit a completed round, read top 100, read benchmark summaries,
-  optionally set qualifying initials/country, and owner removal.
+  set required qualifying initials/country, and owner removal.
 - Start requests name supported mode, duration and content/scoring version.
   Service issues an unpredictable, expiring round token and records its issue
   time. Gameplay starts immediately even if token acquisition fails; such a
@@ -209,10 +209,18 @@ artifacts; the optional conceptual learning video is separate.
   a qualifying submission gets a short-lived capability to set initials and
   country; a public result ID alone cannot edit an entry. Optional naming
   failure must not invalidate an accepted score or block replay.
+- Qualification presentation (updated2026-12-14): after the normal results
+  reveal, play a dedicated big top100 celebration. Then require initials and
+  country; no skip/anonymous choice in this flow. On save show a fresh board
+  highlighting/animating the new named entry. Enter closes the board to the
+  standard score page; a fresh Enter follows the existing replay path. Prevent
+  held Enter or naming keystrokes leaking into replay. Temporary naming errors
+  permit retry; expired/revoked/displaced eligibility must not trap local play.
 - Initials are exactly three ASCII letters, normalized uppercase and checked
   against an owned offensive-initials list. Country is a stable allowlisted
   country code rendered with a label; no free-text location. Anonymous display
-  is available when the player declines naming. No names or chat fields.
+  remains for abandoned/unfinished naming sessions, not as a selectable
+  qualification option. No names or chat fields.
 - Owner removal uses a protected operator command/tool or deployment-provider
   access, never a client-shipped secret/public admin login. Remove an invalid
   submission from board and benchmark accounting, not just its visible label.

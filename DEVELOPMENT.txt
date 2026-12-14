@@ -93,7 +93,8 @@ submission, board and naming operations. validate-round.ts recomputes totals
 against the shipped catalogue. env.ts centralizes caps; migrations/ owns D1
 schema. src/shared/ owns wire contracts/country codes; shared-results.ts and
 use-shared-results.ts keep optional network work outside gameplay timing.
-Leaderboard.tsx owns top100 and optional naming. SQLite request tests use the
+Leaderboard.tsx owns top100. Top100Qualification.tsx owns the mandatory
+celebration/naming/board flow; game/top100-flow.ts gates its event/clock stages. SQLite request tests use the
 production SQL without a remote database. No raw keys enter the submission.
 Default RESULTS_ENABLED false: guide05 creates/binds the actual database and
 secret before activation. Never invent resource IDs or enable paid fallback.

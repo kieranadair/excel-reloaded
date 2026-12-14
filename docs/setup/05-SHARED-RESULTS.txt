@@ -94,9 +94,11 @@ Do not put database credentials or the secret in the vars section.
 7. Short owner acceptance
 Open the current public URL. Top100 / L opens the board; initially it is empty.
 Play a normal90second round. Your score/history should work regardless of the
-service. If the score qualifies, optionally enter three letters and select a
-country; accepted lowercase letters normalize uppercase. Replay is available
-without naming. Open Top100 again to see the entry; edge caches can take30s.
+service. If the score qualifies, a big celebration follows the score reveal. Enter
+three letters and select a country; both are required. The board must open
+automatically with your named entry highlighted immediately. Enter returns
+to the standard score page, then a fresh Enter follows normal replay. Normal
+board reads can cache30s; the post-naming view uses a fresh server snapshot.
 Try a blocked initials example such as KKK: it must reject without removing
 the accepted score. Do not flood the API or perform load tests.
 Tell the agent what passed and record the new source/run identity. Only after

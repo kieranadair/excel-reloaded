@@ -23,8 +23,9 @@ pause/resume support with continuous gameplay time.
 Store minimal anonymous round summaries for rolling 30-day benchmarks and
 delete older summaries. Retain top-100 records separately until displaced
 or scoring rules change. Multiple entries from a person are permitted.
-Only qualifying entries are offered optional three initials and a country
-selected from a list. Filter offensive initials and support owner removal.
+Qualifying entries require three initials and a country selected from a list
+in the celebration/naming/board flow (updated2026-12-14). An abandoned page
+can still leave an anonymous accepted result; there is no anonymous skip UI. Filter offensive initials and support owner removal.
 
 Show the top 10 prominently and the other 90 smaller on the same screen.
 Compare overall score and formula/shortcut performance, plus finer splits
@@ -60,3 +61,11 @@ provider request/CPU/read/write caps may fail earlier. Assets route first, and
 shared results default disabled until explicit real binding/secret setup.
 No provisioning is authorized merely by code being present. Guides05/06 own
 configuration and retention/operator details.
+
+Qualification presentation update2026-12-14
+Celebrate after the standard results reveal, require identity fields, then
+return a fresh top100 snapshot from the naming operation so cached GET reads
+cannot hide the saved name. Highlight the matching row. Enter closes that
+board to results, then a fresh Enter follows normal replay. Recoverable naming
+failures retry in place; terminal expired/revoked/capped eligibility explains
+the failure and returns to local results. This replaces optional naming UI.

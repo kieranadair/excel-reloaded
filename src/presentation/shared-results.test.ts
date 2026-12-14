@@ -27,3 +27,14 @@ it('rejects malformed or inconsistent server receipts and oversized boards', asy
   await expect(client.submit('a'.repeat(64), round)).rejects.toThrow();
   await expect(client.board()).rejects.toThrow('Leaderboard unavailable');
 });
+
+it('returns the just-named board snapshot and rejects a stale anonymous acknowledgement', async () => {
+  const id = '00000000-0000-0000-0000-000000000001';
+  const entry = { id, score: 3254300, acceptedAt: 1_000_000, initials: 'KAD', country: 'AU' };
+  const transport = vi.fn<typeof fetch>().mockResolvedValueOnce(Response.json({ entries: [entry], updatedAt: 1_000_100 }))
+    .mockResolvedValueOnce(Response.json({ entries: [{ ...entry, initials: null, country: null }], updatedAt: 1_000_100 }));
+  const client = createResultsClient(transport);
+  expect((await client.name(id, 'a'.repeat(64), 'kad', 'AU')).entries).toEqual([entry]);
+  expect(transport.mock.calls[0][0]).toBe(`/api/results/${id}/name`);
+  await expect(client.name(id, 'a'.repeat(64), 'KAD', 'AU')).rejects.toThrow('Could not confirm your leaderboard entry');
+});
