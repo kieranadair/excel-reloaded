@@ -21,8 +21,7 @@ Next13 simultaneous-KO draw (queued before10); then10friend links,
 11series/rematches,12reconnect/public friend release.13 not implemented.
 Prototype91dc2f0 reference only, NEVER merge. No provider setup for09.
 08 CPU battles deployed sourced43331e/Check49408277186; acceptance pending.
-1000HP,15/25/40base,+5clean,+40each five. No solo history/results writes.
-Same explicit prepared schedule, normal recognizer, independent progress.
+1000HP; shared prepared schedule/recognizer, independent progress.
 07 secret blocker RESOLVED: RESULTS_SECRET (underscore); API reads200.
 Fallback pin49291272719 retained. Never inspect secret value.
 Public https://excel-reloaded.kieran-adair.workers.dev/
