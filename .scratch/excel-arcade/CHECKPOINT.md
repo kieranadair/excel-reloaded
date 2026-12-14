@@ -1,6 +1,7 @@
 # EXCELRELOADED resume
 
-13 draw + input miss X implemented337e8e0; publication pending.
+13 draw + input miss X implemented337e8e0. DEPLOYED770c682/run49418100035;
+check/deploy/publish success; owner visual acceptance pending.
 226tests/26files/fullcheck tools/assets/TS/root+prefix builds passed.
 Spec/standards reviews no findings. Browser QA owner; visual acceptance pending.
 Reducer inputs event batches endpoint key events and CPU completion due exactly

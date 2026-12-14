@@ -1,7 +1,7 @@
 {
   "ticket": "13 Simultaneous knockout draw and input miss marker",
   "implementationCommit": "337e8e0",
-  "state": "Implemented and checked; publication/owner visual verification pending",
+  "state": "Published; owner visual verification pending",
   "contracts": {
     "combat": "Atomic endpoint input batch includes due computer completion; earlier KO final; draw when both health zero at same timestamp",
     "records": "Draw adds no win/loss; no series or storage implementation",
@@ -13,5 +13,14 @@
     "reviews": "Spec and standards no findings",
     "browser": "Not performed; user-owned"
   },
-  "ownerCheck": "Try a wrong key: brief X over inputs, recovery still works. Normal KO/projectiles retained. Draw verified through deterministic event/clock tests; exact equal-time hits are rare in real play."
+  "ownerCheck": "Try a wrong key: brief X over inputs, recovery still works. Normal KO/projectiles retained. Draw verified through deterministic event/clock tests; exact equal-time hits are rare in real play.",
+  "publication": {
+    "source": "770c682014ae1296010572ab77e0c179be953ba2",
+    "runId": "49418100035",
+    "check": "success",
+    "deploy": "success",
+    "publishStep": "success",
+    "url": "https://excel-reloaded.kieran-adair.workers.dev/",
+    "method": "GitHub Actions jobs and publish-step result; no browser"
+  }
 }

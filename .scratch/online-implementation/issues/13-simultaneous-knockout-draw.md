@@ -2,7 +2,7 @@
 
 Status: ready-for-human
 Type: feature
-Completion: implemented; 226tests/26files +full pipeline passed; spec/standards reviews no findings; publication/owner visual verification pending
+Completion: implemented; 226tests/26files +full pipeline passed; spec/standards reviews no findings; published770c682/run49418100035 check/deploy/publish success; owner visual verification pending
 
 ## Scope
 
