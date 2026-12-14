@@ -42,7 +42,8 @@ A full allowance may stop uploads/deployment; that is preferable to a bill.
 Open https://dash.cloudflare.com and sign in with your own account. Enable
 account two-factor authentication. Choose the account that will own the game.
 Record its Account ID privately; it is an identifier, not your API token.
-Workers & Pages normally exposes the account ID in its account details/sidebar.
+Use Ctrl+K > Copy account ID, or Workers & Pages > Account Details > Account
+ID. Do not copy the Zone ID or token ID instead.
 Expected: you can open Workers & Pages within the intended account.
 
 4. Verify the actual service plans

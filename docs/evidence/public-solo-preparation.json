@@ -21,5 +21,22 @@
   },
   "ownerStart": "docs/setup/01-ACCOUNT-AND-DOMAIN.txt",
   "browserVerification": "User only; not performed by agent",
-  "existingRelease": "docs/evidence/release.json unchanged"
+  "existingRelease": "docs/evidence/release.json unchanged",
+  "setupGuideReview": {
+    "date": "2026-12-14",
+    "reason": "Owner sees current Settings screen with account and user token types",
+    "corrections": [
+      "Account settings > Account API tokens; user tokens are separate",
+      "Current Permission policies template form and Workers role/scope mapping",
+      "Workers product Admin for creation versus Editor for existing deployments",
+      "Explicit Cloudflare versus GitHub screen boundaries and exact secret/variable locations"
+    ],
+    "sources": [
+      "https://developers.cloudflare.com/fundamentals/api/get-started/account-owned-tokens/",
+      "https://developers.cloudflare.com/fundamentals/api/get-started/create-token/",
+      "https://developers.cloudflare.com/workers/authorization/workers/",
+      "https://developers.cloudflare.com/workers/ci-cd/external-cicd/github-actions/"
+    ],
+    "method": "Installed Cloudflare/Wrangler skills and provider-owned documentation source; no dashboard automation"
+  }
 }

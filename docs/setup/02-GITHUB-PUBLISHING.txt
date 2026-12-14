@@ -1,4 +1,5 @@
 EXCELRELOADED — checked publishing from GitHub
+Revised2026-12-14 against current Cloudflare account-token/Workers role docs.
 
 Purpose and prerequisites
 Complete01-ACCOUNT-AND-DOMAIN.txt through the plan/budget checks. This file
@@ -15,40 +16,151 @@ in this config before deployment; do not overwrite an unrelated Worker.
 Optional custom-domain routes must contain only a hostname you own, never
 placeholder text. Do not replace this setup with a paid framework template.
 
-2. Create the deployment API token
-In Cloudflare, open your profile > API Tokens > Create Token. Use an Edit
-Cloudflare Workers token template or equivalent custom token, restricted to
-the specific owner account. Required publishing capability is Account >
-Workers Scripts > Edit. Preserve template permissions required for listing
-that account. For Custom Domain management, use the template's applicable
-zone/route permissions restricted to your exact zone; do not grant all zones
-or account billing administration just to publish files.
+2. Create the Cloudflare ACCOUNT API token
+These instructions start from the Cloudflare Settings screen you reported.
+Use Account API tokens, not the separate user-token screen.
 
-Copy the token once and keep it private. It is a password-like capability.
-Never commit it, paste it in chat, put it in wrangler.jsonc, or print it in
-workflow steps. If exposed, revoke it and issue a replacement. Check the
-current provider template when configuring, as permission names can change.
+2.1 Select the account that will own EXCELRELOADED.
+If you have multiple Cloudflare accounts, check the account selector first.
+The token and CLOUDFLARE_ACCOUNT_ID below must refer to this same account.
 
-3. Create a protected deployment environment in GitHub
-Repository Settings > Environments > New environment: production.
-Restrict deployment branches to main. Optional required owner review can
-protect each publication if desired; it is not required by this workflow.
-Under that environment, create secret CLOUDFLARE_API_TOKEN with the token.
-Do not use an ordinary variable for the token.
-Expected: the secret name appears but GitHub does not show its value again.
+2.2 In Settings, find Account settings and select Account API tokens.
+Do not select User settings > API credentials > API tokens: that is the
+user-owned token type. Both types exist, but this guide uses the account-owned
+service token recommended by Cloudflare's current GitHub Actions guide.
+Alternate dashboard navigation: Manage account > Account API tokens, or
+Manage account > Settings > Account settings > Account API tokens.
+If you cannot create an account token, your membership needs API Token
+Provisioning capability or Super Administrator status. Do not switch to a
+Global API Key or widen unrelated account permissions to get past this.
 
-4. Add repository variables
-Repository Settings > Secrets and variables > Actions > Variables.
-Create these as REPOSITORY variables, not just environment variables, because
-GitHub evaluates deployment job conditions before entering the environment:
+2.3 Select Create token.
+Enter a descriptive token name, for example EXCELRELOADED GitHub deployment.
 
-CLOUDFLARE_ACCOUNT_ID = the actual account ID from Cloudflare
-CF_FREE_PLAN_CONFIRMED = true, only after both providers' budget checks
-CF_DEPLOY_ENABLED = true, only when ready for public publishing
+2.4 Under Permission policies, open the Custom/template dropdown.
+Select Edit Cloudflare Workers if it is available. Depending on the screen,
+you may see the templates directly instead of in a Custom dropdown.
+This template is the documented starting point; review its generated policies
+before creating the token. Template availability depends on your membership.
+If using Start from scratch instead, follow the role/scope requirements in2.5.
+Do not use Bulk Select > Add all Read & Write permissions.
 
-Unset/false gates keep deployment off. Never set a confirmation merely to
-bypass a failing check. Check both Cloudflare Free and GitHub no-paid-usage.
-No domain or account ID is guessed by the repository.
+2.5 Check the policy ROLE and SCOPE for the first deployment.
+The Worker excel-reloaded does not yet have a verified deployment in this
+account. Current Workers authorization distinguishes creation from updating:
+
+- To CREATE a new Worker, the token needs Admin at the Workers PRODUCT scope
+  in the selected account. This means Workers Admin, not account-wide Super
+  Administrator, platform-wide Admin, billing administration or all products.
+- Editor can deploy an EXISTING Worker but cannot create a new one.
+- Specified Workers can only select Workers that already exist. Do not select
+  it for the first deployment of a not-yet-created excel-reloaded Worker.
+
+On the account-token form, Entire Account is the policy scope that exposes
+account-level permission groups. Choose only the Workers product access needed
+above; Entire Account does not mean you should select every permission group.
+If the template produces only Editor, adjust its Workers access for initial
+creation or use an already-created Worker. Do not assume the word Edit in a
+template name guarantees that a new Worker can be created.
+
+The exact permission labels depend on the dashboard version. New Workers role
+names are Metadata Read-Only, Content Read-Only, Editor and Admin. Workers
+Scripts Edit is a legacy permission label, not the label to hunt for on this
+new form. Existing legacy tokens may continue working; this guide does not
+require you to manufacture a legacy token.
+
+After the first deployment, the deployment token can be narrowed to Editor
+for existing Workers. If using only workers.dev and no custom-domain changes,
+Specified Workers > excel-reloaded with Editor is the narrow option. Current
+Cloudflare docs say Custom Domains do not yet support per-Worker roles; keep
+Workers product-level access when deploying that configuration until provider
+support changes. Do not add database/storage permissions for this solo stage.
+
+2.6 Review domain policies separately.
+The first publication can use workers.dev: no registered domain is required.
+If you are NOT configuring a custom domain yet, no zone policy is needed for
+this game's publication. A template may include domain policies: remove ones
+that are not needed rather than leaving All Domains automatically selected.
+
+When you later add/change a Custom Domain in the deployed configuration, the
+token also needs Workers Routes Write for that exact zone. On the account-token
+form, add a policy scoped to Specified Domains, select only your real domain,
+and choose the Workers Routes write permission shown there. If a legacy form
+labels it Edit rather than Write, check its description. Do not select all
+zones or generic DNS/billing administration as a workaround. See guide01 for
+zone activation and actual hostname configuration.
+
+2.7 Set Token expiration deliberately.
+The documented choices include No expiration,7/30/90days,1year and Custom.
+Choose90days for this initial deployment token and note the renewal date.
+Rotate/update the GitHub secret before it expires. Client IP address filtering
+can remain unset: hosted GitHub runner addresses change, so your home IP would
+not be a valid restriction for this publisher.
+
+2.8 Select Review token (or Continue to summary in the other form).
+Review Summary/JSON Payload. Confirm the intended account, Workers access and
+only necessary domain policies. There must be no unrelated product or billing
+permissions. Then select Create token.
+
+2.9 Copy the token once to a secure place.
+Account tokens use the cfat_ prefix in the current documented format. The
+secret is shown once. Do not paste it into chat, commit it, put it in
+wrangler.jsonc, or choose a public GitHub variable for it. Continue to step3 to
+save it as the production environment secret. If the secret was exposed,
+revoke/replace it rather than continuing to use it.
+
+2.10 Copy the Account ID (not the Zone ID or token ID).
+In Cloudflare press Ctrl+K, search Copy account ID and select that result.
+Alternatively Workers & Pages > Account Details > Account ID has a copy button.
+Keep it for the GitHub repository variable in step4.
+
+First Worker/Git connection clarification
+Do not choose Cloudflare's Connect to GitHub/GitLab or Workers Builds flow for
+this setup. The GitHub Actions workflow in this repository creates/publishes
+the Worker on its first authorized deployment. You do not need to manually
+create an application or connect the repository in Cloudflare before step6.
+A dashboard showing Create application, Connect GitHub, import a repository,
+or a Cloudflare build-command form is a different publication path. Return to
+Account API tokens to finish this credential, then continue in GitHub.
+
+3. Switch to GITHUB and save the token as an environment secret
+These steps are on github.com, not the Cloudflare Settings page.
+
+3.1 Open https://github.com/kieranadair/excel-reloaded .
+3.2 Open repository Settings, then Environments in the sidebar.
+3.3 Select New environment, enter production exactly, and configure it.
+3.4 Under Deployment branches and tags, choose Selected branches and tags.
+Add a branch rule for main. Optional required owner review may be enabled if
+you want to approve each deployment; it is not required by our workflow.
+3.5 In this production environment, find Environment secrets and select Add
+environment secret (the button may be labelled New environment secret).
+3.6 Enter Name: CLOUDFLARE_API_TOKEN . In Value, paste the token copied in2.9.
+Save it. Expected: the name is listed; the value is hidden and cannot be read
+back. This is an ENVIRONMENT SECRET, not a repository variable.
+
+4. Create the GITHUB REPOSITORY variables
+Stay in the same repository Settings, but leave the Environments page.
+
+4.1 Open Secrets and variables > Actions, then the Variables tab.
+4.2 Under Repository variables, select New repository variable.
+4.3 Add Name: CLOUDFLARE_ACCOUNT_ID . Value: the Account ID copied in2.10.
+4.4 Add Name: CF_FREE_PLAN_CONFIRMED . Value: true, ONLY after the Cloudflare
+Free and GitHub no-paid-usage checks from guide01 are complete.
+4.5 Add Name: CF_DEPLOY_ENABLED . Initially use Value: false .
+4.6 Before step6, edit CF_DEPLOY_ENABLED to true when the token, account ID,
+budget checks and production environment above are all ready.
+
+The value true must be the lowercase word true, without quotes or extra text.
+Create these as REPOSITORY variables, not production-environment variables:
+GitHub evaluates deployment job conditions before entering that environment.
+Unset/false gates keep deployment off. Never confirm a plan merely to bypass
+a failing check. No domain or account ID is guessed by the repository.
+
+Cloudflare's generic example puts both Account ID and token in GitHub secrets.
+OUR checked workflow reads Account ID from vars and API token from secrets.
+Use this guide's locations for this repository. Putting Account ID only in a
+secret would leave the variable our workflow reads empty. Account ID is an
+identifier; the API token is the sensitive credential.
 
 5. Ensure no second publisher bypasses checks
 Do NOT connect this same Worker to Cloudflare Workers Builds for automatic
@@ -124,7 +236,12 @@ Common failures
   the exact non-secret limitation. Preserve the playable previous release.
 
 Restoration:03-RESTORE-AND-OPERATE.txt.
-Official references
+Official references (read2026-12-14; provider-owned source)
+https://developers.cloudflare.com/fundamentals/api/get-started/account-owned-tokens/
+https://developers.cloudflare.com/fundamentals/api/get-started/create-token/
+https://developers.cloudflare.com/workers/authorization/workers/
+https://developers.cloudflare.com/workers/authorization/
+https://developers.cloudflare.com/fundamentals/account/find-account-and-zone-ids/
 https://developers.cloudflare.com/workers/ci-cd/external-cicd/github-actions/
 https://developers.cloudflare.com/workers/wrangler/commands/general/#deploy
 https://docs.github.com/en/actions/managing-workflow-runs/re-running-workflows-and-jobs

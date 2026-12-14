@@ -34,10 +34,11 @@ GitHub publication still needs its separate environment secret/variables as
 specified in02-GITHUB-PUBLISHING.txt.
 
 1. Create your scoped Cloudflare API token
-Follow02-GITHUB-PUBLISHING.txt step2: Cloudflare profile > API Tokens, use the
-Edit Cloudflare Workers template, restrict it to the intended account and only
-its intended zone when domain permissions are needed. Do not grant billing or
-all-account administration. Keep the token out of chat and tracked files.
+Follow02-GITHUB-PUBLISHING.txt step2: Cloudflare Settings > Account settings > Account API tokens. Guide02 now
+explains the current template/policy form, Workers creation versus update
+roles, account/domain scopes and token expiry. Do not use the user-token
+screen or grant unrelated products/billing access. Keep the token out of chat
+and tracked files.
 Do not enable Paid products to create or use it.
 
 2. Store the token securely in Codex WEB
