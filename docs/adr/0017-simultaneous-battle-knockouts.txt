@@ -1,0 +1,30 @@
+Equal-time lethal attacks resolve a draw
+
+Status: Implemented in source; owner visual verification pending.
+
+Context
+First-KO finality must not award victory by seat processing order when both
+players finish lethal attacks at the same authoritative combat timestamp.
+
+Decision
+Battle input batches carry elapsed time since the prior state and ordered
+per-seat key events at the endpoint. Advance all earlier clock boundaries
+first. At the endpoint, apply its valid inputs and any computer completion
+due exactly then, before resolving health. Both zero is explicit outcome draw
+with no winner. One zero is knockout with a winner. A prior timestamp's KO
+stays final. Rendering/contact time, network arrival and arbitrary grace
+windows do not define simultaneity. This replaces ADR0015 first-KO behaviour
+only within an atomic timestamp. Ordinary tick partitioning remains stable.
+Future friend authority must form these timestamp batches itself; clients do
+not gain authority to declare health, winners or accepted timestamps.
+
+Draw presentation uses the terminal KO contact wait and visible clock, but
+both fighters meet at centre and bounce back; neither is ejected. DRAW! and
+both characters appear on results. Fresh Enter returns to character selection
+for a rematch. Draws leave visit-only wins/losses unchanged. Future ticket11
+series should preserve score and replay the undecided round. Series are not
+implemented by this change. Hidden simulation continues; effects do not backlog.
+
+Local incorrect key feedback briefly overlays an X on the inputs. It does
+not change recognition, recovery, damage or input availability. Release alone
+is not a miss. Feedback clears on focus loss instead of replaying later.

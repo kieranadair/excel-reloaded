@@ -108,3 +108,9 @@
 .battle-arena-floor { position: absolute; inset: 62% 0 0; background: repeating-linear-gradient(90deg,transparent 0 55px,#50e8d525 56px 57px),repeating-linear-gradient(0deg,transparent 0 26px,#50e8d525 27px 28px); transform: perspective(160px) rotateX(30deg); transform-origin: bottom; pointer-events: none; }
 .battle-payload svg { animation: battle-payload-shimmer 180ms linear infinite; }
 @keyframes battle-payload-shimmer { 0%,100% { opacity: 1; } 50% { opacity: .75; } }
+.command-inputs { position: relative; }
+.battle-input-miss { position: absolute; inset: 0; display: grid; place-items: center; pointer-events: none; z-index: 4; color: #ff4b8b; font: 1000 76px/1 Arial,sans-serif; text-shadow: 3px 3px #320a24,0 0 20px #ff3b8d; animation: battle-input-miss .6s ease-out both; }
+@keyframes battle-input-miss { 0% { opacity: 0; transform: scale(1.8) rotate(-12deg); } 15%,55% { opacity: 1; transform: scale(1); } 100% { opacity: 0; transform: scale(.75); } }
+.battle-ko-impact.draw { left: calc(50% - 70px); }
+.battle-result-cast { display: flex; justify-content: center; }
+.battle-result-cast.draw .avatar-zone { width: 220px; }

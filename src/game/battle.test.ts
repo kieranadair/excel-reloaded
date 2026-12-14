@@ -102,3 +102,38 @@ it('weights real formula and ordered execution and reproduces a tick from the sa
   expect(first.health).toEqual(second.health);
   expect(first.players.map(player => player.completions)).toEqual(second.players.map(player => player.completions));
 });
+
+it('resolves simultaneous lethal inputs as a draw in either seat order', () => {
+  const prompt = { ...CHORD_PROMPTS[0], keys: [{ code: 'KeyA', label: 'A' }] };
+  const initial = battleReducer(createBattle({ promptAt: () => prompt, seed: 13 }), { type: 'tick', elapsedMs: 3000 });
+  for (const sides of [[0, 1], [1, 0]] as const) {
+    const result = battleReducer({ ...initial, health: [20, 20] }, {
+      type: 'inputs', elapsedMs: 0,
+      inputs: sides.map(side => ({ side, event: { type: 'keyDown', code: 'KeyA' } })),
+    });
+    expect(result.phase).toBe('finished');
+    expect(result.outcome).toBe('draw');
+    expect(result.winner).toBeNull();
+    expect(result.health).toEqual([0, 0]);
+    expect(result.attacks.map(attack => attack.atMs)).toEqual([0, 0]);
+    expect(battleReducer(result, { type: 'tick', elapsedMs: 1000 })).toBe(result);
+  }
+});
+
+it('batches a real CPU deadline with equal-time keyboard input but preserves earlier knockouts', () => {
+  const prompt = { ...CHORD_PROMPTS[0], keys: [{ code: 'KeyA', label: 'A' }] };
+  const initial = battleReducer(createBattle({ promptAt: () => prompt, seed: 13 }), { type: 'tick', elapsedMs: 3000 });
+  const at = (elapsedMs: number) => battleReducer({ ...initial, health: [20, 20], cpuRemainingMs: 100, cpuMistake: false }, {
+    type: 'inputs', elapsedMs, inputs: [{ side: 0, event: { type: 'keyDown', code: 'KeyA' } }],
+  });
+  expect(at(100)).toMatchObject({ phase: 'finished', outcome: 'draw', winner: null, elapsedMs: 100, health: [0, 0] });
+  expect(at(99)).toMatchObject({ phase: 'finished', outcome: 'knockout', winner: 0, elapsedMs: 99, health: [20, 0] });
+  expect(at(101)).toMatchObject({ phase: 'finished', outcome: 'knockout', winner: 1, elapsedMs: 100, health: [0, 20] });
+});
+it('records a draw without increasing either visit-only counter', async () => {
+  const { recordBattleResult } = await import('./battle');
+  const record = { wins: 2, losses: 3 };
+  expect(recordBattleResult(record, 'draw')).toBe(record);
+  expect(recordBattleResult(record, 'win')).toEqual({ wins: 3, losses: 3 });
+  expect(recordBattleResult(record, 'loss')).toEqual({ wins: 2, losses: 4 });
+});

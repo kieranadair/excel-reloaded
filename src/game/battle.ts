@@ -16,6 +16,7 @@ export interface BattleState {
   players: [RoundState, RoundState];
   health: [number, number];
   winner: BattleSide | null;
+  outcome: 'knockout' | 'draw' | null;
   attacks: BattleAttack[];
   attackSequence: number;
   cpuRemainingMs: number;
@@ -24,7 +25,13 @@ export interface BattleState {
   scheduleVersion: string;
   promptAt: (index: number) => GamePrompt;
 }
-export type BattleEvent = Exclude<RoundEvent, { type: 'start' }>;
+export type BattleInput = Extract<RoundEvent, { type: 'keyDown' | 'keyUp' }>;
+export type BattleEvent = Exclude<RoundEvent, { type: 'start' }>
+  | { type: 'inputs'; elapsedMs: number; inputs: { side: BattleSide; event: BattleInput }[] };
+export type BattleResult = 'win' | 'loss' | 'draw';
+export function recordBattleResult(record: { wins: number; losses: number }, result: BattleResult) {
+  return result === 'draw' ? record : { wins: record.wins + Number(result === 'win'), losses: record.losses + Number(result === 'loss') };
+} 
 
 function cpuPlan(round: RoundState, seed: number) {
   const first = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
@@ -39,7 +46,7 @@ export function createBattle({ seed = Math.floor(Math.random() * 4294967296), pr
   const players: [RoundState, RoundState] = [makeRound(), makeRound()];
   const cpuRandomState = (seed ^ 0x7252AB19) >>> 0;
   return { phase: 'countdown', countdownMs: battleRules.countdownMs, elapsedMs: 0,
-    players, health: [battleRules.health, battleRules.health], winner: null, attacks: [], attackSequence: 0,
+    players, health: [battleRules.health, battleRules.health], winner: null, outcome: null, attacks: [], attackSequence: 0,
     scheduleVersion: BATTLE_SCHEDULE_VERSION, promptAt: at, ...cpuPlan(players[1], cpuRandomState) };
 }
 
@@ -63,8 +70,7 @@ function updatePlayer(state: BattleState, side: BattleSide, event: RoundEvent): 
     health[target] = Math.max(0, health[target] - damage);
     const attackSequence = next.attackSequence + 1;
     const attack = { id: attackSequence, side, damage, special, atMs: state.elapsedMs };
-    next = { ...next, health, attackSequence, attacks: [...next.attacks, attack].slice(-12),
-      ...(health[target] === 0 ? { phase: 'finished', winner: side } : {}) };
+    next = { ...next, health, attackSequence, attacks: [...next.attacks, attack].slice(-12) };
   }
   if (side === 1 && (round.phase !== previous.phase || battlePosition(round) !== battlePosition(previous))) {
     if (round.phase === 'playing') next = { ...next, ...cpuPlan(round, state.cpuRandomState) };
@@ -93,18 +99,22 @@ function completeComputer(state: BattleState): BattleState {
   return next;
 }
 
-export function battleReducer(state: BattleState, event: BattleEvent): BattleState {
-  if (state.phase === 'finished') return state;
-  if (event.type === 'blur') return { ...state, players: state.players.map(round => roundReducer(round, event)) as BattleState['players'] };
-  if (event.type !== 'tick') {
-    if (state.phase === 'countdown') {
-      const tracked = roundReducer({ ...state.players[0], phase: 'countdown' }, event);
-      return { ...state, players: [{ ...tracked, phase: 'playing', blockedCodes: [...tracked.heldCodes] }, state.players[1]] };
-    }
-    return updatePlayer(state, 0, event);
+function finishTimestamp(state: BattleState): BattleState {
+  if (state.phase !== 'playing' || state.health.every(health => health > 0)) return state;
+  const draw = state.health[0] === 0 && state.health[1] === 0;
+  return { ...state, phase: 'finished', outcome: draw ? 'draw' : 'knockout', winner: draw ? null : state.health[0] === 0 ? 1 : 0 };
+}
+function applyInput(state: BattleState, side: BattleSide, event: BattleInput): BattleState {
+  if (state.phase === 'countdown') {
+    const tracked = roundReducer({ ...state.players[side], phase: 'countdown' }, event);
+    const players: BattleState['players'] = [...state.players];
+    players[side] = { ...tracked, phase: 'playing', blockedCodes: [...tracked.heldCodes] };
+    return { ...state, players };
   }
-  if (!Number.isFinite(event.elapsedMs) || event.elapsedMs <= 0) return state;
-  let remainingMs = event.elapsedMs;
+  return updatePlayer(state, side, event);
+}
+function advanceBattle(state: BattleState, elapsedMs: number, deferEndpoint = false): BattleState {
+  let remainingMs = elapsedMs;
   let next = state;
   if (next.phase === 'countdown') {
     const consumed = Math.min(remainingMs, next.countdownMs);
@@ -121,7 +131,25 @@ export function battleReducer(state: BattleState, event: BattleEvent): BattleSta
     remainingMs -= step;
     next = updatePlayer(next, 0, { type: 'tick', elapsedMs: step });
     next = updatePlayer(next, 1, { type: 'tick', elapsedMs: step });
-    if (next.phase === 'playing' && next.players[1].phase === 'playing' && next.cpuRemainingMs <= 0) next = completeComputer(next);
+    if (next.players[1].phase === 'playing' && next.cpuRemainingMs <= 0 && !(deferEndpoint && remainingMs === 0)) next = completeComputer(next);
+    next = finishTimestamp(next);
   }
   return next;
+}
+
+export function battleReducer(state: BattleState, event: BattleEvent): BattleState {
+  if (state.phase === 'finished') return state;
+  if (event.type === 'blur') return { ...state, players: state.players.map(round => roundReducer(round, event)) as BattleState['players'] };
+  if (event.type === 'tick') {
+    if (!Number.isFinite(event.elapsedMs) || event.elapsedMs <= 0) return state;
+    return advanceBattle(state, event.elapsedMs);
+  }
+  const elapsedMs = event.type === 'inputs' ? event.elapsedMs : 0;
+  if (!Number.isFinite(elapsedMs) || elapsedMs < 0) return state;
+  let next = advanceBattle(state, elapsedMs, true);
+  if (next.phase === 'finished') return next;
+  const inputs = event.type === 'inputs' ? event.inputs : [{ side: 0 as const, event }];
+  for (const input of inputs) next = applyInput(next, input.side, input.event);
+  if (next.phase === 'playing' && next.players[1].phase === 'playing' && next.cpuRemainingMs <= 0) next = completeComputer(next);
+  return finishTimestamp(next);
 }

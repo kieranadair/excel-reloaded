@@ -1,6 +1,8 @@
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { expect, it } from 'vitest';
+import { CommandPanel } from './CommandPanel';
+import { createRound } from '../game/round';
 import { BattleSpecial, type BattleEffect } from './BattleSpecial';
 import { characters, characterIds } from '../presentation/character';
 import { extensions } from '../presentation/battle-effects';
@@ -32,4 +34,14 @@ it('extends every single-player signature with its own payload and contact callo
       expect(contact).toContain('−20');
     });
   }
+});
+
+it('shows a miss marker over the inputs only when battle feedback requests one', () => {
+  const state = createRound();
+  const normal = renderToStaticMarkup(createElement(CommandPanel, { state }));
+  expect(normal).not.toContain('Incorrect key');
+  const missed = renderToStaticMarkup(createElement(CommandPanel, { state, miss: 1 }));
+  expect(missed).toContain('aria-label="Incorrect key"');
+  expect(missed).toContain('battle-input-miss');
+  expect(missed).toContain('key-hints');
 });

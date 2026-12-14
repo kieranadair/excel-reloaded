@@ -4,6 +4,7 @@ import { RESULTS_REVEAL_MS } from './game/results';
 import { Leaderboard, SharedResult } from './components/Leaderboard';
 import { useSharedResults } from './presentation/use-shared-results';
 import { ScriptedSheet } from './components/ScriptedSheet';
+import { recordBattleResult, type BattleResult } from './game/battle';
 import { ComputerBattle } from './components/ComputerBattle';
 import { RunIntroduction } from './components/RunPresentation';
 import { useCallback, useEffect, useRef, useState } from 'react';
@@ -47,7 +48,7 @@ export default function App() {
   leaderboardOpenRef.current = leaderboardOpen;
   const [historySaved, setHistorySaved] = useState(true);
   const [battleRecord, setBattleRecord] = useState({ wins: 0, losses: 0 });
-  const battleFinished = useCallback((won: boolean) => setBattleRecord(record => ({ wins: record.wins + Number(won), losses: record.losses + Number(!won) })), []);
+  const battleFinished = useCallback((result: BattleResult) => setBattleRecord(record => recordBattleResult(record, result)), []);
   const state = session.round;
   const [musicTitle, setMusicTitle] = useState('Acid Breaks');
   const [preferences, setPreferences] = useState(loadPreferences);

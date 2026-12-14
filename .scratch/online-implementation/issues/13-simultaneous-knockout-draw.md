@@ -1,8 +1,8 @@
 # Simultaneous knockout draw
 
-Status: ready-for-agent
+Status: ready-for-human
 Type: feature
-Completion: not implemented
+Completion: implemented; verification/review/publication pending
 
 ## Scope
 
@@ -38,3 +38,5 @@ Supersedes first-KO finality only for attacks at the same combat timestamp
 Cheap event/clock tests: equal-time lethal hits in either seat order, earlier
 KO finality, no counter increment, result/replay gating. Browser appearance
 and feel remain owner checks. No browser automation or load-testing work.
+
+Owner companion patch: show a brief X over local inputs after an incorrect key; no penalty or blocking beyond existing recognition rules.
