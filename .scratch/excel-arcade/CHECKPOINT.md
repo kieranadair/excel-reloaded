@@ -1,7 +1,7 @@
 # EXCELRELOADED resume
 
 14 parity patch85feb78: restore ordinary450ms shot/contact burst, floor,
-special shimmer.222tests/26files/fullcheck and both reviews pass. Publish pending.
+special shimmer.222tests/26files/fullcheck and both reviews pass. Live980334e/run49413974187.
 Owner confirms KO working; special/ordinary visual acceptance pending.
 
 09 implemented eca4510; review fixes b31f1d6. Home now BATTLE MODE.

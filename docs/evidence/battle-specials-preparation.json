@@ -40,6 +40,12 @@
     "confirmed": "48 prototype shape/launch mappings remain paired with same-index solo avatar signatures; KO mechanics retained, wait includes ordinary flight",
     "checks": "222tests/26files, tools/assets, TS and root/prefix builds passed; spec/standards reviews no findings",
     "ownerFeedback": "KO working; ordinary shots and special appearance require owner verification",
-    "publication": "pending"
+    "publication": {
+      "source": "980334ebc20c963557d098f2b81b70dc5bdd89f2",
+      "runId": "49413974187",
+      "check": "success",
+      "deploy": "success",
+      "publishStep": "success"
+    }
   }
 }

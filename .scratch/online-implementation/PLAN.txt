@@ -16,7 +16,7 @@ Owner visual acceptance remains separate.
 07 Performance benchmarks — published; live reads200, snapshot available
 08 Playable computer battles — single CPU slice implemented, ready-for-human
 09 Spectacular battle specials + terminal KO charge — implemented; owner verification pending
-14 Prototype presentation parity patch — implemented; verification/publication pending
+14 Prototype parity — published980334e/Check49413974187; owner visual check pending
 13 Simultaneous knockout draw — ready-for-agent; schedule before10
 10 Friend-link battle — blocked by03,08,09,13
 11 Battle series/rematches — blocked by10
