@@ -153,3 +153,15 @@ this session cannot inspect deployed bindings or secrets.
    database/request operation failed; check migration tables, not the secret.
    If the original "Solo play is ready" response persists, report which of
    the three binding NAMES/settings above is missing; never send values.
+
+Diagnostic response codes
+Owner confirmed all dashboard settings2026-12-14; the shared endpoints still
+returned the pre-query503. New checked source adds a non-secret code to this
+existing response. It reports only the first failed gate, never values:
+RESULTS_DISABLED: deployed RESULTS_ENABLED is not exactly string true.
+RESULTS_DATABASE_UNBOUND: deployed RESULTS_DB binding is absent.
+RESULTS_SIGNING_UNAVAILABLE: runtime RESULTS_SECRET is missing or too short.
+No new endpoint, logging, secret access or automatic reconfiguration is added.
+Use the returned code to target the relevant step above rather than repeating
+all configuration. An old response without a code can mean the diagnostic
+source has not deployed yet; confirm its successful Check publication first.

@@ -197,3 +197,27 @@ it('accepts real mixed inputs and five-clean rewards while recomputing their sco
     expect((await result.json()).score).toBe(round.score);
   } finally { clock.mockRestore(); db.sqlite.close(); }
 });
+
+it('identifies the failed runtime gate without disclosing configuration values or querying D1', async () => {
+  const secret = 'private-test-secret-never-return-this-value';
+  const database = { prepare: vi.fn(() => { throw new Error('must not query'); }), batch: vi.fn() };
+  const configured = { ASSETS: { fetch: async () => new Response('game') }, RESULTS_ENABLED: 'true', RESULTS_DB: database, RESULTS_SECRET: secret };
+  const cases = [
+    { override: { RESULTS_ENABLED: 'false' }, code: 'RESULTS_DISABLED' },
+    { override: { RESULTS_DB: undefined }, code: 'RESULTS_DATABASE_UNBOUND' },
+    { override: { RESULTS_SECRET: undefined }, code: 'RESULTS_SIGNING_UNAVAILABLE' },
+    { override: { RESULTS_SECRET: 'short-private-value' }, code: 'RESULTS_SIGNING_UNAVAILABLE' },
+  ];
+  for (const { override, code } of cases) {
+    const env = { ...configured, ...override };
+    for (const path of ['/api/leaderboard', '/api/benchmarks']) {
+      const response = await handleResultsRequest(new Request(origin + path), env);
+      expect(response.status).toBe(503);
+      expect(response.headers.get('Cache-Control')).toBe('no-store');
+      expect(await response.json()).toEqual({ error: 'Shared results unavailable. Solo play is ready.', code });
+    }
+    expect(await (await handleResultsRequest(new Request(origin + '/'), env)).text()).toBe('game');
+  }
+  expect(database.prepare).not.toHaveBeenCalled();
+  expect(database.batch).not.toHaveBeenCalled();
+});

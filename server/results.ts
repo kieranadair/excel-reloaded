@@ -150,7 +150,10 @@ async function nameResult(db: Database, secret: string, id: string, value: Recor
 export async function handleResultsRequest(request: Request, env: ResultsEnv): Promise<Response> {
   const url = new URL(request.url);
   if (!url.pathname.startsWith('/api/')) return env.ASSETS.fetch(request);
-  if (env.RESULTS_ENABLED !== 'true' || !env.RESULTS_DB || !env.RESULTS_SECRET || env.RESULTS_SECRET.length < 32) return json({ error: 'Shared results unavailable. Solo play is ready.' }, 503);
+  const unavailable = (code: string) => json({ error: 'Shared results unavailable. Solo play is ready.', code }, 503);
+  if (env.RESULTS_ENABLED !== 'true') return unavailable('RESULTS_DISABLED');
+  if (!env.RESULTS_DB) return unavailable('RESULTS_DATABASE_UNBOUND');
+  if (!env.RESULTS_SECRET || env.RESULTS_SECRET.length < 32) return unavailable('RESULTS_SIGNING_UNAVAILABLE');
   const db = env.RESULTS_DB;
   try {
     if (url.pathname === '/api/benchmarks' && request.method === 'GET') {
