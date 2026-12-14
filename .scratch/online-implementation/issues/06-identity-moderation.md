@@ -33,3 +33,8 @@ Big top100 celebration, mandatory initials/country, animated named board
 entry, Enter closes to standard results, fresh Enter replays. Replaces the
 optional inline naming form. Cheap event/clock + request checks only; browser
 feel/appearance remain owner checks.
+
+Amendment verification: full check203 tests plus extra focused naming test
+passed (204 total in source). Review: standards no findings; spec outage
+recovery fixed and confirmed, pending submission cannot bypass qualification.
+27 affected tests and typecheck passed after fixes. Browser feedback pending.

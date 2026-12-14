@@ -60,3 +60,5 @@
 @keyframes qualification-shockwave { from { transform: translate(-50%, -50%) scale(.05) rotate(0deg); opacity: 1; } to { transform: translate(-50%, -50%) scale(2) rotate(65deg); opacity: 0; } }
 @keyframes qualification-ray { from { transform: rotate(var(--burst-angle)) translateY(10vh) scaleY(.1); opacity: 1; } to { transform: rotate(var(--burst-angle)) translateY(80vh) scaleY(1.5); opacity: 0; } }
 @keyframes qualification-identity-in { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: none; } }
+
+.qualification-identity .qualification-recovery { min-height: 44px; background: transparent; color: var(--cyan); border: 1px solid var(--cyan); font: 14px monospace; }

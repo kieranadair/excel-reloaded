@@ -486,3 +486,10 @@ artifacts; the optional conceptual learning video is separate.
 - Keep working artifacts lean, extract durable facts before purging active
   planning, and retain asset/license provenance. Supporting guides use TXT;
   this Markdown spec is the active local-tracker exception.
+
+Qualification failure recovery2026-12-14: server validation errors keep the
+required naming form open for correction. Service/network failure offers retry
+and an explicit return to local results; healthy naming has no skip. Expired,
+revoked or exhausted naming access explains the failure before returning.
+Replay is blocked only during the bounded pending submission/qualification
+flow, never during gameplay.

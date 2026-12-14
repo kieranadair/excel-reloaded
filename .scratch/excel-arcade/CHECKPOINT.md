@@ -8,6 +8,9 @@ Actual public evidence: docs/evidence/release.json. No agent browser QA.
 
 Latest task implements05 global top100 +06 initials/moderation in source;
 shared service DISABLED pending owner setup. No D1/schema/secret provisioned.
+Qualification amendment666f964: big celebration, mandatory initials/country,
+fresh highlighted board, Enter to results then normal replay.204 unit tests
+in source; fullchecks203 + extra focused naming check passed.
 Guide docs/setup/05-SHARED-RESULTS.txt is the next owner action; guide06 covers
 moderation.202 unit tests/fullchecks and Worker dry run passed. Evidence:
 docs/evidence/shared-results-preparation.json. Source/review commits in Git.

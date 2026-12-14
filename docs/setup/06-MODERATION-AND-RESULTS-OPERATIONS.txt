@@ -109,3 +109,10 @@ accepted benchmark summaries to make room. Describe the public board honestly:
 submitted rounds, repeated players allowed, basic plausibility checks.
 Benchmark charts arrive in ticket07; this implementation stores their bounded
 anonymous inputs but does not claim charts or battle services are live.
+
+Qualification failure recovery2026-12-14: server validation errors keep the
+required naming form open for correction. Service/network failure offers retry
+and an explicit return to local results; healthy naming has no skip. Expired,
+revoked or exhausted naming access explains the failure before returning.
+Replay is blocked only during the bounded pending submission/qualification
+flow, never during gameplay.

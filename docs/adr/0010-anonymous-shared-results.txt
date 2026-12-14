@@ -69,3 +69,10 @@ cannot hide the saved name. Highlight the matching row. Enter closes that
 board to results, then a fresh Enter follows normal replay. Recoverable naming
 failures retry in place; terminal expired/revoked/capped eligibility explains
 the failure and returns to local results. This replaces optional naming UI.
+
+Qualification failure recovery2026-12-14: server validation errors keep the
+required naming form open for correction. Service/network failure offers retry
+and an explicit return to local results; healthy naming has no skip. Expired,
+revoked or exhausted naming access explains the failure before returning.
+Replay is blocked only during the bounded pending submission/qualification
+flow, never during gameplay.

@@ -20,6 +20,7 @@ export function Top100Qualification({ client, receipt, characterId, onComplete }
   const [message, setMessage] = useState('');
   const [saving, setSaving] = useState(false);
   const [closedByService, setClosedByService] = useState(false);
+  const [serviceFailure, setServiceFailure] = useState(false);
   const dialog = useRef<HTMLDialogElement>(null);
   const initialsInput = useRef<HTMLInputElement>(null);
   const requestPending = useRef(false);
@@ -67,12 +68,14 @@ export function Top100Qualification({ client, receipt, characterId, onComplete }
         requestPending.current = true;
         setSaving(true);
         setMessage('');
+        setServiceFailure(false);
         void client.name(receipt.id, receipt.editCapability, initials, country).then(board => {
           setSnapshot(board);
           dispatch({ type: 'named' });
         }).catch(error => {
           setMessage(error instanceof Error ? error.message : 'Could not save your name. Try again.');
           if (error instanceof ResultsServiceError && [403, 410, 429].includes(error.status)) setClosedByService(true);
+          else if (!(error instanceof ResultsServiceError) || error.status >= 500) setServiceFailure(true);
         }).finally(() => { requestPending.current = false; setSaving(false); });
       }}>
         <label>THREE INITIALS<input ref={initialsInput} value={initials} onChange={event => setInitials(event.target.value.replace(/[^a-z]/gi, '').toUpperCase())} minLength={3} maxLength={3} pattern="[A-Z]{3}" autoComplete="off" required disabled={saving} /></label>
@@ -80,6 +83,7 @@ export function Top100Qualification({ client, receipt, characterId, onComplete }
         <button type="submit" disabled={saving}>{saving ? 'ADDING YOUR NAME…' : 'ENTER THE TOP 100'}</button>
         <p>Three letters. One country. Up in lights.</p>
         {message && <p role="alert">{message}</p>}
+        {serviceFailure && <button type="button" className="qualification-recovery" onClick={onComplete}>Service unavailable · Return to local results</button>}
       </form>}
     </div>}
   </dialog>;

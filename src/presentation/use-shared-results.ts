@@ -36,5 +36,6 @@ export function useSharedResults(session: ArcadeSession) {
       setStatus('accepted');
     }).catch(() => { if (latest.current.roundId === id) setStatus('unavailable'); });
   }, [session.round.phase, session.roundId, client]);
-  return { client, receipt, status };
+  const pending = status === 'submitting' || (session.round.phase === 'results' && token.current?.id === session.roundId && submitted.current !== session.roundId);
+  return { client, receipt, status, pending };
 }

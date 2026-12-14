@@ -135,3 +135,10 @@ opens the board from menus/results; no requests delay gameplay or replay.
 Unavailable service leaves local results playable. Anonymous summaries last
 30days for future benchmarks; top100 display rows persist until displaced or
 removed. Basic checks do not prove human play. Benchmark charts remain pending.
+
+Qualification failure recovery2026-12-14: server validation errors keep the
+required naming form open for correction. Service/network failure offers retry
+and an explicit return to local results; healthy naming has no skip. Expired,
+revoked or exhausted naming access explains the failure before returning.
+Replay is blocked only during the bounded pending submission/qualification
+flow, never during gameplay.

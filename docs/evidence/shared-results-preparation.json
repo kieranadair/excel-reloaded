@@ -48,5 +48,18 @@
     "standards": "Two findings fixed: obsolete board-cohort cleanup and shared success-hold configuration",
     "spec": "No additional findings for tickets05/06",
     "fixVerification": "31 focused tests, TypeScript and repository hygiene passed; no browser checks"
+  },
+  "qualificationAmendment": {
+    "date": "2026-12-14",
+    "implementationCommit": "666f964",
+    "behaviour": "Dedicated celebration, required initials/country, fresh named top100 snapshot with animated row, Enter to normal results then fresh Enter for replay",
+    "automated": "Full check passed203 tests; one additional naming-response test passed focused after that run (204 total tests in source); TypeScript passed",
+    "browser": "Not performed; appearance and keyboard feel remain owner checks",
+    "serviceFailure": "Healthy naming is required; correct400validation errors in place. Network/timeout/malformed/5xx failures offer retry or local results; terminal403/410/429 explain and allow local return.",
+    "review": {
+      "standards": "No findings",
+      "spec": "Outage recovery finding fixed and reviewer confirmed resolution; pending submission also gates replay/header/keyboard before receipt",
+      "fixVerification": "27 focused event/clock/request tests and TypeScript passed; no browser checks"
+    }
   }
 }
