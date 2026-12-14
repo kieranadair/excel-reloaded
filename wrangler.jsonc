@@ -15,5 +15,14 @@
   },
   "observability": {
     "enabled": false
-  }
+  },
+  "d1_databases": [
+    {
+      "binding": "RESULTS_DB",
+      "database_name": "excel-reloaded-results",
+      "database_id": "d0560741-ac68-4dd8-a6cd-bc923f93e0ce",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "triggers": { "crons": ["17 3 * * *"] }
 }
