@@ -1,0 +1,194 @@
+import { useCallback, useEffect, useRef, useState, type RefObject } from 'react';
+import { battlePosition, battleReducer, battleRules, createBattle, type BattleEvent, type BattleSide } from '../game/battle';
+import { characters, characterIds, type CharacterId } from '../presentation/character';
+import { createCharacterReactions, type CharacterReaction } from '../presentation/character-reactions';
+import type { createArcadeAudio } from '../presentation/audio';
+import { advanceBackground, backgroundRenderLimits, type BackgroundReaction, type BackgroundSelection } from '../presentation/backgrounds';
+import { ArcadeAvatar } from './ArcadeAvatar';
+import { ArcadeBackdrop } from './ArcadeBackdrop';
+import { CommandPanel } from './CommandPanel';
+import { ScriptedSheet } from './ScriptedSheet';
+import './battle.css';
+
+interface Props {
+  audioRef: RefObject<ReturnType<typeof createArcadeAudio> | null>;
+  characterId: CharacterId;
+  heldCodes: string[];
+  preferences: { musicEnabled: boolean; soundsEnabled: boolean };
+  record: { wins: number; losses: number };
+  onComplete(won: boolean): void;
+  onExit(selection: boolean): void;
+}
+const idle: CharacterReaction = { action: 'idle', id: 0 };
+
+export function ComputerBattle({ audioRef: audio, characterId, heldCodes, preferences, record, onComplete, onExit }: Props) {
+  const [battle, setBattle] = useState(() => {
+    const initial = createBattle();
+    initial.players[0] = { ...initial.players[0], heldCodes: [...heldCodes], blockedCodes: [...heldCodes] };
+    return initial;
+  });
+  const current = useRef(battle);
+  const [rivalId] = useState(() => characterIds[Math.floor(Math.random() * characterIds.length)]);
+  const [reactions, setReactions] = useState<[CharacterReaction, CharacterReaction]>([idle, idle]);
+  const [performers] = useState(() => [createCharacterReactions(), createCharacterReactions()]);
+  const lastTime = useRef(performance.now());
+  const finishedAt = useRef(Infinity);
+  const [visible, setVisible] = useState(!document.hidden && document.hasFocus());
+  const [resultReady, setResultReady] = useState(false);
+  const [background, setBackground] = useState<BackgroundSelection>({ presetId: 'fractal-overdose', paletteIndex: 0 });
+  const rotation = useRef(0);
+  const [backgroundReaction, setBackgroundReaction] = useState<BackgroundReaction | null>(null);
+  const menuHeld = useRef(new Set(heldCodes));
+  const callbacks = useRef({ onComplete, onExit });
+  callbacks.current = { onComplete, onExit };
+
+  const dispatch = useCallback((event: BattleEvent) => {
+    const previous = current.current;
+    const next = battleReducer(previous, event);
+    if (next === previous) return;
+    if (previous.phase !== 'finished' && next.phase === 'finished') {
+      finishedAt.current = performance.now();
+      callbacks.current.onComplete(next.winner === 0);
+    }
+    if (next.attackSequence !== previous.attackSequence) {
+      setBackgroundReaction({ id: next.attackSequence, kind: next.attacks.at(-1)?.special ? 'streak' : 'complete' });
+      audio.current?.play(next.attacks.at(-1)?.special ? 'streak' : 'complete');
+    } else if (next.players[0].errors > previous.players[0].errors || next.players[0].timeouts > previous.players[0].timeouts) audio.current?.play('miss');
+    else if (next.players[0].acceptedKeys.length > previous.players[0].acceptedKeys.length) audio.current?.play('accepted');
+    setReactions(existing => existing.map((reaction, side) => performers[side].observe(previous.players[side], next.players[side], side === 0 ? characterId : rivalId) ?? reaction) as typeof existing);
+    rotation.current += next.elapsedMs - previous.elapsedMs;
+    const rotations = Math.floor(rotation.current / backgroundRenderLimits.rotationMs);
+    if (rotations) {
+      rotation.current %= backgroundRenderLimits.rotationMs;
+      setBackground(value => advanceBackground(value, rotations));
+    }
+    current.current = next;
+    setBattle(next);
+  }, [characterId, rivalId, performers]);
+
+  const sync = useCallback(() => {
+    const now = performance.now();
+    const elapsedMs = now - lastTime.current;
+    lastTime.current = now;
+    dispatch({ type: 'tick', elapsedMs });
+    if (now - finishedAt.current >= 2000) setResultReady(true);
+  }, [dispatch]);
+
+  useEffect(() => {
+    let frame = 0;
+    let painted = performance.now();
+    const animate = (now: number) => {
+      if (now - painted >= 30) { sync(); painted = now; }
+      frame = requestAnimationFrame(animate);
+    };
+    frame = requestAnimationFrame(animate);
+    return () => cancelAnimationFrame(frame);
+  }, [sync]);
+
+  useEffect(() => {
+    const keyDown = (event: KeyboardEvent) => {
+      if (event.target instanceof HTMLElement && event.target.closest('.header-controls')) return;
+      event.preventDefault();
+      if (document.hidden || !document.hasFocus() || event.isComposing || event.repeat || menuHeld.current.has(event.code)) return;
+      menuHeld.current.add(event.code);
+      sync();
+      if (current.current.phase === 'finished') {
+        if (performance.now() - finishedAt.current < 2000) return;
+        if (event.code === 'Enter' || event.code === 'Escape') callbacks.current.onExit(event.code === 'Enter');
+        return;
+      }
+      dispatch({ type: 'keyDown', code: event.code, key: event.key, repeat: event.repeat });
+    };
+    const keyUp = (event: KeyboardEvent) => {
+      menuHeld.current.delete(event.code);
+      sync();
+      dispatch({ type: 'keyUp', code: event.code });
+    };
+    const blur = () => { sync(); menuHeld.current.clear(); dispatch({ type: 'blur' }); setVisible(false); };
+    const focus = () => { sync(); setVisible(!document.hidden && document.hasFocus()); };
+    const visibility = () => document.hidden ? blur() : focus();
+    window.addEventListener('keydown', keyDown);
+    window.addEventListener('keyup', keyUp);
+    window.addEventListener('blur', blur);
+    window.addEventListener('focus', focus);
+    document.addEventListener('visibilitychange', visibility);
+    return () => {
+      window.removeEventListener('keydown', keyDown); window.removeEventListener('keyup', keyUp);
+      window.removeEventListener('blur', blur); window.removeEventListener('focus', focus);
+      document.removeEventListener('visibilitychange', visibility);
+    };
+  }, [dispatch, sync]);
+
+  useEffect(() => {
+    audio.current?.setPlayback({ ...preferences, running: visible && battle.phase !== 'finished', ending: battle.phase === 'finished' });
+  }, [preferences, visible, battle.phase]);
+
+  const local = battle.players[0];
+  const success = local.phase === 'success';
+  const position = battlePosition(local);
+  const rivalPosition = battlePosition(battle.players[1]);
+  const first = Math.max(0, position - 3);
+  const ids: [CharacterId, CharacterId] = [characterId, rivalId];
+  const progress = (side: BattleSide) => battle.players[side].lastStreakAward ? 5 : battle.players[side].streak % 5;
+
+  return <>
+    <ArcadeBackdrop presetId={background.presetId} paletteIndex={background.paletteIndex} reaction={backgroundReaction} paused={!visible || battle.phase !== 'playing'} />
+    <main className="battle-play-area" data-battle-phase={battle.phase}>
+      <section className="battle-stage" aria-label="Computer battle arena">
+        <div className="battle-health-row">
+          {ids.map((id, index) => <div className={`battle-health side-${index}`} key={index}>
+            <div className="battle-health-label"><strong>{index === 0 ? 'YOU' : 'COMPUTER'} · {characters[id].name}</strong><span>{battle.health[index]}</span></div>
+            <div className="battle-health-meter" role="progressbar" aria-label={`${index === 0 ? 'Your' : 'Computer'} health`} aria-valuemin={0} aria-valuemax={battleRules.health} aria-valuenow={battle.health[index]}><i style={{ transform: `scaleX(${battle.health[index] / battleRules.health})` }} /></div>
+            <div className="battle-clean" role="progressbar" aria-label={`${index === 0 ? 'Your' : 'Computer'} clean challenges toward special`} aria-valuemin={0} aria-valuemax={5} aria-valuenow={progress(index as BattleSide)}>
+              <span>{progress(index as BattleSide)} / 5</span><div>{[0, 1, 2, 3, 4].map(segment => <i className={segment < progress(index as BattleSide) ? 'filled' : ''} key={segment} />)}</div>
+            </div>
+          </div>)}
+          <span className="battle-versus">VS</span>
+        </div>
+        <div className="battle-fighters">
+          {ids.map((id, index) => <div className={`battle-fighter${index === 1 && id === characterId ? ' battle-alternate' : ''}`} key={index}>
+            <ArcadeAvatar characterId={id} reaction={reactions[index]} award={0} streak={battle.players[index].streak} paused={!visible || battle.phase === 'countdown'} />
+          </div>)}
+        </div>
+        {battle.attacks.filter(attack => battle.elapsedMs - attack.atMs < 900).map(attack => <span className={`battle-hit on-${attack.side === 0 ? 1 : 0}${attack.special ? ' special' : ''}`} key={attack.id}>−{attack.damage}</span>)}
+      </section>
+      <div className="battle-lower">
+        <div className="battle-workbench">
+          <ScriptedSheet state={local} completed={success} showPoints={false} />
+          <CommandPanel state={local} className="battle-command" />
+        </div>
+        <section className="battle-tracker" aria-label="Shared challenge progress">
+          <h2>PATTERNS</h2>
+          <p className="battle-tracker-key">✓ MATCHED　▶ PLAYING　· NEXT　× TIMED OUT</p>
+          <div className="battle-tracker-head"><span>PATTERN</span><b>YOU</b><b>CPU</b></div>
+          <div className="battle-checklist">
+            {Array.from({ length: 6 }, (_, offset) => {
+              const index = first + offset;
+              return <div className={`battle-check-row${index === position ? ' local-current' : ''}`} key={index}>
+                <span><small>{index + 1}</small>{battle.promptAt(index).title}</span>
+                {battle.players.map((round, side) => {
+                  const currentPosition = battlePosition(round);
+                  const gap = side === 1 && ((offset === 0 && rivalPosition < first) || (offset === 5 && rivalPosition >= first + 6));
+                  const matched = index < currentPosition || (index === currentPosition && round.phase === 'success');
+                  const summaryIndex = index - (round.completions + round.timeouts - round.promptSummaries.length);
+                  const missed = round.promptSummaries[summaryIndex]?.status === 'timeout';
+                  return <b key={side} className={`side-${side} ${gap ? 'gap' : matched ? 'matched' : index === currentPosition ? 'playing' : 'next'}`}>
+                    {gap ? `${rivalPosition > position ? '+' : ''}${rivalPosition - position}` : matched ? missed ? '×' : '✓' : index === currentPosition ? '▶' : '·'}
+                  </b>;
+                })}
+              </div>;
+            })}
+          </div>
+        </section>
+      </div>
+    </main>
+    {(battle.phase === 'countdown' || battle.phase === 'playing' && battle.elapsedMs < 350) && <div className="arcade-countdown" role="status"><span>{battle.phase === 'countdown' ? Math.max(1, Math.ceil(battle.countdownMs / 1000)) : 'FIGHT!'}</span></div>}
+    {battle.phase === 'finished' && <section className="battle-result" role="dialog" aria-modal="true" aria-label="Battle result">
+      <p>KNOCKOUT</p><h1>{battle.winner === 0 ? 'VICTORY!' : 'DEFEAT!'}</h1>
+      <ArcadeAvatar characterId={ids[battle.winner ?? 0]} reaction={reactions[battle.winner ?? 0]} award={0} streak={0} paused={!visible} />
+      <div className="battle-result-stats"><span>{local.completions} COMPLETED</span><span>{local.errors} MISSES</span><span>{local.timeouts} TIMED OUT</span><span>LONGEST STREAK {local.bestStreak}</span></div>
+      <p className="battle-session-record">VS COMPUTER · {record.wins} WINS / {record.losses} LOSSES</p>
+      <p className="battle-replay">{resultReady ? 'ENTER · FIGHT AGAIN　　 ESC · TITLE' : 'FINISHING MOVE…'}</p>
+    </section>}
+  </>;
+}

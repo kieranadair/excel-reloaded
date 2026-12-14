@@ -1,0 +1,34 @@
+Local computer battle uses the existing recognizer
+
+Status: Implemented in source; owner verification pending.
+
+Decision
+Ticket08 enables local CPU battles without opening friend rooms or adding
+services. Both seats use the existing round recognizer, prompt deadlines,
+recovery and1100ms success hold. Untimed scheduled options are opt-in; solo
+keeps its90second clock, random bag, ring sampling and results contract.
+A versioned schedule returns full prompts with resolved scenarios and sheet
+fixtures in32-entry deterministic chunks. The chunk cache holds at most3.
+Players request their own positions independently. Schedules extend without
+an overall battle limit. This slice schedules ordinary challenges, not rings;
+that avoids allowing seat-specific ring outcomes to change a shared deck.
+
+Combat uses1000health and15/25/40 base damage by quick/ordered/formula input
+class,+5clean,+40per five-clean group. The reserved completed-ring bonus is20,
+with a105per-completion cap. Mistakes/timeouts reset clean progress; incoming
+hits only change health. First accepted knockout is final. Bounds keep64recent
+prompt summaries/awards per seat and12recent attacks. No raw keylog is stored.
+
+The computer follows one standard timing/error profile using explicit random
+state independent of cosmetics. Simulation advances at prompt/success/CPU
+boundaries, reconciling hidden elapsed time without a permanent server loop.
+Its completions use the same recognizer and combat application as the player.
+No special CPU health, rubber-banding, difficulty choices or network calls.
+
+Consequences
+Battle wins/losses are visit-only and independent of solo history/leaderboards.
+Keyboard entry enables Computer opponent; Friend link stays disabled. This
+single-battle stage does not claim best-of-three/five or friend functionality.
+Those remain ticket11 and10–12. Full tailored projectile/contact presentation
+is ticket09;08 retains accepted character reactions and damage feedback.
+The approved prototype is reference only and is never merged.

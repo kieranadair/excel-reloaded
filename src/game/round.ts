@@ -91,7 +91,7 @@ export function createRound(options: RoundOptions = {}): RoundState {
   }
   const random = options.random ?? Math.random;
   const { entry, remainingBag, ordinaryCategories } = drawOrdinary(prompts, shuffledBag(prompts, random), [], random);
-  const prompt = chooseScenario(entry, random, 1);
+  const prompt = options.promptAt?.(0) ?? chooseScenario(entry, random, 1);
   return {
     phase: 'ready', difficulty: 1,
     themedRun: null, cleanRuns: 0, lastRunAward: 0, ordinaryPromptsSinceRun: 0, milestones: [], awards: [],
@@ -121,7 +121,15 @@ function planThemedRun(bag: GamePrompt[], previousId: string, random: () => numb
   };
 }
 
-function nextPrompt(state: RoundState): RoundState {
+export function nextPrompt(state: RoundState): RoundState {
+  if (state.options.promptAt) {
+    const prompt = state.options.promptAt(state.completions + state.timeouts);
+    return { ...state, phase: 'playing', prompt, themedRun: null,
+      promptRemainingMs: prompt.deadlineMs, successRemainingMs: 0, acceptedKeys: [],
+      blockedCodes: [...state.heldCodes], previousStepHeldCodes: [], promptHadError: false, promptErrors: 0,
+      lastRunAward: 0, lastStreakAward: 0, milestones: [],
+    };
+  }
   const prompts = state.options.prompts ?? GAME_PROMPTS;
   const random = state.options.random ?? Math.random;
   let bag = state.remainingBag;
@@ -292,16 +300,16 @@ function advanceTime(state: RoundState, elapsedMs: number): RoundState {
     }
     if (next.phase !== 'playing' && next.phase !== 'success') return next;
     const phaseRemainingMs = next.phase === 'success' ? next.successRemainingMs : next.promptRemainingMs;
-    const consumedMs = Math.min(remainingMs, next.roundRemainingMs, phaseRemainingMs);
+    const consumedMs = Math.min(remainingMs, next.options.untimed ? remainingMs : next.roundRemainingMs, phaseRemainingMs);
     remainingMs -= consumedMs;
     next = {
       ...next,
-      roundRemainingMs: next.roundRemainingMs - consumedMs,
+      roundRemainingMs: next.options.untimed ? next.roundRemainingMs : next.roundRemainingMs - consumedMs,
       successHoldMs: next.successHoldMs + (next.phase === 'success' ? consumedMs : 0),
       promptRemainingMs: next.phase === 'playing' ? next.promptRemainingMs - consumedMs : next.promptRemainingMs,
       successRemainingMs: next.phase === 'success' ? next.successRemainingMs - consumedMs : next.successRemainingMs,
     };
-    if (next.roundRemainingMs === 0) return { ...next, phase: 'results', heldCodes: [], blockedCodes: [],
+    if (!next.options.untimed && next.roundRemainingMs === 0) return { ...next, phase: 'results', heldCodes: [], blockedCodes: [],
       promptSummaries: next.phase === 'playing' ? [...next.promptSummaries, promptSummary(next, 'unfinished')] : next.promptSummaries };
     if (next.phase === 'success' && next.successRemainingMs === 0) next = nextPrompt(next);
     else if (next.phase === 'playing' && next.promptRemainingMs === 0) {

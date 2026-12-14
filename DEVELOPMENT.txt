@@ -112,3 +112,13 @@ snapshot; GET reads only that row. Migration0002 installs snapshot/revision
 tables and invalidates aggregates on protected removal. PerformanceBenchmarks
 is the collapsible results panel; opening it fetches once, never polls. Setup
 and exact owner migration instructions: docs/setup/07-PERFORMANCE-BENCHMARKS.txt.
+
+LOCAL COMPUTER BATTLE
+src/game/battle.ts owns event/deadline simulation, damage, first-KO finality
+and bounded recent history. battle-schedule.ts supplies explicit versioned
+32-prompt chunks with at most3 cached chunks; prepared fixtures are shared.
+Both players reuse round.ts with promptAt/untimed options; solo defaults stay
+unchanged. ComputerBattle.tsx owns local presentation/clock/input and uses the
+shared App audio instance. ScriptedSheet/CommandPanel render both modes.
+Battle state never enters solo history or shared-result submission hooks.
+Future friend authority must reuse combat rules, not trust a client's health.

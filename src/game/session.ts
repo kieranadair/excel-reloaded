@@ -4,10 +4,11 @@ import { RESULTS_REVEAL_MS } from './results';
 import { createRound, roundReducer } from './round';
 import type { RoundEvent, RoundOptions, RoundState } from './types';
 
-export type SessionEvent = RoundEvent | { type: 'focus' };
+export type SessionEvent = RoundEvent | { type: 'focus' } | { type: 'leaveBattle'; selection: boolean };
 
 export interface ArcadeSession {
-  screen: 'title' | 'selection' | 'round';
+  screen: 'title' | 'selection' | 'round' | 'battle-options' | 'battle';
+  opponent: 'computer' | 'friend';
   mode: 'single' | 'multiplayer';
   characterId: CharacterId;
   heldCodes: string[];
@@ -21,10 +22,11 @@ export interface ArcadeSession {
 let localRoundSequence = 0;
 
 export function createSession(options: RoundOptions = {}, history: SoloHistory = emptySoloHistory()): ArcadeSession {
-  return { screen: 'title', mode: 'single', roundId: '', history, characterId: 'max-cells', resultsElapsedMs: 0, visible: true, heldCodes: [], round: createRound(options) };
+  return { screen: 'title', opponent: 'computer', mode: 'single', roundId: '', history, characterId: 'max-cells', resultsElapsedMs: 0, visible: true, heldCodes: [], round: createRound(options) };
 }
 
 export function sessionReducer(session: ArcadeSession, event: SessionEvent): ArcadeSession {
+  if (event.type === 'leaveBattle') return { ...session, screen: event.selection ? 'selection' : 'title', heldCodes: [] };
   if (event.type === 'focus') return session.visible ? session : { ...session, visible: true };
   if (event.type === 'blur') return { ...session, visible: false, heldCodes: [], round: roundReducer(session.round, event) };
   if (event.type === 'keyUp') {
@@ -35,14 +37,19 @@ export function sessionReducer(session: ArcadeSession, event: SessionEvent): Arc
     if (!session.visible) return session;
     const heldCodes = [...new Set([...session.heldCodes, event.code])];
     if (event.repeat || event.isComposing || session.heldCodes.includes(event.code)) return { ...session, heldCodes };
+    if (session.screen === 'battle') return session;
+    if (session.screen === 'battle-options') {
+      const opponent = ['ArrowDown', 'ArrowRight'].includes(event.code) ? 'friend' : ['ArrowUp', 'ArrowLeft'].includes(event.code) ? 'computer' : session.opponent;
+      return { ...session, opponent, heldCodes, screen: event.code === 'Escape' ? 'title' : event.code === 'Enter' && opponent === 'computer' ? 'selection' : 'battle-options' };
+    }
     if (session.screen === 'title') {
       const mode = ['ArrowRight', 'ArrowDown'].includes(event.code) ? 'multiplayer'
         : ['ArrowLeft', 'ArrowUp'].includes(event.code) ? 'single' : session.mode;
       return { ...session, heldCodes, mode,
-        screen: event.code === 'Enter' && mode === 'single' ? 'selection' : 'title' };
+        screen: event.code === 'Enter' ? mode === 'single' ? 'selection' : 'battle-options' : 'title' };
     }
     if (session.screen === 'selection') {
-      if (event.code === 'Escape') return { ...session, heldCodes, screen: 'title' };
+      if (event.code === 'Escape') return { ...session, heldCodes, screen: session.mode === 'single' ? 'title' : 'battle-options' };
       const direction = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -characterColumns, ArrowDown: characterColumns }[event.code];
       if (direction !== undefined) {
         const index = characterIds.indexOf(session.characterId);
@@ -50,6 +57,7 @@ export function sessionReducer(session: ArcadeSession, event: SessionEvent): Arc
         return { ...session, heldCodes, characterId };
       }
       if (event.code !== 'Enter') return { ...session, heldCodes };
+      if (session.mode === 'multiplayer') return { ...session, heldCodes, screen: 'battle', visible: true };
       const round = roundReducer(session.round, { type: 'start', countdown: true });
       return { ...session, roundId: globalThis.crypto?.randomUUID?.() ?? `local-${Date.now()}-${++localRoundSequence}`, heldCodes, resultsElapsedMs: 0, visible: true, screen: 'round', round: { ...round, heldCodes, blockedCodes: heldCodes } };
     }

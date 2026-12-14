@@ -2,9 +2,10 @@ import { characterIds, characters, characterColumns } from '../presentation/char
 import { ArcadeAvatar } from './ArcadeAvatar';
 import type { ArcadeSession } from '../game/session';
 
-export function ArcadeMenu({ screen, mode, characterId }: {
-  screen: Exclude<ArcadeSession['screen'], 'round'>;
+export function ArcadeMenu({ screen, mode, characterId, opponent }: {
+  screen: Exclude<ArcadeSession['screen'], 'round' | 'battle'>;
   mode: ArcadeSession['mode'];
+  opponent: ArcadeSession['opponent'];
   characterId: ArcadeSession['characterId'];
 }) {
   return <main className={`arcade-menu menu-${screen}`}>
@@ -15,10 +16,17 @@ export function ArcadeMenu({ screen, mode, characterId }: {
       <h2 className="menu-question">SELECT YOUR MODE</h2>
       <div className="mode-options" role="listbox" aria-label="Game mode">
         <div role="option" aria-selected={mode === 'single'} className={mode === 'single' ? 'menu-option selected' : 'menu-option'}><span aria-hidden="true">▶</span> SINGLE PLAYER</div>
-        <div role="option" aria-selected={mode === 'multiplayer'} aria-disabled="true" className={mode === 'multiplayer' ? 'menu-option unavailable selected' : 'menu-option unavailable'}><span aria-hidden="true">▶</span> MULTIPLAYER <small>COMING SOON</small></div>
+        <div role="option" aria-selected={mode === 'multiplayer'} className={mode === 'multiplayer' ? 'menu-option selected' : 'menu-option'}><span aria-hidden="true">▶</span> MULTIPLAYER</div>
+      </div>
+    </> : screen === 'battle-options' ? <>
+      <p className="menu-kicker">BATTLE MODE</p>
+      <h1 className="selection-title">CHOOSE YOUR <span>OPPONENT</span></h1>
+      <div className="mode-options" role="listbox" aria-label="Opponent">
+        <div role="option" aria-selected={opponent === 'computer'} className={`menu-option${opponent === 'computer' ? ' selected' : ''}`}>▶ COMPUTER OPPONENT</div>
+        <div role="option" aria-selected={opponent === 'friend'} aria-disabled="true" className={`menu-option unavailable${opponent === 'friend' ? ' selected' : ''}`}>▶ FRIEND LINK <small>COMING SOON</small></div>
       </div>
     </> : <>
-      <p className="menu-kicker">SOLO SCORE ATTACK</p>
+      <p className="menu-kicker">{mode === 'single' ? 'SOLO SCORE ATTACK' : 'COMPUTER BATTLE'}</p>
       <h1 className="selection-title">CHOOSE YOUR <span>PLAYER</span></h1>
       <div className="character-options" role="listbox" aria-label="Character" style={{ gridTemplateColumns: `repeat(${characterColumns}, minmax(0, 1fr))` }}>
         {characterIds.map(id => <div className={`character-option${id === characterId ? ' selected' : ''}`} role="option" aria-selected={id === characterId} aria-label={characters[id].name} key={id}>
@@ -30,6 +38,6 @@ export function ArcadeMenu({ screen, mode, characterId }: {
       <p className="character-select-prompt">ENTER THE ARENA <kbd>Enter</kbd></p>
     </>}
     <p className="menu-keyboard-hint">Arrows to choose. Enter to start. Mouse? Wrong department.</p>
-    {screen === 'selection' && <p className="menu-back-hint">Esc · Back to title</p>}
+    {screen !== 'title' && <p className="menu-back-hint">Esc · Back</p>}
   </main>;
 }

@@ -122,6 +122,8 @@ export interface GamePrompt {
 export type RoundPhase = 'ready' | 'playing' | 'success' | 'countdown' | 'results';
 
 export interface RoundOptions {
+  untimed?: boolean;
+  promptAt?: (index: number) => GamePrompt;
   random?: () => number;
   rewardRandom?: () => number;
   themedRunChance?: number;

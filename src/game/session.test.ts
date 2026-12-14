@@ -36,25 +36,32 @@ describe('arcade session journey', () => {
     expect(session.round.score).toBe(0);
     expect(session.round.errors).toBe(0);
   });
-  it('keeps Multiplayer unavailable and requires fresh non-composing Enter presses', () => {
-    let session = sessionReducer(createSession(), press('ArrowDown'));
+  it('enables local computer battles, gates friend links and requires fresh non-composing Enter', () => {
+    let session = createSession();
+    const tap = (code: string) => {
+      session = sessionReducer(session, press(code));
+      session = sessionReducer(session, release(code));
+    };
+    tap('ArrowDown'); tap('Enter');
+    expect(session.screen).toBe('battle-options');
+    tap('ArrowDown'); tap('Enter');
+    expect(session.screen).toBe('battle-options');
+    expect(session.opponent).toBe('friend');
+    tap('ArrowUp'); tap('Enter');
+    expect(session.screen).toBe('selection');
+    session = sessionReducer(session, { type: 'keyDown', code: 'Enter', isComposing: true });
+    session = sessionReducer(session, press('Enter'));
+    expect(session.screen).toBe('selection');
+    session = sessionReducer(session, release('Enter'));
+    tap('Enter');
+    expect(session.screen).toBe('battle');
+    const history = session.history;
+    session = sessionReducer(session, { type: 'tick', elapsedMs: 1000000 });
+    expect(session.history).toBe(history);
+    session = sessionReducer(session, { type: 'leaveBattle', selection: true });
+    expect(session.screen).toBe('selection');
     expect(session.mode).toBe('multiplayer');
-    session = sessionReducer(session, press('Enter'));
-    expect(session.screen).toBe('title');
-    session = sessionReducer(session, release('ArrowDown'));
-    session = sessionReducer(session, press('ArrowUp'));
-    session = sessionReducer(session, release('Enter'));
-    session = sessionReducer(session, { ...press('Enter'), isComposing: true } as RoundEvent);
-    expect(session.screen).toBe('title');
-    session = sessionReducer(session, release('Enter'));
-    session = sessionReducer(session, press('Enter'));
-    expect(session.screen).toBe('selection');
-    session = sessionReducer(session, press('Enter'));
-    session = sessionReducer(session, { type: 'keyDown', code: 'Enter', repeat: true });
-    expect(session.screen).toBe('selection');
-    session = sessionReducer(session, release('Enter'));
-    session = sessionReducer(session, press('Enter'));
-    expect(session.round.phase).toBe('countdown');
+    expect(session.heldCodes).toEqual([]);
   });
 
   it('returns from results to selection before a fresh countdown and resets the next round', () => {

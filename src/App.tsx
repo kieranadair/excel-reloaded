@@ -3,14 +3,13 @@ import { Top100Qualification } from './components/Top100Qualification';
 import { RESULTS_REVEAL_MS } from './game/results';
 import { Leaderboard, SharedResult } from './components/Leaderboard';
 import { useSharedResults } from './presentation/use-shared-results';
-import { PivotPresentation } from './components/PivotPresentation';
+import { ScriptedSheet } from './components/ScriptedSheet';
+import { ComputerBattle } from './components/ComputerBattle';
 import { RunIntroduction } from './components/RunPresentation';
-import { challengeHeadlines } from './presentation/challenge-headlines';
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { type RoundState } from './game/round';
 import { createSession, sessionReducer, sessionPlayback, type SessionEvent } from './game/session';
 import { ArcadeMenu } from './components/ArcadeMenu';
-import { InputHints } from './components/InputHints';
+import { CommandPanel } from './components/CommandPanel';
 import { ResultsScreen } from './components/ResultsScreen';
 import { createCharacterReactions, type CharacterReaction } from './presentation/character-reactions';
 import { createAnnouncer, type AnnouncerCallout } from './presentation/announcer';
@@ -30,148 +29,6 @@ function formatClock(milliseconds: number) {
   return `${Math.floor(seconds / 60).toString().padStart(2, '0')}:${(seconds % 60).toString().padStart(2, '0')}`;
 }
 
-type RibbonNumberFormat = 'currency' | 'percentage' | 'number' | 'accounting';
-const ribbonFormats: Partial<Record<string, { id: RibbonNumberFormat; label: string }>> = {
-  'currency-format': { id: 'currency', label: 'Currency' },
-  'percentage-format': { id: 'percentage', label: 'Percentage' },
-  'number-format': { id: 'number', label: 'Number' },
-  'accounting-format': { id: 'accounting', label: 'Accounting' },
-};
-
-export function WorkbookRibbon({ state, completed }: { state: RoundState; completed: boolean }) {
-  const currentFormat = ribbonFormats[state.prompt.id];
-  const milestone = state.prompt.milestones?.filter(cue => cue.afterStep <= state.acceptedKeys.length).at(-1);
-  const menu = state.prompt.ribbon?.menu;
-  const showMenu = menu && state.acceptedKeys.length >= menu.afterStep && state.acceptedKeys.length < menu.untilStep;
-
-
-  return (
-    <div className={`workbook-ribbon${completed ? ' ribbon-applied' : ''}`} role="region" aria-label="Excel ribbon illustration" data-active-format={currentFormat?.id}>
-      <div className="ribbon-tabs"><span>File</span><strong>Home</strong><span>Insert</span><span>Formulas</span><span className="ribbon-caption">WORKBOOK VIEW</span></div>
-      {state.prompt.ribbon && <div className="ribbon-keytips" aria-live="polite">{milestone?.label ?? state.prompt.ribbon.initialLabel}</div>}
-      {showMenu && <div className="ribbon-menu" role="listbox" aria-label={menu.label}>{menu.options.map((option, index) => <span role="option" aria-selected={index === menu.selectedIndex} key={option}>{option}</span>)}</div>}
-      <div className="ribbon-groups" aria-hidden="true">
-        {state.prompt.ribbon && <div className="ribbon-group"><div className="ribbon-tools">{state.prompt.ribbon.tools.map(tool => <span key={tool.label} className={`ribbon-tool${state.acceptedKeys.length >= tool.afterStep ? ' ribbon-target' : ''}`}>{tool.label}</span>)}</div><span className="ribbon-group-label">Cells</span></div>}
-        <div className="ribbon-group ribbon-font"><div className="ribbon-tools"><span className="ribbon-font-name">Aptos <span>⌄</span></span><span className="ribbon-font-size">11</span><span className="ribbon-tool ribbon-bold">B</span><span className="ribbon-tool ribbon-italic">I</span><span className="ribbon-tool ribbon-underline">U</span></div><span className="ribbon-group-label">Font</span></div>
-        <div className="ribbon-group ribbon-number"><div className="ribbon-tools"><span className="ribbon-format-name">{completed && currentFormat ? currentFormat.label : 'General'} <span>⌄</span></span>{[{ id: 'currency', label: '$' }, { id: 'percentage', label: '%' }, { id: 'number', label: '0.00' }].map(format => <span className={`ribbon-tool${currentFormat?.id === format.id ? ' ribbon-target' : ''}`} key={format.id}>{format.label}</span>)}</div><span className="ribbon-group-label">Number</span></div>
-      </div>
-    </div>
-  );
-}
-
-function PromptDialog({ state }: { state: RoundState }) {
-  const dialog = state.prompt.dialog;
-  if (!dialog || state.acceptedKeys.length < dialog.afterStep || state.acceptedKeys.length >= dialog.untilStep) return null;
-  const selected = state.acceptedKeys.length >= dialog.selectionAfterStep ? dialog.selectedOption : dialog.initialOption;
-  return (
-    <section className="sheet-dialog" role="dialog" aria-label={dialog.title}>
-      <h3>{dialog.title}</h3>
-      <div className="dialog-options" role="radiogroup" aria-label={dialog.optionsLabel ?? 'Paste attribute'}>
-        {dialog.options.map(option => <div role="radio" aria-checked={option === selected} className={option === selected ? 'dialog-option-selected' : ''} key={option}><span aria-hidden="true">{option === selected ? '◉' : '○'}</span>{option}</div>)}
-      </div>
-      <p>Use the displayed option key, then press Enter.</p>
-      <div className="dialog-confirm">Enter to confirm</div>
-    </section>
-  );
-}
-
-export function ScriptedSheet({ state, completed }: { state: RoundState; completed: boolean }) {
-  const { sheet, dialog, pivot } = state.prompt;
-  const dialogOpen = (dialog && state.acceptedKeys.length >= dialog.afterStep && state.acceptedKeys.length < dialog.untilStep)
-    || (pivot && !completed && state.acceptedKeys.length >= pivot.dialogAfterStep && state.acceptedKeys.length < pivot.confirmationStep);
-  const frame = sheet.frames?.filter(cue => cue.afterStep <= state.acceptedKeys.length).at(-1);
-  const appearance = { ...(completed ? sheet.appearance?.after : sheet.appearance?.before), ...frame?.appearance };
-  const selection = frame?.selection ?? sheet.selection;
-  const rows = completed ? sheet.afterRows ?? sheet.rows : frame?.rows ?? sheet.rows;
-  const columnCount = Math.max(1, ...rows.map(row => 1 + (row.extraCells?.length ?? 0)));
-  const selectedColumns = appearance.selectionMode === 'rows'
-    ? Array.from({ length: columnCount }, (_, index) => index)
-    : appearance.selectedColumns ?? [0];
-  const columnHeadings = (completed ? sheet.afterColumnHeadings ?? sheet.columnHeadings : sheet.columnHeadings) ?? Array.from({ length: columnCount }, (_, index) => `${String.fromCharCode(66 + index)} / ${index === 0 ? 'FY25' : `FY${25 + index}`}`);
-  const firstSelectedRow = Math.min(...selection) + 2;
-  const lastSelectedRow = Math.max(...selection) + 2;
-  const firstSelectedColumn = String.fromCharCode(66 + Math.min(...selectedColumns));
-  const lastSelectedColumn = String.fromCharCode(66 + Math.max(...selectedColumns));
-  const inferredAddress = sheet.columnWidth || appearance.selectionMode === 'columns'
-    ? `${firstSelectedColumn}:${lastSelectedColumn}`
-    : appearance.selectionMode === 'rows'
-      ? `${firstSelectedRow}:${lastSelectedRow}`
-      : firstSelectedRow === lastSelectedRow && firstSelectedColumn === lastSelectedColumn
-        ? `${firstSelectedColumn}${firstSelectedRow}`
-        : `${firstSelectedColumn}${firstSelectedRow}:${lastSelectedColumn}${lastSelectedRow}`;
-  const selectedAddress = appearance.rangeAddress ?? inferredAddress;
-  const tabs = (completed ? sheet.afterTabs ?? sheet.tabs : sheet.tabs) ?? ['FORECAST'];
-  const activeTab = appearance.activeTab ?? tabs[0];
-  const traceRows = appearance.traceRows ?? [];
-  const selectedRow = selection[0] ?? 0;
-  const traceRowY = (row: number) => ((row + 1.5) / (rows.length + 1)) * 100;
-  const traceMarkerId = `trace-arrow-${state.prompt.id}`;
-
-  return (
-    <section className="sheet-panel" aria-label="Spreadsheet illustration">
-      <div className="sheet-heading"><span>{sheet.heading}</span></div>
-      <WorkbookRibbon state={state} completed={completed} />
-      <div className="formula-bar"><span>{selectedAddress} · SELECTED RANGE</span><strong>{appearance.editing && <span className="sheet-edit-mode">EDIT · </span>}{frame?.formula ?? sheet.formula}</strong></div>
-      <div className={`sheet-table-wrap${appearance.grouped ? ' sheet-grouped' : ''}${dialogOpen ? ' dialog-open' : ''}`}>
-        <PivotPresentation state={state} completed={completed} />
-        <PromptDialog state={state} />
-        {appearance.grouped && <div className="sheet-group-marker" style={{ top: `${((Math.min(...selection) + 1) / (rows.length + 1)) * 100}%`, height: `${((Math.max(...selection) - Math.min(...selection) + 1) / (rows.length + 1)) * 100}%` }} aria-label="Detail rows grouped"><span>−</span></div>}
-        <table className={`${appearance.gridlines === false ? ' sheet-no-gridlines' : ''}${appearance.frozen ? ' sheet-frozen' : ''}`} data-column-fitted={sheet.columnWidth ? completed : undefined}>
-          {sheet.columnWidth ? <colgroup><col style={{ width: `${100 - (completed ? sheet.columnWidth.after : sheet.columnWidth.before)}%` }} /><col style={{ width: `${completed ? sheet.columnWidth.after : sheet.columnWidth.before}%` }} /></colgroup> : <colgroup>
-            <col style={{ width: columnCount >= 3 ? '34%' : columnCount === 2 ? '42%' : '54%' }} />
-            {Array.from({ length: columnCount }, (_, column) => <col key={column} />)}
-          </colgroup>}
-          <thead><tr><th scope="col">{(completed ? sheet.afterRowHeading ?? sheet.rowHeading : sheet.rowHeading) ?? 'A / METRIC'}{appearance.filter && <span className="sheet-filter" aria-label="Filter available">▾</span>}</th>{columnHeadings.map((heading, column) => <th scope="col" key={column} className={sheet.columnWidth || (appearance.selectionMode === 'columns' && selectedColumns.includes(column)) ? 'selected-column' : ''}>{heading}{appearance.filter && <span className="sheet-filter" aria-label="Filter available">▾</span>}</th>)}</tr></thead>
-          <tbody>
-            {rows.map((row, index) => {
-              if (appearance.hiddenRows?.includes(index)) return null;
-              const rowSelected = appearance.selectionMode === 'columns' || selection.includes(index);
-              const cells = [{ before: row.before, after: row.after }, ...(row.extraCells ?? [])];
-              return (
-                <tr key={`${state.prompt.id}-${index}`}>
-                  <th scope="row" className={rowSelected && appearance.selectionMode === 'rows' ? 'selected-row-label' : ''}>{row.label}</th>
-                  {cells.map((cell, column) => {
-                    const selected = appearance.selectedCells
-                      ? appearance.selectedCells.some(cell => cell.row === index && cell.column === column)
-                      : rowSelected && selectedColumns.includes(column);
-                    const changed = completed && selected;
-                    const outline = appearance.outline && selected;
-                    const className = [
-                      selected ? 'selected-cell' : '', changed ? 'changed-cell' : '',
-                      appearance.referenceCells?.some(cell => cell.row === index && cell.column === column) ? 'reference-cell' : '',
-                      appearance.bold && selected ? 'sheet-bold' : '',
-                      outline && index === Math.min(...selection) ? 'outline-top' : '',
-                      outline && index === Math.max(...selection) ? 'outline-bottom' : '',
-                      outline && column === Math.min(...selectedColumns) ? 'outline-left' : '',
-                      outline && column === Math.max(...selectedColumns) ? 'outline-right' : '',
-                    ].filter(Boolean).join(' ');
-                    return <td key={column} className={className}><span>{completed ? cell.after : cell.before}</span>{changed && <span className="cell-spark" aria-hidden="true">✦</span>}</td>;
-                  })}
-                </tr>
-              );
-            })}
-          </tbody>
-        </table>
-        {appearance.trace && traceRows.length > 0 && <svg className="sheet-traces" viewBox="0 0 100 100" preserveAspectRatio="none" role="img" aria-label={appearance.trace === 'precedents' ? 'Input cells point to the selected formula' : 'Selected value points to dependent formulas'}>
-          <defs><marker id={traceMarkerId} viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" /></marker></defs>
-          {traceRows.map(row => {
-            const fromY = traceRowY(appearance.trace === 'precedents' ? row : selectedRow);
-            const toY = traceRowY(appearance.trace === 'precedents' ? selectedRow : row);
-            return <path key={row} d={`M65 ${fromY} C51 ${fromY}, 51 ${toY}, 78 ${toY}`} markerEnd={`url(#${traceMarkerId})`} />;
-          })}
-        </svg>}
-      </div>
-      {(appearance.frozen || (appearance.trace && traceRows.length > 0)) && <div className="sheet-state-cue">{appearance.frozen ? 'FROZEN · HEADER ROW + METRIC COLUMN' : appearance.trace === 'precedents' ? 'PRECEDENTS · INPUTS → FORMULA' : 'DEPENDENTS · VALUE → FORMULAS'}</div>}
-      {completed && <div className="sheet-change" aria-live="polite">
-        <span className="sheet-change-label">APPLIED</span>
-        <strong>+{state.lastAward.toLocaleString('en-US')} points</strong>
-        <span>{sheet.successMessage ?? (sheet.columnWidth ? 'Column widened · values revealed.' : 'Action applied · take in the change.')}</span>
-      </div>}
-      <div className="sheet-tabs">{tabs.map(tab => <span key={tab} className={tab === activeTab ? 'sheet-tab-active' : 'sheet-tab'} aria-current={tab === activeTab ? 'page' : undefined}>▦ {tab}</span>)}<span aria-hidden="true">+</span></div>
-    </section>
-  );
-}
-
 export default function App() {
   const [session, setSession] = useState(() => createSession({}, loadSoloHistory()));
   const sessionRef = useRef(session);
@@ -189,6 +46,8 @@ export default function App() {
   const leaderboardOpenRef = useRef(false);
   leaderboardOpenRef.current = leaderboardOpen;
   const [historySaved, setHistorySaved] = useState(true);
+  const [battleRecord, setBattleRecord] = useState({ wins: 0, losses: 0 });
+  const battleFinished = useCallback((won: boolean) => setBattleRecord(record => ({ wins: record.wins + Number(won), losses: record.losses + Number(!won) })), []);
   const state = session.round;
   const [musicTitle, setMusicTitle] = useState('Acid Breaks');
   const [preferences, setPreferences] = useState(loadPreferences);
@@ -212,7 +71,7 @@ export default function App() {
     const previousSession = sessionRef.current;
     const nextSession = sessionReducer(previousSession, event);
     const nextState = nextSession.round;
-    const starting = previousSession.screen === 'selection' && nextSession.screen === 'round';
+    const starting = previousSession.screen === 'selection' && (nextSession.screen === 'round' || nextSession.screen === 'battle');
     if (starting) {
       const track = audioRef.current?.startRound();
       if (track) setMusicTitle(track.title ?? 'Music');
@@ -254,6 +113,8 @@ export default function App() {
     setSession(nextSession);
   }, [announcer, characterReactions]);
 
+  const leaveBattle = useCallback((selection: boolean) => dispatch({ type: 'leaveBattle', selection }), [dispatch]);
+
   const syncTime = useCallback(() => {
     const now = performance.now();
     const elapsedMs = now - lastTimeRef.current;
@@ -285,6 +146,7 @@ export default function App() {
       if (leaderboardOpenRef.current || resultsBlockedRef.current) return;
       if (event.target instanceof HTMLElement && event.target.closest('.shared-results')) return;
       const current = sessionRef.current;
+      if (current.screen === 'battle') return;
       if (event.target instanceof HTMLElement && event.target.closest('.header-controls') && ['Enter', 'Space'].includes(event.code)) return;
       const activeGameplay = current.screen === 'round' && ['playing', 'success', 'countdown'].includes(current.round.phase);
       const showingResults = current.screen === 'round' && current.round.phase === 'results';
@@ -299,6 +161,7 @@ export default function App() {
       dispatch({ type: 'keyDown', code: event.code, key: event.key, repeat: event.repeat, isComposing: event.isComposing });
     };
     const keyUp = (event: KeyboardEvent) => {
+      if (sessionRef.current.screen === 'battle') return;
       if (['playing', 'success', 'countdown'].includes(sessionRef.current.round.phase)) event.preventDefault();
       syncTime();
       dispatch({ type: 'keyUp', code: event.code });
@@ -350,7 +213,7 @@ export default function App() {
 
   useEffect(() => {
     savePreferences(preferences);
-    audioRef.current?.setPlayback({ musicEnabled, soundsEnabled, ...sessionPlayback(session) });
+    if (session.screen !== 'battle') audioRef.current?.setPlayback({ musicEnabled, soundsEnabled, ...sessionPlayback(session) });
   }, [preferences, musicEnabled, soundsEnabled, session.screen, session.visible, state.phase]);
 
   useEffect(() => {
@@ -365,36 +228,25 @@ export default function App() {
 
   const successfulSheet = state.phase === 'success';
   const activeRound = ['playing', 'success', 'countdown'].includes(state.phase);
-  const promptTimeFraction = Math.max(0, Math.min(1, state.promptRemainingMs / state.prompt.deadlineMs));
 
   return (
     <div className={`game-shell${!session.visible || state.phase === 'countdown' ? ' presentation-paused' : ''}`}>
-      <ArcadeBackdrop presetId={background.presetId} paletteIndex={background.paletteIndex} reaction={backgroundReaction} paused={!session.visible || (session.screen === 'round' && state.phase !== 'playing' && state.phase !== 'success')} />
+      {session.screen !== 'battle' && <ArcadeBackdrop presetId={background.presetId} paletteIndex={background.paletteIndex} reaction={backgroundReaction} paused={!session.visible || (session.screen === 'round' && state.phase !== 'playing' && state.phase !== 'success')} />}
       <header className="site-header">
         <div className="brand" aria-label="EXCELRELOADED">EXCEL<span>RELOADED</span><small>EXCEL AT FULL THROTTLE</small></div>
         <nav className="header-controls" aria-label="Game controls">
-          <button disabled={qualifying || shared.pending || (session.screen === 'round' && state.phase !== 'results')} onClick={() => setLeaderboardOpen(true)}>Top 100 · L</button>
+          <button disabled={session.screen === 'battle' || qualifying || shared.pending || (session.screen === 'round' && state.phase !== 'results')} onClick={() => setLeaderboardOpen(true)}>Top 100 · L</button>
           <button onClick={() => togglePreference('musicEnabled')} title={`Track: ${musicTitle}`} aria-pressed={musicEnabled}>Music: {musicEnabled ? 'ON' : 'OFF'}</button>
           <button onClick={() => togglePreference('soundsEnabled')} aria-pressed={soundsEnabled}>Sounds: {soundsEnabled ? 'ON' : 'OFF'}</button>
         </nav>
       </header>
-      {session.screen !== 'round' && <ArcadeMenu screen={session.screen} mode={session.mode} characterId={session.characterId} />}
+      {session.screen !== 'round' && session.screen !== 'battle' && <ArcadeMenu screen={session.screen} mode={session.mode} characterId={session.characterId} opponent={session.opponent} />}
+      {session.screen === 'battle' && <ComputerBattle audioRef={audioRef} characterId={session.characterId} heldCodes={session.heldCodes} preferences={preferences} record={battleRecord} onComplete={battleFinished} onExit={leaveBattle} />}
       {session.screen === 'round' && state.phase !== 'results' && <main className="play-area">
         <div className="arena" data-phase={state.phase} data-prompt-kind={state.prompt.kind} data-difficulty={state.difficulty} data-run-award={state.lastRunAward}>
           <div className="left-column">
             <ScriptedSheet state={state} completed={successfulSheet} />
-            <section className="command-panel" aria-label="Current prompt" data-prompt-id={state.prompt.id} data-input-kind={state.prompt.kind} data-family={state.prompt.family} data-variant-id={state.prompt.variantId}>
-              <div className="command-content">
-              <p className="challenge-headline">{challengeHeadlines[state.prompt.id] ?? state.prompt.title}</p>
-              <h2>{state.prompt.title}</h2>
-              <InputHints prompt={state.prompt} acceptedKeys={state.acceptedKeys} heldCodes={state.heldCodes} blockedCodes={state.blockedCodes} completed={successfulSheet} />
-              <p className="input-instruction">{successfulSheet ? 'Complete!' : state.prompt.instruction}</p>
-              <div className="prompt-deadline" role="progressbar" aria-label="Prompt time remaining" aria-valuemin={0} aria-valuemax={state.prompt.deadlineMs / 1000} aria-valuenow={Math.ceil(state.promptRemainingMs / 1000)}>
-                <div style={{ transform: `scaleX(${promptTimeFraction})` }} />
-              </div>
-              <div className="deadline-label"><span>EXECUTION WINDOW</span><span>{(state.promptRemainingMs / 1000).toFixed(1)}s</span></div>
-              </div>
-            </section>
+            <CommandPanel state={state} />
           </div>
           <div className="right-column">
             <section className="score-panel" aria-label="Round score">

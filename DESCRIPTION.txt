@@ -5,8 +5,9 @@ professionals. Solo 90-second rounds teach speed and muscle memory with
 visible keys, an animated fighter, huge scores and an illustrative sheet.
 Music creates energy; input timing is independent of the beat.
 
-Keyboard arcade flow: title selects Single Player; Multiplayer is unavailable
-with Coming Soon. Enter opens character selection, then a fresh Enter starts
+Keyboard arcade flow: title selects Single Player or Multiplayer. Multiplayer
+opens Computer opponent or the unavailable Friend link. Enter opens character
+selection, then a fresh Enter starts
 3, 2, 1, GO before the full 90 seconds. All eight cosmetic characters are available immediately: Max Cells, Rhea
 Decksheet, RoboCopy, Luke Cellwalker, Zero Cell, Nia Array, Sheet Racer and
 0.07. Selection uses an equal-card four-column/two-row keyboard grid. Menu activation
@@ -91,7 +92,7 @@ Personal best and the last20 completed solo results stay in this browser,
 separated by scoring/content rules and round duration. Results show personal
 best and expandable recent scores. Clearing site data loses history; storage
 failure keeps a session-only history and never blocks play. There are no
-player accounts or multiplayer. Shared solo results run on Cloudflare D1 and were accepted by the owner
+player accounts or live friend sessions yet. Shared solo results run on Cloudflare D1 and were accepted by the owner
 on2026-12-14; guide05 records setup.
 
 Round end freezes scoring, shows a one-second explosion and a two-second
@@ -148,3 +149,22 @@ and an explicit return to local results; healthy naming has no skip. Expired,
 revoked or exhausted naming access explains the failure before returning.
 Replay is blocked only during the bounded pending submission/qualification
 flow, never during gameplay.
+
+Computer battles (ticket08, source implemented; owner acceptance pending)
+Multiplayer > Computer opponent runs locally with no room service, submissions
+or solo-history writes. Fresh character selection starts a three-second
+countdown. Each player independently works through the same versioned ordered
+schedule, including prepared scenarios/sheets. There is no battle timer;
+normal prompt deadlines, recovery and success hold remain. The computer uses
+one varied timing/error profile, with no health advantage or difficulty menu.
+Health starts1000. Quick/ordered/formula completions deal15/25/40, with+5clean
+and+40each five-clean group; mistakes/timeouts clear progress without direct
+health loss. Incoming damage does not interrupt input. First knockout wins.
+The top arena preserves avatars on their own sides; the solo-proportioned
+workbench sits below beside six non-scrolling shared-progress rows. Offscreen
+rival progress appears as a relative +/-n inline. Battle results and temporary
+computer wins/losses stay in this visit. Fresh Enter reopens character selection;
+Esc returns to title. No score contribution to shared rankings/benchmarks.
+Themed rings are not scheduled in this first CPU slice. Ticket09 adds tailored
+travelling special extensions/contact callouts. Ticket11 adds formats/series;
+this ticket delivers single battles. Friend links remain disabled until ready.
