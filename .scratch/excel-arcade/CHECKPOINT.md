@@ -13,7 +13,8 @@ fixes16focused tests+TS passed. Spec and standards focused rereviews passed.
 DEPLOYED source87db6c9/Check49411745079: check/deploy/publish succeeded.
 Owner visual acceptance pending. No browser QA.
 Evidence docs/evidence/battle-specials-preparation.json; ADR0016.
-Next10friend links;11series/rematches;12reconnect/public friend release.
+Next13 simultaneous-KO draw (queued before10); then10friend links,
+11series/rematches,12reconnect/public friend release.13 not implemented.
 Prototype91dc2f0 reference only, NEVER merge. No provider setup for09.
 08 CPU battles deployed sourced43331e/Check49408277186; acceptance pending.
 1000HP,15/25/40base,+5clean,+40each five. No solo history/results writes.
