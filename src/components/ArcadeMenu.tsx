@@ -16,7 +16,7 @@ export function ArcadeMenu({ screen, mode, characterId, opponent }: {
       <h2 className="menu-question">SELECT YOUR MODE</h2>
       <div className="mode-options" role="listbox" aria-label="Game mode">
         <div role="option" aria-selected={mode === 'single'} className={mode === 'single' ? 'menu-option selected' : 'menu-option'}><span aria-hidden="true">▶</span> SINGLE PLAYER</div>
-        <div role="option" aria-selected={mode === 'multiplayer'} className={mode === 'multiplayer' ? 'menu-option selected' : 'menu-option'}><span aria-hidden="true">▶</span> MULTIPLAYER</div>
+        <div role="option" aria-selected={mode === 'multiplayer'} className={mode === 'multiplayer' ? 'menu-option selected' : 'menu-option'}><span aria-hidden="true">▶</span> BATTLE MODE</div>
       </div>
     </> : screen === 'battle-options' ? <>
       <p className="menu-kicker">BATTLE MODE</p>

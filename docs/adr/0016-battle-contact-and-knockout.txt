@@ -1,0 +1,23 @@
+Battle contacts and terminal knockout spectacle
+
+Status: Implemented in source; owner visual acceptance pending.
+
+Decision
+Battle Mode replaces Multiplayer in the Home menu. Internal mode identifiers
+remain stable. Ticket09 uses the approved prototype's48 move-specific payloads
+and launch timings with800ms travel. Each five-clean signature and its payload
+share the same move index. Fifteen battle callouts are chosen independently
+for each seat without immediate repeats; cosmetic randomness never affects
+combat, schedules or damage. Damage numbers and special callouts appear only
+at contact; ordinary hits never interrupt or displace the defender.
+
+Owner-approved exception to ADR0013,2026-12-14: after a final knockout, the
+winning avatar charges across the arena and collides. The loser spins in the
+image plane and flies offscreen. No edge-on3D rotation. Any pending special
+contacts finish before the charge. Results and replay wait for charge, ejection
+and a short settle. Health and winner stay final from the combat decision.
+
+Presentation uses a visible clock, separate from continuously advancing combat.
+Focus loss clears queued attacks rather than replaying hidden effects. A KO
+presentation already in progress resumes at its existing visible-clock pose.
+No new providers, multiplayer services, storage or scoring changes.

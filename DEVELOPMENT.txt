@@ -122,3 +122,9 @@ unchanged. ComputerBattle.tsx owns local presentation/clock/input and uses the
 shared App audio instance. ScriptedSheet/CommandPanel render both modes.
 Battle state never enters solo history or shared-result submission hooks.
 Future friend authority must reuse combat rules, not trust a client's health.
+
+BattleSpecial.tsx renders the approved signature payloads; battle-effects.ts
+owns move/launch mappings, contact frames, per-seat callout choices and KO
+presentation timing. ComputerBattle keeps a separate visible effect clock;
+combat remains authoritative immediately while results wait for contact and
+terminal charge/ejection. Normal attacks never displace fighters.

@@ -168,3 +168,8 @@ Esc returns to title. No score contribution to shared rankings/benchmarks.
 Themed rings are not scheduled in this first CPU slice. Ticket09 adds tailored
 travelling special extensions/contact callouts. Ticket11 adds formats/series;
 this ticket delivers single battles. Friend links remain disabled until ready.
+
+Battle Mode: every five clean completions extends the selected character's
+signature across the arena, with a battle callout and damage at contact.
+Knockout finishes with the winner charging and the loser spinning offscreen
+before results. Normal hits leave both players' movement and input untouched.

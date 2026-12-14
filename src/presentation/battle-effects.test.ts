@@ -1,0 +1,21 @@
+import { expect, it } from 'vitest';
+import { attackFrame, createBattleCallouts, knockoutFrame } from './battle-effects';
+it('shows travelling effects before contact and damage only after arrival', () => {
+  expect(attackFrame(700, 720)).toMatchObject({ flying: false, contact: false });
+  expect(attackFrame(1000, 720)).toMatchObject({ flying: true, contact: false });
+  expect(attackFrame(1520, 720)).toMatchObject({ flying: false, contact: true });
+  expect(attackFrame(2520, 720).done).toBe(true);
+});
+it('finishes a final projectile before charging, then ejects the loser before replay', () => {
+  expect(knockoutFrame(1000, 1520)).toMatchObject({ charge: 0, exit: 0, ready: false });
+  expect(knockoutFrame(2170, 1520)).toMatchObject({ charge: 1, impact: true, exit: 0, ready: false });
+  expect(knockoutFrame(3170, 1520)).toMatchObject({ exit: 1, ready: false });
+  expect(knockoutFrame(3620, 1520).ready).toBe(true);
+});
+it('avoids immediate battle callout repeats independently for each fighter', () => {
+  const choose = createBattleCallouts(() => 0);
+  expect(choose(0)).toBe('CELLSTRIKE');
+  expect(choose(1)).toBe('CELLSTRIKE');
+  expect(choose(0)).toBe('GRIDBREAKER');
+  expect(choose(1)).toBe('GRIDBREAKER');
+});

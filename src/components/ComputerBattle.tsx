@@ -8,6 +8,9 @@ import { ArcadeAvatar } from './ArcadeAvatar';
 import { ArcadeBackdrop } from './ArcadeBackdrop';
 import { CommandPanel } from './CommandPanel';
 import { ScriptedSheet } from './ScriptedSheet';
+import { BattleSpecial, type BattleEffect } from './BattleSpecial';
+import { createBattleCallouts, extensions, knockoutFrame } from '../presentation/battle-effects';
+import { createCosmeticRandom } from '../presentation/cosmetic-random';
 import './battle.css';
 
 interface Props {
@@ -38,7 +41,12 @@ export function ComputerBattle({ audioRef: audio, characterId, heldCodes, prefer
   const [resultReady, setResultReady] = useState(false);
   const [background, setBackground] = useState<BackgroundSelection>({ presetId: 'fractal-overdose', paletteIndex: 0 });
   const rotation = useRef(0);
-  const hiddenAttackFloor = useRef(0);
+  const [effects, setEffects] = useState<BattleEffect[]>([]);
+  const activeEffects = useRef<BattleEffect[]>([]);
+  const visualClock = useRef(0);
+  const [visualTime, setVisualTime] = useState(0);
+  const finishDelay = useRef(0);
+  const [chooseCallout] = useState(() => createBattleCallouts(createCosmeticRandom()));
   const [backgroundReaction, setBackgroundReaction] = useState<BackgroundReaction | null>(null);
   const menuHeld = useRef(new Set(heldCodes));
   const callbacks = useRef({ onComplete, onExit });
@@ -58,7 +66,21 @@ export function ComputerBattle({ audioRef: audio, characterId, heldCodes, prefer
         audio.current?.play(next.attacks.at(-1)?.special ? 'streak' : 'complete');
       } else if (next.players[0].errors > previous.players[0].errors || next.players[0].timeouts > previous.players[0].timeouts) audio.current?.play('miss');
       else if (next.players[0].acceptedKeys.length > previous.players[0].acceptedKeys.length) audio.current?.play('accepted');
-      setReactions(existing => existing.map((reaction, side) => performers[side].observe(previous.players[side], next.players[side], side === 0 ? characterId : rivalId) ?? reaction) as typeof existing);
+      const observed = performers.map((performer, side) => performer.observe(previous.players[side], next.players[side], side === 0 ? characterId : rivalId));
+      setReactions(existing => existing.map((reaction, side) => observed[side] ?? reaction) as typeof existing);
+      const fresh = next.attacks.filter(attack => attack.id > previous.attackSequence && next.elapsedMs - attack.atMs < 100);
+      if (fresh.length) {
+        const additions = fresh.map(attack => ({ ...attack, start: visualClock.current,
+          characterId: attack.side === 0 ? characterId : rivalId,
+          signatureIndex: attack.special ? observed[attack.side]?.signatureIndex : undefined,
+          callout: attack.special ? chooseCallout(attack.side) : undefined }));
+        activeEffects.current = [...activeEffects.current, ...additions].slice(-12);
+        setEffects(activeEffects.current);
+      }
+    }
+    if (previous.phase !== 'finished' && next.phase === 'finished') {
+      finishDelay.current = Math.max(0, ...activeEffects.current.map(effect => effect.signatureIndex === undefined ? 0
+        : effect.start + extensions[effect.characterId][effect.signatureIndex].launch + 800 - visualClock.current)) + 120;
     }
     rotation.current += next.elapsedMs - previous.elapsedMs;
     const rotations = Math.floor(rotation.current / backgroundRenderLimits.rotationMs);
@@ -68,17 +90,21 @@ export function ComputerBattle({ audioRef: audio, characterId, heldCodes, prefer
     }
     current.current = next;
     setBattle(next);
-  }, [characterId, rivalId, performers]);
+  }, [characterId, rivalId, performers, chooseCallout]);
 
   const sync = useCallback(() => {
     const now = performance.now();
     const elapsedMs = now - lastTime.current;
     lastTime.current = now;
     const finished = current.current.phase === 'finished';
+    if (presenting.current && !document.hidden && document.hasFocus()) {
+      visualClock.current += elapsedMs;
+      setVisualTime(visualClock.current);
+    }
     dispatch({ type: 'tick', elapsedMs });
     if (finished && presenting.current && !document.hidden && document.hasFocus()) {
-      resultElapsedMs.current = Math.min(2000, resultElapsedMs.current + elapsedMs);
-      if (resultElapsedMs.current >= 2000) setResultReady(true);
+      resultElapsedMs.current += elapsedMs;
+      if (knockoutFrame(resultElapsedMs.current, finishDelay.current).ready) setResultReady(true);
     }
   }, [dispatch]);
 
@@ -101,7 +127,7 @@ export function ComputerBattle({ audioRef: audio, characterId, heldCodes, prefer
       menuHeld.current.add(event.code);
       sync();
       if (current.current.phase === 'finished') {
-        if (resultElapsedMs.current < 2000) return;
+        if (!knockoutFrame(resultElapsedMs.current, finishDelay.current).ready) return;
         if (event.code === 'Enter' || event.code === 'Escape') callbacks.current.onExit(event.code === 'Enter');
         return;
       }
@@ -115,7 +141,8 @@ export function ComputerBattle({ audioRef: audio, characterId, heldCodes, prefer
     const resetPresentation = () => {
       setReactions([performers[0].reset(), performers[1].reset()]);
       setBackgroundReaction(null);
-      hiddenAttackFloor.current = current.current.attackSequence;
+      activeEffects.current = [];
+      setEffects([]);
     };
     const blur = () => {
       sync(); presenting.current = false; menuHeld.current.clear(); dispatch({ type: 'blur' });
@@ -149,6 +176,8 @@ export function ComputerBattle({ audioRef: audio, characterId, heldCodes, prefer
   const rivalPosition = battlePosition(battle.players[1]);
   const first = Math.max(0, position - 3);
   const ids: [CharacterId, CharacterId] = [characterId, rivalId];
+  const knockout = knockoutFrame(resultElapsedMs.current, finishDelay.current);
+  const finishing = battle.phase === 'finished';
   const progress = (side: BattleSide) => battle.players[side].lastStreakAward ? 5 : battle.players[side].streak % 5;
 
   return <>
@@ -166,11 +195,18 @@ export function ComputerBattle({ audioRef: audio, characterId, heldCodes, prefer
           <span className="battle-versus">VS</span>
         </div>
         <div className="battle-fighters">
-          {ids.map((id, index) => <div className={`battle-fighter${index === 1 && id === characterId ? ' battle-alternate' : ''}`} key={index}>
+          {ids.map((id, index) => <div className={`battle-fighter${index === 1 && id === characterId ? ' battle-alternate' : ''}`} key={index} style={finishing ? {
+            transform: index === battle.winner
+              ? `translateX(${(index === 0 ? 1 : -1) * knockout.charge * 142.857}%) translateY(${-Math.sin(knockout.charge * Math.PI) * 45}px)`
+              : `translateX(${(index === 0 ? -1 : 1) * knockout.exit * 250}%) translateY(${-Math.sin(knockout.exit * Math.PI) * 100}px) rotate(${(index === 0 ? -1 : 1) * knockout.exit * 1080}deg)`,
+            opacity: index !== battle.winner && knockout.exit === 1 ? 0 : 1,
+            zIndex: index === battle.winner ? 5 : 4,
+          } : undefined}>
             <ArcadeAvatar characterId={id} reaction={reactions[index]} award={0} streak={battle.players[index].streak} paused={!visible || battle.phase === 'countdown'} />
           </div>)}
         </div>
-        {battle.attacks.filter(attack => visible && attack.id > hiddenAttackFloor.current && battle.elapsedMs - attack.atMs < 900).map(attack => <span className={`battle-hit on-${attack.side === 0 ? 1 : 0}${attack.special ? ' special' : ''}`} key={attack.id}>−{attack.damage}</span>)}
+        {visible && effects.map(effect => <BattleSpecial key={effect.id} effect={effect} age={visualTime - effect.start} />)}
+        {visible && finishing && knockout.impact && !resultReady && <div className={`battle-ko-impact on-${battle.winner === 0 ? 1 : 0}`} aria-hidden="true">✹</div>}
       </section>
       <div className="battle-lower">
         <div className="battle-workbench">
@@ -203,7 +239,7 @@ export function ComputerBattle({ audioRef: audio, characterId, heldCodes, prefer
       </div>
     </main>
     {(battle.phase === 'countdown' || battle.phase === 'playing' && battle.elapsedMs < 350) && <div className="arcade-countdown" role="status"><span>{battle.phase === 'countdown' ? Math.max(1, Math.ceil(battle.countdownMs / 1000)) : 'FIGHT!'}</span></div>}
-    {battle.phase === 'finished' && !resultReady && <div className="battle-knockout" role="status">K.O.</div>}
+    {battle.phase === 'finished' && knockout.impact && !resultReady && visible && <div className="battle-knockout" role="status">K.O.</div>}
     {battle.phase === 'finished' && resultReady && <section className="battle-result" role="dialog" aria-modal="true" aria-label="Battle result">
       <p>KNOCKOUT</p><h1>{battle.winner === 0 ? 'VICTORY!' : 'DEFEAT!'}</h1>
       <ArcadeAvatar characterId={ids[battle.winner ?? 0]} reaction={reactions[battle.winner ?? 0]} award={0} streak={0} paused={!visible} />
