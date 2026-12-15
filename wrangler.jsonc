@@ -11,7 +11,8 @@
   },
   "main": "server/worker.ts",
   "vars": {
-    "RESULTS_ENABLED": "true"
+    "RESULTS_ENABLED": "true",
+    "FRIEND_BATTLES_ENABLED": "true"
   },
   "observability": {
     "enabled": false
@@ -24,5 +25,25 @@
       "migrations_dir": "migrations"
     }
   ],
-  "triggers": { "crons": ["17 3,15 * * *"] }
+  "triggers": {
+    "crons": [
+      "17 3,15 * * *"
+    ]
+  },
+  "durable_objects": {
+    "bindings": [
+      {
+        "name": "BATTLE_ROOMS",
+        "class_name": "BattleRoom"
+      }
+    ]
+  },
+  "migrations": [
+    {
+      "tag": "battle-v1",
+      "new_sqlite_classes": [
+        "BattleRoom"
+      ]
+    }
+  ]
 }

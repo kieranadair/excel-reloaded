@@ -3,7 +3,7 @@ import type { D1Database as WorkerD1Database, Fetcher as WorkerFetcher } from '@
 
 declare global { type Fetcher = WorkerFetcher; type D1Database = WorkerD1Database }
 
-export interface ResultsEnv extends Omit<CloudflareEnv, 'ASSETS' | 'RESULTS_DB'>, FriendEnv {
+export interface ResultsEnv extends Omit<CloudflareEnv, 'ASSETS' | 'RESULTS_DB' | keyof FriendEnv>, FriendEnv {
   ASSETS: { fetch(request: Request): Promise<Response> };
   RESULTS_DB?: Pick<WorkerD1Database, 'prepare' | 'batch'>;
   RESULTS_ENABLED: string;

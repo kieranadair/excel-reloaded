@@ -33,3 +33,7 @@ exact binding/migration/flag configuration, public check and reversible gate.
 
 Published f2b3978/run49464642351: full248tests/29files, check/deploy success.
 Retained archive verified; live capability enabled:false. No provisioning.
+
+Owner confirmed Workers Free and set the feature variable, but dashboard
+contained only RESULTS_DB. Production binding/SQLite migration and text flag
+now added to wrangler.jsonc for checked deployment; no new D1 or secret.

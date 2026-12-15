@@ -36,7 +36,11 @@ than deleting your room namespace. This run is a recovery candidate; visual
 acceptance is still yours. The archive retention is30days; the publishing
 workflow retains the pinned archive when cleaning up other artifacts.
 
-3. Add the production binding and its first migration
+3. Production binding and first migration
+Current main now includes the settings below following your Free-plan
+confirmation. The checked deployment creates the namespace; no manual
+database/binding creation is required. If already present, do not duplicate
+these entries. The instructions remain here for configuration reference.
 Open the repository's wrangler.jsonc in GitHub, click Edit (pencil).
 Keep every existing setting, especially RESULTS_DB, RESULTS_ENABLED, cron,
 Worker name and asset binding. Inside vars add:
@@ -51,8 +55,8 @@ existing/new properties:
 The complete JSON must remain valid. Do not copy the local-only
 wrangler.friend.jsonc over production: it has a different name and no D1.
 Commit directly to main with message Enable Free friend battles.
-This authorizes your existing checked publishing workflow to create the
-SQLite-backed namespace and bind it to the SAME excel-reloaded Worker.
+The existing checked publishing workflow to create the
+SQLite-backed Durable Object namespace and bind it to the SAME excel-reloaded Worker.
 It does not create another paid service or ask you to enter a database ID.
 Keep migration tag battle-v1 after it has deployed; do not rename/repeat it.
 
