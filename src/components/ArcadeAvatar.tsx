@@ -1,6 +1,6 @@
 import { RunProgress } from './RunPresentation';
 import type { ThemedRun } from '../game/types';
-import type { CSSProperties } from 'react';
+import type { CSSProperties, Ref } from 'react';
 import { CharacterFigure } from './CharacterFigure';
 import { useCharacterPlayback } from '../presentation/use-character-playback';
 import { SignatureEffects } from './SignatureEffects';
@@ -13,6 +13,7 @@ const idleReaction: CharacterReaction = { action: 'idle', id: 0 };
 
 type ArcadeAvatarProps = {
   characterId?: CharacterId;
+  actorRef?: Ref<HTMLDivElement>;
   reaction?: CharacterReaction;
   award: number;
   streak: number;
@@ -51,7 +52,7 @@ function PixelFighter() {
   );
 }
 
-export function ArcadeAvatar({ characterId = 'max-cells', reaction = idleReaction, award, streak, paused, run, runBonus = 0 }: ArcadeAvatarProps) {
+export function ArcadeAvatar({ characterId = 'max-cells', actorRef, reaction = idleReaction, award, streak, paused, run, runBonus = 0 }: ArcadeAvatarProps) {
   const { action, id: actionId } = reaction;
   const articulated = characterId !== 'max-cells';
   const playback = useCharacterPlayback(reaction, paused, characterId);
@@ -73,7 +74,7 @@ export function ArcadeAvatar({ characterId = 'max-cells', reaction = idleReactio
       <RunProgress run={run} bonus={runBonus} />
       <div className="avatar-orbit" aria-hidden="true" />
       {/* Only a new presentation event restarts the move. Pause changes play state. */}
-      <div className="avatar-actor" data-articulated={articulated || undefined} data-action={action} data-travel={signature?.travel} data-basic={reaction?.basicIndex} key={articulated ? characterId : actionId}>
+      <div ref={actorRef} className="avatar-actor" data-articulated={articulated || undefined} data-action={action} data-travel={signature?.travel} data-basic={reaction?.basicIndex} key={articulated ? characterId : actionId}>
         <div className="avatar-performance">
           {characterId === 'max-cells' ? <PixelFighter /> : <CharacterFigure characterId={characterId} playback={playback} />}
           {!articulated && signature && <SignatureEffects move={signature} />}

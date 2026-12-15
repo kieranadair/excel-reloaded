@@ -2,7 +2,8 @@ Keyboard-only arcade flow and friend-only battle sessions
 
 Status: Accepted; implementation staged through flow-refinement tickets.
 Ticket01 implements home, branding, always-on audio and Hall of Fame page/
-Esc return. Naming/publication and friend-only flow remain pending.
+Esc return. Ticket02 adds fixed-tagline entrances and Officer K1:D6.
+Naming/publication and friend-only flow remain pending.
 
 Context
 The approved visual game is strong; click-oriented secondary flows, repeated

@@ -64,12 +64,14 @@
   "nextRecommendedTicket": 1,
   "implementation": {
     "completedTickets": [
-      "01"
+      "01",
+      "02"
     ],
     "pending": [
+      "ticket02 review",
+      "ticket02 publication",
       "owner browser feedback"
     ],
-    "recommendedNextTicket": "02",
-    "publishedWorkflow": "49561504203"
+    "recommendedNextTicket": "03"
   }
 }

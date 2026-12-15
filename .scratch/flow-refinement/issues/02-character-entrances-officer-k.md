@@ -4,18 +4,18 @@
 
 **Blocked by:** None (can start immediately).
 
-Status: ready-for-agent
+Status: ready-for-human
 Type: feature
-Completion: Not started
-User acceptance: Breakdown approved; implementation not yet reviewed
+Completion: Implemented; independent review pending
+User acceptance: Breakdown approved; owner browser feedback pending
 
 ## Acceptance criteria
 
-- [ ] Display Officer K1:D6 and tagline Cells interlinked within cells interlinked wherever that character identity is displayed. Keep stable internal IDs and existing art/skin/theme.
-- [ ] Remove browsing taglines and faint Esc Back caption. Solo selection retains keyboard arrows, Enter confirmation and Esc home.
-- [ ] Confirmation fades other cards and moves the selected character toward its gameplay location, saying its one fixed tagline as speech during the entrance/countdown. No randomized entrance pool.
-- [ ] Keep full three-second countdown, full solo round duration, countdown music start and fresh-key isolation. Presentation never determines combat correctness or uses playable time.
-- [ ] Keep approved planar geometry and motions; expose a small reusable entrance presentation for friend selection, not another character renderer or art-production project.
+- [x] Display Officer K1:D6 and tagline Cells interlinked within cells interlinked wherever that character identity is displayed. Keep stable internal IDs and existing art/skin/theme.
+- [x] Remove browsing taglines and faint Esc Back caption. Solo selection retains keyboard arrows, Enter confirmation and Esc home.
+- [x] Confirmation fades other cards and moves the selected character toward its gameplay location, saying its one fixed tagline as speech during the entrance/countdown. No randomized entrance pool.
+- [x] Keep full three-second countdown, full solo round duration, countdown music start and fresh-key isolation. Presentation never determines combat correctness or uses playable time.
+- [x] Keep approved planar geometry and motions; expose a small reusable entrance presentation for friend selection, not another character renderer or art-production project.
 
 ## Verification
 
@@ -24,3 +24,20 @@ Extend existing session/event-clock checks only for entrance/countdown/input bou
 ## Scope and traceability
 
 Implements parent spec user stories 8, 9. Parent spec and ADR0019 govern exact copy and behavior. No prototype gate. Existing full-screen, cheap-check, owner-browser and Free-only constraints apply.
+
+## Implementation evidence
+
+ArcadeAvatar remains the only renderer. CharacterEntrance receives measured
+origin geometry and an external elapsed clock; solo uses the actual countdown.
+Selection cards fade during the first550ms, arrival takes900ms, then the fixed
+tagline appears. No animation callback affects gameplay. Stable rhea-decksheet
+identity and art remain; current CPU setup is unchanged pending ticket05.
+
+Focused session/audio checks:27 passed, including carried input and character
+lock at900ms and the full90seconds after3000ms. TypeScript passed.
+Integrated checks passed:255 game tests, asset/tool checks, root and prefix
+builds and offline audits. Independent review pending. No agent browser checks.
+
+Owner check: confirm a character from different grid positions; cards fade,
+character arrives at the game position and speaks during countdown. Check
+Officer K identity and a replay, with no timing or layout interruption.

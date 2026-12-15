@@ -16,10 +16,15 @@ in reserved space above subsequent screens.
 Battle setup currently retains Computer opponent/Friend link and best-of
 choices pending the friend-only flow ticket. Enter opens character selection,
 then a fresh Enter starts3,2,1,GO before the full90seconds. All eight cosmetic
-characters are available immediately: Max Cells, Rhea Decksheet, RoboCopy,
+characters are available immediately: Max Cells, Officer K1:D6, RoboCopy,
 Luke Cellwalker, Zero Cell, Nia Array, Sheet Racer and0.07. Selection uses an
 equal-card four-column/two-row keyboard grid. Results Enter returns to
-selection before the next round.
+selection before the next round. Browsing shows no bottom tagline or faint
+Esc caption; solo Esc still returns home. On confirmation other cards fade,
+the chosen character travels from its card to its game position during the
+three-second countdown, then speaks its one fixed tagline nearby. Officer
+K1:D6 says Cells interlinked within cells interlinked. Existing art and moves
+are retained. The transition never consumes playable time.
 
 Current scope: 55 entries: 40 shortcut entries covering 28 families, plus
 15 formulas: AVERAGE, MIN, MAX, SUMIF, COUNTIF, XLOOKUP, IF, IFERROR, SUMIFS,

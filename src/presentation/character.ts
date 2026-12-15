@@ -24,7 +24,7 @@ export const characters: Record<CharacterId, { name: string; tagline: string; ac
     ],
   },
   'rhea-decksheet': {
-    name: 'Rhea Decksheet', tagline: "I've seen spreadsheets you people wouldn't believe.", accent: '#4ce5d5',
+    name: 'Officer K1:D6', tagline: 'Cells interlinked within cells interlinked', accent: '#4ce5d5',
     signatures: [
       { name: 'Coat-whip turn', travel: 'spin', motif: 'echo' },
       { name: 'Data scan', travel: 'scan', motif: 'scan' },

@@ -1,10 +1,13 @@
+import type { Ref } from 'react';
 import { seriesFormats, seriesLabel, type SeriesFormat } from '../game/battle-series';
 import { characterIds, characters, characterColumns } from '../presentation/character';
 import { ArcadeAvatar } from './ArcadeAvatar';
 import type { ArcadeSession } from '../game/session';
 
-export function ArcadeMenu({ screen, mode, homeOption, characterId, opponent, friendAvailable, bestOf }: {
+export function ArcadeMenu({ screen, mode, homeOption, characterId, opponent, friendAvailable, bestOf, selectedActorRef, departureOpacity }: {
   screen: Exclude<ArcadeSession['screen'], 'round' | 'battle' | 'friend-battle' | 'hall-of-fame'>;
+  selectedActorRef?: Ref<HTMLDivElement>;
+  departureOpacity?: number;
   friendAvailable?: boolean;
   bestOf?: SeriesFormat;
   mode: ArcadeSession['mode'];
@@ -12,7 +15,7 @@ export function ArcadeMenu({ screen, mode, homeOption, characterId, opponent, fr
   opponent: ArcadeSession['opponent'];
   characterId: ArcadeSession['characterId'];
 }) {
-  return <main className={`arcade-menu menu-${screen}`}>
+  return <main className={`arcade-menu menu-${screen}${departureOpacity !== undefined ? ' selection-departing' : ''}`} style={departureOpacity === undefined ? undefined : { opacity: departureOpacity }} aria-hidden={departureOpacity !== undefined || undefined} inert={departureOpacity !== undefined}>
     <div className="menu-orbit" aria-hidden="true" />
     {screen === 'title' ? <>
       <p className="menu-kicker">EXCEL AT FULL THROTTLE</p>
@@ -41,14 +44,13 @@ export function ArcadeMenu({ screen, mode, homeOption, characterId, opponent, fr
       <h1 className="selection-title">CHOOSE YOUR <span>PLAYER</span></h1>
       <div className="character-options" role="listbox" aria-label="Character" style={{ gridTemplateColumns: `repeat(${characterColumns}, minmax(0, 1fr))` }}>
         {characterIds.map(id => <div className={`character-option${id === characterId ? ' selected' : ''}`} role="option" aria-selected={id === characterId} aria-label={characters[id].name} key={id}>
-          <ArcadeAvatar characterId={id} award={0} streak={0} paused={id !== characterId} />
+          <ArcadeAvatar actorRef={id === characterId ? selectedActorRef : undefined} characterId={id} award={0} streak={0} paused={id !== characterId} />
           <h2>{characters[id].name}</h2>
         </div>)}
       </div>
-      <p className="character-tagline">{characters[characterId].tagline}</p>
       <p className="character-select-prompt">ENTER THE ARENA <kbd>Enter</kbd></p>
     </>}
     <p className="menu-keyboard-hint">Arrows to choose. Enter to start. Mouse? Wrong department.</p>
-    {screen !== 'title' && <p className="menu-back-hint">Esc · Back</p>}
+    {screen !== 'title' && screen !== 'selection' && <p className="menu-back-hint">Esc · Back</p>}
   </main>;
 }
