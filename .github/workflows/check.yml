@@ -13,19 +13,33 @@ jobs:
     permissions:
       contents: read
       actions: write
+    outputs:
+      runtime: ${{ steps.changes.outputs.runtime }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - name: Classify complete push
+        id: changes
+        run: node scripts/release-scope.mjs
+        env:
+          BEFORE_SHA: ${{ github.event.before }}
+      - name: Check documentation hygiene
+        if: steps.changes.outputs.runtime == 'false'
+        run: node scripts/check-repository.mjs
       - uses: actions/setup-node@v4
         with:
           node-version: 22
           cache: npm
       - run: npm ci
+        if: steps.changes.outputs.runtime == 'true'
       - run: npm run check
+        if: steps.changes.outputs.runtime == 'true'
       - name: Stamp checked production artifact
-        if: github.event_name == 'push' && github.ref == 'refs/heads/main' && vars.CF_DEPLOY_ENABLED == 'true' && vars.CF_FREE_PLAN_CONFIRMED == 'true'
+        if: steps.changes.outputs.runtime == 'true' && github.event_name == 'push' && github.ref == 'refs/heads/main' && vars.CF_DEPLOY_ENABLED == 'true' && vars.CF_FREE_PLAN_CONFIRMED == 'true'
         run: node scripts/cloudflare-release.mjs prepare dist
       - name: Preserve the accepted or last published archive before upload
-        if: github.event_name == 'push' && github.ref == 'refs/heads/main' && vars.CF_DEPLOY_ENABLED == 'true' && vars.CF_FREE_PLAN_CONFIRMED == 'true'
+        if: steps.changes.outputs.runtime == 'true' && github.event_name == 'push' && github.ref == 'refs/heads/main' && vars.CF_DEPLOY_ENABLED == 'true' && vars.CF_FREE_PLAN_CONFIRMED == 'true'
         uses: actions/github-script@v7
         env:
           ACCEPTED_RUN_ID: ${{ vars.CF_ACCEPTED_RUN_ID }}
@@ -45,7 +59,7 @@ jobs:
               await github.rest.actions.deleteArtifact({...context.repo, artifact_id: artifact.id});
             }
       - uses: actions/upload-artifact@v4
-        if: github.event_name == 'push' && github.ref == 'refs/heads/main' && vars.CF_DEPLOY_ENABLED == 'true' && vars.CF_FREE_PLAN_CONFIRMED == 'true'
+        if: steps.changes.outputs.runtime == 'true' && github.event_name == 'push' && github.ref == 'refs/heads/main' && vars.CF_DEPLOY_ENABLED == 'true' && vars.CF_FREE_PLAN_CONFIRMED == 'true'
         with:
           name: cloudflare-static-${{ github.sha }}-${{ github.run_id }}
           path: dist/
@@ -54,7 +68,7 @@ jobs:
           overwrite: true
   deploy:
     needs: check
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && vars.CF_DEPLOY_ENABLED == 'true' && vars.CF_FREE_PLAN_CONFIRMED == 'true'
+    if: needs.check.outputs.runtime == 'true' && github.event_name == 'push' && github.ref == 'refs/heads/main' && vars.CF_DEPLOY_ENABLED == 'true' && vars.CF_FREE_PLAN_CONFIRMED == 'true'
     runs-on: ubuntu-latest
     environment: production
     concurrency:
@@ -81,11 +95,7 @@ jobs:
           SOURCE_SHA: ${{ github.sha }}
         run: |
           head_sha=$(gh api "repos/$GITHUB_REPOSITORY/commits/main" --jq .sha)
-          if [ "$head_sha" = "$SOURCE_SHA" ]; then
-            echo 'current=true' >> "$GITHUB_OUTPUT"
-          else
-            echo 'A newer main commit exists; leaving deployment to its checks.'
-          fi
+          MAIN_SHA="$head_sha" node scripts/release-scope.mjs can-publish
       - run: npm ci
       - name: Publish checked static game
         if: steps.current.outputs.current == 'true'

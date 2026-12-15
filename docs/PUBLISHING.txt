@@ -86,3 +86,11 @@ track loads per round. Keep creator/source/license records and hashes.
 The fallback prepares this game's static dist build only; use the official
 helper for other framework/server templates. It creates a fresh build each
 preparation, so package only when a release is actually ready.
+
+Documentation-only pushes
+Check uses the full push range. Changes exclusively to docs/, .scratch/ and
+known root documentation run hygiene only; no artifact stamp/upload/pruning or
+deployment. Unknown ranges/paths retain full checks. A checked runtime commit
+can still publish if later main changes are documentation-only. Evidence-only
+pushes should be observed once to confirm deploy was skipped, not republished.
+Optional live service readiness check is in DEVELOPMENT.txt (smoke:friend).

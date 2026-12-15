@@ -164,3 +164,18 @@ forfeit is separate from completed-battle tally. Explicit quit is sequenced.
 Guide09-PUBLIC-FRIEND-BATTLES.txt is the owner activation/Free-plan gate.
 Production binding stays absent until owner configuration; restore refuses
 older sources unable to export the active BattleRoom class.
+
+RELEASE WORKFLOW GUARDS
+npm install/npm ci installs .githooks/pre-commit in writable local checkouts
+unless another hooksPath already exists. Hook runs existing repo hygiene with
+the staged checkpoint, rejecting oversized staged handovers. CI keeps its own
+hygiene check; no live requests run automatically.
+Check classifies the complete push range via scripts/release-scope.mjs. Known
+documentation paths run hygiene only; they never stamp/upload/prune/deploy.
+Unknown paths/ranges take full checks. A newer docs-only commit does not block
+an already checked code release; a newer runtime change supersedes it.
+Opt-in service check (one temporary room,20second bound, no leaderboard writes):
+npm run smoke:friend -- --url https://excel-reloaded.kieran-adair.workers.dev --confirm-live
+It checks create/join, authenticated shared deck, ready/countdown, damage and
+same-seat reconnect; finally sends Quit/closes both seats. Full KO/rematch/
+forfeit live evidence remains in friend-battle-release.json. No browser use.

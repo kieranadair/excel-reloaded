@@ -77,3 +77,14 @@ Closed online delivery: Git afd802b retains the accepted spec, wayfinder,
 ADRs0009–0018 record decisions, setup01–09 operations, release.json approval.
 Live friend verification and the empty-body join regression are recorded in
 friend-battle-release.json. No visual/browser checks were claimed.
+
+Approved retro guardrails
+Known documentation-only pushes run repo hygiene, not builds/deployments or
+artifact pruning. Full push diffs include earlier commits, not just the tip.
+Newer documentation alone does not supersede a checked runtime deployment.
+Local npm prepare installs .githooks/pre-commit, preserving custom hooksPath.
+Commit checks read the staged checkpoint; keep it to current state/next action/
+pointers. CI remains authoritative if a checkout cannot install Git hooks.
+Use smoke:friend only with explicit URL/--confirm-live before claiming newly
+released friend service paths ready. It creates one temporary room and logs no
+capabilities; never add it to ordinary CI or treat it as visual verification.

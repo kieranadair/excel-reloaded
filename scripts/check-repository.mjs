@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { execFileSync } from 'node:child_process';
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 
@@ -23,7 +24,9 @@ for (const file of [...filesIn('src'), ...filesIn('public'), ...filesIn('scripts
 }
 const rootHtml = readdirSync('.').filter(file => file.endsWith('.html'));
 assert.deepEqual(rootHtml, ['index.html'], 'Only the production game entry belongs at the root');
-assert.ok(readFileSync(checkpoint, 'utf8').length <= 2000, 'Keep the checkpoint below 2000 characters; disclose references in docs/');
+const checkpointText = process.argv.includes('--staged')
+  ? execFileSync('git', ['show', `:${checkpoint}`], { encoding: 'utf8' }) : readFileSync(checkpoint, 'utf8');
+assert.ok(checkpointText.length <= 2000, 'Keep the checkpoint below 2000 characters; disclose references in docs/');
 for (const file of scratch) {
   if (file === checkpoint) continue;
   const feature = file.split('/')[1];

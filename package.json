@@ -19,12 +19,14 @@
     "check": "npm run check:repo && npm run check:assets && npm run check:tools && npm test && npm run check:release",
     "scratch:report": "node scripts/check-repository.mjs --scratch-report",
     "check:assets": "node scripts/check-block-characters.mjs && python3 scripts/characters.py check",
-    "check:tools": "python3 -m unittest discover -s scripts -p 'test_*.py' && node --test scripts/test-cloudflare-release.mjs",
+    "check:tools": "python3 -m unittest discover -s scripts -p 'test_*.py' && node --test scripts/test-*.mjs",
     "characters": "python3 scripts/characters.py",
     "deploy:check": "wrangler deploy --config wrangler.jsonc --dry-run",
     "results:remove": "node scripts/remove-result.mjs",
     "deploy:cloudflare": "wrangler deploy --config wrangler.jsonc",
-    "types:worker": "wrangler types server/worker-configuration.d.ts --env-interface CloudflareEnv --include-runtime false --strict-vars false"
+    "types:worker": "wrangler types server/worker-configuration.d.ts --env-interface CloudflareEnv --include-runtime false --strict-vars false",
+    "prepare": "node scripts/install-hooks.mjs",
+    "smoke:friend": "node scripts/smoke-friend.mjs"
   },
   "dependencies": {
     "react": "^19.2.0",
@@ -37,6 +39,7 @@
     "@types/react-dom": "^19.2.0",
     "@vitejs/plugin-react": "^5.1.0",
     "typescript": "^5.9.3",
+    "undici": "7.14.0",
     "vite": "^7.2.0",
     "vitest": "^4.0.0",
     "wrangler": "4.54.0"
