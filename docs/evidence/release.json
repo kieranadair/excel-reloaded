@@ -4,17 +4,17 @@
   "audience": "public",
   "status": "published",
   "published_at": "2026-12-15",
-  "game_source_commit": "6c99193bdf45f6966c0f5c01b2ced7af22fa0262",
+  "game_source_commit": "89c07fc4c4cd090a9802da74f5a0dec8f7c12636",
   "github_repository": "https://github.com/kieranadair/excel-reloaded",
-  "checked_workflow_run_id": "49473102262",
-  "checked_workflow_run_url": "https://github.com/kieranadair/excel-reloaded/actions/runs/49473102262",
+  "checked_workflow_run_id": "49533225417",
+  "checked_workflow_run_url": "https://github.com/kieranadair/excel-reloaded/actions/runs/49533225417",
   "workflow_verification": {
     "conclusion": "success",
     "deploy_job": "success",
     "publish_step": "success",
     "method": "GitHub public API read"
   },
-  "currentVersionAcceptance": "Online game round approved; all approved release-tooling improvements implemented and verified. Documentation-only CI passed hygiene, skipped deploy/artifact changes; visual uplift remains separate.",
+  "currentVersionAcceptance": "Battle presentation cleanup implemented, independently reviewed and published after full automated checks. Behaviour intended unchanged; no new owner playtest or agent browser acceptance claimed. Prior online-round approval remains recorded below.",
   "acceptance": {
     "date": "2026-12-14",
     "quote": "All checks pass",
@@ -52,7 +52,7 @@
     "version_id": "appgprj_6b19ee91adc88191b16ee6b2317f64e2~appgver_8ab7b046695081919726a39e3035fd54",
     "deployment_id": "appgdep_6b1caf93d6ac81918f4c3da9f81a50ca"
   },
-  "checks": "docs/evidence/battle-series-preparation.json; prior solo/results/friend evidence retained",
+  "checks": "docs/evidence/battle-presentation-cleanup.json; prior solo/results/friend evidence retained",
   "roundApproval": {
     "quote": "That\u2019s ok. We\u2019ll close this round for now, and handle additional visual uplift in a separate set of tickets. All approved.",
     "scope": "Entire online-delivery implementation round",

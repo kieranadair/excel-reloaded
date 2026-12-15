@@ -16,8 +16,9 @@
   ],
   "automated": {
     "gameTests": {
-      "passed": 253,
-      "files": 30
+      "passed": 254,
+      "files": 30,
+      "method": "final-source CI full check"
     },
     "newPresentationTests": 6,
     "typecheck": "passed",
@@ -25,7 +26,7 @@
     "offlineAssetResolution": "passed",
     "repositoryHygiene": "passed",
     "reviewFixFocusedTests": "6 passed; TypeScript passed after optional random injection correction",
-    "finalSourceFullCheck": "pending CI"
+    "finalSourceFullCheck": "passed: CI npm run check, including tool/asset checks, game tests, TS and root/prefix builds"
   },
   "review": {
     "fixedPoint": "e4e0fe7",
@@ -34,7 +35,15 @@
     "method": "two fresh-context read-only reviews plus follow-up reviews"
   },
   "browserChecks": "not performed; owner-owned",
-  "publication": "not yet published",
+  "publication": {
+    "source": "89c07fc4c4cd090a9802da74f5a0dec8f7c12636",
+    "runId": "49533225417",
+    "runUrl": "https://github.com/kieranadair/excel-reloaded/actions/runs/49533225417",
+    "check": "success",
+    "deploy": "success",
+    "publishStep": "success",
+    "method": "GitHub Actions run and publish-step status; no browser verification"
+  },
   "deferred": "Ctrl+PageUp/PageDown browser tab conflict is parked in .scratch/browser-shortcuts; removal is not decided",
   "archiveSource": "db58cb9e5680f1be3b79ee72d497bd7c6b63ed6c:.scratch/battle-presentation/"
 }
