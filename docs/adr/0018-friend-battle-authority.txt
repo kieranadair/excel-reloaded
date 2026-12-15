@@ -63,3 +63,12 @@ Guide09 supplies exact owner activation, Free-plan check and flag rollback.
 Production config stays unbound until that owner step; no agent provisioning.
 After activation a restore must retain a checked source exporting BattleRoom;
 incompatible old solo-only artifacts are refused rather than deleting state.
+
+Authority liveness is observable from hibernation-preserved auto-response
+timestamps plus the last authenticated message/socket attachment. A12second
+silence lease starts the10second grace even when TCP never reports a close.
+A fresh authenticated socket retires/replaces its own stale socket; callbacks
+from retired sockets cannot disconnect the replacement. Timely heartbeats
+can repair a silent transport during grace. Reconnect broadcasts to both
+seats immediately. A server-side socket error abandons the authoritative room
+for both clients without forfeit or a new result, preserving completed results.

@@ -22,7 +22,7 @@ export interface FriendSnapshot {
 export const friendLimits = {
   invitationMs: 30 * 60_000, idleMs: 5 * 60_000, maxLifetimeMs: 4 * 60 * 60_000,
   messageBytes: 1024, maxSequence: 100_000, messagesPerSecond: 12,
-  minimumCompletionMs: 100, reconnectMs: 10_000, socketAttemptsPerMinute: 6, socketAttemptsPerRoom: 60,
+  minimumCompletionMs: 100, reconnectMs: 10_000, silenceMs: 12_000, socketAttemptsPerMinute: 6, socketAttemptsPerRoom: 60,
 };
 export interface FriendBattleChannel {
   initial: BattleState;

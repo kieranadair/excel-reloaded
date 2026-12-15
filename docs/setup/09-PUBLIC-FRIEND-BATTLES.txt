@@ -99,7 +99,10 @@ Limits and operating expectations
 At most two live seats/sockets per room,6 socket connections/minute/seat,
 60 socket connections/seat over the room lifetime,12 messages/second/seat,
 1KB messages. Hibernating ping/pong checks connectivity without waking the
-referee for each heartbeat. Gameplay changes persist before broadcast.
+referee for each heartbeat. Authority checks a12second silence lease on its
+next bounded alarm, then starts the10second reconnect grace. Authenticated
+reconnect replaces a stale socket; late close callbacks cannot disconnect
+the replacement. Server-side room failure ends both seats without forfeit. Gameplay changes persist before broadcast.
 Unused links expire30min; inactive started rooms5min; all rooms4h maximum.
 A departed seat cannot return; a room with both gone is purged without winner.
 Daily admission digests purge at UTC midnight. No accounts, raw key logs,

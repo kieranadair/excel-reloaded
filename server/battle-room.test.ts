@@ -276,3 +276,31 @@ it('persists a socket loss and schedules the exact grace boundary across Durable
     expect(JSON.parse(send.mock.calls.at(-1)![0])).toMatchObject({ departed: [false, true], forfeit: 0, battle: null });
   } finally { db.close(); vi.useRealTimers(); }
 });
+
+it('detects a silent seat without a close event, then abandons authority errors without a forfeit', async () => {
+  const { DatabaseSync } = await import('node:sqlite');
+  const { BattleRoom } = await import('./battle-object');
+  vi.useFakeTimers(); vi.setSystemTime(1000);
+  const db = new DatabaseSync(':memory:');
+  db.exec('CREATE TABLE battle_state(key TEXT PRIMARY KEY,value TEXT NOT NULL)');
+  db.prepare('INSERT INTO battle_state VALUES(?,?)').run('room', JSON.stringify(joinFriendRoom(createFriendRoom(0, 81, 'host'), 1, 'guest')));
+  const send = vi.fn();
+  let guestHeartbeat: Date | null = null;
+  const guest = { readyState: 1, close: vi.fn(), send: vi.fn(), deserializeAttachment: () => ({ side: 1, seenAt: 1000 }) };
+  const host = { readyState: 1, close: vi.fn(), send, deserializeAttachment: () => ({ side: 0, seenAt: 1000 }) };
+  const context = { storage: {
+    sql: { exec: (sql: string, ...values: import('node:sqlite').SQLInputValue[]) => { const rows = db.prepare(sql).all(...values); return { toArray: () => rows }; } },
+    setAlarm: async () => {}, deleteAll: async () => {},
+  }, getWebSockets: () => [guest, host], getWebSocketAutoResponseTimestamp: (socket: unknown) => socket === host ? new Date(Date.now()) : guestHeartbeat } as unknown as ConstructorParameters<typeof BattleRoom>[0];
+  try {
+    vi.setSystemTime(13000); await new BattleRoom(context).alarm();
+    expect(JSON.parse(send.mock.calls.at(-1)![0]).disconnectedAt).toEqual([null, 13000]);
+    guestHeartbeat = new Date(20000);
+    vi.setSystemTime(21000); await new BattleRoom(context).alarm();
+    expect(JSON.parse(send.mock.calls.at(-1)![0])).toMatchObject({ disconnectedAt: [null, null], departed: [false, false], forfeit: null });
+    vi.setSystemTime(42000); await new BattleRoom(context).alarm();
+    expect(JSON.parse(send.mock.calls.at(-1)![0])).toMatchObject({ departed: [false, true], forfeit: 0 });
+    await new BattleRoom(context).webSocketError(host as never);
+    expect(JSON.parse(send.mock.calls.at(-1)![0])).toMatchObject({ abandoned: true, forfeit: null });
+  } finally { db.close(); vi.useRealTimers(); }
+});
