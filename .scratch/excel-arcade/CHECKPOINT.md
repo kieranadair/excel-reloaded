@@ -1,8 +1,7 @@
 # EXCELRELOADED resume
 
 Keyboard-only flow refinement:9 approved tickets.01/02 previously published.
-Ticket02 owner correction is implemented, checked and reviewed; publication
-pending. Owner visual acceptance is pending. Read issue02 correction and the
+Ticket02 owner correction is implemented, checked, reviewed and published. Owner visual acceptance is pending. Read issue02 correction and the
 updated spec before reusing its entrance in07.
 Next /implement frontier03/04/05/09; recommend03 (keyboard naming/publication).
 07 still waits for06. No prototype phase. Existing battle setup stays until05.

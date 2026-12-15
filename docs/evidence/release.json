@@ -4,17 +4,17 @@
   "audience": "public",
   "status": "published",
   "published_at": "2026-12-15",
-  "game_source_commit": "e7c86bbb8be14cb2803a593d802a4905f1147b9f",
+  "game_source_commit": "5e2a4544d8f49600b697068b6a5686dbcf2e5b51",
   "github_repository": "https://github.com/kieranadair/excel-reloaded",
-  "checked_workflow_run_id": "49654626605",
-  "checked_workflow_run_url": "https://github.com/kieranadair/excel-reloaded/actions/runs/49654626605",
+  "checked_workflow_run_id": "49678028182",
+  "checked_workflow_run_url": "https://github.com/kieranadair/excel-reloaded/actions/runs/49678028182",
   "workflow_verification": {
     "conclusion": "success",
     "deploy_job": "success",
     "publish_step": "success",
     "method": "GitHub plugin workflow/job API"
   },
-  "currentVersionAcceptance": "Flow refinement tickets01/02 implemented, independently reviewed and published after full automated checks. Current addition: countdown character entrances and Officer K1:D6 identity. Owner browser appearance/flow feedback remains pending; no agent browser acceptance claimed. Tickets03–09 remain unimplemented.",
+  "currentVersionAcceptance": "Ticket02 entrance corrected following owner rejection of sidebar flight. Other avatars disappear; selected card fades; avatar moves to viewport centre, performs an existing signature and speaks its fixed line, then full countdown/music begins.257 tests, both builds and independent reviews pass. Published; revised owner visual acceptance pending. Tickets03–09 remain unimplemented.",
   "acceptance": {
     "date": "2026-12-14",
     "quote": "All checks pass",

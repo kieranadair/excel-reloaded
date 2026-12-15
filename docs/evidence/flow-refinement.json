@@ -49,18 +49,18 @@
       "scopeNote": "Ticket01 only. Entrances, naming/publication separation, results, friend-only flow and browser shortcut changes remain in tickets02–09. No service configuration or data migration."
     },
     "02": {
-      "sourceCommit": "e7c86bbb8be14cb2803a593d802a4905f1147b9f",
+      "sourceCommit": "5e2a4544d8f49600b697068b6a5686dbcf2e5b51",
       "publishedWorkflow": {
-        "id": "49654626605",
-        "url": "https://github.com/kieranadair/excel-reloaded/actions/runs/49654626605",
+        "id": "49678028182",
+        "url": "https://github.com/kieranadair/excel-reloaded/actions/runs/49678028182",
         "check": "success",
         "deploy": "success",
         "publishStep": "success",
         "method": "GitHub plugin workflow/job API"
       },
       "automated": {
-        "focusedSessionAudioTests": 27,
-        "gameTests": 255,
+        "focusedSessionAudioTests": 29,
+        "gameTests": 257,
         "gameTestFiles": 29,
         "typecheck": "passed",
         "assets": "passed",
@@ -70,18 +70,26 @@
         "offlineAssetAudits": "passed"
       },
       "reviews": {
-        "fixedPoint": "3f67fd7fcf9180ce32c72b9a2d8f4c91dc2cb2a7",
-        "reviewedImplementation": "5dd300b",
+        "fixedPoint": "3de21ac2a6b2c65926597ce6357a36c21901a59c",
+        "reviewedImplementation": "b18a033",
         "specFindings": 0,
-        "standardsFindings": 0
+        "standardsFindings": 1,
+        "standardsResolved": 1,
+        "fixConfirmation": "5e2a454",
+        "remainingFindings": 0
       },
       "browserVerification": "Not performed by agents; owner appearance/movement feedback pending",
       "ownerCheck": [
-        "Confirm characters from different card positions: fade, travel and speech during countdown",
-        "Officer K1:D6 identity and fixed interlinked-cells tagline",
-        "Replay and unchanged gameplay avatar/points layout"
+        "Other characters disappear; selected card fades",
+        "Avatar moves to viewport centre, performs a signature and speaks its fixed line",
+        "Only afterward full3–2–1/music starts, then full90seconds; gameplay avatar retains original layout"
       ],
-      "scopeNote": "Ticket02 only. Existing character art/internal IDs retained. Friend shared-selection integration remains in07; naming/publication separation in03. No service settings or data migration."
+      "scopeNote": "Owner-corrected ticket02. Standalone3400ms entrance before countdown; original gameplay avatar restored. Art/internal IDs unchanged; no service settings or data migration.",
+      "supersededEntrance": {
+        "sourceCommit": "e7c86bbb8be14cb2803a593d802a4905f1147b9f",
+        "workflow": "49654626605",
+        "ownerFeedback": "Avatar disappears off bottom-right then reappears in game. Owner replaced sidebar flight with centre-stage move/line before countdown."
+      }
     }
   }
 }

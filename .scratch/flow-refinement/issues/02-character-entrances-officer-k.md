@@ -58,4 +58,6 @@ the original unwrapped ArcadeAvatar again. No animation completion callback.
 Revised verification:29 focused session/audio tests;257 full game tests,
 asset/tool checks, TypeScript and root/prefix builds plus offline audits all
 passed. Spec review0 findings; standards review1 stale-description sentence
-corrected. Revised publication and owner visual feedback pending.
+corrected. Reviewer confirmed documentation fix;0 remaining findings. Revised version
+published by workflow49678028182: check/deploy/publish success. Owner revised
+visual feedback pending; durable evidence records superseded version.
