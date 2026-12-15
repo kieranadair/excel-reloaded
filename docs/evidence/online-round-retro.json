@@ -30,5 +30,5 @@
   ],
   "verificationBoundary": "Owner accepted the round without further visual checks; no claim of visual, keyboard-feel or audio verification; live-check exception does not change standing rules",
   "improvementApproval": "Owner: All approved",
-  "improvementImplementation": "In progress: release scope gate, opt-in smoke CLI and staged checkpoint pre-commit guard"
+  "improvementImplementation": "Implemented884573d; full checks and explicit live smoke passed; independent reviews clear after checkpoint update; publication/docs-only CI proof pending"
 }
