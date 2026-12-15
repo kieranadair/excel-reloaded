@@ -1,6 +1,6 @@
 Repeatable five-clean streak rewards
 
-Status: Implemented in source 2026-12-13; publication/user checks pending.
+Status: Implemented, published and owner-approved in the closed online-delivery round.
 
 Context
 The owner prefers frequent, understandable arcade rewards over escalating
@@ -31,8 +31,7 @@ streak may remain a statistic. Remove multiplier statistics and ranked tiers.
 Consequences and supersession
 For the coming implementation this replaces ADR0002's score multiplier and
 5/10/20 reward ladder, ADR0006's ranked streak-category progression, and
-multiplier-increase signature triggers in ADR0008. Those describe the current
-accepted release until this change is delivered. Keep the game playable while
+multiplier-increase signature triggers in ADR0008. Those earlier rules are superseded by this implemented decision. Keep the game playable while
 planning. New scoring requires a new leaderboard/benchmark rules version;
 do not compare old multiplier scores with new fixed-bonus scores directly.
 No app code or deployment changed when this decision was recorded.

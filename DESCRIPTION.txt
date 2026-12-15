@@ -135,8 +135,7 @@ a fresh Enter follows the normal replay path. L
 opens the board from menus/results; no requests delay gameplay or replay.
 Unavailable service leaves local results playable. Anonymous summaries last
 30days for future benchmarks; top100 display rows persist until displaced or
-removed. Basic checks do not prove human play. Performance benchmark charts are implemented in source (ticket07), pending
-the owner migration/refresh and visual acceptance. The results panel compares
+removed. Basic checks do not prove human play. Performance benchmark charts are live. The results panel compares
 overall score, formulas, shortcuts and categories played that round. Charts
 use observed fixed-bin distributions, five shaded quintiles and a player
 marker, with estimated percentile/sample/window labels. Each comparison needs
@@ -150,54 +149,52 @@ revoked or exhausted naming access explains the failure before returning.
 Replay is blocked only during the bounded pending submission/qualification
 flow, never during gameplay.
 
-Computer battles (ticket08, source implemented; owner acceptance pending)
-Multiplayer > Computer opponent runs locally with no room service, submissions
-or solo-history writes. Fresh character selection starts a three-second
-countdown. Each player independently works through the same versioned ordered
-schedule, including prepared scenarios/sheets. There is no battle timer;
+Battle Mode
+Choose a local computer opponent or share a private two-seat friend link.
+Choose single battle, best-of-three or best-of-five; defaultthree. Characters
+are cosmetic. Each battle begins with full1000health and a shared3second
+countdown. Players independently follow the same versioned ordered challenge
+schedule, including prepared scenarios/sheets. No overall battle timer;
 normal prompt deadlines, recovery and success hold remain. The computer uses
-one varied timing/error profile, with no health advantage or difficulty menu.
-Health starts1000. Quick/ordered/formula completions deal15/25/40, with+5clean
-and+40each five-clean group; mistakes/timeouts clear progress without direct
-health loss. Incoming damage does not interrupt input. First knockout wins.
-The top arena preserves avatars on their own sides; the solo-proportioned
-workbench sits below beside six non-scrolling shared-progress rows. Offscreen
-rival progress appears as a relative +/-n inline. Battle results and temporary
-computer wins/losses stay in this visit. Fresh Enter reopens character selection;
-Esc returns to title. No score contribution to shared rankings/benchmarks.
-Themed rings are not scheduled in this first CPU slice. Ticket09 adds tailored
-travelling special extensions/contact callouts. Ticket11 adds formats/series;
-this ticket delivers single battles. Friend links remain disabled until ready.
+one varied timing/error profile without health advantage or difficulty menu.
+Quick/ordered/formula completions deal15/25/40damage, plus5clean and40for each
+five-clean group, bounded by combat rules. Misses/timeouts clear clean progress
+without direct health loss. Incoming damage never interrupts input.
+Solo/computer gameplay is independent of room service and never submits battle
+scores to solo rankings/history. Human/computer win/loss counts last this visit.
 
-Battle Mode: every five clean completions extends the selected character's
-signature across the arena, with a battle callout and damage at contact.
-Knockout finishes with the winner charging and the loser spinning offscreen
-before results. Normal hits leave both players' movement and input untouched.
-Equal-time lethal attacks draw: both fighters collide at centre and bounce
-back. DRAW! leaves wins/losses unchanged; Enter returns to character selection
-for a rematch. Incorrect battle keys briefly show an X over the inputs.
+The top arena preserves each avatar on its own side, with own character left.
+The solo-proportioned sheet/input workbench sits below beside six shared
+progress rows without scrolling; offscreen rival progress appears as +/-n.
+Ordinary hits travel across the arena. Every five clean completions extends
+the character's original signature projectile, with message/damage at contact.
+Health authority resolves immediately; visual arrival does not decide outcome.
+KO finishes with winner charging and loser spinning offscreen before results.
+Equal-time lethal attacks draw: both collide at centre and bounce. Draws
+leave score/visit counts unchanged and replay the undecided slot. Incorrect
+battle keys briefly show an X over the inputs. No themed rings are scheduled.
 
-Friend battle preparation (not publicly enabled)
-Two-seat invitations, character/readiness setup and an authoritative shared
-challenge battle are implemented behind a service availability gate. Public
-Friend Link remains Coming Soon until series/reconnection/release tickets11/12.
-Each player sees their own avatar left. Keys light locally; a temporary room
-referee owns deadlines, health and knockout. No key stream, account, lobby,
-bot takeover or solo ranking submission. Setup guide08 covers local preview.
+Temporary series score sits between health bars, own score left. Every next
+battle resets health/clean progress and supplies a fresh shared deck. Only
+completed battles count; series completion adds no separate record. CPU Enter
+continues/Fight again with current characters/format. C changes player;
+Escape from character selection returns to format choice.
+Friends both press Enter when ready, including between battles/rematches.
+Fight again keeps the same seats, connection, characters and format. C changes
+player; host F may change format after a series, clearing both readiness flags.
+Character changes clear own readiness. No saved battle history or accounts.
 
-Battle series
-Choose single, best-of-three or best-of-five before a battle, defaultthree.
-CPU and private friend battles share series rules. Score sits between health
-bars, own score left. Draws leave score unchanged. Each next battle resets
-health and uses a fresh shared deck; visits count completed battles only.
-CPU Enter continues/Fight again with current characters/format; C changes
-player, with Escape in character selection returning to format choice.
-Both friends Enter between battles; Fight again retains seats/connection and
-characters/format. C changes player; host F changes format after a series.
-Public friend battles remain disabled until12. No saved battle history.
-
-Friend transport recovery allows ten seconds while battle authority continues.
-After confirmed departure the rival freezes; the remaining player finishes
-that battle and wins the series by forfeit. Completed battles alone count.
-Explicit Escape quits immediately; service failure records no unfinished
-result. Public links require the owner activation in setup guide09.
+Public friend authority
+SQLite-backed Durable Objects own room health, schedule, deadlines and results.
+Keys light locally; browsers send sequenced miss/completion claims, not raw key
+logs or client-owned health. No lobby, bot takeover, chat or spectators.
+Invitations expire30min; idle started rooms5min; all rooms4h. Request/message/
+room caps and the Workers Free quota fail closed; guide09 covers operations.
+Ten seconds of reconnect grace follows detected loss; authority also detects
+silent transports with a12second heartbeat lease. Same open-page capability
+restores the seat and clears held/pending keys. Closing/reloading loses it.
+Confirmed departure freezes only that rival; the remaining player finishes
+the existing battle then wins the series by forfeit. Between battles no new
+battle is invented; both gone purges without winner. Escape quits immediately.
+Service failure records no unfinished result; completed results are retained.
+Owner approved this round. Future visual uplift requires a separate ticket set.

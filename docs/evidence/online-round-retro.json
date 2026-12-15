@@ -1,0 +1,32 @@
+{
+  "round": "Online deployment, anonymous results and friend battles",
+  "status": "Closed; owner approved all; future visual uplift separate",
+  "archiveSource": "afd802bd07be143f2eb13e82bb0e01355723bd86",
+  "whatWorked": [
+    "Shared pure combat/series authority plus focused event/clock tests",
+    "Independent reviews found stale-socket, outage and heartbeat defects",
+    "Bounded two-client live verification caught a real join-body forwarding bug without browser automation",
+    "Free-only configuration and preserved solo recovery boundaries"
+  ],
+  "proposedImprovements": [
+    {
+      "priority": 1,
+      "proposal": "Use a small bounded opt-in live create/join/socket smoke before declaring an online release ready; keep visual checks with owner by default",
+      "reason": "Green CI and enabled:true did not catch consumed-body join503; the zero-byte request regression is now implemented",
+      "state": "proposal, not implemented"
+    },
+    {
+      "priority": 2,
+      "proposal": "Keep documentation-only changes from deploying or pruning release artifacts while retaining cheap documentation hygiene checks",
+      "reason": "A documentation run pruned the recovery artifact named in the owner guide before it was pinned",
+      "state": "proposal, not implemented"
+    },
+    {
+      "priority": 3,
+      "proposal": "Validate the complete short checkpoint and stop on failed checks before committing; derive current deployment instructions from durable evidence",
+      "reason": "Checkpoint size guard already exists and works; repeated oversized drafts and stale planning text wasted work",
+      "state": "workflow lesson; no new automated check proposed"
+    }
+  ],
+  "verificationBoundary": "Owner accepted the round without further visual checks; no claim of visual, keyboard-feel or audio verification; live-check exception does not change standing rules"
+}

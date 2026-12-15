@@ -1,7 +1,6 @@
 Solo rankings and lightweight battle series
 
-Status: Series/visit counters implemented in11. Reconnect/forfeit implemented in12; public friend capability awaits owner
-Free-plan verification and activation through guide09.
+Status: Series, reconnect/forfeit and public activation implemented and owner-approved.
 
 Context
 Untimed battles should feel like friendly fighting-game contests, without

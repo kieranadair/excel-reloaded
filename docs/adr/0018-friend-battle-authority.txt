@@ -1,7 +1,7 @@
 Private friend rooms share combat authority
 
-Status: Authority, series and reconnect/forfeit implemented through ticket12.
-Public capability awaits owner Free-plan verification and guide09 activation.
+Status: Public authority, series and reconnect/forfeit implemented and owner-approved.
+Owner verified Workers Free; SQLite binding and migration are deployed.
 
 One SQLite-backed Durable Object owns each anonymous two-seat invitation.
 A separate admission object bounds new rooms to128/day and4/minute32/hour per
@@ -42,9 +42,9 @@ Cleanup/resource failure never creates a winner. Store no durable battle
 history; admission digests purge daily and room state purges at expiry.
 
 Ticket11 adds series/rematches. Ticket12 adds reconnect/forfeit semantics,
-additional public controls and final Free-plan verification. Public configuration
-has no room binding/enabling flag. Separate local-only wrangler.friend.jsonc
-has no D1/shared-results binding and is not used by main publishing.
+additional public controls and final Free-plan verification. Production now has the SQLite room binding/enabled flag. Separate local-only
+wrangler.friend.jsonc has no D1/shared-results binding and is not used by main
+publishing. Guide09 records the approved Free-only activation.
 
 Ticket12 departure and release boundary
 A socket close starts a persisted ten-second grace deadline. Alarms advance
@@ -60,7 +60,7 @@ bounds join/socket requests by daily global and short-lived network buckets.
 Hibernating automatic ping/pong detects dead browser transports without a
 permanent authority loop. Completed results settle once even after reconnect.
 Guide09 supplies exact owner activation, Free-plan check and flag rollback.
-Production config stays unbound until that owner step; no agent provisioning.
+Production binding is active following owner Free confirmation and checked deployment.
 After activation a restore must retain a checked source exporting BattleRoom;
 incompatible old solo-only artifacts are refused rather than deleting state.
 

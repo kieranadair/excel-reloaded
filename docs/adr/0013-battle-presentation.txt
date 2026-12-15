@@ -1,6 +1,6 @@
 Battle presentation preserves the solo workbench
 
-Status: Prototype approved by owner, 2026-12-13; production integration pending.
+Status: Implemented, published and owner-approved in the closed online-delivery round.
 
 Context
 Comparison of several throwaway layouts showed the owner preferred a shared

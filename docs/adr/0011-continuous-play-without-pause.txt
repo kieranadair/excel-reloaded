@@ -1,6 +1,6 @@
 Continuous play without pause
 
-Status: Implemented in source 2026-12-13; publication/user checks pending.
+Status: Implemented, published and owner-approved in the closed online-delivery round.
 
 Context
 During battle planning the owner removed pause globally, including solo.
@@ -13,7 +13,7 @@ time continue while the tab is hidden or unfocused. Returning does not grant
 a resume countdown. Clear held keys on focus loss to avoid stuck chords.
 Closing the page does not imply the game keeps executing locally or that a
 recoverable session exists. Battle authority can continue independently;
-waiting, reconnection and bot details remain a separate open decision.
+waiting, reconnection and departure follow ADR0014/0018; no bot takeover.
 
 Consequences and supersession
 This replaces the gameplay pause/focus/resume clauses of ADR0002, ADR0004
@@ -22,4 +22,4 @@ Do not change initial countdown, scoring, or music/sound preferences by
 inference. Hidden rendering may still suspend to save resources; elapsed
 gameplay time must be reconciled on return. Hidden audio and results reveal
 presentation policy should be specified explicitly when implementing this.
-The previously published release still uses pause until this source is deployed.
+Current runtime uses continuous gameplay time; no gameplay pause remains.

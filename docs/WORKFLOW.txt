@@ -70,3 +70,10 @@ Use git show COMMIT:path to inspect a specific old artifact. Restore into
 Closed curriculum and arcade-polish source: Git f0a633b, under their named
 .scratch/ features. Current behaviour/decisions are captured in ADR0006/0007,
 DESCRIPTION/GLOSSARY and curriculum-paths.json; candidate lists were suggestions.
+
+Closed online delivery: Git afd802b retains the accepted spec, wayfinder,
+15implementation tickets and research under .scratch/online-play/ and
+.scratch/online-implementation/. Current behaviour is in DESCRIPTION.txt;
+ADRs0009–0018 record decisions, setup01–09 operations, release.json approval.
+Live friend verification and the empty-body join regression are recorded in
+friend-battle-release.json. No visual/browser checks were claimed.

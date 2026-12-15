@@ -1,6 +1,7 @@
 Public online delivery plan
 
-Status: Scope accepted 2026-12-13; specification and implementation pending.
+Status: All delivery stages implemented, published and owner-approved.
+Additional visual uplift belongs to a separate future ticket set.
 Decisions: ADR0009–0014. Working constraints: WORKING_RULES.txt.
 
 Delivery
@@ -13,8 +14,8 @@ One specification, three stages, each leaving a playable release:
 
 Keep solo and local computer play independent of online service availability.
 Hard A$20–25 monthly ceiling: no paid overage or automatic paid expansion.
-Owner account/domain/plan checks and infrastructure configuration belong to
-future implementation, not this planning acceptance.
+Owner confirmed Workers Free. D1 results and SQLite friend-room bindings are
+active. Custom domain remains deferred; current workers.dev address is accepted.
 
 Owner configuration artifacts
 Provide separate, detailed TXT guides for actual deployment/configuration and
@@ -40,6 +41,6 @@ verified 2026-12-13; official subtitles end at 01:27:45.
 
 Publication accepted2026-12-14
 Public solo: https://excel-reloaded.kieran-adair.workers.dev/ . Owner confirmed
-round/bonus/history checks and repository recovery pin49267804910. Use this
+round/bonus/history checks and local history. Current recovery pin is in docs/evidence/release.json. Use this
 workers.dev address for now; custom domain deferred until remaining tickets
 are complete. Exact deployment/acceptance evidence: docs/evidence/release.json.

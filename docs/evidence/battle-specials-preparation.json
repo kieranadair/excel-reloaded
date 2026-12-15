@@ -47,5 +47,10 @@
       "deploy": "success",
       "publishStep": "success"
     }
+  },
+  "roundApproval": {
+    "quote": "That\u2019s ok. We\u2019ll close this round for now, and handle additional visual uplift in a separate set of tickets. All approved.",
+    "scope": "Entire online-delivery implementation round",
+    "verification": "Owner approval; two scripted live service clients and automated checks recorded separately; no agent visual/keyboard/audio verification"
   }
 }
