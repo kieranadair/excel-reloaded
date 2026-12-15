@@ -1,3 +1,5 @@
+import type { SeriesFormat } from '../game/battle-series';
+import type { CharacterId } from './character';
 import { battlePosition, createBattle, type BattleState, type BattleSide } from '../game/battle';
 import { BATTLE_SCHEDULE_VERSION } from '../game/battle-schedule';
 import { roundReducer } from '../game/round';
@@ -72,4 +74,27 @@ export function createFriendChannel(first: FriendSnapshot, send: (message: Frien
     },
   };
   return channel;
+}
+
+
+export function createFriendSetup(bestOf: SeriesFormat) {
+  let sequence = 0;
+  let pending = 0;
+  let format = bestOf;
+  return {
+    get format() { return format; },
+    sent(nextSequence: number) { sequence = Math.max(sequence, nextSequence); },
+    receive(snapshot: FriendSnapshot) {
+      sequence = Math.max(sequence, snapshot.acknowledged);
+      const acknowledged = snapshot.acknowledged >= pending;
+      if (acknowledged) format = snapshot.format;
+      return { format, ready: acknowledged ? snapshot.ready[snapshot.side] : null };
+    },
+    message(snapshot: FriendSnapshot, type: 'ready' | 'configure' | 'format', characterId: CharacterId, nextFormat = format): FriendMessage {
+      sequence = Math.max(sequence, snapshot.acknowledged) + 1;
+      pending = sequence;
+      if (type === 'format') format = nextFormat;
+      return { type, sequence, version: BATTLE_SCHEDULE_VERSION, battleId: snapshot.series.battleId, characterId, bestOf: format };
+    },
+  };
 }

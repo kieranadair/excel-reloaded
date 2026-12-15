@@ -45,3 +45,15 @@ it('waits for authoritative prompt boundaries and restores late schedule windows
   const restored = createFriendChannel(JSON.parse(JSON.stringify(later)), () => {});
   expect(restored.initial.players[0].prompt.id).toBe(room.battle!.players[0].prompt.id);
 });
+
+it('keeps a pending host format through an older acknowledgement and a quick ready message', async () => {
+  const { createFriendSetup } = await import('./friend-battle');
+  const snapshot = roomSnapshot(joinFriendRoom(createFriendRoom(0, 81, 'host'), 1, 'guest')!, 0);
+  const setup = createFriendSetup(3);
+  setup.receive(snapshot);
+  const format = setup.message(snapshot, 'format', 'max-cells', 5);
+  expect(format).toMatchObject({ sequence: 1, bestOf: 5 });
+  expect(setup.receive(snapshot)).toEqual({ format: 5, ready: null });
+  const ready = setup.message(snapshot, 'ready', 'max-cells');
+  expect(ready).toMatchObject({ sequence: 2, bestOf: 5 });
+});

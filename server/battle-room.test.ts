@@ -173,16 +173,37 @@ it('requires both players between battles and keeps the same seats through a bes
 
 it('shows the host-selected format and clears readiness on changes without accepting mid-series format changes', () => {
   let room = joinFriendRoom(createFriendRoom(0, 81, 'host', 5), 1, 'guest')!;
-  const message = (type: 'ready' | 'configure', sequence: number, bestOf: 1 | 3 | 5) => ({ type, sequence, bestOf, battleId: 0, version: BATTLE_SCHEDULE_VERSION, characterId: 'max-cells' });
+  const message = (type: 'ready' | 'configure' | 'format', sequence: number, bestOf: 1 | 3 | 5) => ({ type, sequence, bestOf, battleId: 0, version: BATTLE_SCHEDULE_VERSION, characterId: 'max-cells' });
   expect(roomSnapshot(room, 1).format).toBe(5);
   room = roomMessage(room, 1, message('ready', 1, 5), 10).room;
-  room = roomMessage(room, 0, message('configure', 1, 1), 11).room;
+  room = roomMessage(room, 0, message('format', 1, 1), 11).room;
   expect(room.ready).toEqual([false, false]);
   expect(roomSnapshot(room, 1).format).toBe(1);
-  expect(roomMessage(room, 1, message('configure', 2, 3), 12).accepted).toBe(false);
+  expect(roomMessage(room, 1, message('format', 2, 3), 12).accepted).toBe(false);
   room = roomMessage(room, 0, message('ready', 2, 1), 13).room;
   room = roomMessage(room, 1, message('ready', 2, 1), 14).room;
   expect(room.battle!.phase).toBe('countdown');
   expect(room.series.bestOf).toBe(1);
-  expect(roomMessage(room, 0, message('configure', 3, 5), 15).accepted).toBe(false);
+  expect(roomMessage(room, 0, message('format', 3, 5), 15).accepted).toBe(false);
+});
+
+it('acknowledges stale guest setup without disconnecting or reverting the host format', () => {
+  let room = joinFriendRoom(createFriendRoom(0, 81, 'host'), 1, 'guest')!;
+  const setup = (type: 'ready' | 'configure' | 'format', sequence: number, bestOf: 1 | 3 | 5) => ({ type, sequence, bestOf, battleId: 0, characterId: 'max-cells', version: BATTLE_SCHEDULE_VERSION });
+  room = roomMessage(room, 0, setup('format', 1, 5), 10).room;
+  const stale = roomMessage(room, 1, setup('ready', 1, 3), 11);
+  expect(stale.accepted).toBe(true);
+  room = stale.room;
+  expect(room.format).toBe(5);
+  expect(room.ready).toEqual([false, false]);
+  const changed = roomMessage(room, 1, setup('configure', 2, 3), 12);
+  expect(changed.accepted).toBe(true);
+  room = changed.room;
+  room = roomMessage(room, 0, setup('ready', 2, 3), 13).room;
+  expect(room.format).toBe(5);
+  expect(room.ready).toEqual([false, false]);
+  room = roomMessage(room, 0, setup('ready', 3, 5), 14).room;
+  room = roomMessage(room, 1, setup('ready', 3, 5), 15).room;
+  expect(room.battle!.phase).toBe('countdown');
+  expect(room.series.bestOf).toBe(5);
 });

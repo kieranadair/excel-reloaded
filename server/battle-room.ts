@@ -46,7 +46,7 @@ function validMessage(value: unknown): value is FriendMessage {
   const message = value as Record<string, unknown>;
   if (!Number.isSafeInteger(message.sequence) || Number(message.sequence) <= 0 || Number(message.sequence) > friendLimits.maxSequence
     || message.version !== BATTLE_SCHEDULE_VERSION || !Number.isSafeInteger(message.battleId) || Number(message.battleId) < 0) return false;
-  if (message.type === 'ready' || message.type === 'configure') return Object.keys(message).length === 6 && characterIds.includes(message.characterId as CharacterId) && seriesFormats.includes(message.bestOf as SeriesFormat);
+  if (message.type === 'ready' || message.type === 'configure' || message.type === 'format') return Object.keys(message).length === 6 && characterIds.includes(message.characterId as CharacterId) && seriesFormats.includes(message.bestOf as SeriesFormat);
   return (message.type === 'complete' || message.type === 'miss') && Object.keys(message).length === 6
     && Number.isSafeInteger(message.index) && Number(message.index) >= 0 && typeof message.promptId === 'string' && message.promptId.length <= 120;
 }
@@ -60,16 +60,16 @@ export function roomMessage(room: FriendRoom, side: BattleSide, value: unknown, 
   if (traffic[side].count > friendLimits.messagesPerSecond || message.sequence !== room.sequences[side] + 1) return { room, accepted: false };
   let next = advanceFriendRoom(room, now);
   if (message.battleId !== next.series.battleId) return { room: next, accepted: false };
-  if (message.type === 'ready' || message.type === 'configure') {
+  if (message.type === 'ready' || message.type === 'configure' || message.type === 'format') {
     if (next.battle && next.battle.phase !== 'finished' || message.type === 'ready' && !next.seats[1]) return { room: next, accepted: false };
     next = { ...next, characters: [...next.characters], ready: [...next.ready] };
-    if (message.bestOf !== next.format) {
+    if (message.type === 'format') {
       if (side !== 0 || next.battle && next.series.winner === null) return { room: next, accepted: false };
+      if (message.bestOf !== next.format) next.ready = [false, false];
       next.format = message.bestOf;
-      next.ready = [false, false];
     }
     next.characters[side] = message.characterId;
-    next.ready[side] = message.type === 'ready';
+    next.ready[side] = message.type === 'ready' && message.bestOf === next.format;
     if (next.ready.every(Boolean)) {
       const series = next.battle ? nextSeriesBattle(next.series, next.format) : createBattleSeries(next.format);
       const seed = next.battle ? (Math.imul(next.seed, 1664525) + 1013904223) >>> 0 : next.seed;

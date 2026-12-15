@@ -4,7 +4,7 @@ import type { GamePrompt } from '../game/types';
 import type { CharacterId } from '../presentation/character';
 
 export type FriendMessage =
-  | ({ type: 'ready' } | { type: 'configure' }) & { sequence: number; version: string; battleId: number; characterId: CharacterId; bestOf: SeriesFormat }
+  | ({ type: 'ready' } | { type: 'configure' } | { type: 'format' }) & { sequence: number; version: string; battleId: number; characterId: CharacterId; bestOf: SeriesFormat }
   | { type: 'complete' | 'miss'; sequence: number; version: string; battleId: number; index: number; promptId: string };
 export interface FriendSnapshot {
   series: BattleSeries; format: SeriesFormat;

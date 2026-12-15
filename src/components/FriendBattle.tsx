@@ -4,7 +4,7 @@ import { ArcadeBackdrop } from './ArcadeBackdrop';
 import { ComputerBattle } from './ComputerBattle';
 import { ArcadeAvatar } from './ArcadeAvatar';
 import { characters, characterIds, type CharacterId } from '../presentation/character';
-import { createFriendChannel } from '../presentation/friend-battle';
+import { createFriendChannel, createFriendSetup } from '../presentation/friend-battle';
 import { BATTLE_SCHEDULE_VERSION } from '../game/battle-schedule';
 import type { FriendSnapshot } from '../shared/friend-battle';
 
@@ -14,8 +14,7 @@ export function FriendBattle({ invitation, bestOf, ...props }: Props) {
   const launchHeld = useRef(props.heldCodes);
   const [editing, setEditing] = useState(false);
   const [format, setFormat] = useState(bestOf);
-  const sequence = useRef(0);
-  const pendingReady = useRef(0);
+  const [setup] = useState(() => createFriendSetup(bestOf));
   const generation = useRef(-1);
   const [character, setCharacter] = useState(props.characterId);
   const [snapshot, setSnapshot] = useState<FriendSnapshot | null>(null);
@@ -70,16 +69,15 @@ export function FriendBattle({ invitation, bestOf, ...props }: Props) {
             const next = JSON.parse(event.data) as FriendSnapshot;
             if (next.type !== 'snapshot' || next.version !== BATTLE_SCHEDULE_VERSION || next.phase === 'expired') { fail(); return; }
             latest.current = next;
-            if (next.acknowledged >= pendingReady.current) {
-              ready.current = next.ready[next.side]; setReadySent(ready.current);
-            }
-            setFormat(next.format);
+            const selection = setup.receive(next);
+            if (selection.ready !== null) { ready.current = selection.ready; setReadySent(ready.current); }
+            setFormat(selection.format);
             setSnapshot(next);
             if (next.battle && next.characters.every(Boolean)) {
               if (active.current && generation.current === next.series.battleId) active.current.receive(next);
               else {
                 const created = createFriendChannel(next, message => {
-                  sequence.current = message.sequence;
+                  setup.sent(message.sequence);
                   connection?.send(JSON.stringify(message));
                 });
                 generation.current = next.series.battleId;
@@ -98,27 +96,24 @@ export function FriendBattle({ invitation, bestOf, ...props }: Props) {
     return () => { cancelled = true; connection?.close(); };
   }, [invitation]);
 
-  const configure = (type: 'configure' | 'ready', characterId = chosen.current, nextFormat = latest.current?.format ?? format) => {
+  const configure = (type: 'configure' | 'ready' | 'format', characterId = chosen.current, nextFormat = setup.format) => {
     const state = latest.current;
     if (!state || socket.current?.readyState !== WebSocket.OPEN || type === 'ready' && ready.current) return;
-    const nextSequence = Math.max(sequence.current, state.acknowledged) + 1;
-    sequence.current = nextSequence;
     ready.current = type === 'ready'; setReadySent(ready.current);
-    if (type === 'ready') pendingReady.current = nextSequence;
-    socket.current.send(JSON.stringify({ type, sequence: nextSequence, version: BATTLE_SCHEDULE_VERSION, battleId: state.series.battleId, characterId, bestOf: nextFormat }));
+    socket.current.send(JSON.stringify(setup.message(state, type, characterId, nextFormat)));
   };
   const changeFormat = () => {
     const state = latest.current;
     if (!state || state.side !== 0 || state.battle && state.series.winner === null) return;
-    const next = seriesFormats[(seriesFormats.indexOf(state.format) + 1) % seriesFormats.length];
-    setFormat(next); configure('configure', chosen.current, next);
+    const next = seriesFormats[(seriesFormats.indexOf(setup.format) + 1) % seriesFormats.length];
+    setFormat(next); configure('format', chosen.current, next);
   };
 
   useEffect(() => {
     if (channel && !failed && !editing) return;
     const held = new Set(heldKeys.current);
     const down = (event: KeyboardEvent) => {
-      if (event.code === 'Tab' || event.target instanceof HTMLElement && event.target.closest('.header-controls, .friend-invitation')) return;
+      if (event.code === 'Tab' || event.target instanceof HTMLElement && event.target.closest('.header-controls, .friend-invitation, .friend-format')) return;
       if (document.hidden || !document.hasFocus() || event.isComposing || event.repeat || held.has(event.code)) return;
       held.add(event.code); event.preventDefault();
       if (event.code === 'Escape' || failure.current && event.code === 'Enter') { props.onExit(false); return; }
