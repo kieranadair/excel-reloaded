@@ -1,0 +1,31 @@
+{
+  "ticket": "12 Reconnect, forfeit and public friend release",
+  "state": "Implemented; public activation requires owner guide09; production binding intentionally unchanged",
+  "implementationCommit": "31e70aa",
+  "reviewFixCommits": [
+    "73cb0ff",
+    "3e0af4d"
+  ],
+  "behavior": [
+    "Persisted10second same-seat reconnect grace;12second authority-observed silence detection",
+    "Authenticated replacement retires stale socket; both seats receive restored presence",
+    "Confirmed departure freezes only that seat; completed battle counted before series forfeit",
+    "Between-battle forfeit invents no battle; both gone purges without winner",
+    "Authority errors abort both seats with no unfinished result; completed results retained",
+    "Independent4second hibernating heartbeat and10second bounded pending-ack failure",
+    "Join/socket/daily/per-network/seat traffic limits; public Free-only activation and flag rollback guide",
+    "Compatible checked Worker required for restore after binding room class"
+  ],
+  "checks": {
+    "initialFull": "246 tests/29files, tools/assets/TS/root and prefix artifact checks passed",
+    "reviewFixes": "19 focused lifecycle/transport tests and TypeScript passed",
+    "reviews": {
+      "spec": "Clear after fixes",
+      "standards": "Clear after fixes"
+    },
+    "browser": "Not performed; owner-owned",
+    "provider": "No provisioning or account changes; production/public binding absent"
+  },
+  "ownerGuide": "docs/setup/09-PUBLIC-FRIEND-BATTLES.txt",
+  "acceptance": "Pending owner activation and short two-player play-through"
+}

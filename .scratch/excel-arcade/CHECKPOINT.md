@@ -1,28 +1,30 @@
 # EXCELRELOADED resume
 
-11 PUBLISHED3d2ddd2/run49452909371:241tests/29files, fullcheck and deploy passed.
-Both reviews clear afterfix9cbb49c (concurrent format/readiness races).
-CPU series live; owner visual check pending. Friends remain gated until12;
-live /api/battle/status enabled:false. No browser verification by agent.
-Next12reconnect/forfeit/public activation; create ticket from approved spec.
-No provider/account/config change for11. Keep Free/hard caps, no bot takeover.
-11 ticket/evidence: .scratch/online-implementation/issues/11-battle-series.md,
-docs/evidence/battle-series-preparation.json and release.json. ADR0014 updated.
+12 implemented31e70aa; review fixes73cb0ff/3e0af4d. Both reviews clear.
+Initial fullcheck246tests/29files +tools/assets/TS/root/prefix passed;
+19focused lifecycle/transport tests+TS after fixes. Publication pending at capture.
+PUBLIC FRIENDS STILL DISABLED/unbound. No provider/account provisioning.
+Next OWNER: docs/setup/09-PUBLIC-FRIEND-BATTLES.txt verifies Free plan, pins a
+friend-capable retained checked run, adds BATTLE_ROOMS SQLite binding+battle-v1
+migration+FRIEND_BATTLES_ENABLED=true to production config, normalCIdeploy.
+No new secret/D1 change. Guide includes exact rollback flag and short checks.
+12 issue/evidence: .scratch/online-implementation/issues/12-battle-reconnect-release.md;
+docs/evidence/friend-battle-release.json. Browser/owner acceptance pending.
 
-battle-series reducer1/3/5 default3, settled once, draws score unchanged.
-ComputerSeries retains rival, fresh battle/deck on Enter; C after series setup.
-FriendRoom series/format/battleId; both ready start fresh health/deck/countdown.
-Same seats/socket/capabilities through rematch. Host-only explicit format op;
-changes clear both ready, character changes clear own ready. Stale setup gets
-ACK/unready rather than disconnect; createFriendSetup preserves pendingformat.
-Claims carry continuous sequence+battleId. Channel per-generation; actual held
-keys cross transitions to avoid Enter leaks/false blocked confirmations.
-Guide08 local preparation only. Only wrangler.friend.jsonc has room binding;
-production wrangler unchanged. ADR0018 authority, DEVELOPMENT navigation.
-Worker lazy cosmetic PRNG/import regression retained. No saved battle history,
-accounts/lobby/bot takeover/solo-ranking writes.12 not implemented.
-14projectile parity accepted;13draw/miss not separately visually accepted.
+Room lifecycle:10s grace;12s silence lease from hibernating ping timestamps/
+last authenticated message. Reconnect retires own stale socket, broadcasts
+both seats, restores authoritative snapshot with no held/pending inputs.
+Heartbeat every4s independent of snapshot frequency. Missing claimACK10s/
+128pending fails no-result. Server error aborts BOTH seats; no fake forfeit.
+Confirmed departure freezes only that seat. Finish existing battle then
+series forfeit; between battles no invented win; both gone purges/no winner.
+Join/socket directory4096/day,20/min240/hour/digest; seat6/min60/room.
+128newrooms/day;4/min32/hour/digest. No bot takeover/accounts/key logs/history.
+Restore refuses old Worker without BattleRoom export after binding activation.
+
+11 published3d2ddd2/run49452909371 (241tests), CPU series1/3/5 default3.
+Temporary score; draws unchanged; same-connection ready/rematches.
 Public https://excel-reloaded.kieran-adair.workers.dev/
-Fallback run49291272719 retained; verify artifact before changing. RESULTS_SECRET
-underscore works; never inspect value. No D1 rollback. WORKING_RULES.txt applies:
-cheap checks, browsers owner/full-screen; Free hard A$20–25; Codex WEB; preserve assets.
+Old recovery49291272719 SOLO ONLY; guide09 replaces it before activation.
+RESULTS_SECRET underscore works; never inspect value. No D1 rollback.
+WORKING_RULES: cheap checks; browsers owner/fullscreen; Free hard A$20–25.

@@ -1,8 +1,8 @@
 # Reconnect, forfeit and public friend-battle release
 
 Type: implementation
-Status: ready-for-agent
-Completion: in progress
+Status: ready-for-human
+Completion: implemented; owner activation/acceptance pending
 Reference: ../../online-play/spec.md; ADR0014/0018
 
 Scope
@@ -21,3 +21,12 @@ Acceptance
 - Fresh authenticated snapshot repairs pending progress without replaying keys.
 - Owner config and browser acceptance are recorded separately; no agent browser
   work or provider provisioning. Public activation requires owner Free checks.
+
+## Results
+Initial full check246tests/29files plus tools/assets/TS/root and prefix audits.
+Review fixes73cb0ff/3e0af4d: stale sockets, presence broadcast, authority failure,
+silent-seat detection, independent heartbeat and bounded missing acknowledgements.
+19focusedtests+TypeScript pass; both independent reviews now clear.
+No agent browser checks or provisioning. Production still unbound/disabled.
+Follow docs/setup/09-PUBLIC-FRIEND-BATTLES.txt for Free check, recovery pin,
+exact binding/migration/flag configuration, public check and reversible gate.
