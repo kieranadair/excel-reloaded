@@ -1,27 +1,10 @@
-FRIEND BATTLES — TICKETS10/11 LOCAL PREPARATION
+LOCAL FRIEND-BATTLE REFERENCE — TICKETS10–12
 
-Current boundary
-Friend-room source is implemented. Public production deliberately still shows
-FRIEND LINK / COMING SOON. Ticket11 adds series/rematches (implemented); ticket12 completes
-reconnection/forfeit and public release safeguards. Nothing needs changing in
-your Cloudflare dashboard for this ticket. Keep your existing RESULTS_SECRET,
-D1 bindings and GitHub configuration unchanged. No new secret is needed.
-
-What the new component does
-A Durable Object is one temporary referee for two connected players. It owns
-the challenge schedule, deadlines, health and knockout. It stores bounded
-state so Cloudflare can put the referee to sleep between messages, then wake
-it without losing the battle. The two browsers handle their own keys and
-visuals; they send small completion/miss claims, not key logs. Solo/computer
-play remains local and does not require this service.
-
-Files
-wrangler.jsonc remains the production config used by checked GitHub publishing.
-It has no BATTLE_ROOMS binding and no FRIEND_BATTLES_ENABLED flag.
-wrangler.friend.jsonc is a separate local-only preparation config. It defines
-one SQLite Durable Object class and enables the client capability locally.
-It has workers_dev:false, preview_urls:false, no custom route and no D1.
-Do not replace wrangler.jsonc or add these bindings to production yet.
+For public activation use09-PUBLIC-FRIEND-BATTLES.txt. Production remains
+gated until the owner Free-plan/configuration step. No new secret is needed.
+wrangler.friend.jsonc is LOCAL ONLY: different Worker name, no D1 or route.
+Do not copy it over wrangler.jsonc. A localhost link works on one computer;
+a public two-device link requires guide09.
 
 Optional local check, after installing Node22 and running npm ci
 1. From the repository folder run:
@@ -50,36 +33,14 @@ Optional local check, after installing Node22 and running npm ci
    .wrangler/. These test rooms are separate from production. Do not send
    tokens or local .wrangler data in chat.
 
-Not a test checklist for you to perform now. This is a reusable local reference;
-agent automated evidence covers the request/message and event/clock rules.
-A localhost link works only on the same computer. A public two-device link
-requires ticket12's approved deployment; changing hostname alone is insufficient.
 
-Failure and recovery
-If FRIEND LINK stays disabled locally, verify you used the separate config,
-not the standard Vite dev server: the latter has no room API. Rebuild/restart.
-A full/expired invitation or lost connection returns a no-result message;
-Enter returns to title. Create a fresh room for another preparation battle.
-Do not expect rejoin or forfeit handling until12. Series and Fight again on
-the same connection are implemented in11. A broken room never submits a solo score.
-If the browser blocks automatic clipboard copying, select/copy the link field.
-The link is an invitation; share it only with the intended friend. No chat,
-login, public lobby, spectator or computer takeover is supported.
+Reconnect/forfeit is implemented: ten seconds to restore the same open-page
+seat while battle continues; Escape quits immediately. Confirmed departure
+freezes the departed seat, then the remaining player finishes the battle and
+wins the series by forfeit. Between battles no new win is invented. Both gone
+purges without winner. Outages produce no unfinished result; completed results
+remain. Reloading/closing loses the page-only seat capability. No login,
+public lobby, spectator or bot takeover. Share links only with intended friends.
 
-Cloudflare verification for later public activation
-Official documentation rechecked2026-12-14:
-https://developers.cloudflare.com/durable-objects/platform/pricing/
-https://developers.cloudflare.com/durable-objects/best-practices/websockets/
-https://developers.cloudflare.com/durable-objects/api/alarms/
-Workers Free supports SQLite-backed Durable Objects. The published Free daily
-limits include100,000 requests,100,000 rows written and5million rows read.
-Free operations fail when allowances are exceeded; Paid has overage pricing.
-Hibernation avoids duration use while idle. The alarm runs only at a deadline,
-countdown, pending terminal timestamp or cleanup boundary, not every frame.
-Before12 activation, recheck the actual account/product plan as Free. Alerts
-are not hard caps. Never enable Paid, automatic upgrade or metered fallback.
-Current preparation limits:128 new rooms/day globally;4/minute32/hour per
-salted network digest; two seat sockets;12 messages/second/seat;1KB message;
-30min unused invitation;5min inactive started room;4h maximum room retention.
-These do not promise viral capacity. Quota exhaustion must leave static solo
-and computer battles playable. The final production guide belongs to12.
+These are optional reusable steps, not a new steep verification assignment.
+Agent request/message and event/clock evidence is in docs/evidence/.

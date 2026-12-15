@@ -207,3 +207,72 @@ it('acknowledges stale guest setup without disconnecting or reverting the host f
   expect(room.battle!.phase).toBe('countdown');
   expect(room.series.bestOf).toBe(5);
 });
+
+it('restores the same seat within ten seconds, then freezes a departed friend until the current battle completes', async () => {
+  const { roomConnection, quitFriendRoom } = await import('./battle-room');
+  let room = joinFriendRoom(createFriendRoom(0, 81, 'host'), 1, 'guest')!;
+  for (const side of [0, 1] as const) room = roomMessage(room, side, { type: 'ready', sequence: 1, version: BATTLE_SCHEDULE_VERSION, battleId: 0, bestOf: 3, characterId: 'max-cells' }, 2).room;
+  room = roomConnection(room, 1, false, 3202)!;
+  room = roomConnection(room, 1, true, 13201)!;
+  expect(room.departed).toEqual([false, false]);
+  expect(room.seats[1]).toBe('guest');
+  room = roomConnection(room, 1, false, 13202)!;
+  room = advanceFriendRoom(room, 23202);
+  expect(roomConnection(room, 1, true, 23202)).toBeNull();
+  expect(room.departed).toEqual([false, true]);
+  const frozen = room.battle!.players[1];
+  room = advanceFriendRoom(room, 33202);
+  expect(room.battle!.players[1]).toEqual(frozen);
+  expect(room.forfeit).toBeNull();
+  expect(room.battle!.health).toEqual([1000, 1000]);
+  room.battle!.health[1] = 20;
+  const round = room.battle!.players[0];
+  room = roomMessage(room, 0, { type: 'complete', sequence: 2, version: BATTLE_SCHEDULE_VERSION, battleId: 0, index: round.completions + round.timeouts, promptId: round.prompt.id }, 33402).room;
+  room = advanceFriendRoom(room, 33403);
+  expect(room.forfeit).toBe(0);
+  expect(room.series.score).toEqual([1, 0]);
+  expect(room.series.winner).toBeNull();
+  expect(quitFriendRoom(room, 0, 33404).abandoned).toBe(true);
+});
+
+it('commits explicit quit without inventing a battle, cleans up both departures, and bounds reconnect attempts', async () => {
+  const { roomConnection, quitFriendRoom, roomExpired } = await import('./battle-room');
+  let room = joinFriendRoom(createFriendRoom(0, 81, 'host'), 1, 'guest')!;
+  room = quitFriendRoom(room, 1, 10);
+  expect(room.forfeit).toBe(0);
+  expect(room.battle).toBeNull();
+  expect(room.series.score).toEqual([0, 0]);
+  expect(roomConnection(room, 1, true, 11)).toBeNull();
+  room = quitFriendRoom(room, 0, 12);
+  expect(room.forfeit).toBeNull();
+  expect(roomExpired(room, 12)).toBe(true);
+  room = createFriendRoom(0, 81, 'host');
+  for (let attempt = 0; attempt < 6; attempt++) room = roomConnection(room, 0, true, attempt)!;
+  expect(roomConnection(room, 0, true, 6)).toBeNull();
+  expect(roomConnection(room, 0, true, 60006)).not.toBeNull();
+});
+
+it('persists a socket loss and schedules the exact grace boundary across Durable Object restoration', async () => {
+  const { DatabaseSync } = await import('node:sqlite');
+  const { BattleRoom } = await import('./battle-object');
+  vi.useFakeTimers(); vi.setSystemTime(1000);
+  const db = new DatabaseSync(':memory:');
+  db.exec('CREATE TABLE battle_state(key TEXT PRIMARY KEY,value TEXT NOT NULL)');
+  const initial = joinFriendRoom(createFriendRoom(0, 81, 'host'), 1, 'guest')!;
+  db.prepare('INSERT INTO battle_state VALUES(?,?)').run('room', JSON.stringify(initial));
+  const send = vi.fn(); const setAlarm = vi.fn();
+  const socket = { readyState: 3, close: vi.fn(), send: vi.fn(), deserializeAttachment: () => ({ side: 1 }) };
+  const host = { readyState: 1, close: vi.fn(), send, deserializeAttachment: () => ({ side: 0 }) };
+  const context = { storage: {
+    sql: { exec: (sql: string, ...values: import('node:sqlite').SQLInputValue[]) => { const rows = db.prepare(sql).all(...values); return { toArray: () => rows }; } },
+    setAlarm: async (at: number) => { setAlarm(at); }, deleteAll: async () => {},
+  }, getWebSockets: () => [socket, host] } as unknown as ConstructorParameters<typeof BattleRoom>[0];
+  try {
+    await new BattleRoom(context).webSocketClose(socket as never, 1006);
+    expect(setAlarm).toHaveBeenLastCalledWith(11000);
+    expect(JSON.parse(send.mock.calls.at(-1)![0]).departed).toEqual([false, false]);
+    vi.setSystemTime(11000);
+    await new BattleRoom(context).alarm();
+    expect(JSON.parse(send.mock.calls.at(-1)![0])).toMatchObject({ departed: [false, true], forfeit: 0, battle: null });
+  } finally { db.close(); vi.useRealTimers(); }
+});

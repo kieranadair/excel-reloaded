@@ -57,3 +57,44 @@ it('keeps a pending host format through an older acknowledgement and a quick rea
   const ready = setup.message(snapshot, 'ready', 'max-cells');
   expect(ready).toMatchObject({ sequence: 2, bestOf: 5 });
 });
+
+it('discards unacknowledged inputs and held chords when rebuilding from an authoritative reconnect snapshot', () => {
+  let room = joinFriendRoom(createFriendRoom(0, 81, 'host'), 1, 'guest')!;
+  for (const side of [0, 1] as const) room = roomMessage(room, side, { type: 'ready', sequence: 1, version: BATTLE_SCHEDULE_VERSION, battleId: 0, bestOf: 3, characterId: 'max-cells' }, 2).room;
+  room = advanceFriendRoom(room, 3202);
+  const old = createFriendChannel(roomSnapshot(room, 0), () => {});
+  old.reduce(old.initial, { type: 'keyDown', code: 'ControlLeft' });
+  const sent: FriendMessage[] = [];
+  const restored = createFriendChannel(roomSnapshot(room, 0), message => sent.push(message));
+  expect(restored.initial.players[0].heldCodes).toEqual([]);
+  let state = restored.initial;
+  for (const key of state.players[0].prompt.keys) state = restored.reduce(state, { type: 'keyDown', code: key.code });
+  expect(sent[0]).toMatchObject({ sequence: 2 });
+});
+
+it('retries a lost socket for ten seconds, restores a snapshot, and never turns an outage into a forfeit', async () => {
+  const { vi } = await import('vitest');
+  const { createFriendConnection } = await import('./friend-connection');
+  vi.useFakeTimers();
+  const sockets: { readyState: number; onmessage: ((event: { data: string }) => void) | null; onclose: ((event: { code: number }) => void) | null; onerror: (() => void) | null; send: ReturnType<typeof vi.fn>; close: ReturnType<typeof vi.fn> }[] = [];
+  const snapshots = vi.fn(); const lost = vi.fn(); const failed = vi.fn();
+  const open = () => {
+    const socket = { readyState: 1, onmessage: null, onclose: null, onerror: null, send: vi.fn(), close: vi.fn() };
+    sockets.push(socket); return socket as unknown as WebSocket;
+  };
+  const snapshot = roomSnapshot(createFriendRoom(0, 81, 'host'), 0);
+  const connection = createFriendConnection(open, { snapshot: snapshots, lost, failed });
+  try {
+    sockets[0].onmessage!({ data: JSON.stringify(snapshot) });
+    sockets[0].onclose!({ code: 1006 });
+    expect(lost).toHaveBeenCalledOnce();
+    vi.advanceTimersByTime(500);
+    sockets[1].onmessage!({ data: JSON.stringify({ ...snapshot, revision: 1 }) });
+    expect(snapshots.mock.calls.at(-1)?.[1]).toBe(true);
+    sockets[1].onclose!({ code: 1006 });
+    vi.advanceTimersByTime(10000);
+    expect(failed).toHaveBeenCalledOnce();
+    expect(sockets.length).toBeLessThanOrEqual(7);
+    expect(connection.send({ type: 'quit', sequence: 1, version: BATTLE_SCHEDULE_VERSION, battleId: 0 })).toBe(false);
+  } finally { connection.close(); vi.useRealTimers(); }
+});

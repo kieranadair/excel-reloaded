@@ -31,7 +31,7 @@ export function createFriendChannel(first: FriendSnapshot, send: (message: Frien
     if (current && snapshot.acknowledged <= sequence && battlePosition(players[0]) === battlePosition(current.players[0]) && current.players[0].completions >= players[0].completions && current.players[0].errors >= players[0].errors && battle.phase !== 'finished') {
       players[0] = current.players[0];
     }
-    current = { ...battle, players, health: [battle.health[side], battle.health[other]], promptAt,
+    current = { ...battle, frozen: [battle.frozen[side], battle.frozen[other]], players, health: [battle.health[side], battle.health[other]], promptAt,
       winner: battle.winner === null ? null : battle.winner === side ? 0 : 1,
       attacks: battle.attacks.map(attack => ({ ...attack, side: attack.side === side ? 0 : 1 })) };
     for (const index of [...prompts.keys()]) if (index < snapshot.firstPrompt) prompts.delete(index);
@@ -83,6 +83,8 @@ export function createFriendSetup(bestOf: SeriesFormat) {
   let format = bestOf;
   return {
     get format() { return format; },
+    reset(snapshot: FriendSnapshot) { sequence = snapshot.acknowledged; pending = sequence; format = snapshot.format; },
+    quit(snapshot: FriendSnapshot): FriendMessage { return { type: 'quit', sequence: ++sequence, version: BATTLE_SCHEDULE_VERSION, battleId: snapshot.series.battleId }; },
     sent(nextSequence: number) { sequence = Math.max(sequence, nextSequence); },
     receive(snapshot: FriendSnapshot) {
       sequence = Math.max(sequence, snapshot.acknowledged);

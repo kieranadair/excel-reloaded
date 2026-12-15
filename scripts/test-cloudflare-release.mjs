@@ -59,3 +59,13 @@ test('restore pairs checked Worker code with the old assets and keeps current da
     assert.throws(() => restoreWorkerConfig(current, { ...previous, main: '../outside.ts' }, folder, 'dist'), /outside checkout/);
   } finally { rmSync(folder, { recursive: true, force: true }); }
 });
+
+test('refuses an older restore Worker that cannot retain the active Durable Object class', () => {
+  const folder = mkdtempSync(join(tmpdir(), 'excel-room-restore-'));
+  try {
+    mkdirSync(join(folder, 'server'));
+    writeFileSync(join(folder, 'server/worker.ts'), 'export default {}');
+    const current = { name: 'excel-reloaded', main: 'server/worker.ts', assets: {}, durable_objects: { bindings: [{ name: 'BATTLE_ROOMS', class_name: 'BattleRoom' }] } };
+    assert.throws(() => restoreWorkerConfig(current, current, folder, 'dist'), /friend-capable/);
+  } finally { rmSync(folder, { recursive: true, force: true }); }
+});

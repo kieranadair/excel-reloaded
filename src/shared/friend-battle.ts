@@ -5,9 +5,12 @@ import type { CharacterId } from '../presentation/character';
 
 export type FriendMessage =
   | ({ type: 'ready' } | { type: 'configure' } | { type: 'format' }) & { sequence: number; version: string; battleId: number; characterId: CharacterId; bestOf: SeriesFormat }
+  | { type: 'quit'; sequence: number; version: string; battleId: number }
   | { type: 'complete' | 'miss'; sequence: number; version: string; battleId: number; index: number; promptId: string };
 export interface FriendSnapshot {
   series: BattleSeries; format: SeriesFormat;
+  disconnectedAt: [number | null, number | null]; departed: [boolean, boolean];
+  forfeit: BattleSide | null; abandoned: boolean;
   type: 'snapshot'; revision: number; serverAt: number; startAt: number | null;
   phase: 'waiting' | 'countdown' | 'playing' | 'finished' | 'expired';
   side: BattleSide; acknowledged: number;
@@ -19,7 +22,7 @@ export interface FriendSnapshot {
 export const friendLimits = {
   invitationMs: 30 * 60_000, idleMs: 5 * 60_000, maxLifetimeMs: 4 * 60 * 60_000,
   messageBytes: 1024, maxSequence: 100_000, messagesPerSecond: 12,
-  minimumCompletionMs: 100,
+  minimumCompletionMs: 100, reconnectMs: 10_000, socketAttemptsPerMinute: 6, socketAttemptsPerRoom: 60,
 };
 export interface FriendBattleChannel {
   initial: BattleState;

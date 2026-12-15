@@ -156,3 +156,11 @@ message sequences plus battleId reject prior-battle progress. Finished results
 are settled once; both ready messages create a fresh schedule/countdown.
 FriendBattle changes its channel and arena only on a new battle generation.
 No public binding/activation or provider migration added by11.
+
+FRIEND RECONNECT / PUBLIC RELEASE (TICKET12)
+presentation/friend-connection.ts owns bounded socket recovery/heartbeat.
+FriendRoom departure deadlines freeze only a departed seat after ten seconds;
+forfeit is separate from completed-battle tally. Explicit quit is sequenced.
+Guide09-PUBLIC-FRIEND-BATTLES.txt is the owner activation/Free-plan gate.
+Production binding stays absent until owner configuration; restore refuses
+older sources unable to export the active BattleRoom class.

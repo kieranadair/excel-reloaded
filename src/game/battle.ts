@@ -20,6 +20,7 @@ export interface BattleState {
   attacks: BattleAttack[];
   attackSequence: number;
   computer: boolean;
+  frozen: [boolean, boolean];
   cpuRemainingMs: number;
   cpuMistake: boolean;
   cpuRandomState: number;
@@ -47,14 +48,14 @@ export function createBattle({ seed = Math.floor(Math.random() * 4294967296), pr
   const players: [RoundState, RoundState] = [makeRound(), makeRound()];
   const cpuRandomState = (seed ^ 0x7252AB19) >>> 0;
   return { phase: 'countdown', countdownMs: battleRules.countdownMs, elapsedMs: 0,
-    players, computer, health: [battleRules.health, battleRules.health], winner: null, outcome: null, attacks: [], attackSequence: 0,
+    players, computer, frozen: [false, false], health: [battleRules.health, battleRules.health], winner: null, outcome: null, attacks: [], attackSequence: 0,
     scheduleVersion: BATTLE_SCHEDULE_VERSION, promptAt: at, ...cpuPlan(players[1], cpuRandomState) };
 }
 
 export function battlePosition(round: RoundState) { return round.completions + round.timeouts - Number(round.phase === 'success'); }
 
 function updatePlayer(state: BattleState, side: BattleSide, event: RoundEvent): BattleState {
-  if (state.phase !== 'playing') return state;
+  if (state.phase !== 'playing' || state.frozen[side]) return state;
   const previous = state.players[side];
   const raw = roundReducer(previous, event);
   const round = { ...raw, promptSummaries: raw.promptSummaries.slice(-64), awards: raw.awards.slice(-64) };
@@ -126,7 +127,7 @@ function advanceBattle(state: BattleState, elapsedMs: number, deferEndpoint = fa
   while (remainingMs > 0 && next.phase === 'playing') {
     const cpuPlaying = next.computer && next.players[1].phase === 'playing';
     const boundary = (round: RoundState) => round.phase === 'success' ? round.successRemainingMs : round.promptRemainingMs;
-    const step = Math.min(remainingMs, boundary(next.players[0]), boundary(next.players[1]), cpuPlaying ? next.cpuRemainingMs : Infinity);
+    const step = Math.min(remainingMs, next.frozen[0] ? Infinity : boundary(next.players[0]), next.frozen[1] ? Infinity : boundary(next.players[1]), cpuPlaying ? next.cpuRemainingMs : Infinity);
     next = { ...next, elapsedMs: next.elapsedMs + step,
       cpuRemainingMs: cpuPlaying ? next.cpuRemainingMs - step : next.cpuRemainingMs };
     remainingMs -= step;

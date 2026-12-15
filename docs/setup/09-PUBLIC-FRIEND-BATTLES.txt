@@ -1,0 +1,110 @@
+PUBLIC FRIEND BATTLES — TICKET12
+
+What is ready
+The app supports private two-player links, temporary best-of1/3/5 series,
+same-connection rematches, ten-second reconnects and explicit quitting.
+The deployed source alone does not enable the public feature. This guide is
+the owner activation step. No new password, D1 migration or player login.
+Use your current workers.dev address; a custom domain can wait.
+
+1. Verify the hard budget boundary BEFORE editing configuration
+Open https://dash.cloudflare.com/ and select the account containing
+excel-reloaded. In the account sidebar open Workers & Pages, then Plans
+(the account's Workers subscription may also appear under Manage account >
+Billing > Subscriptions). Confirm Workers is FREE, not Paid. Durable Objects
+must use SQLite on the Free plan. Do not accept Upgrade, Paid or an automatic
+upgrade prompt. If the account is already Paid, stop: the application's own
+limits are not a billing cap. Tell me what the plan screen says, without
+sending credentials. Existing CF_FREE_PLAN_CONFIRMED=true is not a substitute
+for checking this before activating a new product.
+Official reference: https://developers.cloudflare.com/durable-objects/platform/pricing/
+Free daily allowances fail closed when exhausted; alerts do not cap spending.
+This design uses Free only. No paid fallback or capacity guarantee.
+
+2. Choose a recoverable source before activating
+In GitHub open kieranadair/excel-reloaded > Actions > Check. Select this
+completed ticket12 run. Confirm check and deploy are green and its
+cloudflare-static-<commit>-<run> artifact exists. Copy the numeric run ID from
+the browser URL, not an artifact ID. Open repository Settings > Secrets and
+variables > Actions > Variables. Edit CF_ACCEPTED_RUN_ID to that run ID.
+The older solo-only recovery pin cannot supply the new Durable Object class.
+The restore helper deliberately refuses incompatible Worker source rather
+than deleting your room namespace. This run is a recovery candidate; visual
+acceptance is still yours. The archive retention is30days; the publishing
+workflow retains the pinned archive when cleaning up other artifacts.
+
+3. Add the production binding and its first migration
+Open the repository's wrangler.jsonc in GitHub, click Edit (pencil).
+Keep every existing setting, especially RESULTS_DB, RESULTS_ENABLED, cron,
+Worker name and asset binding. Inside vars add:
+    "FRIEND_BATTLES_ENABLED": "true"
+Remember the comma after the existing RESULTS_ENABLED entry.
+At the root level add these two sibling properties, with commas between
+existing/new properties:
+    "durable_objects": {
+      "bindings": [{ "name": "BATTLE_ROOMS", "class_name": "BattleRoom" }]
+    },
+    "migrations": [{ "tag": "battle-v1", "new_sqlite_classes": ["BattleRoom"] }]
+The complete JSON must remain valid. Do not copy the local-only
+wrangler.friend.jsonc over production: it has a different name and no D1.
+Commit directly to main with message Enable Free friend battles.
+This authorizes your existing checked publishing workflow to create the
+SQLite-backed namespace and bind it to the SAME excel-reloaded Worker.
+It does not create another paid service or ask you to enter a database ID.
+Keep migration tag battle-v1 after it has deployed; do not rename/repeat it.
+
+4. Wait for the normal checked deployment
+GitHub > Actions > Check > newest run: check and deploy must both succeed.
+A failed deploy does not mean the new feature is active. If authorization
+fails, use your existing account-scoped Edit Cloudflare Workers API token
+as described in guide02; Durable Objects share Worker authorization. Never
+paste token values into chat or source. If Cloudflare asks for an upgrade,
+stop instead of upgrading.
+Open https://excel-reloaded.kieran-adair.workers.dev/api/battle/status .
+Expected: {"enabled":true}. If false, verify the published source contains the
+binding and flag above, then reload the game. Secrets entered in the dashboard
+are unrelated to this flag; RESULTS_SECRET remains unchanged.
+
+5. Short owner check in two browsers/devices
+Select BATTLE MODE > FRIEND LINK, choose format, share the generated link.
+Both choose characters and press Enter. Each sees itself on the left; health,
+series tally and same ordered patterns agree. Enter after a battle requires
+both ready; Fight again keeps the existing connection.
+Briefly disconnect one player's network, then restore it within ten seconds
+of the detected lost connection. The same seat should resume without stuck
+held keys. The battle keeps running. Reconnect credentials live only in that
+open page; refreshing/closing the page loses them. A shared invitation cannot
+replace a claimed seat. A third visitor is refused.
+Press ESC during play in one window to Quit immediately. The other finishes
+the current battle, then sees Friend quit. You win. Their excuses are still
+calculating. Only that completed battle affects the tally. Quitting between
+battles creates no extra battle. No computer takes over.
+If authority itself fails, expect Connection lost — no result recorded for
+unfinished play. Completed results are retained. Solo/computer stay available.
+Send a brief pass/fail report; no logs containing private capabilities needed.
+
+6. Disable friend mode quickly if needed
+Edit wrangler.jsonc vars.FRIEND_BATTLES_ENABLED to "false" and commit to main.
+Wait for the green Check/deploy; /api/battle/status must show enabled:false.
+Keep durable_objects and migrations intact: the gate blocks new requests;
+existing sockets/rooms finish or expire within their bounded lifetime.
+Do not delete the namespace, migration or D1 database for a feature rollback.
+For a full restore use guide03 and the friend-capable checked artifact from
+step2, retaining current bindings. The friend flag should remain false while
+recovering. D1 data/schema never roll back with assets.
+
+Limits and operating expectations
+128 new rooms/day globally,4/minute32/hour per salted network digest.
+4096 join/socket attempts/day globally;20/minute240/hour per digest.
+At most two live seats/sockets per room,6 socket connections/minute/seat,
+60 socket connections/seat over the room lifetime,12 messages/second/seat,
+1KB messages. Hibernating ping/pong checks connectivity without waking the
+referee for each heartbeat. Gameplay changes persist before broadcast.
+Unused links expire30min; inactive started rooms5min; all rooms4h maximum.
+A departed seat cannot return; a room with both gone is purged without winner.
+Daily admission digests purge at UTC midnight. No accounts, raw key logs,
+matchmaking, bot takeover or saved match history. Shared leaderboards stay solo.
+Free quotas can be reached before these application caps; friend mode can then
+be unavailable until allowances reset. A whole Worker quota outage can also
+interrupt result APIs; bundled solo/CPU gameplay does not depend on room APIs.
+Never enable Paid to work around a limit. Keep the hard A$20–25 project ceiling.

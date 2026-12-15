@@ -195,3 +195,9 @@ player, with Escape in character selection returning to format choice.
 Both friends Enter between battles; Fight again retains seats/connection and
 characters/format. C changes player; host F changes format after a series.
 Public friend battles remain disabled until12. No saved battle history.
+
+Friend transport recovery allows ten seconds while battle authority continues.
+After confirmed departure the rival freezes; the remaining player finishes
+that battle and wins the series by forfeit. Completed battles alone count.
+Explicit Escape quits immediately; service failure records no unfinished
+result. Public links require the owner activation in setup guide09.

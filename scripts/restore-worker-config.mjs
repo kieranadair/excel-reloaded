@@ -5,6 +5,9 @@ import { pathToFileURL } from 'node:url';
 
 export function restoreWorkerConfig(current, previous, sourceRoot, assetsRoot) {
   assert.equal(previous.name, current.name, 'Restore must target the same Worker name');
+  if (current.durable_objects?.bindings?.some(binding => binding.class_name === 'BattleRoom')) {
+    assert.ok(previous.main && existsSync(resolve(sourceRoot, 'server/battle-object.ts')) && /export\s*\{\s*BattleRoom\s*\}/.test(readFileSync(resolve(sourceRoot, previous.main), 'utf8')), 'Choose a checked friend-capable restore artifact; keep the existing room namespace and disable its flag for solo recovery');
+  }
   const result = { ...current, assets: { ...current.assets, directory: resolve(assetsRoot) } };
   if (previous.main) {
     const main = resolve(sourceRoot, previous.main);

@@ -1,7 +1,8 @@
 import { seriesFormats, type SeriesFormat } from '../src/game/battle-series';
-import type { DurableObjectState, WebSocket as WorkerSocket, WebSocketPair as WorkerPair } from '@cloudflare/workers-types';
+import type { DurableObjectState, WebSocketRequestResponsePair as WorkerAutoPair, WebSocket as WorkerSocket, WebSocketPair as WorkerPair } from '@cloudflare/workers-types';
 declare const WebSocketPair: typeof WorkerPair;
-import { advanceFriendRoom, createFriendRoom, joinFriendRoom, restoreFriendRoom, roomExpired, roomMessage, roomSnapshot, type FriendRoom } from './battle-room';
+declare const WebSocketRequestResponsePair: typeof WorkerAutoPair;
+import { advanceFriendRoom, createFriendRoom, joinFriendRoom, restoreFriendRoom, roomExpired, roomMessage, roomSnapshot, roomConnection, type FriendRoom } from './battle-room';
 import { friendResponse } from './friend-battle';
 import { friendLimits } from '../src/shared/friend-battle';
 import type { BattleSide } from '../src/game/battle';
@@ -13,6 +14,7 @@ export class BattleRoom {
   private room: FriendRoom | null = null;
   constructor(private ctx: DurableObjectState) {
     ctx.storage.sql.exec('CREATE TABLE IF NOT EXISTS battle_state (key TEXT PRIMARY KEY, value TEXT NOT NULL)');
+    if (typeof WebSocketRequestResponsePair !== 'undefined') ctx.setWebSocketAutoResponse(new WebSocketRequestResponsePair('ping', 'pong'));
     const stored = this.read<FriendRoom>('room');
     this.room = stored ? restoreFriendRoom(stored) : null;
   }
@@ -30,34 +32,36 @@ export class BattleRoom {
     const battle = this.room.battle;
     const boundary = battle?.phase === 'playing' && battle.health.some(health => health === 0) ? now + 1 : !battle ? this.room.createdAt + friendLimits.invitationMs
       : battle.phase === 'countdown' ? now + battle.countdownMs
-      : battle.phase === 'playing' ? now + Math.min(...battle.players.map(round => round.phase === 'success' ? round.successRemainingMs : round.promptRemainingMs))
+      : battle.phase === 'playing' ? now + Math.min(...battle.players.map((round, side) => battle.frozen[side] ? Infinity : round.phase === 'success' ? round.successRemainingMs : round.promptRemainingMs))
       : this.room.updatedAt + friendLimits.idleMs;
-    await this.ctx.storage.setAlarm(Math.max(now + 1, Math.min(boundary, this.room.createdAt + friendLimits.maxLifetimeMs, battle ? this.room.updatedAt + friendLimits.idleMs : Infinity)));
+    await this.ctx.storage.setAlarm(Math.max(now + 1, Math.min(this.room.abandoned ? now : Infinity, ...this.room.disconnectedAt.map((at, side) => at === null || this.room!.departed[side] ? Infinity : at + friendLimits.reconnectMs), boundary, this.room.createdAt + friendLimits.maxLifetimeMs, battle ? this.room.updatedAt + friendLimits.idleMs : Infinity)));
   }
   private broadcast() {
     if (!this.room) return;
     for (const socket of this.ctx.getWebSockets()) {
+      if (socket.readyState !== 1) continue;
       try { socket.send(JSON.stringify(roomSnapshot(this.room, (socket as unknown as SeatSocket).deserializeAttachment().side, Date.now()))); }
       catch { socket.close(1011, 'Battle unavailable'); }
     }
   }
   private async admit(request: Request) {
+    const access = new URL(request.url).pathname === '/internal/access';
     const now = Date.now();
     const day = Math.floor(now / 86_400_000);
-    let bucket = this.read<{ day: number; count: number; salt: string }>('admission');
+    let bucket = this.read<{ day: number; count: number; access: number; salt: string }>('admission');
     if (!bucket || bucket.day !== day) {
       this.ctx.storage.sql.exec('DELETE FROM battle_state');
-      bucket = { day, count: 0, salt: token() };
+      bucket = { day, count: 0, access: 0, salt: token() };
       this.write('admission', bucket);
     }
     const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(`${bucket.salt}:${request.headers.get('CF-Connecting-IP')}`));
-    const key = [...new Uint8Array(digest)].map(value => value.toString(16).padStart(2, '0')).join('');
+    const key = (access ? 'access:' : 'create:') + [...new Uint8Array(digest)].map(value => value.toString(16).padStart(2, '0')).join('');
     const admitted = this.ctx.storage.transactionSync(() => {
       const current = this.read<typeof bucket>('admission')!;
       const recent = this.read<number[]>(key) ?? [];
       const hour = recent.filter(time => now - time < 3_600_000);
-      if (current.count >= 128 || hour.length >= 32 || hour.filter(time => now - time < 60_000).length >= 4) return false;
-      this.write('admission', { ...current, count: current.count + 1 });
+      if (access ? (current.access ?? 0) >= 4096 || hour.length >= 240 || hour.filter(time => now - time < 60_000).length >= 20 : current.count >= 128 || hour.length >= 32 || hour.filter(time => now - time < 60_000).length >= 4) return false;
+      this.write('admission', { ...current, count: current.count + Number(!access), access: (current.access ?? 0) + Number(access) });
       this.write(key, [...hour, now]);
       return true;
     });
@@ -66,7 +70,7 @@ export class BattleRoom {
   }
   async fetch(request: Request): Promise<Response> {
     const action = new URL(request.url).pathname;
-    if (action === '/internal/admit') return this.admit(request);
+    if (action === '/internal/admit' || action === '/internal/access') return this.admit(request);
     if (action === '/internal/create' && !this.room) {
       const bestOf = Number(new URL(request.url).searchParams.get('bestOf') ?? 3);
       if (!seriesFormats.includes(bestOf as SeriesFormat)) return friendResponse('BATTLE_REQUEST', 400);
@@ -89,7 +93,10 @@ export class BattleRoom {
     const capability = protocols.find(value => /^seat\.[a-f0-9]{64}$/.test(value))?.slice(5);
     const side = this.room.seats.findIndex(value => value !== null && value === capability);
     if (!protocols.includes('excel-reloaded') || side < 0) return friendResponse('BATTLE_SEAT', 403);
-    if (this.ctx.getWebSockets().some(socket => (socket as unknown as SeatSocket).deserializeAttachment().side === side)) return friendResponse('BATTLE_SEAT_BUSY', 409);
+    if (this.ctx.getWebSockets().some(socket => socket.readyState === 1 && (socket as unknown as SeatSocket).deserializeAttachment().side === side)) return friendResponse('BATTLE_SEAT_BUSY', 409);
+    const connected = roomConnection(this.room, side as BattleSide, true, Date.now());
+    if (!connected) return friendResponse('BATTLE_SEAT_UNAVAILABLE', 410);
+    this.room = connected;
     const pair = new WebSocketPair();
     this.ctx.acceptWebSocket(pair[1]);
     pair[1].serializeAttachment({ side });
@@ -112,8 +119,13 @@ export class BattleRoom {
     }
     this.broadcast();
   }
-  webSocketClose(socket: WorkerSocket, code: number) {
+  async webSocketClose(socket: WorkerSocket, code: number) {
     if (code !== 1006) socket.close(code, 'Battle connection closed');
+    if (!this.room || code === 1011) return;
+    const side = (socket as unknown as SeatSocket).deserializeAttachment().side;
+    if (this.ctx.getWebSockets().some(other => other !== socket && other.readyState === 1 && (other as unknown as SeatSocket).deserializeAttachment().side === side)) return;
+    this.room = roomConnection(this.room, side, false, Date.now()) ?? this.room;
+    await this.save(); this.broadcast();
   }
   webSocketError(socket: WorkerSocket) { socket.close(1011, 'Battle unavailable'); }
   async alarm() {

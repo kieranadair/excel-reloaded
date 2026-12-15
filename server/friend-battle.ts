@@ -36,6 +36,9 @@ export async function handleFriendRequest(request: Request, env: FriendEnv): Pro
     const match = /^\/api\/battle\/rooms\/([^/]+)\/(join|socket)$/.exec(url.pathname);
     if (!match || !roomId.test(match[1]) || (match[2] === 'join' ? request.method !== 'POST' : request.headers.get('Upgrade')?.toLowerCase() !== 'websocket')) return friendResponse('BATTLE_REQUEST', 400);
     if (match[2] === 'join' && !await emptyBody(request)) return friendResponse('BATTLE_REQUEST', 400);
+    const directory = env.BATTLE_ROOMS!.get(env.BATTLE_ROOMS!.idFromName('directory'));
+    const admitted = await directory.fetch(new Request(`${url.origin}/internal/access`, { method: 'POST', headers: { 'CF-Connecting-IP': request.headers.get('CF-Connecting-IP') ?? 'unknown' } }));
+    if (!admitted.ok) return friendResponse('BATTLE_CAPACITY', 429);
     return await env.BATTLE_ROOMS!.get(env.BATTLE_ROOMS!.idFromName(match[1])).fetch(new Request(`${url.origin}/internal/${match[2]}`, request));
   } catch { return friendResponse('BATTLE_UNAVAILABLE'); }
 }
