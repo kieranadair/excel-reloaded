@@ -43,3 +43,7 @@ archive preservation. Pinned49464642351 was pruned by documentation run18365d3
 before owner pinned it. Retained replacement49464952686/artifact16843967577
 verified. Agent variable-edit403: owner must setCF_ACCEPTED_RUN_ID accordingly.
 No namespace provisioned/public capability stillfalse until successful publish.
+
+RESOLVED: owner corrected pin49464952686. Public activation published243dbd2/
+run49469621543, fullcheck248tests/29files and deploy successful. Live capability
+enabled:true. Owner browser acceptance pending; no further setup needed.

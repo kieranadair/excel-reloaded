@@ -1,6 +1,6 @@
 {
   "ticket": "12 Reconnect, forfeit and public friend release",
-  "state": "Source published; public friend capability disabled pending owner guide09",
+  "state": "Public friend capability enabled; owner browser acceptance pending",
   "implementationCommit": "31e70aa",
   "reviewFixCommits": [
     "73cb0ff",
@@ -45,5 +45,20 @@
       "expired": false
     },
     "verification": "GitHub job/artifact APIs and read-only capability HTTP request; no browser"
+  },
+  "ownerFreeConfirmation": "Owner confirmed Workers Free before activation",
+  "activation": {
+    "configurationCommit": "95738d2",
+    "publishedSource": "243dbd2b710942865af0daff16b3aa39caa5d7e0",
+    "runId": "49469621543",
+    "check": "success",
+    "deploy": "success",
+    "publishStep": "success",
+    "friendCapability": {
+      "enabled": true
+    },
+    "verification": "Read-only HTTP status and successful checked publication; no browser verification",
+    "recoveryPin": "49464952686",
+    "recoveryBlocker": "Earlier pruned archive pin replaced by owner; preservation passed"
   }
 }
