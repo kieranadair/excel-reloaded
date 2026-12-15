@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { CHARACTER_ENTRANCE_MS } from './round-config';
 import { createSession, sessionReducer } from './session';
 import { resultsPresentation } from './results';
 import { characterIds } from './character-selection';
@@ -11,7 +12,7 @@ const release = (code: string): RoundEvent => ({ type: 'keyUp', code });
 function choosePlayer() {
   let session = sessionReducer(createSession(), press('Enter'));
   session = sessionReducer(session, release('Enter'));
-  return sessionReducer(session, press('Enter'));
+  return sessionReducer(sessionReducer(session, press('Enter')), { type: 'tick', elapsedMs: CHARACTER_ENTRANCE_MS });
 }
 
 describe('arcade session journey', () => {
@@ -24,6 +25,8 @@ describe('arcade session journey', () => {
     expect(session.round.phase).toBe('ready');
     session = sessionReducer(session, release('Enter'));
     session = sessionReducer(session, press('Enter'));
+    expect(session.screen).toBe('entrance');
+    session = sessionReducer(session, { type: 'tick', elapsedMs: CHARACTER_ENTRANCE_MS });
     expect(session.screen).toBe('round');
     expect(session.round.phase).toBe('countdown');
     session = sessionReducer(session, { type: 'tick', elapsedMs: 2999 });
@@ -72,6 +75,7 @@ describe('arcade session journey', () => {
   it('returns from results to selection before a fresh countdown and resets the next round', () => {
     let session = choosePlayer();
     session = sessionReducer(session, release('Enter'));
+    if (session.screen === 'entrance') session = sessionReducer(session, { type: 'tick', elapsedMs: CHARACTER_ENTRANCE_MS });
     session = sessionReducer(session, { type: 'tick', elapsedMs: 96000 });
     expect(session.round.phase).toBe('results');
     session = sessionReducer(session, press('Enter'));
@@ -80,6 +84,8 @@ describe('arcade session journey', () => {
     expect(session.screen).toBe('selection');
     session = sessionReducer(session, release('Enter'));
     session = sessionReducer(session, press('Enter'));
+    expect(session.screen).toBe('entrance');
+    session = sessionReducer(session, { type: 'tick', elapsedMs: CHARACTER_ENTRANCE_MS });
     expect(session.round.phase).toBe('countdown');
     expect(session.round.timeouts).toBe(0);
     expect(session.round.roundRemainingMs).toBe(90000);
@@ -110,6 +116,7 @@ describe('arcade session journey', () => {
     session = sessionReducer(session, press('ArrowRight'));
     session = sessionReducer(session, release('ArrowRight'));
     session = sessionReducer(session, press('Enter'));
+    session = sessionReducer(session, { type: 'tick', elapsedMs: CHARACTER_ENTRANCE_MS });
     session = sessionReducer(session, { type: 'tick', elapsedMs: 900 });
     session = sessionReducer(session, press('ArrowRight'));
     expect(session.characterId).toBe('rhea-decksheet');
@@ -148,6 +155,7 @@ describe('arcade session journey', () => {
     session = sessionReducer(session, release('Enter'));
     session = sessionReducer(session, press('Enter'));
     session = sessionReducer(session, release('Enter'));
+    if (session.screen === 'entrance') session = sessionReducer(session, { type: 'tick', elapsedMs: CHARACTER_ENTRANCE_MS });
     session = sessionReducer(session, { type: 'tick', elapsedMs: 96000 });
     expect(session.characterId).toBe('nia-array');
     session = sessionReducer(session, press('Enter'));
@@ -165,8 +173,11 @@ describe('arcade session journey', () => {
     expect(session.characterId).toBe(characterId);
     session = sessionReducer(session, release('Enter'));
     session = sessionReducer(session, press('Enter'));
+    expect(session.screen).toBe('entrance');
+    session = sessionReducer(session, { type: 'tick', elapsedMs: CHARACTER_ENTRANCE_MS });
     expect(session.round.phase).toBe('countdown');
     session = sessionReducer(session, release('Enter'));
+    if (session.screen === 'entrance') session = sessionReducer(session, { type: 'tick', elapsedMs: CHARACTER_ENTRANCE_MS });
     session = sessionReducer(session, { type: 'tick', elapsedMs: 96000 });
     expect(session.round.phase).toBe('results');
     expect(session.characterId).toBe(characterId);
@@ -204,6 +215,7 @@ it('shows a one-second explosion and two-second count-up while freezing earned s
   session = sessionReducer(session, release('Enter'));
   session = sessionReducer(session, press('Enter'));
   session = sessionReducer(session, release('Enter'));
+  session = sessionReducer(session, { type: 'tick', elapsedMs: CHARACTER_ENTRANCE_MS });
   session = sessionReducer(session, { type: 'tick', elapsedMs: 3000 });
   for (const code of ['ControlLeft', 'ShiftLeft', 'Digit5']) session = sessionReducer(session, press(code));
   session = sessionReducer(session, { type: 'tick', elapsedMs: 90000 });
@@ -263,6 +275,7 @@ it('records completed solo results once and preserves best across the last 20 ro
   for (let round = 0; round < 22; round++) {
     enter();
     session = sessionReducer(session, release('Enter'));
+    session = sessionReducer(session, { type: 'tick', elapsedMs: CHARACTER_ENTRANCE_MS });
     session = sessionReducer(session, { type: 'tick', elapsedMs: 3000 });
     if (round === 0) for (const key of ['ControlLeft', 'ShiftLeft', 'Digit5']) session = sessionReducer(session, press(key));
     session = sessionReducer(session, { type: 'tick', elapsedMs: 3500 });
@@ -339,4 +352,50 @@ it('returns a published Hall of Fame visit to the same completed result without 
   expect(session.screen).toBe('selection');
   session = sessionReducer(session, press('Enter'));
   expect(session.screen).toBe('selection');
+});
+
+it('presents the selected character before starting a fresh full countdown', () => {
+  let session = sessionReducer(createSession(), press('Enter'));
+  session = sessionReducer(session, release('Enter'));
+  session = sessionReducer(session, press('Enter'));
+  expect(session.screen).toBe('entrance');
+  expect(session.roundId).toBe('');
+  session = sessionReducer(session, release('Enter'));
+  session = sessionReducer(session, press('ArrowRight'));
+  session = sessionReducer(session, press('Enter'));
+  session = sessionReducer(session, { type: 'tick', elapsedMs: 3399 });
+  expect(session.screen).toBe('entrance');
+  expect(session.characterId).toBe('max-cells');
+  expect(session.round.score).toBe(0);
+  session = sessionReducer(session, { type: 'tick', elapsedMs: 1 });
+  expect(session.screen).toBe('round');
+  expect(session.roundId).not.toBe('');
+  expect(session.round.countdownRemainingMs).toBe(3000);
+  expect(session.round.roundRemainingMs).toBe(90000);
+  session = sessionReducer(session, { type: 'tick', elapsedMs: 2999 });
+  expect(session.round.phase).toBe('countdown');
+  session = sessionReducer(session, { type: 'tick', elapsedMs: 1 });
+  expect(session.round.phase).toBe('playing');
+  expect(session.round.roundRemainingMs).toBe(90000);
+  expect(session.round.completions).toBe(0);
+  expect(session.round.errors).toBe(0);
+});
+
+it('keeps the entrance visible on focus return and never spends countdown time on it', () => {
+  let session = sessionReducer(createSession(), press('Enter'));
+  session = sessionReducer(session, release('Enter'));
+  session = sessionReducer(session, press('Enter'));
+  session = sessionReducer(session, { type: 'tick', elapsedMs: 1000 });
+  session = sessionReducer(session, { type: 'blur' });
+  session = sessionReducer(session, { type: 'tick', elapsedMs: 60000 });
+  expect(session.screen).toBe('entrance');
+  expect(session.entranceElapsedMs).toBe(1000);
+  session = sessionReducer(session, { type: 'focus' });
+  session = sessionReducer(session, press('Escape'));
+  expect(session.screen).toBe('entrance');
+  session = sessionReducer(session, { type: 'tick', elapsedMs: 60000 });
+  expect(session.screen).toBe('round');
+  expect(session.round.phase).toBe('countdown');
+  expect(session.round.countdownRemainingMs).toBe(3000);
+  expect(session.round.roundRemainingMs).toBe(90000);
 });

@@ -16,7 +16,7 @@ import { CommandPanel } from './components/CommandPanel';
 import { ResultsScreen } from './components/ResultsScreen';
 import { createCharacterReactions, type CharacterReaction } from './presentation/character-reactions';
 import { createAnnouncer, type AnnouncerCallout } from './presentation/announcer';
-import { CharacterEntrance, SELECTION_FADE_MS, type CharacterOrigin } from './components/CharacterEntrance';
+import { CharacterEntrance, type CharacterOrigin } from './components/CharacterEntrance';
 import { ArcadeBackdrop } from './components/ArcadeBackdrop';
 import { advanceBackground, backgroundRenderLimits, type BackgroundSelection, type BackgroundReaction } from './presentation/backgrounds';
 import { StreakProgress } from './components/StreakProgress';
@@ -24,7 +24,8 @@ import { AnimatedScore } from './components/AnimatedScore';
 import { createArcadeAudio } from './presentation/audio';
 import { loadSoloHistory, saveSoloHistory } from './presentation/solo-history-storage';
 import type { LeaderboardSnapshot } from './shared/results-contract';
-import { START_COUNTDOWN_MS } from './game/round-config';
+import { ArcadeAvatar } from './components/ArcadeAvatar';
+import { createCosmeticRandom } from './presentation/cosmetic-random';
 
 const GO_DISPLAY_MS = 350;
 
@@ -36,6 +37,9 @@ function formatClock(milliseconds: number) {
 export default function App() {
   const [session, setSession] = useState(() => createSession({}, loadSoloHistory()));
   const sessionRef = useRef(session);
+  const selectedCard = useRef<HTMLDivElement>(null);
+  const [entranceRandom] = useState(createCosmeticRandom);
+  const [entranceMove, setEntranceMove] = useState(0);
   const selectedActor = useRef<HTMLDivElement>(null);
   const [entranceOrigin, setEntranceOrigin] = useState<CharacterOrigin | null>(null);
   const shared = useSharedResults(session);
@@ -74,11 +78,16 @@ export default function App() {
     const previousSession = sessionRef.current;
     const nextSession = sessionReducer(previousSession, event);
     const nextState = nextSession.round;
-    const starting = previousSession.screen === 'selection' && (nextSession.screen === 'round' || nextSession.screen === 'battle');
+    const selecting = previousSession.screen === 'selection' && nextSession.screen === 'entrance';
+    const starting = (previousSession.screen === 'entrance' && nextSession.screen === 'round') || (previousSession.screen === 'selection' && nextSession.screen === 'battle');
+    if (selecting) {
+      const actor = selectedActor.current?.getBoundingClientRect();
+      const card = selectedCard.current?.getBoundingClientRect();
+      setEntranceOrigin(actor ? { actor, card: card ?? null } : null);
+      setEntranceMove(Math.floor(entranceRandom() * 6));
+      audioRef.current?.unlock();
+    }
     if (starting) {
-      const origin = selectedActor.current?.getBoundingClientRect();
-      window.scrollTo(0, 0);
-      setEntranceOrigin(origin ? { left: origin.left, top: origin.top, width: origin.width, height: origin.height } : null);
       audioRef.current?.startRound();
       lastTimeRef.current = performance.now();
       setErrorVisible(false);
@@ -116,7 +125,7 @@ export default function App() {
     }
     sessionRef.current = nextSession;
     setSession(nextSession);
-  }, [announcer, characterReactions]);
+  }, [announcer, characterReactions, entranceRandom]);
 
   const showPublishedBoard = useCallback((snapshot: LeaderboardSnapshot) => {
     if (!shared.receipt || sessionRef.current.screen !== 'round' || sessionRef.current.round.phase !== 'results') return;
@@ -240,9 +249,6 @@ export default function App() {
 
   useEffect(() => { window.scrollTo(0, 0); }, [session.screen]);
 
-  const entering = session.screen === 'round' && state.phase === 'countdown';
-  const entranceElapsedMs = entering ? START_COUNTDOWN_MS - state.countdownRemainingMs : undefined;
-
   const successfulSheet = state.phase === 'success';
   const activeRound = ['playing', 'success', 'countdown'].includes(state.phase);
 
@@ -250,8 +256,8 @@ export default function App() {
     <div className={`game-shell${session.screen !== 'title' ? ' with-floating-brand' : ''}${!session.visible || state.phase === 'countdown' ? ' presentation-paused' : ''}`}>
       {session.screen !== 'battle' && session.screen !== 'friend-battle' && <ArcadeBackdrop presetId={background.presetId} paletteIndex={background.paletteIndex} reaction={backgroundReaction} paused={!session.visible || (session.screen === 'round' && state.phase !== 'playing' && state.phase !== 'success')} />}
       {session.screen !== 'title' && <Branding />}
-      {session.screen !== 'round' && session.screen !== 'battle' && session.screen !== 'friend-battle' && session.screen !== 'hall-of-fame' && <ArcadeMenu selectedActorRef={selectedActor} screen={session.screen} mode={session.mode} homeOption={session.homeOption} characterId={session.characterId} opponent={session.opponent} friendAvailable={session.friendAvailable} bestOf={session.bestOf} />}
-      {entering && (entranceElapsedMs ?? 0) < SELECTION_FADE_MS && <ArcadeMenu screen="selection" mode={session.mode} homeOption={session.homeOption} characterId={session.characterId} opponent={session.opponent} departureOpacity={Math.max(0, 1 - (entranceElapsedMs ?? 0) / SELECTION_FADE_MS)} />}
+      {session.screen !== 'round' && session.screen !== 'battle' && session.screen !== 'friend-battle' && session.screen !== 'hall-of-fame' && session.screen !== 'entrance' && <ArcadeMenu selectedCardRef={selectedCard} selectedActorRef={selectedActor} screen={session.screen} mode={session.mode} homeOption={session.homeOption} characterId={session.characterId} opponent={session.opponent} friendAvailable={session.friendAvailable} bestOf={session.bestOf} />}
+      {session.screen === 'entrance' && <CharacterEntrance origin={entranceOrigin} elapsedMs={session.entranceElapsedMs} characterId={session.characterId} signatureIndex={entranceMove} paused={!session.visible} />}
       {session.screen === 'hall-of-fame' && <Leaderboard client={shared.client} {...(session.hallOfFameOrigin === 'round' ? publishedBoard : undefined)} />}
       {session.screen === 'friend-battle' && <FriendBattle bestOf={session.bestOf} invitation={invitation} audioRef={audioRef} characterId={session.characterId} heldCodes={session.heldCodes} record={friendRecord} onComplete={friendFinished} onExit={leaveBattle} />}
       {session.screen === 'battle' && <ComputerSeries bestOf={session.bestOf} audioRef={audioRef} characterId={session.characterId} heldCodes={session.heldCodes} record={battleRecord} onComplete={battleFinished} onExit={leaveBattle} />}
@@ -271,7 +277,7 @@ export default function App() {
               </div>
               <div className="live-stat-row"><span>{state.completions} COMPLETED</span></div>
             </section>
-            <CharacterEntrance key={session.roundId} origin={entranceOrigin} elapsedMs={entranceElapsedMs} characterId={session.characterId} reaction={avatarFeedback} run={state.themedRun} runBonus={state.lastRunAward} award={state.lastAward + state.lastRunAward + state.lastStreakAward} streak={state.streak} paused={!session.visible || state.phase === 'countdown'} />
+            <ArcadeAvatar characterId={session.characterId} reaction={avatarFeedback} run={state.themedRun} runBonus={state.lastRunAward} award={state.lastAward + state.lastRunAward + state.lastStreakAward} streak={state.streak} paused={!session.visible || state.phase === 'countdown'} />
           </div>
         </div>
       </main>}

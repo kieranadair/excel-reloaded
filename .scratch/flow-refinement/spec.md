@@ -86,8 +86,8 @@ throwaway apps or prototype approval stage is required.
 
 - Display name becomes Officer K1:D6. Fixed tagline is Cells interlinked within cells interlinked. K1:D6 is a valid range between reversed column corners; conventional normalized bounds are D1:K6. It is a character name, not a defined Excel name. Stable internal character identity can remain unchanged.
 - Keep all eight appearances and core moves. Browsing selection no longer shows the tagline at page bottom.
-- Confirmation fades unselected cards, transitions the chosen avatar toward its actual gameplay position and displays its single fixed tagline as speech during entrance/countdown. Do not randomize entrance dialogue.
-- Solo retains its full three-second countdown and full 90 seconds of gameplay. Battle uses authoritative shared timing; entrance effects must not let one client start gameplay early or consume playable time. Use existing presentation/event clock boundaries rather than browser animation completion as combat authority.
+- Owner correction after ticket02: confirmation removes all other avatars immediately; the selected card outline fades, then the avatar moves to viewport centre, performs an existing signature and speaks its single fixed tagline. This is a separate entrance screen before the countdown, replacing the rejected flight into the game sidebar. Do not randomize entrance dialogue.
+- Solo entrance completes before a fresh full three-second countdown and full90seconds of gameplay. Music starts at countdown; the confirmation gesture unlocks audio during the silent entrance. Battle uses authoritative shared timing; entrance effects must not let one client start gameplay early or consume playable time. Use existing presentation/event clock boundaries rather than browser animation completion as combat authority.
 - Keep avatars planar; no inversions exposing flat geometry. Reuse existing celebration clips; add only a small comical crying/subdued presentation if needed for results, rather than another whole animation-authoring project.
 
 ### Hall of Fame and qualifying-score entry

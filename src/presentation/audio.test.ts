@@ -1,4 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
+import { CHARACTER_ENTRANCE_MS } from '../game/round-config';
 import { createArcadeAudio } from './audio';
 import { createSession, sessionReducer, sessionPlayback } from '../game/session';
 import type { ArcadeAudioAssets } from './audio-assets';
@@ -176,6 +177,15 @@ it('plays from the initial countdown, stays silent in menus, and mutes while unf
   sync();
   expect(music.play).not.toHaveBeenCalled();
   enter();
+  audio.unlock();
+  sync();
+  await vi.waitFor(() => expect(music.muted).toBe(false));
+  expect(session.screen).toBe('entrance');
+  const primingCalls = music.play.mock.calls.length;
+  session = sessionReducer(session, { type: 'tick', elapsedMs: CHARACTER_ENTRANCE_MS - 1 });
+  sync();
+  expect(music.play.mock.calls.length).toBe(primingCalls);
+  session = sessionReducer(session, { type: 'tick', elapsedMs: 1 });
   audio.startRound();
   sync();
   await vi.waitFor(() => expect(music.muted).toBe(false));

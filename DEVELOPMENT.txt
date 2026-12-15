@@ -41,9 +41,11 @@ frames support intermediate row snapshots, exact cell sets and before/after
 worksheet/column labels; presentation is authored, not an Excel engine.
 src/game/prepared-formula.ts supplies assisted formula steps.
 src/game/round-config.ts and run-themes.ts configure milestones and runs.
-CharacterEntrance.tsx reuses ArcadeAvatar with a measured card-to-game
-translation/scale and fixed speech, driven by externally supplied elapsed time.
-Solo passes the round countdown clock; animation completion never starts play.
+CharacterEntrance.tsx reuses ArcadeAvatar in a separate centre-stage entrance.
+Fixed viewport coordinates interpolate from the selected card to centre,
+then an existing signature and fixed speech play. session.ts supplies the
+entrance clock before starting a fresh countdown; animation callbacks never
+start play. Actual gameplay keeps the original unwrapped ArcadeAvatar.
 Stable internal rhea-decksheet now displays Officer K1:D6.
 src/components/ owns visual components; src/styles.css owns the main layout.
 src/presentation/challenge-headlines.ts holds one headline per entry.

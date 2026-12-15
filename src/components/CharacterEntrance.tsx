@@ -1,53 +1,39 @@
-import { useLayoutEffect, useRef, useState, type ComponentProps, type CSSProperties } from 'react';
+import { useMemo } from 'react';
+import type { CharacterId } from '../presentation/character';
 import { characters } from '../presentation/character';
 import { ArcadeAvatar } from './ArcadeAvatar';
 import './character-entrance.css';
 
-export const SELECTION_FADE_MS = 550;
-const ARRIVAL_MS = 900;
+interface ScreenRect { left: number; top: number; width: number; height: number }
+export interface CharacterOrigin { actor: ScreenRect; card: ScreenRect | null }
+const CARD_FADE_MS = 350;
+const ARRIVAL_MS = 1100;
 
-export interface CharacterOrigin { left: number; top: number; width: number; height: number }
+export function CharacterEntrance({ origin, elapsedMs, characterId, signatureIndex, paused }: {
+  origin: CharacterOrigin | null; elapsedMs: number; characterId: CharacterId; signatureIndex: number; paused: boolean;
+}) {
+  const width = Math.min(300, window.innerWidth * .3, window.innerHeight * .34);
+  const height = width * 250 / 180;
+  const target = { left: (window.innerWidth - width) / 2, top: (window.innerHeight - height) / 2 + 35, width, height };
+  const source = origin?.actor ?? target;
+  const progress = Math.max(0, Math.min(1, (elapsedMs - CARD_FADE_MS) / (ARRIVAL_MS - CARD_FADE_MS)));
+  const blend = 1 - (1 - progress) ** 3;
+  const performing = elapsedMs >= ARRIVAL_MS;
+  const reaction = useMemo(() => performing ? { action: 'milestone' as const, id: 1, signatureIndex } : { action: 'idle' as const, id: 0 }, [performing, signatureIndex]);
+  const card = origin?.card;
 
-type Props = Omit<ComponentProps<typeof ArcadeAvatar>, 'actorRef'> & {
-  origin: CharacterOrigin | null;
-  elapsedMs?: number;
-};
-
-export function CharacterEntrance({ origin, elapsedMs, ...avatar }: Props) {
-  const container = useRef<HTMLDivElement>(null);
-  const body = useRef<HTMLDivElement>(null);
-  const actor = useRef<HTMLDivElement>(null);
-  const active = elapsedMs !== undefined;
-  const [flight, setFlight] = useState<{ x: number; y: number; scaleX: number; scaleY: number; anchorX: number; anchorY: number; speechTop: number } | null>(null);
-
-  useLayoutEffect(() => {
-    if (!active || !actor.current || !body.current || !container.current) { setFlight(null); return; }
-    const target = actor.current.getBoundingClientRect();
-    const frame = body.current.getBoundingClientRect();
-    const bounds = container.current.getBoundingClientRect();
-    const source = origin && origin.width > 0 && origin.height > 0 ? origin : target;
-    setFlight({
-      x: source.left - target.left, y: source.top - target.top,
-      scaleX: target.width > 0 ? source.width / target.width : 1,
-      scaleY: target.height > 0 ? source.height / target.height : 1,
-      anchorX: target.left - frame.left, anchorY: target.top - frame.top,
-      speechTop: Math.max(0, target.top - bounds.top - 84),
-    });
-  }, [active, origin]);
-
-  const progress = Math.min(1, Math.max(0, (elapsedMs ?? ARRIVAL_MS) / ARRIVAL_MS));
-  const remaining = (1 - progress) ** 3;
-  const style: CSSProperties | undefined = active && flight ? {
-    transformOrigin: `${flight.anchorX}px ${flight.anchorY}px`,
-    transform: `translate(${flight.x * remaining}px, ${flight.y * remaining}px) scale(${1 + (flight.scaleX - 1) * remaining}, ${1 + (flight.scaleY - 1) * remaining})`,
-  } : undefined;
-
-  return <div className="character-entrance" ref={container} data-entering={active || undefined}>
-    <div className="character-entrance-body" ref={body} style={style}>
-      <ArcadeAvatar {...avatar} actorRef={actor} />
+  return <main className="character-entrance" aria-label={`${characters[characterId].name} entrance`}>
+    {card && elapsedMs < CARD_FADE_MS && <div className="entrance-card-outline" aria-hidden="true" style={{ left: card.left, top: card.top, width: card.width, height: card.height, opacity: 1 - elapsedMs / CARD_FADE_MS }} />}
+    <div className="entrance-fighter" style={{
+      left: source.left + (target.left - source.left) * blend,
+      top: source.top + (target.top - source.top) * blend,
+      width: source.width + (target.width - source.width) * blend,
+      height: source.height + (target.height - source.height) * blend,
+    }}>
+      <ArcadeAvatar characterId={characterId} reaction={reaction} award={0} streak={0} paused={paused} />
     </div>
-    {active && elapsedMs >= ARRIVAL_MS && <p className="character-speech" role="status" style={{ top: flight?.speechTop ?? 0, borderColor: characters[avatar.characterId ?? 'max-cells'].accent }}>
-      {characters[avatar.characterId ?? 'max-cells'].tagline}
+    {performing && <p className="character-speech" role="status" style={{ top: Math.max(80, target.top - 110), borderColor: characters[characterId].accent }}>
+      {characters[characterId].tagline}
     </p>}
-  </div>;
+  </main>;
 }

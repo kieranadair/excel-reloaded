@@ -2,6 +2,8 @@
 
 Keyboard-only flow refinement:9 approved tickets.01/02 implemented, checked,
 independently reviewed and published; owner browser feedback pending.
+Ticket02 owner correction is implemented locally; checks/review/publication
+pending. Separate centre-stage signature/line now precedes full countdown.
 Next /implement frontier03/04/05/09; recommend03 (keyboard naming/publication).
 07 still waits for06. No prototype phase. Existing battle setup stays until05.
 

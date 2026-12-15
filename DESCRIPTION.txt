@@ -21,8 +21,10 @@ Luke Cellwalker, Zero Cell, Nia Array, Sheet Racer and0.07. Selection uses an
 equal-card four-column/two-row keyboard grid. Results Enter returns to
 selection before the next round. Browsing shows no bottom tagline or faint
 Esc caption; solo Esc still returns home. On confirmation other cards fade,
-the chosen character travels from its card to its game position during the
-three-second countdown, then speaks its one fixed tagline nearby. Officer
+the selected card fades and the chosen character moves to screen centre,
+performs an existing signature and speaks its fixed tagline. Only then does
+a fresh three-second countdown begin. Entrance presentation waits on focus
+return; the countdown and gameplay clocks continue normally once started. Officer
 K1:D6 says Cells interlinked within cells interlinked. Existing art and moves
 are retained. The transition never consumes playable time.
 

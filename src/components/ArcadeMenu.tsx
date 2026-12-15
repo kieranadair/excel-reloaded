@@ -4,10 +4,10 @@ import { characterIds, characters, characterColumns } from '../presentation/char
 import { ArcadeAvatar } from './ArcadeAvatar';
 import type { ArcadeSession } from '../game/session';
 
-export function ArcadeMenu({ screen, mode, homeOption, characterId, opponent, friendAvailable, bestOf, selectedActorRef, departureOpacity }: {
-  screen: Exclude<ArcadeSession['screen'], 'round' | 'battle' | 'friend-battle' | 'hall-of-fame'>;
+export function ArcadeMenu({ screen, mode, homeOption, characterId, opponent, friendAvailable, bestOf, selectedActorRef, selectedCardRef }: {
+  screen: Exclude<ArcadeSession['screen'], 'round' | 'battle' | 'friend-battle' | 'hall-of-fame' | 'entrance'>;
   selectedActorRef?: Ref<HTMLDivElement>;
-  departureOpacity?: number;
+  selectedCardRef?: Ref<HTMLDivElement>;
   friendAvailable?: boolean;
   bestOf?: SeriesFormat;
   mode: ArcadeSession['mode'];
@@ -15,7 +15,7 @@ export function ArcadeMenu({ screen, mode, homeOption, characterId, opponent, fr
   opponent: ArcadeSession['opponent'];
   characterId: ArcadeSession['characterId'];
 }) {
-  return <main className={`arcade-menu menu-${screen}${departureOpacity !== undefined ? ' selection-departing' : ''}`} style={departureOpacity === undefined ? undefined : { opacity: departureOpacity }} aria-hidden={departureOpacity !== undefined || undefined} inert={departureOpacity !== undefined}>
+  return <main className={`arcade-menu menu-${screen}`}>
     <div className="menu-orbit" aria-hidden="true" />
     {screen === 'title' ? <>
       <p className="menu-kicker">EXCEL AT FULL THROTTLE</p>
@@ -43,7 +43,7 @@ export function ArcadeMenu({ screen, mode, homeOption, characterId, opponent, fr
       <p className="menu-kicker">{mode === 'single' ? 'SOLO SCORE ATTACK' : 'COMPUTER BATTLE'}</p>
       <h1 className="selection-title">CHOOSE YOUR <span>PLAYER</span></h1>
       <div className="character-options" role="listbox" aria-label="Character" style={{ gridTemplateColumns: `repeat(${characterColumns}, minmax(0, 1fr))` }}>
-        {characterIds.map(id => <div className={`character-option${id === characterId ? ' selected' : ''}`} role="option" aria-selected={id === characterId} aria-label={characters[id].name} key={id}>
+        {characterIds.map(id => <div ref={id === characterId ? selectedCardRef : undefined} className={`character-option${id === characterId ? ' selected' : ''}`} role="option" aria-selected={id === characterId} aria-label={characters[id].name} key={id}>
           <ArcadeAvatar actorRef={id === characterId ? selectedActorRef : undefined} characterId={id} award={0} streak={0} paused={id !== characterId} />
           <h2>{characters[id].name}</h2>
         </div>)}

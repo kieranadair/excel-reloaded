@@ -1,3 +1,4 @@
+export const CHARACTER_ENTRANCE_MS = 3_400;
 export const START_COUNTDOWN_MS = 3_000;
 export const DEFAULT_THEMED_RUN_CHANCE = 0.25;
 export const ORDINARY_PROMPTS_BETWEEN_RUNS = 5;

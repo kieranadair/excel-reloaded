@@ -6,14 +6,14 @@
 
 Status: ready-for-human
 Type: feature
-Completion: Implemented and independently reviewed
-User acceptance: Breakdown approved; owner browser feedback pending
+Completion: Owner-requested entrance revision implemented; checks/review pending
+User acceptance: Initial entrance rejected: avatar travelled off bottom-right. Owner supplied replacement sequence; revised browser feedback pending.
 
 ## Acceptance criteria
 
 - [x] Display Officer K1:D6 and tagline Cells interlinked within cells interlinked wherever that character identity is displayed. Keep stable internal IDs and existing art/skin/theme.
 - [x] Remove browsing taglines and faint Esc Back caption. Solo selection retains keyboard arrows, Enter confirmation and Esc home.
-- [x] Confirmation fades other cards and moves the selected character toward its gameplay location, saying its one fixed tagline as speech during the entrance/countdown. No randomized entrance pool.
+- [x] Owner revision: confirmation removes other avatars; selected card outline fades; avatar moves to viewport centre, performs an existing signature and says its fixed tagline. Only then does the full countdown begin. No randomized entrance pool.
 - [x] Keep full three-second countdown, full solo round duration, countdown music start and fresh-key isolation. Presentation never determines combat correctness or uses playable time.
 - [x] Keep approved planar geometry and motions; expose a small reusable entrance presentation for friend selection, not another character renderer or art-production project.
 
@@ -44,3 +44,15 @@ Durable evidence: docs/evidence/flow-refinement.json, ticket02. No agent browser
 Owner check: confirm a character from different grid positions; cards fade,
 character arrives at the game position and speaks during countdown. Check
 Officer K identity and a replay, with no timing or layout interruption.
+
+## Owner correction
+
+Replace the sidebar flight with a separate centre-stage entrance before the
+countdown: remove others, fade selected card, move to centre, perform an
+existing signature and speak the fixed line, then3–2–1. The entry clock is
+3400ms:350ms card fade,750ms travel,2000ms move plus300ms settling. Entrance
+freezes when hidden; countdown/game remain continuous once started. Music
+starts with countdown; initial confirmation unlocks playback. Gameplay uses
+the original unwrapped ArcadeAvatar again. No animation completion callback.
+
+Revised checks/review/publication pending.

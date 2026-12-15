@@ -2,7 +2,9 @@ Keyboard-only arcade flow and friend-only battle sessions
 
 Status: Accepted; implementation staged through flow-refinement tickets.
 Ticket01 implements home, branding, always-on audio and Hall of Fame page/
-Esc return. Ticket02 adds fixed-tagline entrances and Officer K1:D6.
+Esc return. Ticket02 adds fixed-tagline entrances and Officer K1:D6. Owner correction:
+entrance now fades the selected card, moves the avatar to screen centre for
+a signature/line, then starts the full countdown. Sidebar flight is rejected.
 Naming/publication and friend-only flow remain pending.
 
 Context

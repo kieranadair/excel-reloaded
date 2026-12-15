@@ -1,6 +1,7 @@
 import { seriesFormats, type SeriesFormat } from './battle-series';
 import { emptySoloHistory, recordSoloResult, type SoloHistory } from './solo-history';
 import { characterIds, characterColumns, type CharacterId } from './character-selection';
+import { CHARACTER_ENTRANCE_MS } from './round-config';
 import { RESULTS_REVEAL_MS } from './results';
 import { createRound, roundReducer } from './round';
 import type { RoundEvent, RoundOptions, RoundState } from './types';
@@ -12,7 +13,8 @@ export const homeOptions = ['single', 'multiplayer', 'hall-of-fame'] as const;
 export interface ArcadeSession {
   hallOfFameOrigin: 'title' | 'round';
   homeOption: typeof homeOptions[number];
-  screen: 'hall-of-fame' | 'title' | 'selection' | 'round' | 'battle-options' | 'battle-format' | 'battle' | 'friend-battle';
+  entranceElapsedMs: number;
+  screen: 'entrance' | 'hall-of-fame' | 'title' | 'selection' | 'round' | 'battle-options' | 'battle-format' | 'battle' | 'friend-battle';
   friendAvailable: boolean;
   bestOf: SeriesFormat;
   opponent: 'computer' | 'friend';
@@ -29,7 +31,7 @@ export interface ArcadeSession {
 let localRoundSequence = 0;
 
 export function createSession(options: RoundOptions = {}, history: SoloHistory = emptySoloHistory()): ArcadeSession {
-  return { screen: 'title', hallOfFameOrigin: 'title', homeOption: 'single', friendAvailable: false, bestOf: 3, opponent: 'computer', mode: 'single', roundId: '', history, characterId: 'max-cells', resultsElapsedMs: 0, visible: true, heldCodes: [], round: createRound(options) };
+  return { screen: 'title', entranceElapsedMs: 0, hallOfFameOrigin: 'title', homeOption: 'single', friendAvailable: false, bestOf: 3, opponent: 'computer', mode: 'single', roundId: '', history, characterId: 'max-cells', resultsElapsedMs: 0, visible: true, heldCodes: [], round: createRound(options) };
 }
 
 export function sessionReducer(session: ArcadeSession, event: SessionEvent): ArcadeSession {
@@ -47,6 +49,7 @@ export function sessionReducer(session: ArcadeSession, event: SessionEvent): Arc
     if (!session.visible) return session;
     const heldCodes = [...new Set([...session.heldCodes, event.code])];
     if (event.repeat || event.isComposing || session.heldCodes.includes(event.code)) return { ...session, heldCodes };
+    if (session.screen === 'entrance') return { ...session, heldCodes };
     if (session.screen === 'battle' || session.screen === 'friend-battle') return session;
     if (session.screen === 'battle-options') {
       const opponent = ['ArrowDown', 'ArrowRight'].includes(event.code) ? 'friend' : ['ArrowUp', 'ArrowLeft'].includes(event.code) ? 'computer' : session.opponent;
@@ -75,14 +78,21 @@ export function sessionReducer(session: ArcadeSession, event: SessionEvent): Arc
       }
       if (event.code !== 'Enter') return { ...session, heldCodes };
       if (session.mode === 'multiplayer') return { ...session, heldCodes, screen: 'battle', visible: true };
-      const round = roundReducer(session.round, { type: 'start', countdown: true });
-      return { ...session, roundId: globalThis.crypto?.randomUUID?.() ?? `local-${Date.now()}-${++localRoundSequence}`, heldCodes, resultsElapsedMs: 0, visible: true, screen: 'round', round: { ...round, heldCodes, blockedCodes: heldCodes } };
+      return { ...session, heldCodes, screen: 'entrance', entranceElapsedMs: 0 };
     }
     if (session.round.phase === 'results') {
       return { ...session, heldCodes, screen: event.code === 'Enter' && session.visible && session.resultsElapsedMs >= RESULTS_REVEAL_MS ? 'selection' : 'round' };
     }
     if (event.code === 'Escape') return { ...session, heldCodes };
     return { ...session, heldCodes, round: roundReducer(session.round, event) };
+  }
+  if (session.screen === 'entrance' && event.type === 'tick') {
+    if (!session.visible || !Number.isFinite(event.elapsedMs) || event.elapsedMs <= 0) return session;
+    const entranceElapsedMs = Math.min(CHARACTER_ENTRANCE_MS, session.entranceElapsedMs + event.elapsedMs);
+    if (entranceElapsedMs < CHARACTER_ENTRANCE_MS) return { ...session, entranceElapsedMs };
+    const round = roundReducer(session.round, { type: 'start', countdown: true });
+    return { ...session, entranceElapsedMs, roundId: globalThis.crypto?.randomUUID?.() ?? `local-${Date.now()}-${++localRoundSequence}`,
+      screen: 'round', resultsElapsedMs: 0, round: { ...round, heldCodes: session.heldCodes, blockedCodes: session.heldCodes } };
   }
   if (session.screen !== 'round') return session;
   if (event.type === 'tick') {
