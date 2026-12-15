@@ -1,29 +1,28 @@
 # EXCELRELOADED resume
 
-12 implemented31e70aa; review fixes73cb0ff/3e0af4d. Both reviews clear.
-19focused lifecycle/transport tests+TS after fixes. PUBLISHEDf2b3978/
-run49464642351:full248tests/29files +check/deploy success; archive16843932172
-verified retained. Live capability enabled:false. No agent browser checks.
-PUBLIC FRIENDS STILL DISABLED/unbound. No provider/account provisioning.
-OWNER: docs/setup/09-PUBLIC-FRIEND-BATTLES.txt: Free check, recovery pin,
-BATTLE_ROOMS SQLite binding+battle-v1 migration+enabled flag; normalCIdeploy.
-No new secret/D1 change. Guide includes exact rollback flag and short checks.
-12 issue/evidence: .scratch/online-implementation/issues/12-battle-reconnect-release.md;
-docs/evidence/friend-battle-release.json. Browser/owner acceptance pending.
+ACTIVATION BLOCKED by recovery pin, not code/budget. Owner confirmed Workers
+FREE, added dashboard feature variable, has only RESULTS_DB binding.
+Production configuration added95738d2 (pushed): FRIEND_BATTLES_ENABLED=true,
+BATTLE_ROOMS/BattleRoom SQLite DO, battle-v1 migration; generatedtypes and
+optional env seam updated. TS+13roomtests+Wrangler dryrun pass.
+CI49468890252 fullcheck passed but archive-preserve FAILED: owner pinned
+49464642351, which was pruned by later18365d3 docs publication before pinning.
+Agent gh variable set403: integration cannot edit Actions variables.
+OWNER NEXT: repo Settings > Secrets and variables > Actions > Variables >
+CF_ACCEPTED_RUN_ID=49464952686. Verified published retained artifact16843967577
+for source18365d3. Then agent push local handover/rerun normal Check; only
+after green publish verify /api/battle/status enabled:true and record evidence.
+No namespace created yet; current live friend status false. No extra D1/secret.
+Guide09 corrected pin; do not bypass archive guard or advise pruned49464642351.
 
-Room lifecycle:10s grace;12s silence lease from hibernating ping timestamps/
-last authenticated message. Reconnect retires own stale socket, broadcasts
-both seats, restores authoritative snapshot with no held/pending inputs.
-Heartbeat every4s independent of snapshot frequency. Missing claimACK10s/
-128pending fails no-result. Server error aborts BOTH seats; no fake forfeit.
-Confirmed departure freezes only that seat. Finish existing battle then
-series forfeit; between battles no invented win; both gone purges/no winner.
-Join/socket directory4096/day,20/min240/hour/digest; seat6/min60/room.
-128newrooms/day;4/min32/hour/digest. No bot takeover/accounts/key logs/history.
-Restore refuses old Worker without BattleRoom export after binding activation.
-
-CPU/friend series1/3/5 default3, temporary score, draw/rematch rules retained.
+12 runtime31e70aa +73cb0ff/3e0af4d reviews clear,248tests/29files inCI.
+10s grace/12s authority silence lease, retired stale socket replacement,
+4s heartbeat independent of snapshots,10s/128pendingACK bound. Server error
+aborts both/no-result. Confirmed departure freezes only departed seat; finish
+existing battle then seriesforfeit. Between-battles no fabricated win; both
+gone purge. No bot takeover/accounts/rawkeylogs/persistentmatch history.
+Guide09 explains Free-only activation/rollback. WORKING_RULES applies:
+cheap checks; browsers owner/fullscreen; hard A$20–25, no Paid fallback.
+Restore keeps current bindings and refuses old source lacking BattleRoom.
 Public https://excel-reloaded.kieran-adair.workers.dev/
-Old recovery49291272719 SOLO ONLY; guide09 replaces it before activation.
 RESULTS_SECRET underscore works; never inspect value. No D1 rollback.
-WORKING_RULES: cheap checks; browsers owner/fullscreen; Free hard A$20–25.

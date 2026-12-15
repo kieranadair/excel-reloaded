@@ -37,3 +37,9 @@ Retained archive verified; live capability enabled:false. No provisioning.
 Owner confirmed Workers Free and set the feature variable, but dashboard
 contained only RESULTS_DB. Production binding/SQLite migration and text flag
 now added to wrangler.jsonc for checked deployment; no new D1 or secret.
+
+Activation95738d2/Check49468890252: full checks passed; publish blocked at
+archive preservation. Pinned49464642351 was pruned by documentation run18365d3
+before owner pinned it. Retained replacement49464952686/artifact16843967577
+verified. Agent variable-edit403: owner must setCF_ACCEPTED_RUN_ID accordingly.
+No namespace provisioned/public capability stillfalse until successful publish.

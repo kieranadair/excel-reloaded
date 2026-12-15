@@ -23,9 +23,10 @@ This design uses Free only. No paid fallback or capacity guarantee.
 
 2. Choose a recoverable source before activating
 In GitHub open kieranadair/excel-reloaded > Actions > Check. Select this
-completed ticket12 run49464642351:
-https://github.com/kieranadair/excel-reloaded/actions/runs/49464642351
-Its check/deploy passed and retained artifact was verified by the agent.
+completed ticket12 run49464952686:
+https://github.com/kieranadair/excel-reloaded/actions/runs/49464952686
+Its check/deploy passed; retained artifact16843967577 was verified.
+Earlier run49464642351 was pruned before it was pinned; do not use it.
 Confirm it is still available and its
 cloudflare-static-<commit>-<run> artifact exists. Copy the numeric run ID from
 the browser URL, not an artifact ID. Open repository Settings > Secrets and
