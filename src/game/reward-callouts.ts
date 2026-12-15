@@ -16,9 +16,10 @@ const streakCallouts = [
   'CELL-TACULAR!', 'CELL-TROCITY!', 'CELL-IMANJARO!', 'CELL-POCALYPSE!',
 ];
 
-const cosmeticRandom = createCosmeticRandom();
+let cosmeticRandom: ReturnType<typeof createCosmeticRandom> | undefined;
+const nextCosmeticRandom = () => (cosmeticRandom ??= createCosmeticRandom())();
 
-export function rewardCallout(kind: 'streak' | 'run', previous: RoundAward[], theme?: RunTheme, random = cosmeticRandom) {
+export function rewardCallout(kind: 'streak' | 'run', previous: RoundAward[], theme?: RunTheme, random = nextCosmeticRandom) {
   const pool = kind === 'streak' ? streakCallouts : runCallouts[theme?.id ?? ''] ?? [theme?.callout ?? 'MODEL MAYHEM!'];
   const last = [...previous].reverse().find(award => award.kind === kind)?.name;
   const choices = pool.filter(text => text !== last);

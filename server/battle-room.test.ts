@@ -1,4 +1,4 @@
-import { expect, it } from 'vitest';
+import { expect, it, vi } from 'vitest';
 import { createFriendRoom, joinFriendRoom, roomMessage, roomSnapshot } from './battle-room';
 import { BATTLE_SCHEDULE_VERSION } from '../src/game/battle-schedule';
 
@@ -123,4 +123,15 @@ it('creates capped invitations through real SQLite-backed request adapters and r
     for (let index = 0; index < 3; index++) expect((await handleFriendRequest(post('/api/battle/rooms'), env)).status).toBe(200);
     expect((await handleFriendRequest(post('/api/battle/rooms'), env)).status).toBe(429);
   } finally { for (const db of databases.values()) db.close(); }
+});
+
+
+it('can initialize the Worker and answer its disabled capability without request-time randomness', async () => {
+  vi.resetModules();
+  const entropy = vi.spyOn(globalThis.crypto, 'getRandomValues').mockImplementation(() => { throw new Error('Worker global-scope randomness forbidden'); });
+  try {
+    const worker = (await import('./worker')).default;
+    const response = await worker.fetch(new Request('https://game.example/api/battle/status'), { RESULTS_ENABLED: 'false', ASSETS: { fetch: async () => new Response('game') } }, { waitUntil: () => {} });
+    expect(await response.json()).toEqual({ enabled: false });
+  } finally { entropy.mockRestore(); }
 });
