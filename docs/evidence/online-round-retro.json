@@ -13,24 +13,24 @@
       "priority": 1,
       "proposal": "Use a small bounded opt-in live create/join/socket smoke before declaring an online release ready; keep visual checks with owner by default",
       "reason": "Green CI and enabled:true did not catch consumed-body join503; the zero-byte request regression is now implemented",
-      "state": "implemented and checked; documentation-only CI proof pending where applicable"
+      "state": "implemented and verified"
     },
     {
       "priority": 2,
       "proposal": "Keep documentation-only changes from deploying or pruning release artifacts while retaining cheap documentation hygiene checks",
       "reason": "A documentation run pruned the recovery artifact named in the owner guide before it was pinned",
-      "state": "implemented and checked; documentation-only CI proof pending where applicable"
+      "state": "implemented and verified"
     },
     {
       "priority": 3,
       "proposal": "Validate the complete short checkpoint and stop on failed checks before committing; derive current deployment instructions from durable evidence",
       "reason": "Checkpoint size guard already exists and works; repeated oversized drafts and stale planning text wasted work",
-      "state": "implemented and checked; documentation-only CI proof pending where applicable"
+      "state": "implemented and verified"
     }
   ],
   "verificationBoundary": "Owner accepted the round without further visual checks; no claim of visual, keyboard-feel or audio verification; live-check exception does not change standing rules",
   "improvementApproval": "Owner: All approved",
-  "improvementImplementation": "All three implemented; independent reviews clear",
+  "improvementImplementation": "All three implemented, reviewed and verified; scope closed",
   "improvementChecks": {
     "full": "npm run check passed locally and CI;248 game tests plus tool/asset/type/build checks",
     "liveSmoke": "New smoke:friend command explicitly opted in against public game; passed one temporary room",
@@ -46,6 +46,26 @@
       "deploy": "success",
       "friendCapability": true
     },
-    "documentationOnlyProof": "pending follow-up push"
+    "documentationOnlyProof": {
+      "source": "c3933abf954713475517658068ed5b6de74ef412",
+      "runId": "49473490616",
+      "check": "success",
+      "hygiene": "success",
+      "npmInstall": "skipped",
+      "fullBuildAndTests": "skipped",
+      "artifactStamp": "skipped",
+      "artifactPruning": "skipped",
+      "artifactUpload": "skipped",
+      "deploy": "skipped",
+      "artifactIdsBefore": [
+        16847323863,
+        16843967577
+      ],
+      "artifactIdsAfter": [
+        16847323863,
+        16843967577
+      ],
+      "verification": "GitHub job/step and retained-artifact APIs; unchanged IDs/names/unexpired flags"
+    }
   }
 }

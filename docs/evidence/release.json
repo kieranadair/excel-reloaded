@@ -14,7 +14,7 @@
     "publish_step": "success",
     "method": "GitHub public API read"
   },
-  "currentVersionAcceptance": "Online game round approved; approved release-tooling improvements implemented/checked. Documentation-only CI proof pending; visual uplift separate.",
+  "currentVersionAcceptance": "Online game round approved; all approved release-tooling improvements implemented and verified. Documentation-only CI passed hygiene, skipped deploy/artifact changes; visual uplift remains separate.",
   "acceptance": {
     "date": "2026-12-14",
     "quote": "All checks pass",
