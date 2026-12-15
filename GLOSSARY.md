@@ -134,3 +134,8 @@ score with initials/country. Its public result ID cannot edit the score.
 
 **Submitted rounds** — The shared ranking population. Repeat rounds from
 one player are allowed; entries are not unique people.
+
+
+**Hall of Fame**:
+The global ranking board showing the top 100 named solo scores. Entries
+represent completed rounds, rather than unique players.

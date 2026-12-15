@@ -1,0 +1,43 @@
+Keyboard-only arcade flow and friend-only battle sessions
+
+Status: Accepted for next implementation. Existing runtime remains until built.
+
+Context
+The approved visual game is strong; click-oriented secondary flows, repeated
+copy, CPU setup and best-of choices add friction. Friend sharing and voluntary
+rematches are the intended battle use. Anonymous benchmark collection must
+not force a public name or publish blank ranking entries.
+
+Decision
+Retain the art/gameplay direction and refine production directly, without a
+prototype phase. All retained actions have keyboard routes. Home offers solo,
+friend-only Battle Mode (2 players), and a full-page Hall of Fame. Remove the
+top bar; retain smaller floating branding after home. Audio joins visuals as
+always-enabled spectacle; no saved Music/Sounds toggles. Existing browser
+user-gesture unlocking, focus audio policy and failure fallback remain.
+
+Hall of Fame is the global top100 named solo scores. Qualifiers may Esc out of
+naming to individual results. Anonymous summaries remain independent. Unnamed
+candidates neither appear publicly nor displace published names; publication
+rechecks eligibility atomically. Board closes with Esc to its origin.
+
+Friend host shares one three-minute invitation. Joined friends select with
+shared highlights, fixed tagline entrances and both-ready countdown. Duplicate
+characters allowed. Remove CPU and best-of1/3/5 flow. A connection-scoped tally
+starts0-0 and increments once per won battle across mutually confirmed
+rematches; draws do not increment. No persistent record or series target.
+Active battle/selection Esc no longer quits. Results Esc intentionally leaves.
+Confirmed mid-battle departure lets the remaining player finish and claim that
+battle, not an invented series. Reconnect grace and service-failure honesty stay.
+
+Supersedes audio-preference/control portions of ADR0001/0004, healthy mandatory
+naming/Enter board close in ADR0010, and CPU/best-of/series-forfeit/30minute
+unused invitation policies in ADR0014/0018. Other authority, retention, Free
+limits, combat and spectacle decisions remain. Spec .scratch/flow-refinement.
+
+Consequences
+Keyboard stage focus/readiness must be explicit. Publication is separate from
+anonymous acceptance; hiding blank rows only in UI is insufficient. Room
+protocol/persisted-state compatibility needs deliberate handling. Temporary
+rematch tally preserves rivalry without extra setup or database history.
+No new service provisioning, paid fallback or data rollback is authorized.

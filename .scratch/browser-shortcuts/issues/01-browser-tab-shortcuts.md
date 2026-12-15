@@ -1,21 +1,21 @@
 # Browser tab shortcuts interrupt worksheet challenges
 
-Status: needs-triage
+Status: ready-for-agent
 Type: bug
-Completion: not started; explicitly deferred by owner
-Blockers: none; not a blocker for battle presentation cleanup
+Completion: not started; reactivated by owner for flow refinement
+Blockers: none; included in .scratch/flow-refinement/spec.md
 
 ## Report
 
 Owner reports Ctrl + Page Up / Page Down switches browser tabs in Chrome/Edge
 instead of completing the worksheet-navigation challenge.
 
-## Later scope
+## Approved scope
 
 Locate affected catalogue entries and themed runs. Establish whether the
-browser shortcut can reliably be prevented in supported browsers, then decide
-whether to remove affected challenges. Removing entries is a proposal, not an
-approved change. Consider other reserved shortcuts only within that review.
+browser shortcut can reliably be prevented with a small cheap change. If not,
+remove affected challenges and linked uses; owner approved this fallback during
+flow refinement. Do not build a browser-interception subsystem.
 Keep scoring/content compatibility in mind if changing the catalogue.
 
 ## Acceptance
@@ -26,5 +26,6 @@ Keep scoring/content compatibility in mind if changing the catalogue.
 
 ## Scope separation
 
-Owner asked to park this while focusing on battle-effect module cleanup.
-Do not change challenge content or input interception in that cleanup.
+Originally parked during the completed battle-effect cleanup. Owner has now
+reactivated it in the keyboard-only flow refinement specification. That earlier
+cleanup remains complete; no challenge runtime changes have yet been made.

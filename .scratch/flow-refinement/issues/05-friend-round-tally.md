@@ -1,0 +1,29 @@
+# 05: Friend-only battles and running tally
+
+**What to build:** Battle Mode starts friend play directly, and each completed battle contributes to one temporary running tally across mutually confirmed rematches rather than a best-of series.
+
+**Blocked by:** 01: Home, branding and Hall of Fame page.
+
+Status: ready-for-agent
+Type: feature
+Completion: Not started
+User acceptance: Breakdown approved; implementation not yet reviewed
+
+## Acceptance criteria
+
+- [ ] Remove computer-opponent entry/path and opponent/format/best-of menus. Preserve reusable combat and shared renderer rather than duplicating them. Existing invitation/selection UI can remain until tickets06/07 refine it.
+- [ ] Connection tally begins0–0, counts each settled win exactly once, does not increment on draws, and persists through same-connection rematches without a target/series winner or saved records.
+- [ ] Both fresh confirmations start a new battle with existing seats/characters/connection, full health/clean reset, fresh shared deck/countdown and a new generation. No format/character changes between rematches or repeated invitation.
+- [ ] Active battle ignores Esc and has no quit prompt; labels above health are YOU and OPPONENT. Results Esc intentionally leaves and returns title; completed score stays visible for the remaining player.
+- [ ] Preserve authority, shared challenges, independent progression, contact effects, miss X, tracker and KO/draw clocks. Do not expand focus/hidden-window behavior.
+- [ ] Preserve reconnect grace/heartbeat. Confirmed mid-battle departure freezes only that seat, remaining player finishes then receives that battle win/departure result once. Between battles invent no result; both gone purges. Service/quota failure never fabricates a winner.
+- [ ] Bound and version protocol/persisted-state transition deliberately so old format/ready/progress claims cannot be interpreted as new actions. Restore or reject incompatible rooms honestly while retaining bindings, credentials, caps and Free plan.
+- [ ] Keep completed results on failure and keyboard return/recovery paths. No global battle rankings or solo submissions from battle.
+
+## Verification
+
+Extend authoritative room and friend setup/session tests for direct friend entry, idempotent score, draw, both-ready rematch/generation isolation, reconnect, departure and service-failure distinctions. No live-load or browser test project.
+
+## Scope and traceability
+
+Implements parent spec user stories 4, 37, 40, 41, 42, 43, 44. Parent spec and ADR0019 govern exact copy and behavior. No prototype gate. Existing full-screen, cheap-check, owner-browser and Free-only constraints apply.

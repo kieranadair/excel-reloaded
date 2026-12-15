@@ -1,0 +1,25 @@
+# Flow refinement implementation queue
+
+Status: ready-for-agent
+Completion: Not started
+User acceptance: Nine-ticket breakdown approved. No prototype phase.
+
+Parent: [Production spec](spec.md). Work only tickets whose blockers have recorded completion.
+
+| Ticket | Blocked by |
+| --- | --- |
+| [01 — Home, branding and Hall of Fame page](issues/01-home-branding-hall-of-fame.md) | None |
+| [02 — Character entrances and Officer K](issues/02-character-entrances-officer-k.md) | None |
+| [03 — Keyboard naming and public score publication](issues/03-keyboard-naming-publication.md) | 01 |
+| [04 — Streamlined solo results](issues/04-solo-results.md) | 01 |
+| [05 — Friend-only battles and running tally](issues/05-friend-round-tally.md) | 01 |
+| [06 — Invitation waiting screen](issues/06-invitation-waiting.md) | 05 |
+| [07 — Shared character selection](issues/07-shared-selection.md) | 02, 06 |
+| [08 — Battle dialogue and expressive results](issues/08-battle-dialogue-results.md) | 05 |
+| [09 — Browser-conflicting shortcuts](issues/09-browser-shortcuts.md) | None |
+
+Initial frontier: **01, 02, 09**. Recommended first ticket: **01**.
+
+Each ticket includes its own focused verification. After all tickets land, run the established integrated release checks and obtain concise owner feedback. Browser checks remain owner-owned. Do not claim new acceptance or publication from ticket completion alone.
+
+These are vertical production slices: existing battle setup can remain functional after01;05 replaces its CPU/series path before06/07 refine waiting/selection. Ticket08 can strengthen results independently of07. Preserve shared combat/rendering rather than deleting reusable machinery with CPU-only code.

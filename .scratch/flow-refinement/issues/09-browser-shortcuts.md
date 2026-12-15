@@ -1,0 +1,26 @@
+# 09: Browser-conflicting shortcuts
+
+**What to build:** Worksheet-navigation challenges no longer send players to a different browser tab; retain them only if a small reliable fix is established, otherwise remove them coherently.
+
+**Blocked by:** None (can start immediately).
+
+Status: ready-for-agent
+Type: bug
+Completion: Not started
+User acceptance: Breakdown approved; implementation not yet reviewed
+
+## Acceptance criteria
+
+- [ ] Investigate the reported Ctrl+PageUp/PageDown conflict and all relevant catalogue variants and run references. Do not treat preventDefault or synthetic-key tests as proof of native interception reliability.
+- [ ] Unless existing evidence establishes a cheap supported fix, remove the affected worksheet-navigation entry/variants and linked uses. No interception subsystem, replacement reserved shortcut or agent browser exploration.
+- [ ] Update content counts, headlines/fixtures/run references, sampling and content compatibility together. Preserve valid five-distinct-challenge themed runs and sampling fairness.
+- [ ] If content changes, update content/cohort version and server validation coherently; preserve stored scores/local history separation and honest benchmark availability. Do not mix incompatible content, delete old history or roll D1 data back.
+- [ ] Absorb the existing parked report as source evidence and resolve its completion record when finished, without creating duplicate independent implementations.
+
+## Verification
+
+Extend cheap catalogue/run/sampling and request/version checks for the real changed behavior; typecheck and release audits as appropriate. Native browser confirmation remains owner-owned if a retention fix is proposed.
+
+## Scope and traceability
+
+Implements parent spec user stories 10. Parent spec and ADR0019 govern exact copy and behavior. No prototype gate. Existing full-screen, cheap-check, owner-browser and Free-only constraints apply.
