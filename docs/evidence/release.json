@@ -4,17 +4,17 @@
   "audience": "public",
   "status": "published",
   "published_at": "2026-12-15",
-  "game_source_commit": "5e496c589679dbbc07b9a7dab7fbbdf53704ec60",
+  "game_source_commit": "e7c86bbb8be14cb2803a593d802a4905f1147b9f",
   "github_repository": "https://github.com/kieranadair/excel-reloaded",
-  "checked_workflow_run_id": "49561504203",
-  "checked_workflow_run_url": "https://github.com/kieranadair/excel-reloaded/actions/runs/49561504203",
+  "checked_workflow_run_id": "49654626605",
+  "checked_workflow_run_url": "https://github.com/kieranadair/excel-reloaded/actions/runs/49654626605",
   "workflow_verification": {
     "conclusion": "success",
     "deploy_job": "success",
     "publish_step": "success",
     "method": "GitHub plugin workflow/job API"
   },
-  "currentVersionAcceptance": "Flow refinement ticket01 implemented, independently reviewed and published after full automated checks. Home/Hall of Fame, branding and always-on audio; owner browser feedback pending. No agent browser acceptance claimed. Later flow tickets remain unimplemented.",
+  "currentVersionAcceptance": "Flow refinement tickets01/02 implemented, independently reviewed and published after full automated checks. Current addition: countdown character entrances and Officer K1:D6 identity. Owner browser appearance/flow feedback remains pending; no agent browser acceptance claimed. Tickets03–09 remain unimplemented.",
   "acceptance": {
     "date": "2026-12-14",
     "quote": "All checks pass",

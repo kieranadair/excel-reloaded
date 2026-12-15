@@ -38,7 +38,8 @@ lock at900ms and the full90seconds after3000ms. TypeScript passed.
 Integrated checks passed:255 game tests, asset/tool checks, root and prefix
 builds and offline audits. Independent standards and spec reviews against
 3f67fd7 each returned0 findings. Source reviewed through5dd300b.
-Publication pending. No agent browser checks.
+Published in checked workflow49654626605; check/deploy/publish all succeeded.
+Durable evidence: docs/evidence/flow-refinement.json, ticket02. No agent browser checks.
 
 Owner check: confirm a character from different grid positions; cards fade,
 character arrives at the game position and speaks during countdown. Check
