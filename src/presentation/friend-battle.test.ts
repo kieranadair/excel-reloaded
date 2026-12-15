@@ -98,3 +98,26 @@ it('retries a lost socket for ten seconds, restores a snapshot, and never turns 
     expect(connection.send({ type: 'quit', sequence: 1, version: BATTLE_SCHEDULE_VERSION, battleId: 0 })).toBe(false);
   } finally { connection.close(); vi.useRealTimers(); }
 });
+
+it('keeps heartbeat cadence despite frequent rival snapshots and fails stalled claim acknowledgements', async () => {
+  const { vi } = await import('vitest');
+  const { createFriendConnection } = await import('./friend-connection');
+  vi.useFakeTimers();
+  const socket = { readyState: 1, onmessage: null as ((event: { data: string }) => void) | null, onclose: null, onerror: null, close: vi.fn(), send: vi.fn() };
+  const failed = vi.fn();
+  const connection = createFriendConnection(() => socket as unknown as WebSocket, { snapshot: () => {}, lost: () => {}, failed });
+  const snapshot = roomSnapshot(createFriendRoom(0, 81, 'host'), 0);
+  try {
+    socket.onmessage!({ data: JSON.stringify(snapshot) });
+    for (let second = 1; second <= 24; second++) {
+      vi.advanceTimersByTime(1000);
+      socket.onmessage!({ data: 'pong' });
+      socket.onmessage!({ data: JSON.stringify({ ...snapshot, revision: second }) });
+    }
+    expect(socket.send.mock.calls.filter(([message]) => message === 'ping')).toHaveLength(6);
+    expect(failed).not.toHaveBeenCalled();
+    connection.send({ type: 'quit', sequence: 1, version: BATTLE_SCHEDULE_VERSION, battleId: 0 });
+    for (let second = 0; second < 10; second++) { vi.advanceTimersByTime(1000); socket.onmessage!({ data: 'pong' }); }
+    expect(failed).toHaveBeenCalledOnce();
+  } finally { connection.close(); vi.useRealTimers(); }
+});

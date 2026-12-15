@@ -16,14 +16,22 @@ export function createFriendConnection(open: () => WebSocket, callbacks: {
   let retry: ReturnType<typeof setTimeout> | undefined;
   let deadline: ReturnType<typeof setTimeout> | undefined;
   let heartbeat: ReturnType<typeof setInterval> | undefined;
-  const clear = () => { clearTimeout(retry); clearTimeout(deadline); clearInterval(heartbeat); };
+  let acknowledgement: ReturnType<typeof setTimeout> | undefined;
+  const pending = new Map<number, number>();
+  const clear = () => { clearTimeout(retry); clearTimeout(deadline); clearInterval(heartbeat); clearTimeout(acknowledgement); };
   const fail = () => {
     if (stopped) return;
     stopped = true; clear(); socket?.close(); callbacks.failed();
   };
+  const watchAcknowledgement = () => {
+    clearTimeout(acknowledgement);
+    const oldest = pending.values().next().value;
+    if (oldest !== undefined) acknowledgement = setTimeout(fail, Math.max(0, oldest + friendLimits.reconnectMs - Date.now()));
+  };
   const lose = (connection: WebSocket, code = 1006) => {
     if (stopped || connection !== socket) return;
-    socket = null; connection.close(); clearInterval(heartbeat);
+    socket = null; connection.close(); clearInterval(heartbeat); heartbeat = undefined;
+    clearTimeout(acknowledgement); pending.clear();
     if (code === 1008 || code === 1009 || code === 1001) { fail(); return; }
     if (connected) {
       connected = false; restoring = true; attempts = 0; lostAt = Date.now();
@@ -45,11 +53,15 @@ export function createFriendConnection(open: () => WebSocket, callbacks: {
           if (snapshot.type !== 'snapshot' || snapshot.version !== BATTLE_SCHEDULE_VERSION || snapshot.phase === 'expired' || snapshot.abandoned) { fail(); return; }
           const restored = restoring;
           connected = true; restoring = false; clearTimeout(deadline); clearTimeout(retry);
-          clearInterval(heartbeat); pongAt = Date.now();
+          for (const sequence of pending.keys()) if (sequence <= snapshot.acknowledged) pending.delete(sequence);
+          watchAcknowledgement();
+          if (heartbeat === undefined) {
+          pongAt = Date.now();
           heartbeat = setInterval(() => {
             if (Date.now() - pongAt >= friendLimits.reconnectMs) lose(connection);
             else if (connection.readyState === 1) connection.send('ping');
           }, 4000);
+          }
           callbacks.snapshot(snapshot, restored);
         } catch { fail(); }
       };
@@ -62,7 +74,10 @@ export function createFriendConnection(open: () => WebSocket, callbacks: {
   return {
     send(message: FriendMessage) {
       if (stopped || !connected || socket?.readyState !== 1) return false;
-      try { socket.send(JSON.stringify(message)); return true; } catch { lose(socket!); return false; }
+      try {
+        if (pending.size >= 128) { fail(); return false; }
+        socket.send(JSON.stringify(message)); pending.set(message.sequence, Date.now()); watchAcknowledgement(); return true;
+      } catch { lose(socket!); return false; }
     },
     close() { stopped = true; clear(); socket?.close(); socket = null; },
   };
