@@ -4,17 +4,17 @@
   "audience": "public",
   "status": "published",
   "published_at": "2026-12-15",
-  "game_source_commit": "3d2ddd2bb0ee07babbc9f38db6b91424fdf86799",
+  "game_source_commit": "f2b3978c018d4bb3d41895e03885af4eae2c3078",
   "github_repository": "https://github.com/kieranadair/excel-reloaded",
-  "checked_workflow_run_id": "49452909371",
-  "checked_workflow_run_url": "https://github.com/kieranadair/excel-reloaded/actions/runs/49452909371",
+  "checked_workflow_run_id": "49464642351",
+  "checked_workflow_run_url": "https://github.com/kieranadair/excel-reloaded/actions/runs/49464642351",
   "workflow_verification": {
     "conclusion": "success",
     "deploy_job": "success",
     "publish_step": "success",
     "method": "GitHub public API read"
   },
-  "currentVersionAcceptance": "11 battle series published; CPU visual check pending. Public friend capability disabled until12.",
+  "currentVersionAcceptance": "12 reconnect/forfeit source published; public friend binding and owner acceptance pending guide09. Live friend capability disabled.",
   "acceptance": {
     "date": "2026-12-14",
     "quote": "All checks pass",
@@ -25,7 +25,7 @@
     ],
     "method": "Owner-reported acceptance; no agent browser checks",
     "previousSoloAcceptance": "Private-window access, five-clean bonus and reload history previously confirmed",
-    "releaseIdentityNote": "Historical solo/leaderboard and battle-parity acceptance retained. CPU series and private friend rematches published; friend service still disabled. Owner browser acceptance of11 pending."
+    "releaseIdentityNote": "Historical solo/leaderboard and projectile acceptance retained. Ticket12 source published and checked; no provider activation or browser acceptance by agent."
   },
   "recovery": {
     "accepted_run_id": "49291272719",
@@ -39,7 +39,7 @@
     "result": "Leaderboard and benchmarks HTTP200 after correcting secret name",
     "scope": "Live public read endpoints only; no new round submission or browser verification",
     "checkedAtUtc": "2026-12-14T22:03:55.038000+00:00",
-    "friendCapability": "Published /api/battle/status returns200 with enabled:false"
+    "friendCapability": "Published /api/battle/status returns enabled:false; binding/configuration remains owner-gated"
   },
   "provider_version_id": null,
   "previous_hosting": {

@@ -30,3 +30,6 @@ silent-seat detection, independent heartbeat and bounded missing acknowledgement
 No agent browser checks or provisioning. Production still unbound/disabled.
 Follow docs/setup/09-PUBLIC-FRIEND-BATTLES.txt for Free check, recovery pin,
 exact binding/migration/flag configuration, public check and reversible gate.
+
+Published f2b3978/run49464642351: full248tests/29files, check/deploy success.
+Retained archive verified; live capability enabled:false. No provisioning.

@@ -1,6 +1,6 @@
 {
   "ticket": "12 Reconnect, forfeit and public friend release",
-  "state": "Implemented; public activation requires owner guide09; production binding intentionally unchanged",
+  "state": "Source published; public friend capability disabled pending owner guide09",
   "implementationCommit": "31e70aa",
   "reviewFixCommits": [
     "73cb0ff",
@@ -24,8 +24,26 @@
       "standards": "Clear after fixes"
     },
     "browser": "Not performed; owner-owned",
-    "provider": "No provisioning or account changes; production/public binding absent"
+    "provider": "No provisioning or account changes; production/public binding absent",
+    "publishedFull": "248 tests/29files plus tools/assets/TS/root/prefix checks passed in CI",
+    "wrangler": "Production and separate local-friend offline deploy dry-runs passed"
   },
   "ownerGuide": "docs/setup/09-PUBLIC-FRIEND-BATTLES.txt",
-  "acceptance": "Pending owner activation and short two-player play-through"
+  "acceptance": "Pending owner activation and short two-player play-through",
+  "publication": {
+    "source": "f2b3978c018d4bb3d41895e03885af4eae2c3078",
+    "runId": "49464642351",
+    "check": "success",
+    "deploy": "success",
+    "publishStep": "success",
+    "url": "https://excel-reloaded.kieran-adair.workers.dev/",
+    "friendCapability": {
+      "enabled": false
+    },
+    "recoveryArtifact": {
+      "id": 16843932172,
+      "expired": false
+    },
+    "verification": "GitHub job/artifact APIs and read-only capability HTTP request; no browser"
+  }
 }

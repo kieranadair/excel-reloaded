@@ -1,8 +1,9 @@
 # EXCELRELOADED resume
 
 12 implemented31e70aa; review fixes73cb0ff/3e0af4d. Both reviews clear.
-Initial fullcheck246tests/29files +tools/assets/TS/root/prefix passed;
-19focused lifecycle/transport tests+TS after fixes. Publication pending at capture.
+19focused lifecycle/transport tests+TS after fixes. PUBLISHEDf2b3978/
+run49464642351:full248tests/29files +check/deploy success; archive16843932172
+verified retained. Live capability enabled:false. No agent browser checks.
 PUBLIC FRIENDS STILL DISABLED/unbound. No provider/account provisioning.
 Next OWNER: docs/setup/09-PUBLIC-FRIEND-BATTLES.txt verifies Free plan, pins a
 friend-capable retained checked run, adds BATTLE_ROOMS SQLite binding+battle-v1
