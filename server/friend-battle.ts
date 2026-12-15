@@ -39,6 +39,7 @@ export async function handleFriendRequest(request: Request, env: FriendEnv): Pro
     const directory = env.BATTLE_ROOMS!.get(env.BATTLE_ROOMS!.idFromName('directory'));
     const admitted = await directory.fetch(new Request(`${url.origin}/internal/access`, { method: 'POST', headers: { 'CF-Connecting-IP': request.headers.get('CF-Connecting-IP') ?? 'unknown' } }));
     if (!admitted.ok) return friendResponse('BATTLE_CAPACITY', 429);
-    return await env.BATTLE_ROOMS!.get(env.BATTLE_ROOMS!.idFromName(match[1])).fetch(new Request(`${url.origin}/internal/${match[2]}`, request));
+    const internal = new Request(`${url.origin}/internal/${match[2]}`, match[2] === 'join' ? { method: 'POST' } : request);
+    return await env.BATTLE_ROOMS!.get(env.BATTLE_ROOMS!.idFromName(match[1])).fetch(internal);
   } catch { return friendResponse('BATTLE_UNAVAILABLE'); }
 }

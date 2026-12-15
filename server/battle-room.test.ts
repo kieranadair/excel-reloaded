@@ -111,7 +111,7 @@ it('creates capped invitations through real SQLite-backed request adapters and r
     },
   };
   const env = { FRIEND_BATTLES_ENABLED: 'true', BATTLE_ROOMS: namespace };
-  const post = (path: string) => new Request('https://game.example' + path, { method: 'POST', headers: { Origin: 'https://game.example', 'CF-Connecting-IP': '192.0.2.1' } });
+  const post = (path: string) => new Request('https://game.example' + path, { method: 'POST', body: new Uint8Array(0), headers: { Origin: 'https://game.example', 'CF-Connecting-IP': '192.0.2.1' } });
   try {
     const response = await handleFriendRequest(post('/api/battle/rooms'), env);
     expect(response.status).toBe(200);
