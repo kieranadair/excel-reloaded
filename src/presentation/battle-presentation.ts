@@ -4,9 +4,9 @@ import { createCharacterReactions, type CharacterReaction } from './character-re
 import { attackContactMs, createBattleCelebrations, extensions, knockoutFrame, type BattleEffect } from './battle-effects';
 import { createCosmeticRandom } from './cosmetic-random';
 
-export function createBattlePresentation(initial: BattleState, characters: [CharacterId, CharacterId], random = createCosmeticRandom()) {
-  const performers = [createCharacterReactions(), createCharacterReactions()];
-  const chooseCelebration = createBattleCelebrations(random);
+export function createBattlePresentation(initial: BattleState, characters: [CharacterId, CharacterId], random?: () => number) {
+  const performers = [createCharacterReactions(random), createCharacterReactions(random)];
+  const chooseCelebration = createBattleCelebrations(random ?? createCosmeticRandom());
   let previous = initial;
   let visualTime = 0;
   let resultElapsedMs = 0;

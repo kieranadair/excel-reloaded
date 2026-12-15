@@ -1,4 +1,4 @@
-import { expect, it } from 'vitest';
+import { expect, it, vi } from 'vitest';
 import { createBattle, type BattleSide, type BattleState } from '../game/battle';
 import { createBattlePresentation } from './battle-presentation';
 import { attackFrame, extensions } from './battle-effects';
@@ -118,4 +118,13 @@ it('bounds the presentation queue when one authoritative snapshot includes many 
   expect(presentation.snapshot().effects).toHaveLength(12);
   expect(presentation.snapshot().effects[0].id).toBe(3);
   expect(presentation.snapshot().effects.at(-1)?.id).toBe(14);
+});
+
+it('uses supplied cosmetic randomness for ordinary avatar moves as well as specials', () => {
+  const initial = activeBattle();
+  const random = vi.fn(() => .5);
+  const presentation = createBattlePresentation(initial, ['max-cells', 'robocopy'], random);
+  presentation.observe(completion(initial, 0), true);
+  expect(random).toHaveBeenCalled();
+  expect(presentation.snapshot().reactions[0]).toMatchObject({ action: 'success', basicIndex: 2 });
 });

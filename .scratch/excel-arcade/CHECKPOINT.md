@@ -1,27 +1,25 @@
 # EXCELRELOADED resume
 
-Online game round CLOSED and owner-approved. Approved retro improvements also
-IMPLEMENTED/REVIEWED/VERIFIED. Owner selected battle presentation coordination
-cleanup before visual uplift: concentrate effect queue/visible clock/KO gating;
-preserve behaviour. Extraction implemented;253tests/TS/root+prefix audits pass.
-Commit/review next. Scope:
-.scratch/battle-presentation/spec.md. Leave unfocused-window FX policy
-unchanged (owner: YAGNI unless simpler). Browser Ctrl+PageUp/Down conflict PARKED:
-.scratch/browser-shortcuts/issues/01-browser-tab-shortcuts.md; not this cleanup.
+Battle presentation coordination extraction implemented and reviewed. Source:
+src/presentation/battle-presentation.ts; shared computer/friend screen consumes
+its effect queue, paired reactions, visible clock, miss feedback and KO gate.
+Existing timings, geometry, combat and focus policy preserved. Owner chose
+YAGNI: no change for visible but unfocused windows. No browser checks performed.
 
-Runtime/tooling6c99193/run49473102262: fullcheck248game tests plus tools/assets/
-TS/root+prefix builds, deployment passed. Friend capability enabled:true.
-Doc-only proof c3933ab/run49473490616: hygiene success; npm/fullbuild/artifact
-stamp/prune/upload/deploy skipped. Retained IDs16847323863,16843967577 unchanged.
-Evidence docs/evidence/online-round-retro.json. No more verification pending.
+Verification: initial253game tests/30files, TS/root+prefix build audits passed.
+Six focused tests/TS pass after review fix; both reviews now clear. Final CI /
+publication pending. Evidence docs/evidence/battle-presentation-cleanup.json.
+Spec archived in Git db58cb9 under .scratch/battle-presentation/.
+Next: finish source push/CI and record release, then visual uplift when requested.
 
-Tools and opt-in smoke command: DEVELOPMENT.txt. Staged checkpoint hook active;
-docs-only CI proven. Full live KO/rematch/Quit/forfeit evidence:
-docs/evidence/friend-battle-release.json. No browser proof claimed.
+PARKED (do not implement during cleanup): browser Ctrl+PageUp/PageDown tab
+switching conflict; .scratch/browser-shortcuts/issues/01-browser-tab-shortcuts.md.
+Removing affected challenges is proposed, not decided.
 
-Navigation: DEVELOPMENT tools/code; DESCRIPTION current game; GLOSSARY terms;
-ADRs0009–0018 decisions; setup01–09 operations; release.json published source.
-Closed game spec/tickets archivedafd802b, tooling scope6c99193 (WORKFLOW.txt).
-Workers FREE; SQLite battle-v1 binding/flag active, D1/RESULTS_SECRET unchanged.
-Recovery CF_ACCEPTED_RUN_ID=49464952686/archive16843967577; variable-edit403.
-Keep DO binding/migration for rollback, never D1 rollback or inspect secrets.
+Current published source remains6c99193/run49473102262 until CI confirms newer
+publication. Canonical release docs/evidence/release.json. Previous online round
+owner-approved; no fresh visual acceptance claimed. Tools/navigation in
+DEVELOPMENT.txt; constraints WORKING_RULES.txt; product DESCRIPTION.txt.
+Workers FREE; battle-v1 SQLite binding/flag active. Keep resource bindings and
+migration for rollback. Never inspect secrets or roll D1 data back.
+Recovery CF_ACCEPTED_RUN_ID=49464952686/archive16843967577.
