@@ -5,10 +5,14 @@ import { RESULTS_REVEAL_MS } from './results';
 import { createRound, roundReducer } from './round';
 import type { RoundEvent, RoundOptions, RoundState } from './types';
 
-export type SessionEvent = RoundEvent | { type: 'focus' } | { type: 'leaveBattle'; selection: boolean } | { type: 'friendAvailable'; enabled: boolean; invitation?: boolean };
+export type SessionEvent = RoundEvent | { type: 'publishedScore' } | { type: 'focus' } | { type: 'leaveBattle'; selection: boolean } | { type: 'friendAvailable'; enabled: boolean; invitation?: boolean };
+
+export const homeOptions = ['single', 'multiplayer', 'hall-of-fame'] as const;
 
 export interface ArcadeSession {
-  screen: 'title' | 'selection' | 'round' | 'battle-options' | 'battle-format' | 'battle' | 'friend-battle';
+  hallOfFameOrigin: 'title' | 'round';
+  homeOption: typeof homeOptions[number];
+  screen: 'hall-of-fame' | 'title' | 'selection' | 'round' | 'battle-options' | 'battle-format' | 'battle' | 'friend-battle';
   friendAvailable: boolean;
   bestOf: SeriesFormat;
   opponent: 'computer' | 'friend';
@@ -25,10 +29,12 @@ export interface ArcadeSession {
 let localRoundSequence = 0;
 
 export function createSession(options: RoundOptions = {}, history: SoloHistory = emptySoloHistory()): ArcadeSession {
-  return { screen: 'title', friendAvailable: false, bestOf: 3, opponent: 'computer', mode: 'single', roundId: '', history, characterId: 'max-cells', resultsElapsedMs: 0, visible: true, heldCodes: [], round: createRound(options) };
+  return { screen: 'title', hallOfFameOrigin: 'title', homeOption: 'single', friendAvailable: false, bestOf: 3, opponent: 'computer', mode: 'single', roundId: '', history, characterId: 'max-cells', resultsElapsedMs: 0, visible: true, heldCodes: [], round: createRound(options) };
 }
 
 export function sessionReducer(session: ArcadeSession, event: SessionEvent): ArcadeSession {
+  if (event.type === 'publishedScore') return session.screen === 'round' && session.round.phase === 'results'
+    ? { ...session, screen: 'hall-of-fame', hallOfFameOrigin: 'round' } : session;
   if (event.type === 'friendAvailable') return { ...session, friendAvailable: event.enabled, ...(event.invitation && event.enabled ? { screen: 'friend-battle' as const, mode: 'multiplayer' as const, opponent: 'friend' as const } : {}) };
   if (event.type === 'leaveBattle') return { ...session, screen: event.selection ? 'selection' : 'title', heldCodes: [] };
   if (event.type === 'focus') return session.visible ? session : { ...session, visible: true };
@@ -51,11 +57,13 @@ export function sessionReducer(session: ArcadeSession, event: SessionEvent): Arc
       const bestOf = seriesFormats[(seriesFormats.indexOf(session.bestOf) + direction + seriesFormats.length) % seriesFormats.length];
       return { ...session, bestOf, heldCodes, screen: event.code === 'Escape' ? 'battle-options' : event.code === 'Enter' ? session.opponent === 'computer' ? 'selection' : 'friend-battle' : 'battle-format' };
     }
+    if (session.screen === 'hall-of-fame') return { ...session, heldCodes, screen: event.code === 'Escape' ? session.hallOfFameOrigin : 'hall-of-fame' };
     if (session.screen === 'title') {
-      const mode = ['ArrowRight', 'ArrowDown'].includes(event.code) ? 'multiplayer'
-        : ['ArrowLeft', 'ArrowUp'].includes(event.code) ? 'single' : session.mode;
-      return { ...session, heldCodes, mode,
-        screen: event.code === 'Enter' ? mode === 'single' ? 'selection' : 'battle-options' : 'title' };
+      const direction = ['ArrowDown', 'ArrowRight'].includes(event.code) ? 1 : ['ArrowUp', 'ArrowLeft'].includes(event.code) ? -1 : 0;
+      const homeOption = homeOptions[(homeOptions.indexOf(session.homeOption) + direction + homeOptions.length) % homeOptions.length];
+      const mode = homeOption === 'hall-of-fame' ? session.mode : homeOption;
+      return { ...session, heldCodes, mode, homeOption, hallOfFameOrigin: 'title',
+        screen: event.code === 'Enter' ? homeOption === 'hall-of-fame' ? 'hall-of-fame' : mode === 'single' ? 'selection' : 'battle-options' : 'title' };
     }
     if (session.screen === 'selection') {
       if (event.code === 'Escape') return { ...session, heldCodes, screen: session.mode === 'single' ? 'title' : 'battle-format' };

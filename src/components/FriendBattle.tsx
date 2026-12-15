@@ -129,7 +129,7 @@ export function FriendBattle({ invitation, bestOf, ...props }: Props) {
     if (channel && !failed && !editing && !reconnecting) return;
     const held = new Set(heldKeys.current);
     const down = (event: KeyboardEvent) => {
-      if (event.code === 'Tab' || event.target instanceof HTMLElement && event.target.closest('.header-controls, .friend-invitation, .friend-format')) return;
+      if (event.code === 'Tab' || event.target instanceof HTMLElement && event.target.closest('.friend-invitation, .friend-format')) return;
       if (document.hidden || !document.hasFocus() || event.isComposing || event.repeat || held.has(event.code)) return;
       held.add(event.code); event.preventDefault();
       if (event.code === 'Escape' || (failure.current || latest.current?.forfeit !== null && latest.current?.forfeit !== undefined) && event.code === 'Enter') { quit(); return; }
@@ -150,8 +150,8 @@ export function FriendBattle({ invitation, bestOf, ...props }: Props) {
   }, [channel, failed, editing, reconnecting]);
 
   useEffect(() => {
-    if (failed) props.audioRef.current?.setPlayback({ ...props.preferences, running: false, ending: true });
-  }, [failed, props.preferences]);
+    if (failed) props.audioRef.current?.setPlayback({ running: false, ending: true });
+  }, [failed]);
 
   if (reconnecting) return <main className="arcade-menu"><h1>RECONNECTING…</h1><p role="status">Battle keeps running. Ten seconds to get back in.</p><p>ESC · QUIT</p></main>;
   if (failed && snapshot?.phase !== 'finished') return <main className="arcade-menu"><h1>BATTLE UNAVAILABLE</h1><p role="status">{failed}</p></main>;

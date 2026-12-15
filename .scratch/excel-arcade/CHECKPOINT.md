@@ -1,28 +1,20 @@
 # EXCELRELOADED resume
 
-Active: keyboard-only flow refinement:9 approved tickets, not implemented.
-Read .scratch/flow-refinement/map.md, spec.md and session.json. Initial frontier
-01/02/09; recommend01. All ready-for-agent; blockers recorded per ticket.
-ADR0019 supersedes old
-CPU/best-of/audio-toggle/mandatory-naming/30min-invite choices. User /to-spec
-explicitly removed prototype phase. Next /implement unless directed otherwise.
-Verification split asked asynchronously: existing cheap event/clock/request
-seams, owner browser feedback. Do not claim new browser acceptance.
+Active: keyboard-only flow refinement,9 approved tickets.
+Ticket01 implemented locally; standards/spec review and publication pending.
+Read .scratch/flow-refinement/map.md and issues/01-home-branding-hall-of-fame.md.
+Next frontier02/03/04/05/09; recommend02. No prototype phase (owner override).
 
-Scope: home solo/Battle Mode(2 players)/Hall of Fame full page; no top bar or
-audio toggles, smaller floating branding after home. Fixed tagline entrances;
-Officer K1:D6 rename. Keyboard initials/country/CONTINUE with Esc skip, anonymous
-summaries separate from named public ranking. Streamlined results and sticky
-celebrating avatar. Friends only:3min share/C-copy screen, shared highlights,
-both-ready selection, untargeted rematch tally, themed impact speech, expressive
-win/loss results. No Esc quit midbattle. Shortcut conflict fix cheaply or remove;
-parked issue is now part of this scope. Spec contains all exact copy/key rules.
+01: home solo/Battle Mode(2 players)/Hall of Fame; origin-aware full-page
+ranking with Esc return/R retry, floating branding and no top bar. Audio
+always enabled, saved mute preferences removed. Qualification hands published
+snapshot/highlight to session page; naming/publication refactor stays in03.
+Existing CPU/series setup stays functional until05. No new service settings.
+Checks:255 game tests, assets/tools, root/prefix builds and offline audits.
+No agent browser checks; owner feedback pending.
 
-Prior battle presentation cleanup complete/published89c07fc/run49533225417;
-254tests, both reviews clear. Evidence docs/evidence/battle-presentation-cleanup.json.
-No new runtime changes in this planning session.
-
-Read WORKING_RULES, DEVELOPMENT, DESCRIPTION, GLOSSARY, relevant ADRs.
-Canonical release docs/evidence/release.json. Workers FREE, battle-v1 SQLite
-binding active. Keep bindings/migration on rollback; never roll D1 data back.
-Recovery CF_ACCEPTED_RUN_ID=49464952686/archive16843967577.
+Remaining scope/exact copy: .scratch/flow-refinement/spec.md, session.json,
+ADR0019. WORKING_RULES, DEVELOPMENT, DESCRIPTION, GLOSSARY guide changes.
+Prior public runtime89c07fc/run49533225417; release evidence is canonical in
+docs/evidence/release.json. Do not infer this local ticket is already live.
+Workers FREE, battle-v1 SQLite binding stays; never roll D1 data back.

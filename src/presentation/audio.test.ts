@@ -36,18 +36,20 @@ function setup(customAssets = assets, random?: () => number) {
 afterEach(() => { vi.useRealTimers(); vi.unstubAllGlobals(); });
 
 describe('arcade audio lifecycle', () => {
-  it('requires a gesture and separate sound/music preferences', async () => {
+  it('requires a gesture, then plays music and sounds despite obsolete saved mute preferences', async () => {
+    vi.stubGlobal('localStorage', { getItem: () => JSON.stringify({ musicEnabled: false, soundsEnabled: false }) });
     const audio = setup();
     const music = FakeAudio.instances[0];
-    audio.setPlayback({ running: true, musicEnabled: false, soundsEnabled: true });
+    audio.setPlayback({ running: true });
     audio.play('accepted');
     expect(music.play).not.toHaveBeenCalled();
     expect(FakeAudio.instances).toHaveLength(1);
     audio.unlock();
     await vi.waitFor(() => expect(music.muted).toBe(false));
+    expect(music.play.mock.calls.length).toBeGreaterThan(1);
     audio.play('accepted');
     expect(FakeAudio.instances[1].src).toBe('/nested/accepted.wav');
-    audio.setPlayback({ running: false, musicEnabled: true, soundsEnabled: true });
+    audio.setPlayback({ running: false });
     expect(FakeAudio.instances[1].pause).toHaveBeenCalledOnce();
     audio.play('complete');
     expect(FakeAudio.instances).toHaveLength(2);
@@ -59,9 +61,9 @@ describe('arcade audio lifecycle', () => {
     const music = FakeAudio.instances[0];
     let resolvePlay!: () => void;
     FakeAudio.nextPlay = () => new Promise<void>(resolve => { resolvePlay = resolve; });
-    audio.setPlayback({ running: true, musicEnabled: true, soundsEnabled: false });
+    audio.setPlayback({ running: true });
     audio.unlock();
-    audio.setPlayback({ running: false, musicEnabled: true, soundsEnabled: false });
+    audio.setPlayback({ running: false });
     resolvePlay();
     await vi.waitFor(() => expect(music.muted).toBe(false));
     expect(music.play).toHaveBeenCalledOnce();
@@ -73,7 +75,7 @@ describe('arcade audio lifecycle', () => {
     const audio = setup();
     const music = FakeAudio.instances[0];
     FakeAudio.nextPlay = () => Promise.reject(new Error('Playback blocked'));
-    audio.setPlayback({ running: true, musicEnabled: true, soundsEnabled: true });
+    audio.setPlayback({ running: true });
     audio.unlock();
     await vi.waitFor(() => expect(music.muted).toBe(false));
     audio.play('miss');
@@ -100,16 +102,16 @@ it('mutes immediately when presentation stops, resumes the same track, and fades
   vi.useFakeTimers();
   const audio = setup();
   const music = FakeAudio.instances[0];
-  audio.setPlayback({ running: true, musicEnabled: true, soundsEnabled: true });
+  audio.setPlayback({ running: true });
   audio.startRound();
   await vi.waitFor(() => expect(music.muted).toBe(false));
   music.currentTime = 20;
-  audio.setPlayback({ running: false, musicEnabled: true, soundsEnabled: true });
+  audio.setPlayback({ running: false });
   expect(music.pause).toHaveBeenCalled();
   expect(music.currentTime).toBe(20);
-  audio.setPlayback({ running: true, musicEnabled: true, soundsEnabled: true });
+  audio.setPlayback({ running: true });
   const pauses = music.pause.mock.calls.length;
-  audio.setPlayback({ running: false, ending: true, musicEnabled: true, soundsEnabled: true });
+  audio.setPlayback({ running: false, ending: true });
   expect(music.pause.mock.calls.length).toBe(pauses);
   vi.advanceTimersByTime(500);
   expect(music.volume).toBeCloseTo(0.1);
@@ -123,13 +125,13 @@ it('cancels an old fade when Replay starts and restores normal volume', async ()
   vi.useFakeTimers();
   const audio = setup({ ...assets, playlist: [assets.music, { url: '/nested/second.mp3', volume: 0.3 }] }, () => 0);
   const music = FakeAudio.instances[0];
-  audio.setPlayback({ running: true, musicEnabled: true, soundsEnabled: false });
+  audio.setPlayback({ running: true });
   audio.startRound();
   await vi.waitFor(() => expect(music.muted).toBe(false));
-  audio.setPlayback({ running: false, ending: true, musicEnabled: true, soundsEnabled: false });
+  audio.setPlayback({ running: false, ending: true });
   vi.advanceTimersByTime(500);
   audio.startRound();
-  audio.setPlayback({ running: true, musicEnabled: true, soundsEnabled: false });
+  audio.setPlayback({ running: true });
   await vi.waitFor(() => expect(music.muted).toBe(false));
   vi.advanceTimersByTime(1500);
   expect(music.src).toBe('/nested/second.mp3');
@@ -147,7 +149,7 @@ it('ignores an old priming promise after the track changes', async () => {
   audio.startRound();
   FakeAudio.nextPlay = undefined;
   audio.startRound();
-  audio.setPlayback({ running: true, musicEnabled: true, soundsEnabled: false });
+  audio.setPlayback({ running: true });
   await vi.waitFor(() => expect(music.muted).toBe(false));
   const pauses = music.pause.mock.calls.length;
   resolveOld();
@@ -164,7 +166,7 @@ it('plays from the initial countdown, stays silent in menus, and mutes while unf
   const audio = setup();
   const music = FakeAudio.instances[0];
   let session = createSession();
-  const sync = () => audio.setPlayback({ ...sessionPlayback(session), musicEnabled: true, soundsEnabled: true });
+  const sync = () => audio.setPlayback({ ...sessionPlayback(session) });
   const enter = () => {
     session = sessionReducer(session, { type: 'keyUp', code: 'Enter' });
     session = sessionReducer(session, { type: 'keyDown', code: 'Enter' });

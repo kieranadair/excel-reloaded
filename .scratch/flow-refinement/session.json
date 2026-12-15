@@ -42,7 +42,7 @@
   "pending": [
     "Verification split reply (existing cheap seams and owner browser feedback proposed)"
   ],
-  "phase": "tickets",
+  "phase": "implementation",
   "spec": "spec.md",
   "triage": "ready-for-agent",
   "final_overrides": [
@@ -61,5 +61,16 @@
     2,
     9
   ],
-  "nextRecommendedTicket": 1
+  "nextRecommendedTicket": 1,
+  "implementation": {
+    "completedTickets": [
+      "01"
+    ],
+    "pending": [
+      "code review",
+      "publication",
+      "owner browser feedback"
+    ],
+    "recommendedNextTicket": "02"
+  }
 }

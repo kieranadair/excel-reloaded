@@ -282,3 +282,53 @@ it('opens friend setup only when the room service explicitly advertises availabi
   expect(invited.screen).toBe('friend-battle');
   expect(invited.opponent).toBe('friend');
 });
+
+
+it('opens Hall of Fame from the third home option and returns only on fresh Escape', () => {
+  let session = createSession();
+  const tap = (code: string) => {
+    session = sessionReducer(session, press(code));
+    session = sessionReducer(session, release(code));
+  };
+  tap('ArrowDown'); tap('ArrowDown');
+  session = sessionReducer(session, press('Enter'));
+  expect(session.screen).toBe('hall-of-fame');
+  tap('Enter');
+  expect(session.screen).toBe('hall-of-fame');
+  session = sessionReducer(session, { type: 'keyDown', code: 'Escape', isComposing: true });
+  session = sessionReducer(session, press('Escape'));
+  expect(session.screen).toBe('hall-of-fame');
+  session = sessionReducer(session, release('Escape'));
+  session = sessionReducer(session, press('Escape'));
+  expect(session.screen).toBe('title');
+  expect(session.homeOption).toBe('hall-of-fame');
+  session = sessionReducer(session, release('Escape'));
+  tap('Enter');
+  expect(session.screen).toBe('hall-of-fame');
+  tap('Escape'); tap('ArrowDown'); tap('Enter');
+  expect(session.screen).toBe('selection');
+  expect(session.mode).toBe('single');
+});
+
+
+it('returns a published Hall of Fame visit to the same completed result without replaying', () => {
+  let session = sessionReducer(choosePlayer(), release('Enter'));
+  session = sessionReducer(session, { type: 'tick', elapsedMs: 96000 });
+  const round = session.round;
+  const history = session.history;
+  session = sessionReducer(session, { type: 'publishedScore' });
+  expect(session.screen).toBe('hall-of-fame');
+  session = sessionReducer(session, press('Enter'));
+  session = sessionReducer(session, release('Enter'));
+  expect(session.screen).toBe('hall-of-fame');
+  session = sessionReducer(session, press('Escape'));
+  expect(session.screen).toBe('round');
+  expect(session.round).toEqual(round);
+  expect(session.history).toBe(history);
+  expect(session.resultsElapsedMs).toBe(3000);
+  session = sessionReducer(session, release('Escape'));
+  session = sessionReducer(session, press('Enter'));
+  expect(session.screen).toBe('selection');
+  session = sessionReducer(session, press('Enter'));
+  expect(session.screen).toBe('selection');
+});

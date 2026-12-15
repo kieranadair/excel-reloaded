@@ -25,13 +25,12 @@ interface Props {
   audioRef: RefObject<ReturnType<typeof createArcadeAudio> | null>;
   characterId: CharacterId;
   heldCodes: string[];
-  preferences: { musicEnabled: boolean; soundsEnabled: boolean };
   record: { wins: number; losses: number };
   onComplete(result: BattleResult): void;
   onExit(selection: boolean, heldCodes?: string[]): void;
 }
 
-export function ComputerBattle({ channel, series, waiting, notice, forfeit, onQuit, opponentId, onConfigure, audioRef: audio, characterId, heldCodes, preferences, record, onComplete, onExit }: Props) {
+export function ComputerBattle({ channel, series, waiting, notice, forfeit, onQuit, opponentId, onConfigure, audioRef: audio, characterId, heldCodes, record, onComplete, onExit }: Props) {
   const [battle, setBattle] = useState(() => {
     const initial = channel?.initial ?? createBattle();
     initial.players[0] = { ...initial.players[0], heldCodes: [...heldCodes], blockedCodes: [...heldCodes] };
@@ -103,7 +102,6 @@ export function ComputerBattle({ channel, series, waiting, notice, forfeit, onQu
 
   useEffect(() => {
     const keyDown = (event: KeyboardEvent) => {
-      if (event.target instanceof HTMLElement && event.target.closest('.header-controls')) return;
       event.preventDefault();
       if (document.hidden || !document.hasFocus() || event.isComposing || event.repeat || menuHeld.current.has(event.code)) return;
       menuHeld.current.add(event.code);
@@ -148,8 +146,8 @@ export function ComputerBattle({ channel, series, waiting, notice, forfeit, onQu
   }, [dispatch, sync, presentation]);
 
   useEffect(() => {
-    audio.current?.setPlayback({ ...preferences, running: visible && battle.phase !== 'finished', ending: battle.phase === 'finished' });
-  }, [preferences, visible, battle.phase]);
+    audio.current?.setPlayback({ running: visible && battle.phase !== 'finished', ending: battle.phase === 'finished' });
+  }, [visible, battle.phase]);
 
   const local = battle.players[0];
   const success = local.phase === 'success';

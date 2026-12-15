@@ -53,3 +53,6 @@ contained MOD music only, no reusable visuals or recorded reuse license.
 Consequences
 Source-rights records in public/audio and presentation JSON are permanent.
 Visual research sources and limitations: docs/reference/visual-direction.txt.
+
+Audio preference/control decisions superseded by ADR0019: music and sounds
+are always enabled; no in-game toggle or saved mute preference remains.

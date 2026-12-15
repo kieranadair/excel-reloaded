@@ -10,6 +10,7 @@ import { ComputerSeries } from './components/ComputerSeries';
 import { RunIntroduction } from './components/RunPresentation';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { createSession, sessionReducer, sessionPlayback, type SessionEvent } from './game/session';
+import { Branding } from './components/Branding';
 import { ArcadeMenu } from './components/ArcadeMenu';
 import { CommandPanel } from './components/CommandPanel';
 import { ResultsScreen } from './components/ResultsScreen';
@@ -22,7 +23,7 @@ import { StreakProgress } from './components/StreakProgress';
 import { AnimatedScore } from './components/AnimatedScore';
 import { createArcadeAudio } from './presentation/audio';
 import { loadSoloHistory, saveSoloHistory } from './presentation/solo-history-storage';
-import { loadPreferences, savePreferences } from './presentation/preferences';
+import type { LeaderboardSnapshot } from './shared/results-contract';
 
 const GO_DISPLAY_MS = 350;
 
@@ -40,13 +41,10 @@ export default function App() {
   const resultsBlockedRef = useRef(false);
   resultsBlockedRef.current = qualifying || shared.pending;
   const completeQualification = useCallback(() => {
-    setLeaderboardOpen(false);
     setQualificationDone(shared.receipt?.id ?? null);
     (document.activeElement as HTMLElement | null)?.blur();
   }, [shared.receipt?.id]);
-  const [leaderboardOpen, setLeaderboardOpen] = useState(false);
-  const leaderboardOpenRef = useRef(false);
-  leaderboardOpenRef.current = leaderboardOpen;
+  const [publishedBoard, setPublishedBoard] = useState<{ snapshot: LeaderboardSnapshot; highlightId: string }>();
   const [historySaved, setHistorySaved] = useState(true);
   const [battleRecord, setBattleRecord] = useState({ wins: 0, losses: 0 });
   const battleFinished = useCallback((result: BattleResult) => setBattleRecord(record => recordBattleResult(record, result)), []);
@@ -54,9 +52,6 @@ export default function App() {
   const friendFinished = useCallback((result: BattleResult) => setFriendRecord(record => recordBattleResult(record, result)), []);
   const [invitation, setInvitation] = useState(() => /^#battle=([a-f0-9]{32})$/.exec(location.hash)?.[1] ?? null);
   const state = session.round;
-  const [musicTitle, setMusicTitle] = useState('Acid Breaks');
-  const [preferences, setPreferences] = useState(loadPreferences);
-  const { musicEnabled, soundsEnabled } = preferences;
   const audioRef = useRef<ReturnType<typeof createArcadeAudio> | null>(null);
   const [avatarFeedback, setAvatarFeedback] = useState<CharacterReaction>({ action: 'idle', id: 0 });
   const [characterReactions] = useState(createCharacterReactions);
@@ -78,8 +73,7 @@ export default function App() {
     const nextState = nextSession.round;
     const starting = previousSession.screen === 'selection' && (nextSession.screen === 'round' || nextSession.screen === 'battle');
     if (starting) {
-      const track = audioRef.current?.startRound();
-      if (track) setMusicTitle(track.title ?? 'Music');
+      audioRef.current?.startRound();
       lastTimeRef.current = performance.now();
       setErrorVisible(false);
       setCelebration(null);
@@ -118,6 +112,13 @@ export default function App() {
     setSession(nextSession);
   }, [announcer, characterReactions]);
 
+  const showPublishedBoard = useCallback((snapshot: LeaderboardSnapshot) => {
+    if (!shared.receipt || sessionRef.current.screen !== 'round' || sessionRef.current.round.phase !== 'results') return;
+    setPublishedBoard({ snapshot, highlightId: shared.receipt.id });
+    setQualificationDone(shared.receipt.id);
+    dispatch({ type: 'publishedScore' });
+  }, [dispatch, shared.receipt]);
+
   const leaveBattle = useCallback((selection: boolean) => {
     if (sessionRef.current.screen === 'friend-battle') {
       setInvitation(null);
@@ -154,20 +155,14 @@ export default function App() {
 
   useEffect(() => {
     const keyDown = (event: KeyboardEvent) => {
-      if (leaderboardOpenRef.current || resultsBlockedRef.current) return;
-      if (event.target instanceof HTMLElement && event.target.closest('.shared-results')) return;
+      if (resultsBlockedRef.current) return;
+      if (sessionRef.current.screen !== 'hall-of-fame' && event.target instanceof HTMLElement && event.target.closest('.shared-results')) return;
       const current = sessionRef.current;
       if (current.screen === 'battle' || current.screen === 'friend-battle') return;
-      if (event.target instanceof HTMLElement && event.target.closest('.header-controls') && ['Enter', 'Space'].includes(event.code)) return;
       const activeGameplay = current.screen === 'round' && ['playing', 'success', 'countdown'].includes(current.round.phase);
       const showingResults = current.screen === 'round' && current.round.phase === 'results';
-      if (!activeGameplay && event.code === 'KeyL' && !event.repeat) {
-        event.preventDefault();
-        setLeaderboardOpen(true);
-        return;
-      }
       const menuKey = ['Enter', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Escape'].includes(event.code);
-      if (activeGameplay || (!showingResults && menuKey) || event.code === 'Enter') event.preventDefault();
+      if (activeGameplay || (!showingResults && current.screen !== 'hall-of-fame' && menuKey) || event.code === 'Enter' || event.code === 'Escape') event.preventDefault();
       syncTime();
       dispatch({ type: 'keyDown', code: event.code, key: event.key, repeat: event.repeat, isComposing: event.isComposing });
     };
@@ -223,9 +218,8 @@ export default function App() {
   }, []);
 
   useEffect(() => {
-    savePreferences(preferences);
-    if (session.screen !== 'battle' && session.screen !== 'friend-battle') audioRef.current?.setPlayback({ musicEnabled, soundsEnabled, ...sessionPlayback(session) });
-  }, [preferences, musicEnabled, soundsEnabled, session.screen, session.visible, state.phase]);
+    if (session.screen !== 'battle' && session.screen !== 'friend-battle') audioRef.current?.setPlayback(sessionPlayback(session));
+  }, [session.screen, session.visible, state.phase]);
 
   useEffect(() => {
     setHistorySaved(saveSoloHistory(session.history));
@@ -238,29 +232,19 @@ export default function App() {
     return () => controller.abort();
   }, [dispatch, invitation]);
 
-  const togglePreference = (key: keyof typeof preferences) => {
-    audioRef.current?.unlock();
-    setPreferences(value => ({ ...value, [key]: !value[key] }));
-    (document.activeElement as HTMLElement | null)?.blur();
-  };
+  useEffect(() => { window.scrollTo(0, 0); }, [session.screen]);
 
   const successfulSheet = state.phase === 'success';
   const activeRound = ['playing', 'success', 'countdown'].includes(state.phase);
 
   return (
-    <div className={`game-shell${!session.visible || state.phase === 'countdown' ? ' presentation-paused' : ''}`}>
+    <div className={`game-shell${session.screen !== 'title' ? ' with-floating-brand' : ''}${!session.visible || state.phase === 'countdown' ? ' presentation-paused' : ''}`}>
       {session.screen !== 'battle' && session.screen !== 'friend-battle' && <ArcadeBackdrop presetId={background.presetId} paletteIndex={background.paletteIndex} reaction={backgroundReaction} paused={!session.visible || (session.screen === 'round' && state.phase !== 'playing' && state.phase !== 'success')} />}
-      <header className="site-header">
-        <div className="brand" aria-label="EXCELRELOADED">EXCEL<span>RELOADED</span><small>EXCEL AT FULL THROTTLE</small></div>
-        <nav className="header-controls" aria-label="Game controls">
-          <button disabled={session.screen === 'battle' || session.screen === 'friend-battle' || qualifying || shared.pending || (session.screen === 'round' && state.phase !== 'results')} onClick={() => setLeaderboardOpen(true)}>Top 100 · L</button>
-          <button onClick={() => togglePreference('musicEnabled')} title={`Track: ${musicTitle}`} aria-pressed={musicEnabled}>Music: {musicEnabled ? 'ON' : 'OFF'}</button>
-          <button onClick={() => togglePreference('soundsEnabled')} aria-pressed={soundsEnabled}>Sounds: {soundsEnabled ? 'ON' : 'OFF'}</button>
-        </nav>
-      </header>
-      {session.screen !== 'round' && session.screen !== 'battle' && session.screen !== 'friend-battle' && <ArcadeMenu screen={session.screen} mode={session.mode} characterId={session.characterId} opponent={session.opponent} friendAvailable={session.friendAvailable} bestOf={session.bestOf} />}
-      {session.screen === 'friend-battle' && <FriendBattle bestOf={session.bestOf} invitation={invitation} audioRef={audioRef} characterId={session.characterId} heldCodes={session.heldCodes} preferences={preferences} record={friendRecord} onComplete={friendFinished} onExit={leaveBattle} />}
-      {session.screen === 'battle' && <ComputerSeries bestOf={session.bestOf} audioRef={audioRef} characterId={session.characterId} heldCodes={session.heldCodes} preferences={preferences} record={battleRecord} onComplete={battleFinished} onExit={leaveBattle} />}
+      {session.screen !== 'title' && <Branding />}
+      {session.screen !== 'round' && session.screen !== 'battle' && session.screen !== 'friend-battle' && session.screen !== 'hall-of-fame' && <ArcadeMenu screen={session.screen} mode={session.mode} homeOption={session.homeOption} characterId={session.characterId} opponent={session.opponent} friendAvailable={session.friendAvailable} bestOf={session.bestOf} />}
+      {session.screen === 'hall-of-fame' && <Leaderboard client={shared.client} {...(session.hallOfFameOrigin === 'round' ? publishedBoard : undefined)} />}
+      {session.screen === 'friend-battle' && <FriendBattle bestOf={session.bestOf} invitation={invitation} audioRef={audioRef} characterId={session.characterId} heldCodes={session.heldCodes} record={friendRecord} onComplete={friendFinished} onExit={leaveBattle} />}
+      {session.screen === 'battle' && <ComputerSeries bestOf={session.bestOf} audioRef={audioRef} characterId={session.characterId} heldCodes={session.heldCodes} record={battleRecord} onComplete={battleFinished} onExit={leaveBattle} />}
       {session.screen === 'round' && state.phase !== 'results' && <main className="play-area">
         <div className="arena" data-phase={state.phase} data-prompt-kind={state.prompt.kind} data-difficulty={state.difficulty} data-run-award={state.lastRunAward}>
           <div className="left-column">
@@ -287,8 +271,7 @@ export default function App() {
       </div>}
       {session.screen === 'round' && <RunIntroduction suppressed={Boolean(celebration)} run={state.themedRun} phase={state.phase} bonus={state.lastRunAward} />}
       {session.screen === 'round' && celebration && state.phase === 'success' && <div key={celebration.completion} className="screen-celebration" data-kind={celebration.kind} aria-hidden="true">{celebration.text}{celebration.detail && <span className="announcer-detail">{celebration.detail}</span>}<small>{celebration.kind === 'run' ? 'FLAWLESS RUN' : 'FIVE CLEAN'} · +{celebration.bonus.toLocaleString('en-US')} BONUS</small></div>}
-      {qualifying && shared.receipt && session.resultsElapsedMs >= RESULTS_REVEAL_MS && <Top100Qualification key={shared.receipt.id} client={shared.client} receipt={shared.receipt} characterId={session.characterId} onComplete={completeQualification} />}
-      {!qualifying && leaderboardOpen && <Leaderboard client={shared.client} onClose={() => { setLeaderboardOpen(false); (document.activeElement as HTMLElement | null)?.blur(); }} />}
+      {qualifying && shared.receipt && session.resultsElapsedMs >= RESULTS_REVEAL_MS && <Top100Qualification key={shared.receipt.id} client={shared.client} receipt={shared.receipt} characterId={session.characterId} onComplete={completeQualification} onNamed={showPublishedBoard} />}
       {errorVisible && activeRound && <div key={state.errors + state.timeouts} className="mistake-flash" aria-hidden="true">✕</div>}
     </div>
   );

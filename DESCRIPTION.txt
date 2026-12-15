@@ -5,13 +5,21 @@ professionals. Solo 90-second rounds teach speed and muscle memory with
 visible keys, an animated fighter, huge scores and an illustrative sheet.
 Music creates energy; input timing is independent of the beat.
 
-Keyboard arcade flow: title selects Single Player or Multiplayer. Multiplayer
-opens Computer opponent or the unavailable Friend link. Enter opens character
-selection, then a fresh Enter starts
-3, 2, 1, GO before the full 90 seconds. All eight cosmetic characters are available immediately: Max Cells, Rhea
-Decksheet, RoboCopy, Luke Cellwalker, Zero Cell, Nia Array, Sheet Racer and
-0.07. Selection uses an equal-card four-column/two-row keyboard grid. Menu activation
-is keyboard-only. Results Enter returns to selection before the next round.
+Keyboard arcade flow: home offers Single Player, Battle Mode (2 players),
+and Hall of Fame. Up/Down chooses and fresh Enter opens; home selection is
+retained when returning. The full-page Hall of Fame presents the top10 large
+and remaining90 compact, with Esc returning to home or the completed result
+that opened it. Enter never closes the board; R retries unavailable reads.
+There is no top bar. Smaller floating EXCELRELOADED branding and tagline sit
+in reserved space above subsequent screens.
+
+Battle setup currently retains Computer opponent/Friend link and best-of
+choices pending the friend-only flow ticket. Enter opens character selection,
+then a fresh Enter starts3,2,1,GO before the full90seconds. All eight cosmetic
+characters are available immediately: Max Cells, Rhea Decksheet, RoboCopy,
+Luke Cellwalker, Zero Cell, Nia Array, Sheet Racer and0.07. Selection uses an
+equal-card four-column/two-row keyboard grid. Results Enter returns to
+selection before the next round.
 
 Current scope: 55 entries: 40 shortcut entries covering 28 families, plus
 15 formulas: AVERAGE, MIN, MAX, SUMIF, COUNTIF, XLOOKUP, IF, IFERROR, SUMIFS,
@@ -87,7 +95,8 @@ Fourteen bundled Pixabay tracks play one at a time, randomly selected
 without immediate repeats when character selection starts the countdown.
 Menus remain silent. Unfocused presentation is muted without freezing the
 gameplay clock; returning resumes the same track if play remains. Results
-fade out over one second. Independent Music/Sounds preferences persist.
+fade out over one second. Music and sounds are always enabled; obsolete saved
+mute settings are ignored. There are no in-game audio controls.
 Personal best and the last20 completed solo results stay in this browser,
 separated by scoring/content rules and round duration. Results show personal
 best and expandable recent scores. Clearing site data loses history; storage

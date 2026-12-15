@@ -29,3 +29,6 @@ Consequences
 Tests exercise keyboard events and elapsed time, observing progress and
 awards. Presentation cannot decide correctness or manufacture bonuses.
 Replaceable audio and visuals remain separate from the round engine.
+
+Audio preference/control decisions superseded by ADR0019: music and sounds
+are always enabled; no in-game toggle or saved mute preference remains.

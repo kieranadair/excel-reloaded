@@ -1,8 +1,6 @@
 import { arcadeAudioAssets, type ArcadeAudioAssets, type SoundCue } from './audio-assets';
 
 export type AudioPlayback = {
-  musicEnabled: boolean;
-  soundsEnabled: boolean;
   running: boolean;
   ending?: boolean;
 };
@@ -16,7 +14,7 @@ export function createArcadeAudio(assets: ArcadeAudioAssets = arcadeAudioAssets,
   let track = assets.music;
   let lastTrackUrl: string | undefined;
   let revision = 0;
-  let playback: AudioPlayback = { musicEnabled: false, soundsEnabled: false, running: false };
+  let playback: AudioPlayback = { running: false };
   let context: AudioContext | undefined;
   let unlocked = false;
   let priming = false;
@@ -26,7 +24,7 @@ export function createArcadeAudio(assets: ArcadeAudioAssets = arcadeAudioAssets,
   let fading = false;
   const oscillators = new Map<OscillatorNode, GainNode>();
   const fileSounds = new Set<HTMLAudioElement>();
-  const musicWanted = () => unlocked && !disposed && playback.running && playback.musicEnabled;
+  const musicWanted = () => unlocked && !disposed && playback.running;
 
   function cancelFade() {
     if (fadeTimer !== undefined) clearInterval(fadeTimer);
@@ -128,8 +126,7 @@ export function createArcadeAudio(assets: ArcadeAudioAssets = arcadeAudioAssets,
       if (disposed) return;
       const wasRunning = playback.running;
       playback = next;
-      if (!next.running || !next.soundsEnabled) stopSounds();
-      if (!next.musicEnabled) { cancelFade(); music.pause(); return; }
+      if (!next.running) stopSounds();
       if (next.ending && wasRunning) { fadeMusic(); return; }
       if (next.ending && fading) return;
       if (!next.running) { cancelFade(); music.pause(); return; }
@@ -138,7 +135,7 @@ export function createArcadeAudio(assets: ArcadeAudioAssets = arcadeAudioAssets,
     },
 
     play(cue: SoundCue) {
-      if (disposed || !unlocked || !playback.running || !playback.soundsEnabled) return;
+      if (disposed || !unlocked || !playback.running) return;
       const asset = assets.sounds[cue];
       if ('url' in asset) {
         const sound = new Audio(asset.url);

@@ -92,3 +92,8 @@ may be unavailable until refresh; reads expire after24hours with30second edge
 TTL. Explicit31744round cap preserves existing accepted data on overflow by
 refusing a rebuild. No paid services, request-time rebuild or fake populations.
 Guide07 provides manual compatible migration; no agent provisioning implied.
+
+Hall of Fame page/return update (ADR0019, flow-refinement01): the ranking is
+a full page, reached from home or after naming. Esc alone returns to its
+origin; Enter never closes. Optional naming/publication separation is still
+pending ticket03; the existing mandatory naming policy remains until then.

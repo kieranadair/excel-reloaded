@@ -3,11 +3,12 @@ import { characterIds, characters, characterColumns } from '../presentation/char
 import { ArcadeAvatar } from './ArcadeAvatar';
 import type { ArcadeSession } from '../game/session';
 
-export function ArcadeMenu({ screen, mode, characterId, opponent, friendAvailable, bestOf }: {
-  screen: Exclude<ArcadeSession['screen'], 'round' | 'battle' | 'friend-battle'>;
+export function ArcadeMenu({ screen, mode, homeOption, characterId, opponent, friendAvailable, bestOf }: {
+  screen: Exclude<ArcadeSession['screen'], 'round' | 'battle' | 'friend-battle' | 'hall-of-fame'>;
   friendAvailable?: boolean;
   bestOf?: SeriesFormat;
   mode: ArcadeSession['mode'];
+  homeOption: ArcadeSession['homeOption'];
   opponent: ArcadeSession['opponent'];
   characterId: ArcadeSession['characterId'];
 }) {
@@ -18,8 +19,9 @@ export function ArcadeMenu({ screen, mode, characterId, opponent, friendAvailabl
       <h1 className="arcade-title">EXCEL<span>RELOADED</span></h1>
       <h2 className="menu-question">SELECT YOUR MODE</h2>
       <div className="mode-options" role="listbox" aria-label="Game mode">
-        <div role="option" aria-selected={mode === 'single'} className={mode === 'single' ? 'menu-option selected' : 'menu-option'}><span aria-hidden="true">▶</span> SINGLE PLAYER</div>
-        <div role="option" aria-selected={mode === 'multiplayer'} className={mode === 'multiplayer' ? 'menu-option selected' : 'menu-option'}><span aria-hidden="true">▶</span> BATTLE MODE</div>
+        <div role="option" aria-selected={homeOption === 'single'} className={homeOption === 'single' ? 'menu-option selected' : 'menu-option'}><span aria-hidden="true">▶</span> SINGLE PLAYER</div>
+        <div role="option" aria-selected={homeOption === 'multiplayer'} className={homeOption === 'multiplayer' ? 'menu-option selected' : 'menu-option'}><span aria-hidden="true">▶</span> BATTLE MODE<small>2 players</small></div>
+        <div role="option" aria-selected={homeOption === 'hall-of-fame'} className={homeOption === 'hall-of-fame' ? 'menu-option selected' : 'menu-option'}><span aria-hidden="true">▶</span> HALL OF FAME</div>
       </div>
     </> : screen === 'battle-format' ? <>
       <p className="menu-kicker">BATTLE MODE</p>

@@ -6,14 +6,13 @@ import './leaderboard.css';
 type Client = ReturnType<typeof createResultsClient>;
 const countries = new Intl.DisplayNames(['en'], { type: 'region' });
 
-export function Leaderboard({ client, onClose, snapshot, highlightId }: { client: Client; onClose(): void; snapshot?: LeaderboardSnapshot; highlightId?: string }) {
-  const dialog = useRef<HTMLDialogElement>(null);
+export function Leaderboard({ client, snapshot, highlightId }: { client: Client; snapshot?: LeaderboardSnapshot; highlightId?: string }) {
+  const page = useRef<HTMLElement>(null);
   const [board, setBoard] = useState<LeaderboardSnapshot | null>(snapshot ?? null);
   const [error, setError] = useState(false);
   const [attempt, setAttempt] = useState(0);
   useEffect(() => {
-    dialog.current?.showModal();
-    return () => dialog.current?.close();
+    page.current?.focus({ preventScroll: true });
   }, []);
   useEffect(() => {
     if (snapshot) return;
@@ -22,19 +21,20 @@ export function Leaderboard({ client, onClose, snapshot, highlightId }: { client
     void client.board().then(board => { if (current) setBoard(board); }).catch(() => { if (current) setError(true); });
     return () => { current = false; };
   }, [client, attempt, snapshot]);
-  return <dialog ref={dialog} className="leaderboard shared-results" aria-labelledby="leaderboard-title" onCancel={event => { event.preventDefault(); onClose(); }} onKeyDown={event => {
-    event.stopPropagation();
-    if (event.code === 'Enter' || event.code === 'NumpadEnter') { event.preventDefault(); if (!event.repeat) onClose(); }
+  return <main ref={page} tabIndex={-1} className="leaderboard shared-results" aria-labelledby="leaderboard-title" onKeyDown={event => {
+    if (error && event.code === 'KeyR') {
+      event.preventDefault();
+      if (!event.repeat && !event.nativeEvent.isComposing) setAttempt(value => value + 1);
+    }
   }}>
-    <header><h1 id="leaderboard-title">GLOBAL <span>TOP 100</span></h1><button onClick={onClose} autoFocus>{highlightId ? 'Return to results · Enter' : 'Close · Enter / Esc'}</button></header>
-    <p className="board-description">{highlightId ? 'YOUR NAME. UP IN LIGHTS.' : '90-SECOND SOLO · CURRENT RULES · SUBMITTED ROUNDS'}</p>
-    {error ? <p role="status">Leaderboard unavailable. Solo play is ready. <button onClick={() => setAttempt(value => value + 1)}>Try again</button></p>
-      : board === null ? <p role="status">Loading leaderboard…</p>
+    <header><h1 id="leaderboard-title">HALL OF <span>FAME</span></h1><span className="board-close">Esc · {highlightId ? 'Return to results' : 'Back to title'}</span></header>
+    <p className="board-description">Top 100 players globally</p>
+    {error ? <p role="status">Hall of Fame unavailable. <kbd>R</kbd> Retry · <kbd>Esc</kbd> Back</p>
+      : board === null ? <p role="status">Loading Hall of Fame…</p>
         : board.entries.length === 0 ? <p>No shared scores yet. Make the first mark.</p>
           : <><ol className="board-top-ten">{board.entries.slice(0, 10).map((entry, index) => <Entry key={entry.id} entry={entry} rank={index + 1} highlighted={entry.id === highlightId} />)}</ol>
             <ol className="board-remaining" start={11}>{board.entries.slice(10).map((entry, index) => <Entry key={entry.id} entry={entry} rank={index + 11} highlighted={entry.id === highlightId} />)}</ol></>}
-    <small>{board && `Updated ${new Date(board.updatedAt).toLocaleTimeString()}. `}Repeat rounds may occupy multiple places. Scores receive basic plausibility checks.</small>
-  </dialog>;
+  </main>;
 }
 
 function Entry({ entry, rank, highlighted }: { entry: BoardEntry; rank: number; highlighted: boolean }) {
