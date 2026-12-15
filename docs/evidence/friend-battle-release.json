@@ -60,5 +60,25 @@
     "verification": "Read-only HTTP status and successful checked publication; no browser verification",
     "recoveryPin": "49464952686",
     "recoveryBlocker": "Earlier pruned archive pin replaced by owner; preservation passed"
+  },
+  "liveServiceVerification": {
+    "authorization": "Owner requested one-off agent verification while away from computer",
+    "publishedSource": "4cacb57ae8aea7935522f252cd78d04757d5ffa2",
+    "runId": "49470564962",
+    "method": "Two temporary scripted clients against real public HTTP/WebSocket endpoints; no browser or leaderboard writes",
+    "passed": [
+      "Private creation/join and third-seat409 refusal",
+      "Two authenticated seats and identical explicit challenge schedule",
+      "Both-ready gate and shared3second countdown",
+      "Wrong key increments miss without damage; correct completion damages only rival",
+      "Same-capability socket reconnect restores seat and updates rival presence",
+      "Authoritative KO updates series score for both seats",
+      "Both-ready same-room rematch resets score/health while retaining seat identity",
+      "Explicit Quit freezes rival; remaining player completes current battle",
+      "Forfeit result without fabricated battle wins; test room closed"
+    ],
+    "bugFoundAndFixed": "Join validation consumed empty POST stream before forwarding. Fresh internal empty POST preserves successful join; socket upgrade forwarding unchanged. Existing SQLite request test now supplies zero-byte streamed body and reproduces the former503.",
+    "checks": "13 focused request/room tests and TypeScript passed; full248tests/29files plus tools/assets/build audits passed in deployment CI",
+    "limitations": "Visual appearance, actual keyboard feel and audio not tested"
   }
 }

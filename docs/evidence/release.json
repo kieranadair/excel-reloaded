@@ -4,17 +4,17 @@
   "audience": "public",
   "status": "published",
   "published_at": "2026-12-15",
-  "game_source_commit": "243dbd2b710942865af0daff16b3aa39caa5d7e0",
+  "game_source_commit": "4cacb57ae8aea7935522f252cd78d04757d5ffa2",
   "github_repository": "https://github.com/kieranadair/excel-reloaded",
-  "checked_workflow_run_id": "49469621543",
-  "checked_workflow_run_url": "https://github.com/kieranadair/excel-reloaded/actions/runs/49469621543",
+  "checked_workflow_run_id": "49470564962",
+  "checked_workflow_run_url": "https://github.com/kieranadair/excel-reloaded/actions/runs/49470564962",
   "workflow_verification": {
     "conclusion": "success",
     "deploy_job": "success",
     "publish_step": "success",
     "method": "GitHub public API read"
   },
-  "currentVersionAcceptance": "12 public friend capability enabled; owner two-player browser acceptance pending",
+  "currentVersionAcceptance": "Public friend service live verification passed after fixing empty-body join503; visual/keyboard/audio acceptance remains separate",
   "acceptance": {
     "date": "2026-12-14",
     "quote": "All checks pass",
@@ -25,7 +25,7 @@
     ],
     "method": "Owner-reported acceptance; no agent browser checks",
     "previousSoloAcceptance": "Private-window access, five-clean bonus and reload history previously confirmed",
-    "releaseIdentityNote": "Historical acceptance retained. Friend activation checked and deployed after owner Free-plan confirmation; no agent browser verification."
+    "releaseIdentityNote": "Owner authorized one-off agent live checks. Two scripted service clients passed room, authority, reconnect, KO, rematch and Quit/forfeit checks. No browser/visual/audio verification."
   },
   "recovery": {
     "accepted_run_id": "49464952686",

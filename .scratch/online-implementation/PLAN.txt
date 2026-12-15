@@ -25,3 +25,7 @@ Owner visual acceptance remains separate.
 Online endpoints include security/caps from inception. Friend battle is not
 publicly released before12. Detailed standalone owner guides ship with each
 relevant service. Owner configured Cloudflare/D1; no agent provisioning. Custom domain deferred.
+
+15 Live friend verification — passed two scripted public clients after join503
+fix4cacb57/run49470564962. No visual/keyboard/audio checks; owner exception
+was one-off. No additional implementation tickets queued.
