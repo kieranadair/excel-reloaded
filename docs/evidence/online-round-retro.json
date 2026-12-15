@@ -13,22 +13,39 @@
       "priority": 1,
       "proposal": "Use a small bounded opt-in live create/join/socket smoke before declaring an online release ready; keep visual checks with owner by default",
       "reason": "Green CI and enabled:true did not catch consumed-body join503; the zero-byte request regression is now implemented",
-      "state": "proposal, not implemented"
+      "state": "implemented and checked; documentation-only CI proof pending where applicable"
     },
     {
       "priority": 2,
       "proposal": "Keep documentation-only changes from deploying or pruning release artifacts while retaining cheap documentation hygiene checks",
       "reason": "A documentation run pruned the recovery artifact named in the owner guide before it was pinned",
-      "state": "proposal, not implemented"
+      "state": "implemented and checked; documentation-only CI proof pending where applicable"
     },
     {
       "priority": 3,
       "proposal": "Validate the complete short checkpoint and stop on failed checks before committing; derive current deployment instructions from durable evidence",
       "reason": "Checkpoint size guard already exists and works; repeated oversized drafts and stale planning text wasted work",
-      "state": "workflow lesson; no new automated check proposed"
+      "state": "implemented and checked; documentation-only CI proof pending where applicable"
     }
   ],
   "verificationBoundary": "Owner accepted the round without further visual checks; no claim of visual, keyboard-feel or audio verification; live-check exception does not change standing rules",
   "improvementApproval": "Owner: All approved",
-  "improvementImplementation": "Implemented884573d; full checks and explicit live smoke passed; independent reviews clear after checkpoint update; publication/docs-only CI proof pending"
+  "improvementImplementation": "All three implemented; independent reviews clear",
+  "improvementChecks": {
+    "full": "npm run check passed locally and CI;248 game tests plus tool/asset/type/build checks",
+    "liveSmoke": "New smoke:friend command explicitly opted in against public game; passed one temporary room",
+    "commitGuard": "Isolated real Git test rejects oversized staged checkpoint with short working copy; installed local hook also passed actual commits",
+    "reviews": {
+      "spec": "clear",
+      "standards": "clear after correcting stale resume checkpoint"
+    },
+    "runtimeRun": {
+      "source": "6c99193bdf45f6966c0f5c01b2ced7af22fa0262",
+      "id": "49473102262",
+      "check": "success",
+      "deploy": "success",
+      "friendCapability": true
+    },
+    "documentationOnlyProof": "pending follow-up push"
+  }
 }

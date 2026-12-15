@@ -4,17 +4,17 @@
   "audience": "public",
   "status": "published",
   "published_at": "2026-12-15",
-  "game_source_commit": "4cacb57ae8aea7935522f252cd78d04757d5ffa2",
+  "game_source_commit": "6c99193bdf45f6966c0f5c01b2ced7af22fa0262",
   "github_repository": "https://github.com/kieranadair/excel-reloaded",
-  "checked_workflow_run_id": "49470564962",
-  "checked_workflow_run_url": "https://github.com/kieranadair/excel-reloaded/actions/runs/49470564962",
+  "checked_workflow_run_id": "49473102262",
+  "checked_workflow_run_url": "https://github.com/kieranadair/excel-reloaded/actions/runs/49473102262",
   "workflow_verification": {
     "conclusion": "success",
     "deploy_job": "success",
     "publish_step": "success",
     "method": "GitHub public API read"
   },
-  "currentVersionAcceptance": "Online delivery round approved and closed; additional visual uplift deferred to a separate ticket set",
+  "currentVersionAcceptance": "Online game round approved; approved release-tooling improvements implemented/checked. Documentation-only CI proof pending; visual uplift separate.",
   "acceptance": {
     "date": "2026-12-14",
     "quote": "All checks pass",

@@ -88,3 +88,7 @@ pointers. CI remains authoritative if a checkout cannot install Git hooks.
 Use smoke:friend only with explicit URL/--confirm-live before claiming newly
 released friend service paths ready. It creates one temporary room and logs no
 capabilities; never add it to ordinary CI or treat it as visual verification.
+
+Approved retro implementation scope is archived in Git6c99193 under
+.scratch/release-workflow/. Runtime/tool behaviour is in DEVELOPMENT.txt;
+verification remains in docs/evidence/online-round-retro.json.
