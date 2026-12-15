@@ -1,0 +1,18 @@
+{
+  "scope": "Extract battle projectile/reaction/visible-clock/KO coordination without changing gameplay or visuals",
+  "implementation": "src/presentation/battle-presentation.ts",
+  "consumers": ["ComputerBattle computer mode", "ComputerBattle friend channel mode"],
+  "preserved": ["authored ordinary/special timings", "paired avatar and projectile moves", "bounded effect queue", "terminal contact before KO and result gate", "draw sequence", "unfocused/hidden suppression and transient clearing", "authoritative combat and input"],
+  "automated": {
+    "gameTests": {"passed": 253, "files": 30},
+    "newPresentationTests": 5,
+    "typecheck": "passed",
+    "rootAndPrefixBuilds": "passed",
+    "offlineAssetResolution": "passed",
+    "repositoryHygiene": "passed"
+  },
+  "review": "pending",
+  "browserChecks": "not performed; owner-owned",
+  "publication": "not yet published",
+  "deferred": "Ctrl+PageUp/PageDown browser tab conflict is parked in .scratch/browser-shortcuts; removal is not decided"
+}

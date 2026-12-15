@@ -2,16 +2,14 @@ import { seriesLabel, type BattleSeries } from '../game/battle-series';
 import { useCallback, useEffect, useRef, useState, type RefObject } from 'react';
 import { battlePosition, battleReducer, battleRules, createBattle, type BattleEvent, type BattleInput, type BattleResult, type BattleSide } from '../game/battle';
 import { characters, characterIds, type CharacterId } from '../presentation/character';
-import { createCharacterReactions, type CharacterReaction } from '../presentation/character-reactions';
 import type { createArcadeAudio } from '../presentation/audio';
 import { advanceBackground, backgroundRenderLimits, type BackgroundReaction, type BackgroundSelection } from '../presentation/backgrounds';
 import { ArcadeAvatar } from './ArcadeAvatar';
 import { ArcadeBackdrop } from './ArcadeBackdrop';
 import { CommandPanel } from './CommandPanel';
 import { ScriptedSheet } from './ScriptedSheet';
-import { BattleSpecial, type BattleEffect } from './BattleSpecial';
-import { attackContactMs, createBattleCelebrations, extensions, knockoutFrame } from '../presentation/battle-effects';
-import { createCosmeticRandom } from '../presentation/cosmetic-random';
+import { BattleSpecial } from './BattleSpecial';
+import { createBattlePresentation } from '../presentation/battle-presentation';
 import type { FriendBattleChannel } from '../shared/friend-battle';
 import './battle.css';
 
@@ -32,7 +30,6 @@ interface Props {
   onComplete(result: BattleResult): void;
   onExit(selection: boolean, heldCodes?: string[]): void;
 }
-const idle: CharacterReaction = { action: 'idle', id: 0 };
 
 export function ComputerBattle({ channel, series, waiting, notice, forfeit, onQuit, opponentId, onConfigure, audioRef: audio, characterId, heldCodes, preferences, record, onComplete, onExit }: Props) {
   const [battle, setBattle] = useState(() => {
@@ -42,25 +39,15 @@ export function ComputerBattle({ channel, series, waiting, notice, forfeit, onQu
   });
   const current = useRef(battle);
   const [rivalId] = useState(() => channel?.rivalId ?? opponentId ?? characterIds[Math.floor(Math.random() * characterIds.length)]);
-  const [reactions, setReactions] = useState<[CharacterReaction, CharacterReaction]>([idle, idle]);
-  const [performers] = useState(() => [createCharacterReactions(), createCharacterReactions()]);
+  const [presentation] = useState(() => createBattlePresentation(battle, [characterId, rivalId]));
+  const [frame, setFrame] = useState(presentation.snapshot);
   const lastTime = useRef(performance.now());
-  const resultElapsedMs = useRef(0);
   const presenting = useRef(!document.hidden && document.hasFocus());
   const [visible, setVisible] = useState(!document.hidden && document.hasFocus());
-  const [miss, setMiss] = useState<{ id: number; start: number } | null>(null);
-  const [resultReady, setResultReady] = useState(false);
   const [background, setBackground] = useState<BackgroundSelection>({ presetId: 'fractal-overdose', paletteIndex: 0 });
   const rotation = useRef(0);
-  const [effects, setEffects] = useState<BattleEffect[]>([]);
-  const activeEffects = useRef<BattleEffect[]>([]);
-  const visualClock = useRef(0);
-  const [visualTime, setVisualTime] = useState(0);
-  const finishDelay = useRef(0);
-  const [chooseCelebration] = useState(() => createBattleCelebrations(createCosmeticRandom()));
   const [backgroundReaction, setBackgroundReaction] = useState<BackgroundReaction | null>(null);
   const menuHeld = useRef(new Set(heldCodes));
-  const signatureReactionId = useRef(1000000);
   const callbacks = useRef({ onComplete, onExit, onConfigure, onQuit });
   callbacks.current = { onComplete, onExit, onConfigure, onQuit };
 
@@ -68,37 +55,17 @@ export function ComputerBattle({ channel, series, waiting, notice, forfeit, onQu
     const previous = current.current;
     if (next === previous) return;
     if (previous.phase !== 'finished' && next.phase === 'finished') {
-      resultElapsedMs.current = 0;
       callbacks.current.onComplete(next.outcome === 'draw' ? 'draw' : next.winner === 0 ? 'win' : 'loss');
     }
     if (presenting.current && !document.hidden && document.hasFocus()) {
-      if (next.players[0].errors > previous.players[0].errors) setMiss({ id: next.players[0].errors, start: visualClock.current });
       if (next.attackSequence !== previous.attackSequence) {
         setBackgroundReaction({ id: next.attackSequence, kind: next.attacks.at(-1)?.special ? 'streak' : 'complete' });
         audio.current?.play(next.attacks.at(-1)?.special ? 'streak' : 'complete');
       } else if (next.players[0].errors > previous.players[0].errors || next.players[0].timeouts > previous.players[0].timeouts) audio.current?.play('miss');
       else if (next.players[0].acceptedKeys.length > previous.players[0].acceptedKeys.length) audio.current?.play('accepted');
-      const observed = performers.map((performer, side) => performer.observe(previous.players[side], next.players[side], side === 0 ? characterId : rivalId));
-      const fresh = next.attacks.filter(attack => attack.id > previous.attackSequence);
-      if (fresh.length) {
-        const additions = fresh.map(attack => {
-          const id = attack.side === 0 ? characterId : rivalId;
-          const celebration = attack.special ? chooseCelebration(attack.side, id) : undefined;
-          const reaction = observed[attack.side];
-          if (celebration) {
-            observed[attack.side] = { ...reaction, ...celebration, id: ++signatureReactionId.current, action: 'milestone' };
-          }
-          return { ...attack, start: visualClock.current, characterId: id, ...celebration };
-        });
-        activeEffects.current = [...activeEffects.current, ...additions].slice(-12);
-        setEffects(activeEffects.current);
-      }
-      setReactions(existing => existing.map((reaction, side) => observed[side] ?? reaction) as typeof existing);
     }
-    if (previous.phase !== 'finished' && next.phase === 'finished') {
-      finishDelay.current = Math.max(0, ...activeEffects.current.map(effect => effect.start + attackContactMs(effect.signatureIndex === undefined ? undefined
-        : extensions[effect.characterId][effect.signatureIndex].launch) - visualClock.current)) + 120;
-    }
+    presentation.observe(next, presenting.current && !document.hidden && document.hasFocus());
+    setFrame(presentation.snapshot());
     rotation.current += next.elapsedMs - previous.elapsedMs;
     const rotations = Math.floor(rotation.current / backgroundRenderLimits.rotationMs);
     if (rotations) {
@@ -107,7 +74,7 @@ export function ComputerBattle({ channel, series, waiting, notice, forfeit, onQu
     }
     current.current = next;
     setBattle(next);
-  }, [characterId, rivalId, performers, chooseCelebration]);
+  }, [presentation]);
 
   const dispatch = useCallback((event: BattleEvent) => {
     applyState(channel ? channel.reduce(current.current, event) : battleReducer(current.current, event));
@@ -118,17 +85,10 @@ export function ComputerBattle({ channel, series, waiting, notice, forfeit, onQu
     const now = performance.now();
     const elapsedMs = now - lastTime.current;
     lastTime.current = now;
-    const finished = current.current.phase === 'finished';
-    if (presenting.current && !document.hidden && document.hasFocus()) {
-      visualClock.current += elapsedMs;
-      setVisualTime(visualClock.current);
-    }
+    presentation.advance(elapsedMs, presenting.current && !document.hidden && document.hasFocus());
     dispatch(input ? { type: 'inputs', elapsedMs, inputs: [{ side: 0, event: input }] } : { type: 'tick', elapsedMs });
-    if (finished && presenting.current && !document.hidden && document.hasFocus()) {
-      resultElapsedMs.current += elapsedMs;
-      if (knockoutFrame(resultElapsedMs.current, finishDelay.current).ready) setResultReady(true);
-    }
-  }, [dispatch]);
+    setFrame(presentation.snapshot());
+  }, [dispatch, presentation]);
 
   useEffect(() => {
     let frame = 0;
@@ -150,7 +110,7 @@ export function ComputerBattle({ channel, series, waiting, notice, forfeit, onQu
       if (event.code === 'Escape' && callbacks.current.onQuit) { callbacks.current.onQuit(); return; }
       sync({ type: 'keyDown', code: event.code, key: event.key, repeat: event.repeat });
       if (current.current.phase === 'finished') {
-        if (!knockoutFrame(resultElapsedMs.current, finishDelay.current).ready) return;
+        if (!presentation.snapshot().knockout.ready) return;
         if (event.code === 'KeyC') callbacks.current.onConfigure?.();
         if (event.code === 'Enter' || event.code === 'Escape') callbacks.current.onExit(event.code === 'Enter', [...menuHeld.current]);
         return;
@@ -161,11 +121,9 @@ export function ComputerBattle({ channel, series, waiting, notice, forfeit, onQu
       sync({ type: 'keyUp', code: event.code });
     };
     const resetPresentation = () => {
-      setReactions([performers[0].reset(), performers[1].reset()]);
+      presentation.clearTransient();
+      setFrame(presentation.snapshot());
       setBackgroundReaction(null);
-      activeEffects.current = [];
-      setEffects([]);
-      setMiss(null);
     };
     const blur = () => {
       sync(); presenting.current = false; menuHeld.current.clear(); dispatch({ type: 'blur' });
@@ -187,7 +145,7 @@ export function ComputerBattle({ channel, series, waiting, notice, forfeit, onQu
       window.removeEventListener('blur', blur); window.removeEventListener('focus', focus);
       document.removeEventListener('visibilitychange', visibility);
     };
-  }, [dispatch, sync]);
+  }, [dispatch, sync, presentation]);
 
   useEffect(() => {
     audio.current?.setPlayback({ ...preferences, running: visible && battle.phase !== 'finished', ending: battle.phase === 'finished' });
@@ -199,7 +157,8 @@ export function ComputerBattle({ channel, series, waiting, notice, forfeit, onQu
   const rivalPosition = battlePosition(battle.players[1]);
   const first = Math.max(0, position - 3);
   const ids: [CharacterId, CharacterId] = [characterId, rivalId];
-  const knockout = knockoutFrame(resultElapsedMs.current, finishDelay.current);
+  const { reactions, effects, visualTime, miss, knockout } = frame;
+  const resultReady = knockout.ready;
   const finishing = battle.phase === 'finished';
   const draw = battle.outcome === 'draw';
   const finishPose = (side: number) => {
@@ -244,7 +203,7 @@ export function ComputerBattle({ channel, series, waiting, notice, forfeit, onQu
       <div className="battle-lower">
         <div className="battle-workbench">
           <ScriptedSheet state={local} completed={success} showPoints={false} />
-          <CommandPanel state={local} className="battle-command" miss={visible && miss && visualTime - miss.start < 600 ? miss.id : undefined} />
+          <CommandPanel state={local} className="battle-command" miss={visible ? miss : undefined} />
         </div>
         <section className="battle-tracker" aria-label="Shared challenge progress">
           <h2>PATTERNS</h2>

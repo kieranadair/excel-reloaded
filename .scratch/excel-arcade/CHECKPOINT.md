@@ -1,8 +1,13 @@
 # EXCELRELOADED resume
 
 Online game round CLOSED and owner-approved. Approved retro improvements also
-IMPLEMENTED/REVIEWED/VERIFIED. No active tickets. Next work is a separate visual
-uplift scope only when owner requests it.
+IMPLEMENTED/REVIEWED/VERIFIED. Owner selected battle presentation coordination
+cleanup before visual uplift: concentrate effect queue/visible clock/KO gating;
+preserve behaviour. Extraction implemented;253tests/TS/root+prefix audits pass.
+Commit/review next. Scope:
+.scratch/battle-presentation/spec.md. Leave unfocused-window FX policy
+unchanged (owner: YAGNI unless simpler). Browser Ctrl+PageUp/Down conflict PARKED:
+.scratch/browser-shortcuts/issues/01-browser-tab-shortcuts.md; not this cleanup.
 
 Runtime/tooling6c99193/run49473102262: fullcheck248game tests plus tools/assets/
 TS/root+prefix builds, deployment passed. Friend capability enabled:true.
@@ -10,14 +15,9 @@ Doc-only proof c3933ab/run49473490616: hygiene success; npm/fullbuild/artifact
 stamp/prune/upload/deploy skipped. Retained IDs16847323863,16843967577 unchanged.
 Evidence docs/evidence/online-round-retro.json. No more verification pending.
 
-Tools: npm prepare installs .githooks/pre-commit unless custom hooks exist;
-existing hygiene reads staged checkpoint and blocks oversized commits. Known
-documentation paths use hygiene-only CI; complete push range includes mixed
-commits, unknown changes run full checks, newer docs don't strand checked code.
-npm run smoke:friend -- --url https://excel-reloaded.kieran-adair.workers.dev --confirm-live
-Opt-in smoke passed one live room;20s bound/no leaderboard writes or secrets.
-Never ordinary CI. Previous full two-client KO/rematch/Quit/forfeit evidence in
-friend-battle-release.json; no visual/keyboard/audio proof claimed.
+Tools and opt-in smoke command: DEVELOPMENT.txt. Staged checkpoint hook active;
+docs-only CI proven. Full live KO/rematch/Quit/forfeit evidence:
+docs/evidence/friend-battle-release.json. No browser proof claimed.
 
 Navigation: DEVELOPMENT tools/code; DESCRIPTION current game; GLOSSARY terms;
 ADRs0009–0018 decisions; setup01–09 operations; release.json published source.

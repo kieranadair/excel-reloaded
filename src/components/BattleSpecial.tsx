@@ -1,6 +1,6 @@
 import type { CSSProperties } from 'react';
-import { characters, type CharacterId } from '../presentation/character';
-import { attackFrame, extensions, type Shape } from '../presentation/battle-effects';
+import { characters } from '../presentation/character';
+import { attackFrame, extensions, type Shape, type BattleEffect } from '../presentation/battle-effects';
 function Payload({shape}:{shape:Shape}) {
  switch(shape) {
  case 'shockwave': return <>{[0,1,2,3].map(i=><rect key={i} x={28+i*14} y={26+i*10} width={172-i*28} height={148-i*20} transform={`rotate(${i%2?12:-12} 114 100)`}/>)}<path d="M0 170h240M25 185h180"/></>;
@@ -30,10 +30,7 @@ function Payload({shape}:{shape:Shape}) {
  throw new Error(`Unhandled battle payload: ${unhandled}`);
 }
 
-export interface BattleEffect {
-  id: number; side: 0 | 1; damage: number; start: number;
-  characterId: CharacterId; signatureIndex?: number; callout?: string;
-}
+export type { BattleEffect } from '../presentation/battle-effects';
 export function BattleSpecial({ effect, age }: { effect: BattleEffect; age: number }) {
   const extension = effect.signatureIndex === undefined ? undefined : extensions[effect.characterId][effect.signatureIndex];
   const frame = attackFrame(age, extension?.launch);

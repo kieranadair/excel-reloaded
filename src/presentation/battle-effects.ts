@@ -1,4 +1,8 @@
 import { characters, type CharacterId } from './character';
+export interface BattleEffect {
+  id: number; side: 0 | 1; damage: number; start: number;
+  characterId: CharacterId; signatureIndex?: number; callout?: string;
+}
 export type Shape = 'shockwave'|'beam'|'cards'|'storm'|'skyline'|'fault'|'clones'|'shield'|'orbit'|'net'|'rocket'|'blade'|'cells'|'symbols'|'keyboard'|'sound'|'cable'|'checker'|'flame'|'diamonds'|'chart'|'pulse';
 export const extensions: Record<CharacterId, {shape:Shape;launch:number}[]> = {
  'max-cells':[{shape:'cells',launch:450},{shape:'blade',launch:500},{shape:'sound',launch:400},{shape:'fault',launch:550},{shape:'checker',launch:400},{shape:'pulse',launch:500}],

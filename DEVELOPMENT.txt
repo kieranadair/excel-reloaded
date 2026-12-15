@@ -125,9 +125,12 @@ Future friend authority must reuse combat rules, not trust a client's health.
 
 BattleSpecial.tsx renders the approved signature payloads; battle-effects.ts
 owns move/launch mappings, contact frames, per-seat callout choices and KO
-presentation timing. ComputerBattle keeps a separate visible effect clock;
-combat remains authoritative immediately while results wait for contact and
-terminal charge/ejection. Normal attacks never displace fighters.
+presentation timing. battle-presentation.ts owns the effect queue, paired avatar
+moves, visible clock, transient miss feedback and terminal result gate. Its
+observe/advance/clearTransient/snapshot interface is shared by computer/friend
+rendering through ComputerBattle. Combat stays authoritative immediately while
+results wait for contact and terminal charge/ejection. Normal attacks never
+displace fighters. Focus policy is unchanged; no hidden-effect backlog.
 
 Battle inputs events batch endpoint key events with a computer completion due
 at the same combat timestamp. Earlier boundaries resolve first. outcome is
