@@ -19,7 +19,7 @@ Owner visual acceptance remains separate.
 14 Prototype parity — ACCEPTED; owner reports looks good
 13 Simultaneous knockout draw + input miss marker — published770c682/run49418100035; owner check pending
 10 Friend-link battle — published31a1c55/run49449946404; private/local preparation only, production disabled until12
-11 Battle series/rematches — implemented/reviewed; publishing, CPU public/friends gated
+11 Battle series/rematches — published3d2ddd2/run49452909371; CPU public/friends gated; owner visual check pending
 12 Reconnect/forfeit/public battle release — next after11
 
 Online endpoints include security/caps from inception. Friend battle is not

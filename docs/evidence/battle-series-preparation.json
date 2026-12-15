@@ -2,7 +2,7 @@
   "ticket": "11 Battle series and same-connection rematches",
   "implementationCommit": "0d06817",
   "reviewFixCommit": "9cbb49c",
-  "state": "Implemented; publishing; public friend capability remains disabled until12",
+  "state": "Published; CPU series live; public friend capability disabled pending12",
   "behavior": [
     "Single/best-of3/best-of5 default3 for CPU/private friend rooms",
     "Temporary score own seat left; draw unchanged; completed battle records only",
@@ -15,7 +15,20 @@
     "fullBeforeReview": "239 tests/29files, tools/assets/TS/root and prefix build audits passed",
     "afterReview": "31 focused checks and TypeScript passed;2 new race regression tests",
     "reviews": "Both spec and standards findings fixed; rereviews clear",
-    "browser": "Not performed; user-owned"
+    "browser": "Not performed; user-owned",
+    "publishedSource": "241 tests/29files plus tools/assets/TS/root and prefix builds passed in successful CI"
   },
-  "ownerCheck": "Try default best-of3 CPU: score advances per battle, Enter continues then Fight again resets tally. C after series changes setup. No friend/provider setup required now."
+  "ownerCheck": "Try default best-of3 CPU: score advances per battle, Enter continues then Fight again resets tally. C after series changes setup. No friend/provider setup required now.",
+  "publication": {
+    "source": "3d2ddd2bb0ee07babbc9f38db6b91424fdf86799",
+    "runId": "49452909371",
+    "check": "success",
+    "deploy": "success",
+    "publishStep": "success",
+    "url": "https://excel-reloaded.kieran-adair.workers.dev/",
+    "friendCapability": {
+      "enabled": false
+    },
+    "verification": "GitHub job/step success and one read-only capability HTTP request; no browser"
+  }
 }

@@ -4,17 +4,17 @@
   "audience": "public",
   "status": "published",
   "published_at": "2026-12-15",
-  "game_source_commit": "31a1c55b2297e8e6fbeae7544ee611cb3fe35fe0",
+  "game_source_commit": "3d2ddd2bb0ee07babbc9f38db6b91424fdf86799",
   "github_repository": "https://github.com/kieranadair/excel-reloaded",
-  "checked_workflow_run_id": "49449946404",
-  "checked_workflow_run_url": "https://github.com/kieranadair/excel-reloaded/actions/runs/49449946404",
+  "checked_workflow_run_id": "49452909371",
+  "checked_workflow_run_url": "https://github.com/kieranadair/excel-reloaded/actions/runs/49452909371",
   "workflow_verification": {
     "conclusion": "success",
     "deploy_job": "success",
     "publish_step": "success",
     "method": "GitHub public API read"
   },
-  "currentVersionAcceptance": "10 private friend preparation published; production friend capability disabled.14 projectile parity owner-accepted;13 draw/miss visuals not separately accepted.",
+  "currentVersionAcceptance": "11 battle series published; CPU visual check pending. Public friend capability disabled until12.",
   "acceptance": {
     "date": "2026-12-14",
     "quote": "All checks pass",
@@ -25,7 +25,7 @@
     ],
     "method": "Owner-reported acceptance; no agent browser checks",
     "previousSoloAcceptance": "Private-window access, five-clean bonus and reload history previously confirmed",
-    "releaseIdentityNote": "Historical solo/leaderboard acceptance retained. Battle prototype parity owner-approved. Private friend source published behind disabled production gate; no browser verification claimed."
+    "releaseIdentityNote": "Historical solo/leaderboard and battle-parity acceptance retained. CPU series and private friend rematches published; friend service still disabled. Owner browser acceptance of11 pending."
   },
   "recovery": {
     "accepted_run_id": "49291272719",
@@ -52,5 +52,5 @@
     "version_id": "appgprj_6b19ee91adc88191b16ee6b2317f64e2~appgver_8ab7b046695081919726a39e3035fd54",
     "deployment_id": "appgdep_6b1caf93d6ac81918f4c3da9f81a50ca"
   },
-  "checks": "docs/evidence/friend-battle-preparation.json; prior solo/results evidence retained"
+  "checks": "docs/evidence/battle-series-preparation.json; prior solo/results/friend evidence retained"
 }

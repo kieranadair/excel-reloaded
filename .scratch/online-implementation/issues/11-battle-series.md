@@ -15,5 +15,6 @@ Verification: cheap event/clock and room-message tests, TS/build. Browser owner.
 Completion: implemented0d06817; reviewfix9cbb49c.239tests/29files fullcheck
 passed before review;31focused+TS after review fix. Explicit host format
 messages and pending selection reconciliation fix format/readiness races.
-Both spec/standards rereviews clear. Publication pending; no browser checks.
+Both spec/standards rereviews clear. Published3d2ddd2/run49452909371;241tests/fullCI and deploy passed.
+Live friend capability enabled:false. Owner CPU visual check pending; no browser checks.
 No owner provider changes.12next.
