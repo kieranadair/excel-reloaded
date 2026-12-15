@@ -73,3 +73,9 @@ series; that clears both ready states. Character changes clear own readiness.
 Fresh-key and existing visible finishing clock gate normal continuation.
 No extra series-win counter or saved result history; only completed battles
 change visit records. No provisioning/public friend activation by this ticket.
+
+Only an explicit host format operation may change the format. Older guest
+setup messages are acknowledged with readiness false, rather than disconnecting
+the room. Pending host selection survives older acknowledgements; fresh Enter
+uses that selection. This prevents normal concurrent setup from destroying
+the rematch connection or silently restoring a previous format.

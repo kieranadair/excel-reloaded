@@ -1,6 +1,6 @@
 # Battle series and same-connection rematches
 
-Status: ready-for-agent
+Status: ready-for-human
 Type: feature
 Scope: single/best-of-three/best-of-five, defaultthree; host chooses before
 sharing; local CPU uses same series rules. Temporary0–0 score between health
@@ -12,4 +12,8 @@ stale prior-battle claims. Preserve finishing clock/fresh-key gating and audio.
 No persistent battle records, accounts, solo result writes, bot takeover.
 Blockers:10 implemented/published.12 retains reconnect/forfeit/public activation.
 Verification: cheap event/clock and room-message tests, TS/build. Browser owner.
-Completion: in progress.
+Completion: implemented0d06817; reviewfix9cbb49c.239tests/29files fullcheck
+passed before review;31focused+TS after review fix. Explicit host format
+messages and pending selection reconciliation fix format/readiness races.
+Both spec/standards rereviews clear. Publication pending; no browser checks.
+No owner provider changes.12next.

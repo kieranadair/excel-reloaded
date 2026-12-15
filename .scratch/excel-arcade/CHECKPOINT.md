@@ -1,6 +1,7 @@
 # EXCELRELOADED resume
 
-11 series/rematches implemented;239tests/29files fullcheck passed, reviews next.
+11 series/rematches0d06817/fix9cbb49c implemented/reviewed, publishing.
+239tests/29files fullcheck;31focused+TS afterfix, both reviews clear.
 Shared battle-series reducer1/3/5 default3; settled guard, temporary score,
 draws unchanged/replay undecided round. CPU ComputerSeries retains rival,
 remounts fresh battle/deck on Enter; C after series changes setup.

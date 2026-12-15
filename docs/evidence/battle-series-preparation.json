@@ -1,0 +1,21 @@
+{
+  "ticket": "11 Battle series and same-connection rematches",
+  "implementationCommit": "0d06817",
+  "reviewFixCommit": "9cbb49c",
+  "state": "Implemented; publishing; public friend capability remains disabled until12",
+  "behavior": [
+    "Single/best-of3/best-of5 default3 for CPU/private friend rooms",
+    "Temporary score own seat left; draw unchanged; completed battle records only",
+    "Fresh health/deck/countdown; both friends ready between battles",
+    "Same connection/characters/format for Fight again; optional setup changes",
+    "Explicit host format operation; stale setup resynchronizes without disconnect",
+    "Per-battle identity rejects earlier claims; real held keys retained at transition"
+  ],
+  "checks": {
+    "fullBeforeReview": "239 tests/29files, tools/assets/TS/root and prefix build audits passed",
+    "afterReview": "31 focused checks and TypeScript passed;2 new race regression tests",
+    "reviews": "Both spec and standards findings fixed; rereviews clear",
+    "browser": "Not performed; user-owned"
+  },
+  "ownerCheck": "Try default best-of3 CPU: score advances per battle, Enter continues then Fight again resets tally. C after series changes setup. No friend/provider setup required now."
+}
