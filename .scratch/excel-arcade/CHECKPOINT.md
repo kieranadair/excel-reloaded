@@ -1,7 +1,8 @@
 # EXCELRELOADED resume
 
 10 private/local friend-link battles implemented45a081b/fixe5b152a.
-234tests/28files/fullcheck passed;27focused+TS afterfix. Both reviews clear afterfix.
+234tests/28files/fullcheck passed;27focused+TS afterfix. Both reviews clear. Worker startupfixbeefb3f/37focused+TS pass.
+Run49421679318 deploy failed10021import-time PRNG; fixed, republishing.
 Production Friend Link stays disabled until12: no new binding/plan/provisioning.
 Next11series/rematches, then12reconnect/forfeit/public activation.
 Ticket .scratch/online-implementation/issues/10-friend-link-battle.md.

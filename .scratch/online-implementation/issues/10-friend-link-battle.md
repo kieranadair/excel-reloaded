@@ -19,3 +19,8 @@ passed; production/private config dryruns passed.27focused+TS afterfix passed.
 Spec review keyboard copying fixed/reviewed; standards admission-effect risk
 fixed/reviewed; both axes clear afterfix. No browser/provider checks or public friend activation.
 Owner action: none required now; optional local guide08.11next.
+
+Publication49421679318 checks passed; upload rejected10021: existing cosmetic
+PRNG initialised during Worker module import. Fixedbeefb3f lazy entropy, real
+Worker import/status regression.37focused+TS passed; both reviewers clear.
+Republishing; no Cloudflare account/configuration change required.

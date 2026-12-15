@@ -7,7 +7,8 @@
     "full": "234 Vitest tests/28files;8 Python helper tests; Node release checks; assets/tools/TypeScript/root and prefix builds passed",
     "focusedAfterFix": "27 focused tests and TypeScript passed",
     "dryRuns": "Production and separate friend Wrangler configs package successfully; no provisioning",
-    "browser": "Not performed; user-owned"
+    "browser": "Not performed; user-owned",
+    "focusedAfterWorkerFix": "37 focused room/battle/round tests and TypeScript passed; both reviews clear"
   },
   "reviews": {
     "spec": "Keyboard copying finding fixed; rereview resolved",
@@ -19,5 +20,12 @@
     "11series/rematches and12reconnect/forfeit/public activation deferred",
     "No browser checks, accounts, raw key stream, bot takeover or solo-ranking writes"
   ],
-  "ownerAction": "None required for this ticket. Optional local preparation guide08; public friend activation later."
+  "ownerAction": "None required for this ticket. Optional local preparation guide08; public friend activation later.",
+  "workerStartupFix": "beefb3f: defer existing cosmetic PRNG entropy to request handling; real Worker import/status regression test",
+  "failedPublication": {
+    "source": "be7945ba51169c9b4e6945ea3e32ff7ca179a1ac",
+    "runId": "49421679318",
+    "check": "success",
+    "deploy": "failed:10021 import-time cosmetic entropy; prior public build retained"
+  }
 }
