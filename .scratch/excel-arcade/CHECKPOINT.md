@@ -5,9 +5,8 @@
 run49464642351:full248tests/29files +check/deploy success; archive16843932172
 verified retained. Live capability enabled:false. No agent browser checks.
 PUBLIC FRIENDS STILL DISABLED/unbound. No provider/account provisioning.
-Next OWNER: docs/setup/09-PUBLIC-FRIEND-BATTLES.txt verifies Free plan, pins a
-friend-capable retained checked run, adds BATTLE_ROOMS SQLite binding+battle-v1
-migration+FRIEND_BATTLES_ENABLED=true to production config, normalCIdeploy.
+OWNER: docs/setup/09-PUBLIC-FRIEND-BATTLES.txt: Free check, recovery pin,
+BATTLE_ROOMS SQLite binding+battle-v1 migration+enabled flag; normalCIdeploy.
 No new secret/D1 change. Guide includes exact rollback flag and short checks.
 12 issue/evidence: .scratch/online-implementation/issues/12-battle-reconnect-release.md;
 docs/evidence/friend-battle-release.json. Browser/owner acceptance pending.
@@ -23,8 +22,7 @@ Join/socket directory4096/day,20/min240/hour/digest; seat6/min60/room.
 128newrooms/day;4/min32/hour/digest. No bot takeover/accounts/key logs/history.
 Restore refuses old Worker without BattleRoom export after binding activation.
 
-11 published3d2ddd2/run49452909371 (241tests), CPU series1/3/5 default3.
-Temporary score; draws unchanged; same-connection ready/rematches.
+CPU/friend series1/3/5 default3, temporary score, draw/rematch rules retained.
 Public https://excel-reloaded.kieran-adair.workers.dev/
 Old recovery49291272719 SOLO ONLY; guide09 replaces it before activation.
 RESULTS_SECRET underscore works; never inspect value. No D1 rollback.
