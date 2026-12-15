@@ -6,7 +6,7 @@
 
 Status: ready-for-human
 Type: feature
-Completion: Owner-requested entrance revision implemented; checks/review pending
+Completion: Owner-requested entrance revision implemented and reviewed
 User acceptance: Initial entrance rejected: avatar travelled off bottom-right. Owner supplied replacement sequence; revised browser feedback pending.
 
 ## Acceptance criteria
@@ -55,4 +55,7 @@ freezes when hidden; countdown/game remain continuous once started. Music
 starts with countdown; initial confirmation unlocks playback. Gameplay uses
 the original unwrapped ArcadeAvatar again. No animation completion callback.
 
-Revised checks/review/publication pending.
+Revised verification:29 focused session/audio tests;257 full game tests,
+asset/tool checks, TypeScript and root/prefix builds plus offline audits all
+passed. Spec review0 findings; standards review1 stale-description sentence
+corrected. Revised publication and owner visual feedback pending.

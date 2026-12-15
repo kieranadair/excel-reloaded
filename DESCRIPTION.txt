@@ -20,7 +20,7 @@ characters are available immediately: Max Cells, Officer K1:D6, RoboCopy,
 Luke Cellwalker, Zero Cell, Nia Array, Sheet Racer and0.07. Selection uses an
 equal-card four-column/two-row keyboard grid. Results Enter returns to
 selection before the next round. Browsing shows no bottom tagline or faint
-Esc caption; solo Esc still returns home. On confirmation other cards fade,
+Esc caption; solo Esc still returns home. On confirmation other cards disappear immediately,
 the selected card fades and the chosen character moves to screen centre,
 performs an existing signature and speaks its fixed tagline. Only then does
 a fresh three-second countdown begin. Entrance presentation waits on focus
