@@ -6,7 +6,7 @@
 
 Status: ready-for-human
 Type: feature
-Completion: Implemented; independent review pending
+Completion: Implemented and independently reviewed
 User acceptance: Breakdown approved; owner browser feedback pending
 
 ## Acceptance criteria
@@ -36,7 +36,9 @@ identity and art remain; current CPU setup is unchanged pending ticket05.
 Focused session/audio checks:27 passed, including carried input and character
 lock at900ms and the full90seconds after3000ms. TypeScript passed.
 Integrated checks passed:255 game tests, asset/tool checks, root and prefix
-builds and offline audits. Independent review pending. No agent browser checks.
+builds and offline audits. Independent standards and spec reviews against
+3f67fd7 each returned0 findings. Source reviewed through5dd300b.
+Publication pending. No agent browser checks.
 
 Owner check: confirm a character from different grid positions; cards fade,
 character arrives at the game position and speaks during countdown. Check

@@ -1,7 +1,7 @@
 # EXCELRELOADED resume
 
-Keyboard-only flow refinement:9 approved tickets.01 published.02 implemented;
-integrated checks, reviews and publication pending. Owner browser feedback
+Keyboard-only flow refinement:9 approved tickets.01 published.02 implemented,
+checked and reviewed; publication pending. Owner browser feedback
 for both remains pending. Read .scratch/flow-refinement/map.md and issue02.
 Next frontier03/04/05/09; recommend03 (keyboard naming/public publication).
 07 waits for06;02 entrance presentation is reusable by that selection flow.
