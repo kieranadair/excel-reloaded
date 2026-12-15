@@ -38,7 +38,9 @@ Focused session/qualification/audio checks:28 passed. Integrated checks:255
 game tests, asset/tool checks and root/prefix build audits passed. No browser
 checks performed. Spec review:0 findings. Standards review:2 documentation findings corrected
 (glossary audio definition and checkpoint scope); reviewer confirmed both
-resolved. No runtime findings. Publication pending.
+resolved. No runtime findings. Published by checked workflow49561504203;
+check, deploy and publish step succeeded. Durable evidence:
+docs/evidence/flow-refinement.json. Owner acceptance remains pending.
 
 Owner check: home arrows/Enter, Hall of Fame Esc return, floating branding,
 and countdown/music/sounds after an old muted setting.

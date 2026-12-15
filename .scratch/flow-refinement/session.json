@@ -67,9 +67,9 @@
       "01"
     ],
     "pending": [
-      "publication",
       "owner browser feedback"
     ],
-    "recommendedNextTicket": "02"
+    "recommendedNextTicket": "02",
+    "publishedWorkflow": "49561504203"
   }
 }

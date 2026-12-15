@@ -1,0 +1,46 @@
+{
+  "feature": "Keyboard-only flow refinement",
+  "completedTickets": [
+    "01"
+  ],
+  "sourceCommit": "5e496c589679dbbc07b9a7dab7fbbdf53704ec60",
+  "publishedWorkflow": {
+    "id": "49561504203",
+    "url": "https://github.com/kieranadair/excel-reloaded/actions/runs/49561504203",
+    "check": "success",
+    "deploy": "success",
+    "publishStep": "success",
+    "method": "GitHub plugin workflow/job API"
+  },
+  "automated": {
+    "focusedSessionQualificationAudioTests": 28,
+    "gameTests": 255,
+    "gameTestFiles": 29,
+    "typecheck": "passed",
+    "assets": "passed",
+    "publishingTools": "passed",
+    "repositoryHygiene": "passed",
+    "rootAndPrefixBuilds": "passed",
+    "offlineAssetAudits": "passed"
+  },
+  "reviews": {
+    "fixedPoint": "7d9908ead8d237ab8e975039bd7095359bc86435",
+    "spec": {
+      "findings": 0
+    },
+    "standards": {
+      "findings": 2,
+      "resolved": 2,
+      "scope": "Outdated audio glossary and checkpoint detail",
+      "confirmationCommit": "cd2a27d"
+    },
+    "remainingFindings": 0
+  },
+  "browserVerification": "Not performed by agents; owner feedback pending",
+  "ownerCheck": [
+    "Home arrows/Enter and Hall of Fame Esc return",
+    "Floating branding/fullscreen layout",
+    "Music and sounds from countdown, including previously muted browser"
+  ],
+  "scopeNote": "Ticket01 only. Entrances, naming/publication separation, results, friend-only flow and browser shortcut changes remain in tickets02–09. No service configuration or data migration."
+}

@@ -1,7 +1,7 @@
 # EXCELRELOADED resume
 
 Keyboard-only flow refinement:9 approved tickets. Ticket01 is implemented
-and locally checked; publication and owner browser feedback pending.
+reviewed, checked and published; owner browser feedback pending.
 Next /implement frontier02/03/04/05/09; recommend02 (character entrances and
 Officer K). No prototype phase. Existing battle setup stays until05;
 keyboard naming/publication separation stays in03.
