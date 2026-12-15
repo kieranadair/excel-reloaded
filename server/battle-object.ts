@@ -1,3 +1,4 @@
+import { seriesFormats, type SeriesFormat } from '../src/game/battle-series';
 import type { DurableObjectState, WebSocket as WorkerSocket, WebSocketPair as WorkerPair } from '@cloudflare/workers-types';
 declare const WebSocketPair: typeof WorkerPair;
 import { advanceFriendRoom, createFriendRoom, joinFriendRoom, restoreFriendRoom, roomExpired, roomMessage, roomSnapshot, type FriendRoom } from './battle-room';
@@ -67,8 +68,10 @@ export class BattleRoom {
     const action = new URL(request.url).pathname;
     if (action === '/internal/admit') return this.admit(request);
     if (action === '/internal/create' && !this.room) {
+      const bestOf = Number(new URL(request.url).searchParams.get('bestOf') ?? 3);
+      if (!seriesFormats.includes(bestOf as SeriesFormat)) return friendResponse('BATTLE_REQUEST', 400);
       const capability = token();
-      this.room = createFriendRoom(Date.now(), crypto.getRandomValues(new Uint32Array(1))[0], capability);
+      this.room = createFriendRoom(Date.now(), crypto.getRandomValues(new Uint32Array(1))[0], capability, bestOf as SeriesFormat);
       await this.save();
       return Response.json({ capability }, { headers: { 'Cache-Control': 'no-store' } });
     }

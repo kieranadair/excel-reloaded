@@ -1,10 +1,12 @@
+import { seriesFormats, seriesLabel, type SeriesFormat } from '../game/battle-series';
 import { characterIds, characters, characterColumns } from '../presentation/character';
 import { ArcadeAvatar } from './ArcadeAvatar';
 import type { ArcadeSession } from '../game/session';
 
-export function ArcadeMenu({ screen, mode, characterId, opponent, friendAvailable }: {
+export function ArcadeMenu({ screen, mode, characterId, opponent, friendAvailable, bestOf }: {
   screen: Exclude<ArcadeSession['screen'], 'round' | 'battle' | 'friend-battle'>;
   friendAvailable?: boolean;
+  bestOf?: SeriesFormat;
   mode: ArcadeSession['mode'];
   opponent: ArcadeSession['opponent'];
   characterId: ArcadeSession['characterId'];
@@ -18,6 +20,12 @@ export function ArcadeMenu({ screen, mode, characterId, opponent, friendAvailabl
       <div className="mode-options" role="listbox" aria-label="Game mode">
         <div role="option" aria-selected={mode === 'single'} className={mode === 'single' ? 'menu-option selected' : 'menu-option'}><span aria-hidden="true">▶</span> SINGLE PLAYER</div>
         <div role="option" aria-selected={mode === 'multiplayer'} className={mode === 'multiplayer' ? 'menu-option selected' : 'menu-option'}><span aria-hidden="true">▶</span> BATTLE MODE</div>
+      </div>
+    </> : screen === 'battle-format' ? <>
+      <p className="menu-kicker">BATTLE MODE</p>
+      <h1 className="selection-title">CHOOSE YOUR <span>FORMAT</span></h1>
+      <div className="mode-options" role="listbox" aria-label="Battle format">
+        {seriesFormats.map(format => <div key={format} role="option" aria-selected={bestOf === format} className={`menu-option${bestOf === format ? ' selected' : ''}`}>{seriesLabel(format)}</div>)}
       </div>
     </> : screen === 'battle-options' ? <>
       <p className="menu-kicker">BATTLE MODE</p>

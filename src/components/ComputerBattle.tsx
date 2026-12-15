@@ -1,3 +1,4 @@
+import { seriesLabel, type BattleSeries } from '../game/battle-series';
 import { useCallback, useEffect, useRef, useState, type RefObject } from 'react';
 import { battlePosition, battleReducer, battleRules, createBattle, type BattleEvent, type BattleInput, type BattleResult, type BattleSide } from '../game/battle';
 import { characters, characterIds, type CharacterId } from '../presentation/character';
@@ -16,24 +17,28 @@ import './battle.css';
 
 interface Props {
   channel?: FriendBattleChannel;
+  series?: BattleSeries;
+  waiting?: boolean;
+  opponentId?: CharacterId;
+  onConfigure?(): void;
   audioRef: RefObject<ReturnType<typeof createArcadeAudio> | null>;
   characterId: CharacterId;
   heldCodes: string[];
   preferences: { musicEnabled: boolean; soundsEnabled: boolean };
   record: { wins: number; losses: number };
   onComplete(result: BattleResult): void;
-  onExit(selection: boolean): void;
+  onExit(selection: boolean, heldCodes?: string[]): void;
 }
 const idle: CharacterReaction = { action: 'idle', id: 0 };
 
-export function ComputerBattle({ channel, audioRef: audio, characterId, heldCodes, preferences, record, onComplete, onExit }: Props) {
+export function ComputerBattle({ channel, series, waiting, opponentId, onConfigure, audioRef: audio, characterId, heldCodes, preferences, record, onComplete, onExit }: Props) {
   const [battle, setBattle] = useState(() => {
     const initial = channel?.initial ?? createBattle();
     initial.players[0] = { ...initial.players[0], heldCodes: [...heldCodes], blockedCodes: [...heldCodes] };
     return initial;
   });
   const current = useRef(battle);
-  const [rivalId] = useState(() => channel?.rivalId ?? characterIds[Math.floor(Math.random() * characterIds.length)]);
+  const [rivalId] = useState(() => channel?.rivalId ?? opponentId ?? characterIds[Math.floor(Math.random() * characterIds.length)]);
   const [reactions, setReactions] = useState<[CharacterReaction, CharacterReaction]>([idle, idle]);
   const [performers] = useState(() => [createCharacterReactions(), createCharacterReactions()]);
   const lastTime = useRef(performance.now());
@@ -53,8 +58,8 @@ export function ComputerBattle({ channel, audioRef: audio, characterId, heldCode
   const [backgroundReaction, setBackgroundReaction] = useState<BackgroundReaction | null>(null);
   const menuHeld = useRef(new Set(heldCodes));
   const signatureReactionId = useRef(1000000);
-  const callbacks = useRef({ onComplete, onExit });
-  callbacks.current = { onComplete, onExit };
+  const callbacks = useRef({ onComplete, onExit, onConfigure });
+  callbacks.current = { onComplete, onExit, onConfigure };
 
   const applyState = useCallback((next: typeof battle) => {
     const previous = current.current;
@@ -142,7 +147,8 @@ export function ComputerBattle({ channel, audioRef: audio, characterId, heldCode
       sync({ type: 'keyDown', code: event.code, key: event.key, repeat: event.repeat });
       if (current.current.phase === 'finished') {
         if (!knockoutFrame(resultElapsedMs.current, finishDelay.current).ready) return;
-        if (event.code === 'Enter' || event.code === 'Escape') callbacks.current.onExit(event.code === 'Enter');
+        if (event.code === 'KeyC') callbacks.current.onConfigure?.();
+        if (event.code === 'Enter' || event.code === 'Escape') callbacks.current.onExit(event.code === 'Enter', [...menuHeld.current]);
         return;
       }
     };
@@ -219,7 +225,7 @@ export function ComputerBattle({ channel, audioRef: audio, characterId, heldCode
               <span>{progress(index as BattleSide)} / 5</span><div>{[0, 1, 2, 3, 4].map(segment => <i className={segment < progress(index as BattleSide) ? 'filled' : ''} key={segment} />)}</div>
             </div>
           </div>)}
-          <span className="battle-versus">VS</span>
+          <span className="battle-versus" aria-label="Series score">{series ? <>{series.score[0]}–{series.score[1]}<small>{seriesLabel(series.bestOf)}</small></> : 'VS'}</span>
         </div>
         <div className="battle-arena-floor" aria-hidden="true" />
         <div className="battle-fighters">
@@ -263,13 +269,15 @@ export function ComputerBattle({ channel, audioRef: audio, characterId, heldCode
     {(battle.phase === 'countdown' || battle.phase === 'playing' && battle.elapsedMs < 350) && <div className="arcade-countdown" role="status"><span>{battle.phase === 'countdown' ? Math.max(1, Math.ceil(battle.countdownMs / 1000)) : 'FIGHT!'}</span></div>}
     {battle.phase === 'finished' && knockout.impact && !resultReady && visible && <div className="battle-knockout" role="status">{draw ? 'DRAW!' : 'K.O.'}</div>}
     {battle.phase === 'finished' && resultReady && <section className="battle-result" role="dialog" aria-modal="true" aria-label="Battle result">
-      <p>{draw ? 'DOUBLE KNOCKOUT' : 'KNOCKOUT'}</p><h1>{draw ? 'DRAW!' : battle.winner === 0 ? 'VICTORY!' : 'DEFEAT!'}</h1>
+      <p>{series?.winner !== null && series?.winner !== undefined ? 'SERIES COMPLETE' : draw ? 'DOUBLE KNOCKOUT' : 'KNOCKOUT'}</p><h1>{draw ? 'DRAW!' : battle.winner === 0 ? 'VICTORY!' : 'DEFEAT!'}</h1>
+      {series && <p className="battle-series-score">{series.score[0]}–{series.score[1]} · {seriesLabel(series.bestOf)}</p>}
       <div className={`battle-result-cast${draw ? ' draw' : ''}`}>
         {(draw ? ids : [ids[battle.winner ?? 0]]).map((id, index) => <ArcadeAvatar key={index} characterId={id} award={0} streak={0} paused={!visible} />)}
       </div>
       <div className="battle-result-stats"><span>{local.completions} COMPLETED</span><span>{local.errors} MISSES</span><span>{local.timeouts} TIMED OUT</span><span>LONGEST STREAK {local.bestStreak}</span></div>
       <p className="battle-session-record">VS {channel ? 'FRIEND' : 'COMPUTER'} · {record.wins} WINS / {record.losses} LOSSES</p>
-      <p className="battle-replay">{resultReady ? 'ENTER · FIGHT AGAIN　　 ESC · TITLE' : 'FINISHING MOVE…'}</p>
+      <p className="battle-replay">{waiting ? 'READY · WAITING FOR FRIEND…' : series?.winner !== null && series?.winner !== undefined ? 'ENTER · FIGHT AGAIN　　 ESC · TITLE' : draw ? 'ENTER · REPLAY ROUND　　 ESC · TITLE' : 'ENTER · NEXT BATTLE　　 ESC · TITLE'}</p>
+      {onConfigure && <p className="battle-configure">C · CHANGE PLAYER{series?.winner !== null && series?.winner !== undefined ? ' / FORMAT' : ''}</p>}
     </section>}
   </>;
 }

@@ -1,11 +1,13 @@
+import type { BattleSeries, SeriesFormat } from '../game/battle-series';
 import type { BattleState, BattleSide } from '../game/battle';
 import type { GamePrompt } from '../game/types';
 import type { CharacterId } from '../presentation/character';
 
 export type FriendMessage =
-  | { type: 'ready'; sequence: number; version: string; characterId: CharacterId }
-  | { type: 'complete' | 'miss'; sequence: number; version: string; index: number; promptId: string };
+  | ({ type: 'ready' } | { type: 'configure' }) & { sequence: number; version: string; battleId: number; characterId: CharacterId; bestOf: SeriesFormat }
+  | { type: 'complete' | 'miss'; sequence: number; version: string; battleId: number; index: number; promptId: string };
 export interface FriendSnapshot {
+  series: BattleSeries; format: SeriesFormat;
   type: 'snapshot'; revision: number; serverAt: number; startAt: number | null;
   phase: 'waiting' | 'countdown' | 'playing' | 'finished' | 'expired';
   side: BattleSide; acknowledged: number;

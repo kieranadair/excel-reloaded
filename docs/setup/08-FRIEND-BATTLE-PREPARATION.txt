@@ -1,8 +1,8 @@
-FRIEND BATTLES — TICKET10 LOCAL PREPARATION
+FRIEND BATTLES — TICKETS10/11 LOCAL PREPARATION
 
 Current boundary
 Friend-room source is implemented. Public production deliberately still shows
-FRIEND LINK / COMING SOON. Ticket11 adds series/rematches; ticket12 completes
+FRIEND LINK / COMING SOON. Ticket11 adds series/rematches (implemented); ticket12 completes
 reconnection/forfeit and public release safeguards. Nothing needs changing in
 your Cloudflare dashboard for this ticket. Keep your existing RESULTS_SECRET,
 D1 bindings and GitHub configuration unchanged. No new secret is needed.
@@ -32,14 +32,20 @@ Optional local check, after installing Node22 and running npm ci
    Keep the terminal open. Local mode uses local SQLite state, not your D1 or
    Cloudflare account. Do not add --remote. No Cloudflare login is required.
 3. Open http://localhost:8787 in your browser. Select BATTLE MODE, FRIEND LINK,
-   Enter. Copy the invitation link on the character screen.
+   Enter. Choose SINGLE BATTLE / BEST OF3 / BEST OF5 with arrows (default3),
+   then Enter. Copy the invitation link on the character screen.
 4. Open the copied link in a separate browser window/private window. This is
    the other seat; it should show the same character options. A third visitor
    cannot join. Invitations expire after30min.
 5. Choose characters with arrows; both press Enter. One shared3,2,1 countdown
    leads to the existing battle arena. Each window sees itself on the left.
    Complete a pattern in one window: only its opponent loses health. Both
-   checklist columns follow the same ordered patterns independently.
+   checklist columns follow the same ordered patterns independently. The
+   temporary series score sits between health bars with your score left.
+   After a knockout and finish animation, both press Enter for the next battle.
+   A draw leaves the score unchanged. At a series win, Fight again reuses the
+   same link/connection and retains characters/format. C opens character setup;
+   host F changes format after the series, clearing readiness. Both ready again.
 6. Close the local terminal when finished. Local files live under ignored
    .wrangler/. These test rooms are separate from production. Do not send
    tokens or local .wrangler data in chat.
@@ -54,8 +60,8 @@ If FRIEND LINK stays disabled locally, verify you used the separate config,
 not the standard Vite dev server: the latter has no room API. Rebuild/restart.
 A full/expired invitation or lost connection returns a no-result message;
 Enter returns to title. Create a fresh room for another preparation battle.
-Do not expect rejoin, series, Fight again on the same connection or forfeit
-handling until11/12. A broken room never submits a solo score.
+Do not expect rejoin or forfeit handling until12. Series and Fight again on
+the same connection are implemented in11. A broken room never submits a solo score.
 If the browser blocks automatic clipboard copying, select/copy the link field.
 The link is an invitation; share it only with the intended friend. No chat,
 login, public lobby, spectator or computer takeover is supported.

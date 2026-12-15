@@ -48,6 +48,11 @@ describe('arcade session journey', () => {
     expect(session.screen).toBe('battle-options');
     expect(session.opponent).toBe('friend');
     tap('ArrowUp'); tap('Enter');
+    expect(session.screen).toBe('battle-format');
+    expect(session.bestOf).toBe(3);
+    tap('ArrowRight');
+    expect(session.bestOf).toBe(5);
+    tap('Enter');
     expect(session.screen).toBe('selection');
     session = sessionReducer(session, { type: 'keyDown', code: 'Enter', isComposing: true });
     session = sessionReducer(session, press('Enter'));
@@ -265,7 +270,7 @@ it('opens friend setup only when the room service explicitly advertises availabi
   const choose = (enabled: boolean) => {
     let session = createSession();
     session = sessionReducer(session, { type: 'friendAvailable', enabled });
-    for (const code of ['ArrowRight', 'Enter', 'ArrowDown', 'Enter']) {
+    for (const code of ['ArrowRight', 'Enter', 'ArrowDown', 'Enter', 'Enter']) {
       session = sessionReducer(session, { type: 'keyDown', code });
       session = sessionReducer(session, { type: 'keyUp', code });
     }

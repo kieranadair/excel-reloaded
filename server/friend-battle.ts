@@ -1,3 +1,4 @@
+import { seriesFormats, type SeriesFormat } from '../src/game/battle-series';
 
 export interface FriendEnv {
   FRIEND_BATTLES_ENABLED?: string;
@@ -22,12 +23,13 @@ export async function handleFriendRequest(request: Request, env: FriendEnv): Pro
   if (request.headers.get('Origin') !== url.origin) return friendResponse('BATTLE_ORIGIN', 403);
   try {
     if (url.pathname === '/api/battle/rooms' && request.method === 'POST') {
-      if (!await emptyBody(request)) return friendResponse('BATTLE_REQUEST', 400);
+      const bestOf = Number(url.searchParams.get('bestOf') ?? 3);
+      if (!seriesFormats.includes(bestOf as SeriesFormat) || !await emptyBody(request)) return friendResponse('BATTLE_REQUEST', 400);
       const directory = env.BATTLE_ROOMS!.get(env.BATTLE_ROOMS!.idFromName('directory'));
       const admitted = await directory.fetch(new Request(`${url.origin}/internal/admit`, { method: 'POST', headers: { 'CF-Connecting-IP': request.headers.get('CF-Connecting-IP') ?? 'unknown' } }));
       if (!admitted.ok) return friendResponse('BATTLE_CAPACITY', 429);
       const id = crypto.randomUUID().replaceAll('-', '');
-      const created = await env.BATTLE_ROOMS!.get(env.BATTLE_ROOMS!.idFromName(id)).fetch(new Request(`${url.origin}/internal/create`, { method: 'POST' }));
+      const created = await env.BATTLE_ROOMS!.get(env.BATTLE_ROOMS!.idFromName(id)).fetch(new Request(`${url.origin}/internal/create?bestOf=${bestOf}`, { method: 'POST' }));
       if (!created.ok) return created;
       return Response.json({ id, ...await created.json() as object }, { headers: { 'Cache-Control': 'no-store' } });
     }

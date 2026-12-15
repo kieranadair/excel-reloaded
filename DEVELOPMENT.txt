@@ -146,3 +146,13 @@ local input with server snapshots, remapping own seat left. ComputerBattle's
 optional channel reuses approved visual effects without local health authority.
 Local-only config: wrangler.friend.jsonc. Owner guide08-FRIEND-BATTLE-PREPARATION.
 No production binding/plan changes, accounts or solo-result writes.
+
+BATTLE SERIES (TICKET11)
+game/battle-series.ts owns format, temporary score, settled result identity
+and next/rematch transitions. ComputerSeries wraps the existing arena with
+per-battle remount, retained CPU character and exact currently-held keys.
+FriendRoom series/format persist only with temporary room state. Continuous
+message sequences plus battleId reject prior-battle progress. Finished results
+are settled once; both ready messages create a fresh schedule/countdown.
+FriendBattle changes its channel and arena only on a new battle generation.
+No public binding/activation or provider migration added by11.

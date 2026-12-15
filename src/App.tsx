@@ -6,7 +6,7 @@ import { useSharedResults } from './presentation/use-shared-results';
 import { ScriptedSheet } from './components/ScriptedSheet';
 import { recordBattleResult, type BattleResult } from './game/battle';
 import { FriendBattle } from './components/FriendBattle';
-import { ComputerBattle } from './components/ComputerBattle';
+import { ComputerSeries } from './components/ComputerSeries';
 import { RunIntroduction } from './components/RunPresentation';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { createSession, sessionReducer, sessionPlayback, type SessionEvent } from './game/session';
@@ -258,9 +258,9 @@ export default function App() {
           <button onClick={() => togglePreference('soundsEnabled')} aria-pressed={soundsEnabled}>Sounds: {soundsEnabled ? 'ON' : 'OFF'}</button>
         </nav>
       </header>
-      {session.screen !== 'round' && session.screen !== 'battle' && session.screen !== 'friend-battle' && <ArcadeMenu screen={session.screen} mode={session.mode} characterId={session.characterId} opponent={session.opponent} friendAvailable={session.friendAvailable} />}
-      {session.screen === 'friend-battle' && <FriendBattle invitation={invitation} audioRef={audioRef} characterId={session.characterId} heldCodes={session.heldCodes} preferences={preferences} record={friendRecord} onComplete={friendFinished} onExit={leaveBattle} />}
-      {session.screen === 'battle' && <ComputerBattle audioRef={audioRef} characterId={session.characterId} heldCodes={session.heldCodes} preferences={preferences} record={battleRecord} onComplete={battleFinished} onExit={leaveBattle} />}
+      {session.screen !== 'round' && session.screen !== 'battle' && session.screen !== 'friend-battle' && <ArcadeMenu screen={session.screen} mode={session.mode} characterId={session.characterId} opponent={session.opponent} friendAvailable={session.friendAvailable} bestOf={session.bestOf} />}
+      {session.screen === 'friend-battle' && <FriendBattle bestOf={session.bestOf} invitation={invitation} audioRef={audioRef} characterId={session.characterId} heldCodes={session.heldCodes} preferences={preferences} record={friendRecord} onComplete={friendFinished} onExit={leaveBattle} />}
+      {session.screen === 'battle' && <ComputerSeries bestOf={session.bestOf} audioRef={audioRef} characterId={session.characterId} heldCodes={session.heldCodes} preferences={preferences} record={battleRecord} onComplete={battleFinished} onExit={leaveBattle} />}
       {session.screen === 'round' && state.phase !== 'results' && <main className="play-area">
         <div className="arena" data-phase={state.phase} data-prompt-kind={state.prompt.kind} data-difficulty={state.difficulty} data-run-award={state.lastRunAward}>
           <div className="left-column">

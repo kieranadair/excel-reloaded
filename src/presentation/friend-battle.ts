@@ -16,7 +16,7 @@ export function createFriendChannel(first: FriendSnapshot, send: (message: Frien
     return prompt;
   };
   const receive = (snapshot: FriendSnapshot) => {
-    if (snapshot.version !== BATTLE_SCHEDULE_VERSION || !snapshot.battle || snapshot.revision <= revision) return;
+    if (snapshot.series.battleId !== first.series.battleId || snapshot.version !== BATTLE_SCHEDULE_VERSION || !snapshot.battle || snapshot.revision <= revision) return;
     revision = snapshot.revision;
     prompts.clear();
     snapshot.prompts.forEach((prompt, offset) => prompts.set(snapshot.firstPrompt + offset, prompt));
@@ -66,7 +66,7 @@ export function createFriendChannel(first: FriendSnapshot, send: (message: Frien
         } else local = roundReducer(local, input);
       }
       const kind = local.completions > previous.completions ? 'complete' : local.errors > previous.errors ? 'miss' : null;
-      if (kind) send({ type: kind, sequence: ++sequence, version: BATTLE_SCHEDULE_VERSION, index: battlePosition(previous), promptId: previous.prompt.id });
+      if (kind) send({ type: kind, battleId: first.series.battleId, sequence: ++sequence, version: BATTLE_SCHEDULE_VERSION, index: battlePosition(previous), promptId: previous.prompt.id });
       current = { ...next, players: [{ ...local, promptSummaries: local.promptSummaries.slice(-64), awards: local.awards.slice(-64) }, next.players[1]] };
       return current;
     },

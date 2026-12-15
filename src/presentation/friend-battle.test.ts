@@ -6,7 +6,7 @@ import type { FriendMessage } from '../shared/friend-battle';
 
 it('lights inputs locally, applies only authoritative damage and preserves each seats left-hand perspective', () => {
   let room = joinFriendRoom(createFriendRoom(0, 81, 'host'), 1, 'guest')!;
-  for (const side of [0, 1] as const) room = roomMessage(room, side, { type: 'ready', sequence: 1, version: BATTLE_SCHEDULE_VERSION, characterId: side === 0 ? 'max-cells' : 'robocopy' }, 2).room;
+  for (const side of [0, 1] as const) room = roomMessage(room, side, { type: 'ready', sequence: 1, version: BATTLE_SCHEDULE_VERSION, battleId: 0, bestOf: 3, characterId: side === 0 ? 'max-cells' : 'robocopy' }, 2).room;
   room = advanceFriendRoom(room, 3202);
   const sent: FriendMessage[] = [];
   const guest = createFriendChannel(roomSnapshot(room, 1), message => sent.push(message));
@@ -33,7 +33,7 @@ it('lights inputs locally, applies only authoritative damage and preserves each 
 
 it('waits for authoritative prompt boundaries and restores late schedule windows without exposing rival keys', () => {
   let room = joinFriendRoom(createFriendRoom(0, 81, 'host'), 1, 'guest')!;
-  for (const side of [0, 1] as const) room = roomMessage(room, side, { type: 'ready', sequence: 1, version: BATTLE_SCHEDULE_VERSION, characterId: 'max-cells' }, 2).room;
+  for (const side of [0, 1] as const) room = roomMessage(room, side, { type: 'ready', sequence: 1, version: BATTLE_SCHEDULE_VERSION, battleId: 0, bestOf: 3, characterId: 'max-cells' }, 2).room;
   room = advanceFriendRoom(room, 3202);
   const channel = createFriendChannel(roomSnapshot(room, 0), () => {});
   const predicted = channel.reduce(channel.initial, { type: 'tick', elapsedMs: 20000 });

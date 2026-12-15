@@ -184,3 +184,14 @@ Friend Link remains Coming Soon until series/reconnection/release tickets11/12.
 Each player sees their own avatar left. Keys light locally; a temporary room
 referee owns deadlines, health and knockout. No key stream, account, lobby,
 bot takeover or solo ranking submission. Setup guide08 covers local preview.
+
+Battle series
+Choose single, best-of-three or best-of-five before a battle, defaultthree.
+CPU and private friend battles share series rules. Score sits between health
+bars, own score left. Draws leave score unchanged. Each next battle resets
+health and uses a fresh shared deck; visits count completed battles only.
+CPU Enter continues/Fight again with current characters/format; C changes
+player, with Escape in character selection returning to format choice.
+Both friends Enter between battles; Fight again retains seats/connection and
+characters/format. C changes player; host F changes format after a series.
+Public friend battles remain disabled until12. No saved battle history.

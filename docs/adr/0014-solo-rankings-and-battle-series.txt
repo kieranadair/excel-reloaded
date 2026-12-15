@@ -1,6 +1,7 @@
 Solo rankings and lightweight battle series
 
-Status: Accepted planning, 2026-12-13; not implemented.
+Status: Series/visit counters implemented in11. Reconnect/forfeit remains
+accepted planning for12; public friend capability remains disabled.
 
 Context
 Untimed battles should feel like friendly fighting-game contests, without
@@ -59,3 +60,16 @@ to change them. Fresh series score, full health and fresh shared challenges;
 keep current play-session counters. No repeated links or database result
 history. Room authority/reconnection tokens and resource limits belong in the
 technical specification; no promise to retain rooms indefinitely.
+
+Series implementation boundary (ticket11)
+One shared series reducer counts each settled battle once. Draws leave score
+unchanged and replay the undecided slot with a fresh shared schedule. Monotonic
+battle IDs distinguish new battles/rematches; sequenced claims from an older
+battle are rejected even if prompt identities repeat. Format1/3/5 is chosen
+before CPU selection or invitation creation; default3. CPU preserves its rival
+character through the series. Friends retain seats/sockets/capabilities across
+both next battle and Fight again. Only host changes format outside a live
+series; that clears both ready states. Character changes clear own readiness.
+Fresh-key and existing visible finishing clock gate normal continuation.
+No extra series-win counter or saved result history; only completed battles
+change visit records. No provisioning/public friend activation by this ticket.

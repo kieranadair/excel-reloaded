@@ -1,3 +1,4 @@
+import { seriesFormats, type SeriesFormat } from './battle-series';
 import { emptySoloHistory, recordSoloResult, type SoloHistory } from './solo-history';
 import { characterIds, characterColumns, type CharacterId } from './character-selection';
 import { RESULTS_REVEAL_MS } from './results';
@@ -7,8 +8,9 @@ import type { RoundEvent, RoundOptions, RoundState } from './types';
 export type SessionEvent = RoundEvent | { type: 'focus' } | { type: 'leaveBattle'; selection: boolean } | { type: 'friendAvailable'; enabled: boolean; invitation?: boolean };
 
 export interface ArcadeSession {
-  screen: 'title' | 'selection' | 'round' | 'battle-options' | 'battle' | 'friend-battle';
+  screen: 'title' | 'selection' | 'round' | 'battle-options' | 'battle-format' | 'battle' | 'friend-battle';
   friendAvailable: boolean;
+  bestOf: SeriesFormat;
   opponent: 'computer' | 'friend';
   mode: 'single' | 'multiplayer';
   characterId: CharacterId;
@@ -23,7 +25,7 @@ export interface ArcadeSession {
 let localRoundSequence = 0;
 
 export function createSession(options: RoundOptions = {}, history: SoloHistory = emptySoloHistory()): ArcadeSession {
-  return { screen: 'title', friendAvailable: false, opponent: 'computer', mode: 'single', roundId: '', history, characterId: 'max-cells', resultsElapsedMs: 0, visible: true, heldCodes: [], round: createRound(options) };
+  return { screen: 'title', friendAvailable: false, bestOf: 3, opponent: 'computer', mode: 'single', roundId: '', history, characterId: 'max-cells', resultsElapsedMs: 0, visible: true, heldCodes: [], round: createRound(options) };
 }
 
 export function sessionReducer(session: ArcadeSession, event: SessionEvent): ArcadeSession {
@@ -42,7 +44,12 @@ export function sessionReducer(session: ArcadeSession, event: SessionEvent): Arc
     if (session.screen === 'battle' || session.screen === 'friend-battle') return session;
     if (session.screen === 'battle-options') {
       const opponent = ['ArrowDown', 'ArrowRight'].includes(event.code) ? 'friend' : ['ArrowUp', 'ArrowLeft'].includes(event.code) ? 'computer' : session.opponent;
-      return { ...session, opponent, heldCodes, screen: event.code === 'Escape' ? 'title' : event.code === 'Enter' ? opponent === 'computer' ? 'selection' : session.friendAvailable ? 'friend-battle' : 'battle-options' : 'battle-options' };
+      return { ...session, opponent, heldCodes, screen: event.code === 'Escape' ? 'title' : event.code === 'Enter' && (opponent === 'computer' || session.friendAvailable) ? 'battle-format' : 'battle-options' };
+    }
+    if (session.screen === 'battle-format') {
+      const direction = ['ArrowRight', 'ArrowDown'].includes(event.code) ? 1 : ['ArrowLeft', 'ArrowUp'].includes(event.code) ? -1 : 0;
+      const bestOf = seriesFormats[(seriesFormats.indexOf(session.bestOf) + direction + seriesFormats.length) % seriesFormats.length];
+      return { ...session, bestOf, heldCodes, screen: event.code === 'Escape' ? 'battle-options' : event.code === 'Enter' ? session.opponent === 'computer' ? 'selection' : 'friend-battle' : 'battle-format' };
     }
     if (session.screen === 'title') {
       const mode = ['ArrowRight', 'ArrowDown'].includes(event.code) ? 'multiplayer'
@@ -51,7 +58,7 @@ export function sessionReducer(session: ArcadeSession, event: SessionEvent): Arc
         screen: event.code === 'Enter' ? mode === 'single' ? 'selection' : 'battle-options' : 'title' };
     }
     if (session.screen === 'selection') {
-      if (event.code === 'Escape') return { ...session, heldCodes, screen: session.mode === 'single' ? 'title' : 'battle-options' };
+      if (event.code === 'Escape') return { ...session, heldCodes, screen: session.mode === 'single' ? 'title' : 'battle-format' };
       const direction = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -characterColumns, ArrowDown: characterColumns }[event.code];
       if (direction !== undefined) {
         const index = characterIds.indexOf(session.characterId);
