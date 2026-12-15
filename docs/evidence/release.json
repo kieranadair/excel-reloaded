@@ -3,18 +3,18 @@
   "url": "https://excel-reloaded.kieran-adair.workers.dev/",
   "audience": "public",
   "status": "published",
-  "published_at": "2026-12-14",
-  "game_source_commit": "d43331ea0c879b233bc0491c6e50fffc5a8eeca6",
+  "published_at": "2026-12-15",
+  "game_source_commit": "31a1c55b2297e8e6fbeae7544ee611cb3fe35fe0",
   "github_repository": "https://github.com/kieranadair/excel-reloaded",
-  "checked_workflow_run_id": "49408277186",
-  "checked_workflow_run_url": "https://github.com/kieranadair/excel-reloaded/actions/runs/49408277186",
+  "checked_workflow_run_id": "49449946404",
+  "checked_workflow_run_url": "https://github.com/kieranadair/excel-reloaded/actions/runs/49449946404",
   "workflow_verification": {
     "conclusion": "success",
     "deploy_job": "success",
     "publish_step": "success",
     "method": "GitHub public API read"
   },
-  "currentVersionAcceptance": "08 CPU battles published; owner play-through pending",
+  "currentVersionAcceptance": "10 private friend preparation published; production friend capability disabled.14 projectile parity owner-accepted;13 draw/miss visuals not separately accepted.",
   "acceptance": {
     "date": "2026-12-14",
     "quote": "All checks pass",
@@ -25,7 +25,7 @@
     ],
     "method": "Owner-reported acceptance; no agent browser checks",
     "previousSoloAcceptance": "Private-window access, five-clean bonus and reload history previously confirmed",
-    "releaseIdentityNote": "Historical solo/leaderboard acceptance retained. CPU battle source published successfully; owner play-through not yet reported. Shared leaderboard/benchmark reads verified200 after deployment."
+    "releaseIdentityNote": "Historical solo/leaderboard acceptance retained. Battle prototype parity owner-approved. Private friend source published behind disabled production gate; no browser verification claimed."
   },
   "recovery": {
     "accepted_run_id": "49291272719",
@@ -38,7 +38,8 @@
   "direct_http_verification": {
     "result": "Leaderboard and benchmarks HTTP200 after correcting secret name",
     "scope": "Live public read endpoints only; no new round submission or browser verification",
-    "checkedAtUtc": "2026-12-14T22:03:55.038000+00:00"
+    "checkedAtUtc": "2026-12-14T22:03:55.038000+00:00",
+    "friendCapability": "Published /api/battle/status returns200 with enabled:false"
   },
   "provider_version_id": null,
   "previous_hosting": {
@@ -51,5 +52,5 @@
     "version_id": "appgprj_6b19ee91adc88191b16ee6b2317f64e2~appgver_8ab7b046695081919726a39e3035fd54",
     "deployment_id": "appgdep_6b1caf93d6ac81918f4c3da9f81a50ca"
   },
-  "checks": "docs/evidence/public-solo-preparation.json; docs/evidence/solo-five-clean.json"
+  "checks": "docs/evidence/friend-battle-preparation.json; prior solo/results evidence retained"
 }

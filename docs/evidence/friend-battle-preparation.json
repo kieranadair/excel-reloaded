@@ -2,9 +2,9 @@
   "ticket": "10 Friend-link battle preparation",
   "implementationCommit": "45a081b",
   "reviewFixCommit": "e5b152a",
-  "state": "Implemented; production friend capability disabled pending11/12",
+  "state": "Published private/local preparation; public friend capability remains disabled pending11/12",
   "checks": {
-    "full": "234 Vitest tests/28files;8 Python helper tests; Node release checks; assets/tools/TypeScript/root and prefix builds passed",
+    "full": "235 Vitest tests/28files;8 Python helpers; Node release checks; assets/tools/TypeScript/root and prefix builds passed in published-source CI",
     "focusedAfterFix": "27 focused tests and TypeScript passed",
     "dryRuns": "Production and separate friend Wrangler configs package successfully; no provisioning",
     "browser": "Not performed; user-owned",
@@ -27,5 +27,17 @@
     "runId": "49421679318",
     "check": "success",
     "deploy": "failed:10021 import-time cosmetic entropy; prior public build retained"
+  },
+  "publication": {
+    "source": "31a1c55b2297e8e6fbeae7544ee611cb3fe35fe0",
+    "runId": "49449946404",
+    "check": "success",
+    "deploy": "success",
+    "publishStep": "success",
+    "url": "https://excel-reloaded.kieran-adair.workers.dev/",
+    "liveCapability": {
+      "enabled": false
+    },
+    "verification": "GitHub Actions job/step success and one read-only HTTP capability request; no browser"
   }
 }

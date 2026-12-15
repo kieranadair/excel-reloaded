@@ -18,7 +18,7 @@ Owner visual acceptance remains separate.
 09 Spectacular battle specials + terminal KO charge — implemented; owner verification pending
 14 Prototype parity — ACCEPTED; owner reports looks good
 13 Simultaneous knockout draw + input miss marker — published770c682/run49418100035; owner check pending
-10 Friend-link battle — implemented in private/local preparation; production disabled until12
+10 Friend-link battle — published31a1c55/run49449946404; private/local preparation only, production disabled until12
 11 Battle series/rematches — next after10 implementation/review
 12 Reconnect/forfeit/public battle release — blocked by11
 
