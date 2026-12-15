@@ -6,7 +6,7 @@
 
 Status: ready-for-human
 Type: feature
-Completion: Implemented; code review pending
+Completion: Implemented; review fixes recorded
 User acceptance: Breakdown approved; owner browser feedback pending
 
 ## Acceptance criteria
@@ -36,7 +36,8 @@ return and R retry. Existing battle setup remains until ticket05.
 
 Focused session/qualification/audio checks:28 passed. Integrated checks:255
 game tests, asset/tool checks and root/prefix build audits passed. No browser
-checks performed. Standards/spec review is pending before publication.
+checks performed. Spec review:0 findings. Standards review:2 documentation findings corrected
+(glossary audio definition and checkpoint scope); confirmation pending.
 
 Owner check: home arrows/Enter, Hall of Fame Esc return, floating branding,
 and countdown/music/sounds after an old muted setting.

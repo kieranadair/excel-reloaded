@@ -70,8 +70,8 @@ An earned streak or achievement threshold with a major arcade callout.
 Ordinary success feedback is not a milestone.
 
 **Full effects**:
-The always-enabled arcade visual presentation. Players can control Music
-and Sounds, but there is no visual-effects reduction setting.
+The always-enabled arcade presentation: visuals, music and sounds. There
+are no in-game effects/audio toggles or saved reduction/mute preferences.
 
 **Character**:
 The player's cosmetic arcade persona, with a name, appearance and movement personality. Character choice never changes challenge difficulty, input requirements or scoring.
