@@ -6,7 +6,7 @@
 
 Status: ready-for-human
 Type: feature
-Completion: Implemented; final checks/reviews/publication in progress
+Completion: Implemented, independently reviewed and published
 User acceptance: Direction and miss/reset behavior explicitly confirmed; implementation not reviewed
 
 ## Acceptance criteria
@@ -40,3 +40,5 @@ Owner confirmed counter0/5, reward, counter0/10, reward, counter0/15. A miss at3
 ## Implementation
 
 Shared reward progression drives reducer and server recomputation; solo uses increasing groups and+50k bonuses, battle opts into fixed five-clean rewards. Counter/bar and earned result rows use actual targets; ordinary score, best streak, rings and signature selection remain unchanged. Protocol friend-5 rejects old room snapshots missing reward progress; no binding/migration change. Owner checks pending; no agent browser checks.
+
+Verification:283tests/31files and full check passed, including type/assets/tools/root+prefix audits. Spec/standards reviews:0 findings each. Source ba1383a188ea24404b51f2bac29dbe6423d4b328, workflow 49730226329:check/deploy/publish success. No agent browser checks; owner appearance check pending.

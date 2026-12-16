@@ -61,7 +61,7 @@
     2,
     9
   ],
-  "nextRecommendedTicket": 12,
+  "nextRecommendedTicket": 13,
   "implementation": {
     "completedTickets": [
       "01",
@@ -74,14 +74,15 @@
       "08",
       "09",
       "10",
-      "11"
+      "11",
+      "12"
     ],
     "pending": [
-      "owner10/11 visual checks",
-      "implementation12\u201313",
+      "owner10/11/12 visual checks",
+      "implementation13",
       "owner06 historical hotfix recheck"
     ],
-    "recommendedNextTicket": "12",
+    "recommendedNextTicket": "13",
     "ownerApprovedTickets": [
       "02",
       "03",
@@ -90,7 +91,7 @@
       "08",
       "09"
     ],
-    "publishedWorkflow": "49728406241"
+    "publishedWorkflow": "49730226329"
   },
   "followUpTickets": [
     "10",
@@ -104,7 +105,7 @@
     "onMiss": "reset progress; keep unlocked tier",
     "newRound": "restart at5",
     "bonuses": "50,000 starting; increase by50,000 per tier",
-    "status": "accepted direction; not implemented",
+    "status": "implemented, reviewed and published; owner appearance check pending",
     "clarification": "Counter resets0/5\u21920/10\u21920/15; miss resets current progress, not target. Rewards +50k per tier; replaces doubling."
   }
 }

@@ -11,9 +11,10 @@
     "08",
     "09",
     "10",
-    "11"
+    "11",
+    "12"
   ],
-  "latestTicket": "11",
+  "latestTicket": "12",
   "tickets": {
     "01": {
       "sourceCommit": "5e496c589679dbbc07b9a7dab7fbbdf53704ec60",
@@ -472,6 +473,40 @@
       "publishedWorkflow": {
         "id": "49728406241",
         "url": "https://github.com/kieranadair/excel-reloaded/actions/runs/49728406241",
+        "check": "success",
+        "deploy": "success",
+        "publishStep": "success",
+        "method": "GitHub plugin workflow/job API"
+      }
+    },
+    "12": {
+      "status": "Implemented, independently reviewed and published; owner appearance check pending",
+      "sourceCommit": "ba1383a188ea24404b51f2bac29dbe6423d4b328",
+      "automated": {
+        "focusedRewardRoundRingBattleRequestTests": 58,
+        "gameTests": 283,
+        "gameTestFiles": 31,
+        "fullCheck": "passed",
+        "typecheck": "passed",
+        "assetsToolsAndRootPrefixAudits": "passed",
+        "redGreen": "Successive group test failed under fixed-five rule; SQL submission rejected progressive rewards before server update. Corrected +50k bonus assertions failed under doubling, then passed under latest rule."
+      },
+      "resolution": "Shared progression gives solo additional groups5/10/15/20\u2026 with bonuses50k/100k/150k/200k\u2026 . Miss/timeout clears progress, retains tier; recovery excluded; newround0/5. Earned targets/names/bonuses drive results; counter/bar uses actual target. Beststreak and ordinary points separate; battlefixedfive and ring lifecycle unchanged.",
+      "ownerOverride": "50k bonus increments replace doubling. Existing solo scores are disposable testdata; no preservation/migration machinery and no wipe. Clarifications via conversational chat pauses, not question popups.",
+      "compatibility": "progressive-clean-v1 uses existing scoring version mechanism. friend-5 rejects prior room snapshots lacking reward progress; no binding/schema/migration/provider/plan changes.",
+      "browserVerification": "No agent browser/native/live checks; owner appearance feedback pending",
+      "ownerCheck": [
+        "Counter progresses0/5\u21920/10\u21920/15; miss resets only current progress",
+        "Bonuses50k100k150k and accomplishments show earned target/amount"
+      ],
+      "reviews": {
+        "fixedPoint": "9be76d25e3eef0fca2467f527493eed8d92dd82a",
+        "specFindings": 0,
+        "standardsFindings": 0
+      },
+      "publishedWorkflow": {
+        "id": "49730226329",
+        "url": "https://github.com/kieranadair/excel-reloaded/actions/runs/49730226329",
         "check": "success",
         "deploy": "success",
         "publishStep": "success",
