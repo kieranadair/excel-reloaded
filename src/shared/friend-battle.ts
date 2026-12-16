@@ -1,16 +1,19 @@
-import type { BattleSeries, SeriesFormat } from '../game/battle-series';
+import type { BattleTally } from '../game/battle-tally';
+import { BATTLE_SCHEDULE_VERSION } from '../game/battle-schedule';
 import type { BattleState, BattleSide } from '../game/battle';
 import type { GamePrompt } from '../game/types';
 import type { CharacterId } from '../presentation/character';
 
+export const FRIEND_PROTOCOL_VERSION = `friend-2:${BATTLE_SCHEDULE_VERSION}`;
+
 export type FriendMessage =
-  | ({ type: 'ready' } | { type: 'configure' } | { type: 'format' }) & { sequence: number; version: string; battleId: number; characterId: CharacterId; bestOf: SeriesFormat }
+  | ({ type: 'ready' } | { type: 'configure' }) & { sequence: number; version: string; battleId: number; characterId: CharacterId }
   | { type: 'quit'; sequence: number; version: string; battleId: number }
   | { type: 'complete' | 'miss'; sequence: number; version: string; battleId: number; index: number; promptId: string };
 export interface FriendSnapshot {
-  series: BattleSeries; format: SeriesFormat;
+  tally: BattleTally;
   disconnectedAt: [number | null, number | null]; departed: [boolean, boolean];
-  forfeit: BattleSide | null; abandoned: boolean;
+  abandoned: boolean;
   type: 'snapshot'; revision: number; serverAt: number; startAt: number | null;
   phase: 'waiting' | 'countdown' | 'playing' | 'finished' | 'expired';
   side: BattleSide; acknowledged: number;

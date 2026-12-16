@@ -115,16 +115,13 @@ After earning it, the next reward requires another five; the target does not
 increase. A mistake or timeout clears progress toward the next reward.
 
 **Battle**:
-A health-based contest against a friend or computer opponent, ending in a
+A health-based contest between two friends, ending in a
 knockout. Its result is distinct from solo score rankings.
 
-**Battle series**:
-One battle, best of three or best of five battles against an opponent. The
-series score counts battle wins; a series may also end by forfeit.
-
-**Series forfeit**:
-A series awarded to the remaining player after their friend leaves and the
-current battle finishes. It does not create wins for unplayed battles.
+**Battle tally**:
+A temporary connection-scoped count of completed battle wins. It starts0–0,
+continues through voluntary rematches and has no winning target. Draws do not
+increment it; leaving does not invent a result for an unplayed battle.
 
 **Eligible round token** — Short-lived opaque server-issued permission to
 submit one compatible completed solo round; not proof of human play.

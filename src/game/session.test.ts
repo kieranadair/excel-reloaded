@@ -39,37 +39,20 @@ describe('arcade session journey', () => {
     expect(session.round.score).toBe(0);
     expect(session.round.errors).toBe(0);
   });
-  it('enables local computer battles, gates friend links and requires fresh non-composing Enter', () => {
+  it('opens friend play directly with a fresh Enter and never records battle in solo history', () => {
     let session = createSession();
-    const tap = (code: string) => {
-      session = sessionReducer(session, press(code));
-      session = sessionReducer(session, release(code));
-    };
-    tap('ArrowDown'); tap('Enter');
-    expect(session.screen).toBe('battle-options');
-    tap('ArrowDown'); tap('Enter');
-    expect(session.screen).toBe('battle-options');
-    expect(session.opponent).toBe('friend');
-    tap('ArrowUp'); tap('Enter');
-    expect(session.screen).toBe('battle-format');
-    expect(session.bestOf).toBe(3);
-    tap('ArrowRight');
-    expect(session.bestOf).toBe(5);
-    tap('Enter');
-    expect(session.screen).toBe('selection');
+    session = sessionReducer(session, press('ArrowDown'));
+    session = sessionReducer(session, release('ArrowDown'));
     session = sessionReducer(session, { type: 'keyDown', code: 'Enter', isComposing: true });
-    session = sessionReducer(session, press('Enter'));
-    expect(session.screen).toBe('selection');
+    expect(session.screen).toBe('title');
     session = sessionReducer(session, release('Enter'));
-    tap('Enter');
-    expect(session.screen).toBe('battle');
+    session = sessionReducer(session, press('Enter'));
+    expect(session.screen).toBe('friend-battle');
     const history = session.history;
     session = sessionReducer(session, { type: 'tick', elapsedMs: 1000000 });
     expect(session.history).toBe(history);
-    session = sessionReducer(session, { type: 'leaveBattle', selection: true });
-    expect(session.screen).toBe('selection');
-    expect(session.mode).toBe('multiplayer');
-    expect(session.heldCodes).toEqual([]);
+    session = sessionReducer(session, { type: 'leaveBattle', selection: false });
+    expect(session.screen).toBe('title');
   });
 
   it('returns from results to selection before a fresh countdown and resets the next round', () => {
@@ -287,7 +270,7 @@ it('records completed solo results once and preserves best across the last 20 ro
   expect(Object.values(session.history.bests).map(result => result.score)).toEqual([20000]);
 });
 
-it('opens friend setup only when the room service explicitly advertises availability', () => {
+it('opens friend setup directly and accepts an advertised invitation', () => {
   const choose = (enabled: boolean) => {
     let session = createSession();
     session = sessionReducer(session, { type: 'friendAvailable', enabled });
@@ -297,11 +280,10 @@ it('opens friend setup only when the room service explicitly advertises availabi
     }
     return session;
   };
-  expect(choose(false).screen).toBe('battle-options');
+  expect(choose(false).screen).toBe('friend-battle');
   expect(choose(true).screen).toBe('friend-battle');
   const invited = sessionReducer(createSession(), { type: 'friendAvailable', enabled: true, invitation: true });
   expect(invited.screen).toBe('friend-battle');
-  expect(invited.opponent).toBe('friend');
 });
 
 

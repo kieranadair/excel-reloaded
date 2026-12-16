@@ -121,7 +121,5 @@
 .friend-invitation button { padding: 12px; background: #f4ff00; color: #071321; border: 0; font: inherit; }
 
 .battle-versus small { display: block; margin-top: 5px; color: #6fffea; font: bold 10px monospace; white-space: nowrap; text-shadow: none; text-align: center; }
-.battle-series-score { margin: 4px 0 10px; color: #70fff2; font: bold 22px monospace; }
+.battle-tally-score { margin: 4px 0 10px; color: #70fff2; font: bold 22px monospace; }
 .battle-configure { font: bold 12px monospace; color: #70fff2; }
-.friend-format { display: flex; align-items: center; gap: 14px; color: #f4ff00; }
-.friend-format button { color: inherit; background: #0b1026df; border: 1px solid #70fff2; padding: 9px 14px; font: inherit; }

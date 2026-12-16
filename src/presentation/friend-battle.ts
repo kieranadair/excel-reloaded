@@ -1,10 +1,8 @@
-import type { SeriesFormat } from '../game/battle-series';
 import type { CharacterId } from './character';
 import { battlePosition, createBattle, type BattleState, type BattleSide } from '../game/battle';
-import { BATTLE_SCHEDULE_VERSION } from '../game/battle-schedule';
 import { roundReducer } from '../game/round';
 import type { GamePrompt } from '../game/types';
-import type { FriendBattleChannel, FriendMessage, FriendSnapshot } from '../shared/friend-battle';
+import { FRIEND_PROTOCOL_VERSION, type FriendBattleChannel, type FriendMessage, type FriendSnapshot } from '../shared/friend-battle';
 
 export function createFriendChannel(first: FriendSnapshot, send: (message: FriendMessage) => void) {
   const prompts = new Map<number, GamePrompt>();
@@ -18,7 +16,7 @@ export function createFriendChannel(first: FriendSnapshot, send: (message: Frien
     return prompt;
   };
   const receive = (snapshot: FriendSnapshot) => {
-    if (snapshot.series.battleId !== first.series.battleId || snapshot.version !== BATTLE_SCHEDULE_VERSION || !snapshot.battle || snapshot.revision <= revision) return;
+    if (snapshot.tally.battleId !== first.tally.battleId || snapshot.version !== FRIEND_PROTOCOL_VERSION || !snapshot.battle || snapshot.revision <= revision) return;
     revision = snapshot.revision;
     prompts.clear();
     snapshot.prompts.forEach((prompt, offset) => prompts.set(snapshot.firstPrompt + offset, prompt));
@@ -68,7 +66,7 @@ export function createFriendChannel(first: FriendSnapshot, send: (message: Frien
         } else local = roundReducer(local, input);
       }
       const kind = local.completions > previous.completions ? 'complete' : local.errors > previous.errors ? 'miss' : null;
-      if (kind) send({ type: kind, battleId: first.series.battleId, sequence: ++sequence, version: BATTLE_SCHEDULE_VERSION, index: battlePosition(previous), promptId: previous.prompt.id });
+      if (kind) send({ type: kind, battleId: first.tally.battleId, sequence: ++sequence, version: FRIEND_PROTOCOL_VERSION, index: battlePosition(previous), promptId: previous.prompt.id });
       current = { ...next, players: [{ ...local, promptSummaries: local.promptSummaries.slice(-64), awards: local.awards.slice(-64) }, next.players[1]] };
       return current;
     },
@@ -77,26 +75,22 @@ export function createFriendChannel(first: FriendSnapshot, send: (message: Frien
 }
 
 
-export function createFriendSetup(bestOf: SeriesFormat) {
+export function createFriendSetup() {
   let sequence = 0;
   let pending = 0;
-  let format = bestOf;
   return {
-    get format() { return format; },
-    reset(snapshot: FriendSnapshot) { sequence = snapshot.acknowledged; pending = sequence; format = snapshot.format; },
-    quit(snapshot: FriendSnapshot): FriendMessage { return { type: 'quit', sequence: ++sequence, version: BATTLE_SCHEDULE_VERSION, battleId: snapshot.series.battleId }; },
+    reset(snapshot: FriendSnapshot) { sequence = snapshot.acknowledged; pending = sequence; },
+    quit(snapshot: FriendSnapshot): FriendMessage { return { type: 'quit', sequence: ++sequence, version: FRIEND_PROTOCOL_VERSION, battleId: snapshot.tally.battleId }; },
     sent(nextSequence: number) { sequence = Math.max(sequence, nextSequence); },
     receive(snapshot: FriendSnapshot) {
       sequence = Math.max(sequence, snapshot.acknowledged);
       const acknowledged = snapshot.acknowledged >= pending;
-      if (acknowledged) format = snapshot.format;
-      return { format, ready: acknowledged ? snapshot.ready[snapshot.side] : null };
+      return { ready: acknowledged ? snapshot.ready[snapshot.side] : null };
     },
-    message(snapshot: FriendSnapshot, type: 'ready' | 'configure' | 'format', characterId: CharacterId, nextFormat = format): FriendMessage {
+    message(snapshot: FriendSnapshot, type: 'ready' | 'configure', characterId: CharacterId): FriendMessage {
       sequence = Math.max(sequence, snapshot.acknowledged) + 1;
       pending = sequence;
-      if (type === 'format') format = nextFormat;
-      return { type, sequence, version: BATTLE_SCHEDULE_VERSION, battleId: snapshot.series.battleId, characterId, bestOf: format };
+      return { type, sequence, version: FRIEND_PROTOCOL_VERSION, battleId: snapshot.tally.battleId, characterId };
     },
   };
 }

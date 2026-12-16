@@ -1,5 +1,4 @@
-import { BATTLE_SCHEDULE_VERSION } from '../game/battle-schedule';
-import { friendLimits, type FriendMessage, type FriendSnapshot } from '../shared/friend-battle';
+import { FRIEND_PROTOCOL_VERSION, friendLimits, type FriendMessage, type FriendSnapshot } from '../shared/friend-battle';
 
 export function createFriendConnection(open: () => WebSocket, callbacks: {
   snapshot(snapshot: FriendSnapshot, restored: boolean): void;
@@ -50,7 +49,7 @@ export function createFriendConnection(open: () => WebSocket, callbacks: {
         if (event.data === 'pong') { pongAt = Date.now(); return; }
         try {
           const snapshot = JSON.parse(event.data) as FriendSnapshot;
-          if (snapshot.type !== 'snapshot' || snapshot.version !== BATTLE_SCHEDULE_VERSION || snapshot.phase === 'expired' || snapshot.abandoned) { fail(); return; }
+          if (snapshot.type !== 'snapshot' || snapshot.version !== FRIEND_PROTOCOL_VERSION || snapshot.phase === 'expired' || snapshot.abandoned) { fail(); return; }
           const restored = restoring;
           connected = true; restoring = false; clearTimeout(deadline); clearTimeout(retry);
           for (const sequence of pending.keys()) if (sequence <= snapshot.acknowledged) pending.delete(sequence);

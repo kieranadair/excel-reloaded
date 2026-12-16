@@ -1,12 +1,12 @@
 import { expect, it } from 'vitest';
 import { createFriendRoom, joinFriendRoom, roomMessage, roomSnapshot, advanceFriendRoom } from '../../server/battle-room';
 import { createFriendChannel } from './friend-battle';
-import { BATTLE_SCHEDULE_VERSION } from '../game/battle-schedule';
+import { FRIEND_PROTOCOL_VERSION } from '../shared/friend-battle';
 import type { FriendMessage } from '../shared/friend-battle';
 
 it('lights inputs locally, applies only authoritative damage and preserves each seats left-hand perspective', () => {
   let room = joinFriendRoom(createFriendRoom(0, 81, 'host'), 1, 'guest')!;
-  for (const side of [0, 1] as const) room = roomMessage(room, side, { type: 'ready', sequence: 1, version: BATTLE_SCHEDULE_VERSION, battleId: 0, bestOf: 3, characterId: side === 0 ? 'max-cells' : 'robocopy' }, 2).room;
+  for (const side of [0, 1] as const) room = roomMessage(room, side, { type: 'ready', sequence: 1, version: FRIEND_PROTOCOL_VERSION, battleId: 0, characterId: side === 0 ? 'max-cells' : 'robocopy' }, 2).room;
   room = advanceFriendRoom(room, 3202);
   const sent: FriendMessage[] = [];
   const guest = createFriendChannel(roomSnapshot(room, 1), message => sent.push(message));
@@ -33,7 +33,7 @@ it('lights inputs locally, applies only authoritative damage and preserves each 
 
 it('waits for authoritative prompt boundaries and restores late schedule windows without exposing rival keys', () => {
   let room = joinFriendRoom(createFriendRoom(0, 81, 'host'), 1, 'guest')!;
-  for (const side of [0, 1] as const) room = roomMessage(room, side, { type: 'ready', sequence: 1, version: BATTLE_SCHEDULE_VERSION, battleId: 0, bestOf: 3, characterId: 'max-cells' }, 2).room;
+  for (const side of [0, 1] as const) room = roomMessage(room, side, { type: 'ready', sequence: 1, version: FRIEND_PROTOCOL_VERSION, battleId: 0, characterId: 'max-cells' }, 2).room;
   room = advanceFriendRoom(room, 3202);
   const channel = createFriendChannel(roomSnapshot(room, 0), () => {});
   const predicted = channel.reduce(channel.initial, { type: 'tick', elapsedMs: 20000 });
@@ -46,21 +46,22 @@ it('waits for authoritative prompt boundaries and restores late schedule windows
   expect(restored.initial.players[0].prompt.id).toBe(room.battle!.players[0].prompt.id);
 });
 
-it('keeps a pending host format through an older acknowledgement and a quick ready message', async () => {
+it('keeps pending readiness through older acknowledgement and shares sequence with combat', async () => {
   const { createFriendSetup } = await import('./friend-battle');
   const snapshot = roomSnapshot(joinFriendRoom(createFriendRoom(0, 81, 'host'), 1, 'guest')!, 0);
-  const setup = createFriendSetup(3);
+  const setup = createFriendSetup();
   setup.receive(snapshot);
-  const format = setup.message(snapshot, 'format', 'max-cells', 5);
-  expect(format).toMatchObject({ sequence: 1, bestOf: 5 });
-  expect(setup.receive(snapshot)).toEqual({ format: 5, ready: null });
-  const ready = setup.message(snapshot, 'ready', 'max-cells');
-  expect(ready).toMatchObject({ sequence: 2, bestOf: 5 });
+  expect(setup.message(snapshot, 'ready', 'max-cells')).toMatchObject({ sequence: 1 });
+  expect(setup.receive(snapshot)).toEqual({ ready: null });
+  setup.sent(8);
+  expect(setup.quit(snapshot)).toMatchObject({ sequence: 9 });
+  setup.reset({ ...snapshot, acknowledged: 5 });
+  expect(setup.message(snapshot, 'ready', 'max-cells')).toMatchObject({ sequence: 6 });
 });
 
 it('discards unacknowledged inputs and held chords when rebuilding from an authoritative reconnect snapshot', () => {
   let room = joinFriendRoom(createFriendRoom(0, 81, 'host'), 1, 'guest')!;
-  for (const side of [0, 1] as const) room = roomMessage(room, side, { type: 'ready', sequence: 1, version: BATTLE_SCHEDULE_VERSION, battleId: 0, bestOf: 3, characterId: 'max-cells' }, 2).room;
+  for (const side of [0, 1] as const) room = roomMessage(room, side, { type: 'ready', sequence: 1, version: FRIEND_PROTOCOL_VERSION, battleId: 0, characterId: 'max-cells' }, 2).room;
   room = advanceFriendRoom(room, 3202);
   const old = createFriendChannel(roomSnapshot(room, 0), () => {});
   old.reduce(old.initial, { type: 'keyDown', code: 'ControlLeft' });
@@ -95,7 +96,7 @@ it('retries a lost socket for ten seconds, restores a snapshot, and never turns 
     vi.advanceTimersByTime(10000);
     expect(failed).toHaveBeenCalledOnce();
     expect(sockets.length).toBeLessThanOrEqual(7);
-    expect(connection.send({ type: 'quit', sequence: 1, version: BATTLE_SCHEDULE_VERSION, battleId: 0 })).toBe(false);
+    expect(connection.send({ type: 'quit', sequence: 1, version: FRIEND_PROTOCOL_VERSION, battleId: 0 })).toBe(false);
   } finally { connection.close(); vi.useRealTimers(); }
 });
 
@@ -116,7 +117,7 @@ it('keeps heartbeat cadence despite frequent rival snapshots and fails stalled c
     }
     expect(socket.send.mock.calls.filter(([message]) => message === 'ping')).toHaveLength(6);
     expect(failed).not.toHaveBeenCalled();
-    connection.send({ type: 'quit', sequence: 1, version: BATTLE_SCHEDULE_VERSION, battleId: 0 });
+    connection.send({ type: 'quit', sequence: 1, version: FRIEND_PROTOCOL_VERSION, battleId: 0 });
     for (let second = 0; second < 10; second++) { vi.advanceTimersByTime(1000); socket.onmessage!({ data: 'pong' }); }
     expect(failed).toHaveBeenCalledOnce();
   } finally { connection.close(); vi.useRealTimers(); }

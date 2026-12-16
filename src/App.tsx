@@ -4,9 +4,7 @@ import { RESULTS_REVEAL_MS } from './game/results';
 import { Leaderboard } from './components/Leaderboard';
 import { useSharedResults } from './presentation/use-shared-results';
 import { ScriptedSheet } from './components/ScriptedSheet';
-import { recordBattleResult, type BattleResult } from './game/battle';
 import { FriendBattle } from './components/FriendBattle';
-import { ComputerSeries } from './components/ComputerSeries';
 import { RunIntroduction } from './components/RunPresentation';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { createSession, sessionReducer, sessionPlayback, type SessionEvent } from './game/session';
@@ -48,10 +46,6 @@ export default function App() {
   const resultsBlockedRef = useRef(false);
   resultsBlockedRef.current = qualifying || shared.pending;
   const [publishedBoard, setPublishedBoard] = useState<{ snapshot: LeaderboardSnapshot; highlightId: string }>();
-  const [battleRecord, setBattleRecord] = useState({ wins: 0, losses: 0 });
-  const battleFinished = useCallback((result: BattleResult) => setBattleRecord(record => recordBattleResult(record, result)), []);
-  const [friendRecord, setFriendRecord] = useState({ wins: 0, losses: 0 });
-  const friendFinished = useCallback((result: BattleResult) => setFriendRecord(record => recordBattleResult(record, result)), []);
   const [invitation, setInvitation] = useState(() => /^#battle=([a-f0-9]{32})$/.exec(location.hash)?.[1] ?? null);
   const state = session.round;
   const audioRef = useRef<ReturnType<typeof createArcadeAudio> | null>(null);
@@ -74,7 +68,7 @@ export default function App() {
     const nextSession = sessionReducer(previousSession, event);
     const nextState = nextSession.round;
     const selecting = previousSession.screen === 'selection' && nextSession.screen === 'entrance';
-    const starting = (previousSession.screen === 'entrance' && nextSession.screen === 'round') || (previousSession.screen === 'selection' && nextSession.screen === 'battle');
+    const starting = (previousSession.screen === 'entrance' && nextSession.screen === 'round');
     if (selecting) {
       const actor = selectedActor.current?.getBoundingClientRect();
       const card = selectedCard.current?.getBoundingClientRect();
@@ -174,7 +168,7 @@ export default function App() {
       if (resultsBlockedRef.current) return;
       if (sessionRef.current.screen !== 'hall-of-fame' && event.target instanceof HTMLElement && event.target.closest('.shared-results')) return;
       const current = sessionRef.current;
-      if (current.screen === 'battle' || current.screen === 'friend-battle') return;
+      if (current.screen === 'friend-battle') return;
       const activeGameplay = current.screen === 'round' && ['playing', 'success', 'countdown'].includes(current.round.phase);
       const showingResults = current.screen === 'round' && current.round.phase === 'results';
       const menuKey = ['Enter', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Escape'].includes(event.code);
@@ -183,7 +177,7 @@ export default function App() {
       dispatch({ type: 'keyDown', code: event.code, key: event.key, repeat: event.repeat, isComposing: event.isComposing });
     };
     const keyUp = (event: KeyboardEvent) => {
-      if (sessionRef.current.screen === 'battle' || sessionRef.current.screen === 'friend-battle') return;
+      if (sessionRef.current.screen === 'friend-battle') return;
       if (['playing', 'success', 'countdown'].includes(sessionRef.current.round.phase)) event.preventDefault();
       syncTime();
       dispatch({ type: 'keyUp', code: event.code });
@@ -234,7 +228,7 @@ export default function App() {
   }, []);
 
   useEffect(() => {
-    if (session.screen !== 'battle' && session.screen !== 'friend-battle') audioRef.current?.setPlayback(sessionPlayback(session));
+    if (session.screen !== 'friend-battle') audioRef.current?.setPlayback(sessionPlayback(session));
   }, [session.screen, session.visible, state.phase]);
 
   useEffect(() => {
@@ -255,13 +249,12 @@ export default function App() {
 
   return (
     <div className={`game-shell${session.screen !== 'title' ? ' with-floating-brand' : ''}${!session.visible || state.phase === 'countdown' ? ' presentation-paused' : ''}`}>
-      {session.screen !== 'battle' && session.screen !== 'friend-battle' && <ArcadeBackdrop presetId={background.presetId} paletteIndex={background.paletteIndex} reaction={backgroundReaction} paused={!session.visible || (session.screen === 'round' && state.phase !== 'playing' && state.phase !== 'success')} />}
+      {session.screen !== 'friend-battle' && <ArcadeBackdrop presetId={background.presetId} paletteIndex={background.paletteIndex} reaction={backgroundReaction} paused={!session.visible || (session.screen === 'round' && state.phase !== 'playing' && state.phase !== 'success')} />}
       {session.screen !== 'title' && <Branding />}
-      {session.screen !== 'round' && session.screen !== 'battle' && session.screen !== 'friend-battle' && session.screen !== 'hall-of-fame' && session.screen !== 'entrance' && <ArcadeMenu selectedCardRef={selectedCard} selectedActorRef={selectedActor} screen={session.screen} mode={session.mode} homeOption={session.homeOption} characterId={session.characterId} opponent={session.opponent} friendAvailable={session.friendAvailable} bestOf={session.bestOf} />}
+      {session.screen !== 'round' && session.screen !== 'friend-battle' && session.screen !== 'hall-of-fame' && session.screen !== 'entrance' && <ArcadeMenu selectedCardRef={selectedCard} selectedActorRef={selectedActor} screen={session.screen} homeOption={session.homeOption} characterId={session.characterId} />}
       {session.screen === 'entrance' && <CharacterEntrance origin={entranceOrigin} elapsedMs={session.entranceElapsedMs} characterId={session.characterId} signatureIndex={entranceMove} paused={!session.visible} />}
       {session.screen === 'hall-of-fame' && <Leaderboard client={shared.client} {...(session.hallOfFameOrigin === 'round' ? publishedBoard : undefined)} />}
-      {session.screen === 'friend-battle' && <FriendBattle bestOf={session.bestOf} invitation={invitation} audioRef={audioRef} characterId={session.characterId} heldCodes={session.heldCodes} record={friendRecord} onComplete={friendFinished} onExit={leaveBattle} />}
-      {session.screen === 'battle' && <ComputerSeries bestOf={session.bestOf} audioRef={audioRef} characterId={session.characterId} heldCodes={session.heldCodes} record={battleRecord} onComplete={battleFinished} onExit={leaveBattle} />}
+      {session.screen === 'friend-battle' && <FriendBattle invitation={invitation} audioRef={audioRef} characterId={session.characterId} heldCodes={session.heldCodes} onExit={leaveBattle} />}
       {session.screen === 'round' && state.phase !== 'results' && <main className="play-area">
         <div className="arena" data-phase={state.phase} data-prompt-kind={state.prompt.kind} data-difficulty={state.difficulty} data-run-award={state.lastRunAward}>
           <div className="left-column">

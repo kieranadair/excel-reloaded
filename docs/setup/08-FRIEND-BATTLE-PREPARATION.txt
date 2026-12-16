@@ -24,20 +24,19 @@ Optional local check, after installing Node22 and running npm ci
    leads to the existing battle arena. Each window sees itself on the left.
    Complete a pattern in one window: only its opponent loses health. Both
    checklist columns follow the same ordered patterns independently. The
-   temporary series score sits between health bars with your score left.
-   After a knockout and finish animation, both press Enter for the next battle.
-   A draw leaves the score unchanged. At a series win, Fight again reuses the
-   same link/connection and retains characters/format. C opens character setup;
-   host F changes format after the series, clearing readiness. Both ready again.
+   temporary running tally sits between health bars with your score left.
+   Both players press Enter at results to rematch with the same characters
+   and connection. Each completed win counts once; draws do not increment.
+   No best-of formats, character changes between rematches or series target.
 6. Close the local terminal when finished. Local files live under ignored
    .wrangler/. These test rooms are separate from production. Do not send
    tokens or local .wrangler data in chat.
 
 
-Reconnect/forfeit is implemented: ten seconds to restore the same open-page
-seat while battle continues; Escape quits immediately. Confirmed departure
+Reconnect/departure is implemented: ten seconds to restore the same open-page
+seat while battle continues; Escape only leaves from results. Confirmed departure
 freezes the departed seat, then the remaining player finishes the battle and
-wins the series by forfeit. Between battles no new win is invented. Both gone
+earns that completed battle win once. Between battles no new win is invented. Both gone
 purges without winner. Outages produce no unfinished result; completed results
 remain. Reloading/closing loses the page-only seat capability. No login,
 public lobby, spectator or bot takeover. Share links only with intended friends.

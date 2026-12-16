@@ -1,7 +1,7 @@
 PUBLIC FRIEND BATTLES — TICKET12
 
 What is ready
-The app supports private two-player links, temporary best-of1/3/5 series,
+The app supports private two-player links, temporary running win tallies,
 same-connection rematches, ten-second reconnects and explicit quitting.
 The deployed source alone does not enable the public feature. This guide is
 the owner activation step. No new password, D1 migration or player login.
@@ -74,21 +74,20 @@ binding and flag above, then reload the game. Secrets entered in the dashboard
 are unrelated to this flag; RESULTS_SECRET remains unchanged.
 
 5. Short owner check in two browsers/devices
-Select BATTLE MODE > FRIEND LINK, choose format, share the generated link.
+Select BATTLE MODE and share the generated link.
 Both choose characters and press Enter. Each sees itself on the left; health,
-series tally and same ordered patterns agree. Enter after a battle requires
-both ready; Fight again keeps the existing connection.
+running tally and same ordered patterns agree. Enter after a battle requires
+both ready; RUN IT BACK keeps the existing connection and characters.
 Briefly disconnect one player's network, then restore it within ten seconds
 of the detected lost connection. The same seat should resume without stuck
 held keys. The battle keeps running. Reconnect credentials live only in that
 open page; refreshing/closing the page loses them. A shared invitation cannot
 replace a claimed seat. A third visitor is refused.
-Press ESC during play in one window to Quit immediately. The other finishes
-the current battle, then sees Friend quit. You win. Their excuses are still
-calculating. Only that completed battle affects the tally. Quitting between
+Close one page during play; after reconnect grace, the other finishes
+the current battle, then sees CHALLENGER CLOCKED OUT and the completed score. Only that completed battle affects the tally. Quitting between
 battles creates no extra battle. No computer takes over.
 If authority itself fails, expect Connection lost — no result recorded for
-unfinished play. Completed results are retained. Solo/computer stay available.
+unfinished play. Completed results are retained. Solo stays available.
 Send a brief pass/fail report; no logs containing private capabilities needed.
 
 6. Disable friend mode quickly if needed
@@ -110,7 +109,7 @@ At most two live seats/sockets per room,6 socket connections/minute/seat,
 referee for each heartbeat. Authority checks a12second silence lease on its
 next bounded alarm, then starts the10second reconnect grace. Authenticated
 reconnect replaces a stale socket; late close callbacks cannot disconnect
-the replacement. Server-side room failure ends both seats without forfeit. Gameplay changes persist before broadcast.
+the replacement. Server-side room failure ends both seats without inventing a win. Gameplay changes persist before broadcast.
 Unused links expire30min; inactive started rooms5min; all rooms4h maximum.
 A departed seat cannot return; a room with both gone is purged without winner.
 Daily admission digests purge at UTC midnight. No accounts, raw key logs,
@@ -119,3 +118,9 @@ Free quotas can be reached before these application caps; friend mode can then
 be unavailable until allowances reset. A whole Worker quota outage can also
 interrupt result APIs; bundled solo/CPU gameplay does not depend on room APIs.
 Never enable Paid to work around a limit. Keep the hard A$20–25 project ceiling.
+
+Flow05 compatibility update
+No Cloudflare configuration, binding or plan change is required. The new
+friend-2 protocol rejects old live rooms/clients instead of converting their
+best-of claims. After deployment, reload both clients and create a new link.
+Compatible reconnects keep their seat and tally; D1 results are untouched.

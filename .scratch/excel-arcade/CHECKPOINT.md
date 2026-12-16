@@ -13,9 +13,10 @@ progress but KEEPS unlocked tier; new round restarts at5. Results label the
 earned target/name/bonus. New scoring version required. Current runtime stays
 on old rewards until12; battle five-clean specials and themed rings unchanged.
 
-Next /implement:05 (friend-only battles/running tally).09 also unblocked;
-10–13 queued.06/08 need05;07 needs02+06. No prototype phase. Existing CPU/series
-flow stays until05. No implementation or command is currently in progress.
+05 friend-only battles/running tally is implemented;268 tests and full checks
+pass. Independent review/publication pending in this turn.09 also unblocked;
+10–13 queued.06/08 need05;07 needs02+06. No prototype phase. CPU/series entry is removed by05. Protocol friend-2 rejects old rooms; recreate
+links after release. No Cloudflare configuration change.
 
 Read .scratch/flow-refinement/map.md, spec.md, session.json and selected issue.
 Current release/acceptance/recovery: docs/evidence/release.json. Automated and

@@ -1,7 +1,7 @@
-import { seriesLabel, type BattleSeries } from '../game/battle-series';
+import type { BattleTally } from '../game/battle-tally';
 import { useCallback, useEffect, useRef, useState, type RefObject } from 'react';
 import { battlePosition, battleReducer, battleRules, createBattle, type BattleEvent, type BattleInput, type BattleResult, type BattleSide } from '../game/battle';
-import { characters, characterIds, type CharacterId } from '../presentation/character';
+import { characterIds, type CharacterId } from '../presentation/character';
 import type { createArcadeAudio } from '../presentation/audio';
 import { advanceBackground, backgroundRenderLimits, type BackgroundReaction, type BackgroundSelection } from '../presentation/backgrounds';
 import { ArcadeAvatar } from './ArcadeAvatar';
@@ -15,22 +15,20 @@ import './battle.css';
 
 interface Props {
   channel?: FriendBattleChannel;
-  series?: BattleSeries;
+  tally?: BattleTally;
   waiting?: boolean;
   notice?: string;
-  forfeit?: boolean;
-  onQuit?(): void;
+  opponentLeft?: boolean;
+  rematchUnavailable?: boolean;
   opponentId?: CharacterId;
-  onConfigure?(): void;
   audioRef: RefObject<ReturnType<typeof createArcadeAudio> | null>;
   characterId: CharacterId;
   heldCodes: string[];
-  record: { wins: number; losses: number };
   onComplete(result: BattleResult): void;
   onExit(selection: boolean, heldCodes?: string[]): void;
 }
 
-export function ComputerBattle({ channel, series, waiting, notice, forfeit, onQuit, opponentId, onConfigure, audioRef: audio, characterId, heldCodes, record, onComplete, onExit }: Props) {
+export function ComputerBattle({ channel, tally, waiting, notice, opponentLeft, rematchUnavailable, opponentId, audioRef: audio, characterId, heldCodes, onComplete, onExit }: Props) {
   const [battle, setBattle] = useState(() => {
     const initial = channel?.initial ?? createBattle();
     initial.players[0] = { ...initial.players[0], heldCodes: [...heldCodes], blockedCodes: [...heldCodes] };
@@ -47,8 +45,8 @@ export function ComputerBattle({ channel, series, waiting, notice, forfeit, onQu
   const rotation = useRef(0);
   const [backgroundReaction, setBackgroundReaction] = useState<BackgroundReaction | null>(null);
   const menuHeld = useRef(new Set(heldCodes));
-  const callbacks = useRef({ onComplete, onExit, onConfigure, onQuit });
-  callbacks.current = { onComplete, onExit, onConfigure, onQuit };
+  const callbacks = useRef({ onComplete, onExit });
+  callbacks.current = { onComplete, onExit };
 
   const applyState = useCallback((next: typeof battle) => {
     const previous = current.current;
@@ -105,11 +103,10 @@ export function ComputerBattle({ channel, series, waiting, notice, forfeit, onQu
       event.preventDefault();
       if (document.hidden || !document.hasFocus() || event.isComposing || event.repeat || menuHeld.current.has(event.code)) return;
       menuHeld.current.add(event.code);
-      if (event.code === 'Escape' && callbacks.current.onQuit) { callbacks.current.onQuit(); return; }
+      if (event.code === 'Escape' && current.current.phase !== 'finished') return;
       sync({ type: 'keyDown', code: event.code, key: event.key, repeat: event.repeat });
       if (current.current.phase === 'finished') {
         if (!presentation.snapshot().knockout.ready) return;
-        if (event.code === 'KeyC') callbacks.current.onConfigure?.();
         if (event.code === 'Enter' || event.code === 'Escape') callbacks.current.onExit(event.code === 'Enter', [...menuHeld.current]);
         return;
       }
@@ -181,13 +178,13 @@ export function ComputerBattle({ channel, series, waiting, notice, forfeit, onQu
       <section className="battle-stage" aria-label={channel ? 'Friend battle arena' : 'Computer battle arena'}>
         <div className="battle-health-row">
           {ids.map((id, index) => <div className={`battle-health side-${index}`} key={index}>
-            <div className="battle-health-label"><strong>{index === 0 ? 'YOU' : channel ? 'FRIEND' : 'COMPUTER'} · {characters[id].name}</strong><span>{battle.health[index]}</span></div>
+            <div className="battle-health-label"><strong>{index === 0 ? 'YOU' : 'OPPONENT'}</strong><span>{battle.health[index]}</span></div>
             <div className="battle-health-meter" role="progressbar" aria-label={`${index === 0 ? 'Your' : channel ? 'Friend' : 'Computer'} health`} aria-valuemin={0} aria-valuemax={battleRules.health} aria-valuenow={battle.health[index]}><i style={{ transform: `scaleX(${battle.health[index] / battleRules.health})` }} /></div>
             <div className="battle-clean" role="progressbar" aria-label={`${index === 0 ? 'Your' : channel ? 'Friend' : 'Computer'} clean challenges toward special`} aria-valuemin={0} aria-valuemax={5} aria-valuenow={progress(index as BattleSide)}>
               <span>{progress(index as BattleSide)} / 5</span><div>{[0, 1, 2, 3, 4].map(segment => <i className={segment < progress(index as BattleSide) ? 'filled' : ''} key={segment} />)}</div>
             </div>
           </div>)}
-          <span className="battle-versus" aria-label="Series score">{series ? <>{series.score[0]}–{series.score[1]}<small>{seriesLabel(series.bestOf)}</small></> : 'VS'}</span>
+          <span className="battle-versus" aria-label="Rounds score">{tally ? <>{tally.score[0]}–{tally.score[1]}</> : 'VS'}</span>
         </div>
         <div className="battle-arena-floor" aria-hidden="true" />
         <div className="battle-fighters">
@@ -231,16 +228,14 @@ export function ComputerBattle({ channel, series, waiting, notice, forfeit, onQu
     {(battle.phase === 'countdown' || battle.phase === 'playing' && battle.elapsedMs < 350) && <div className="arcade-countdown" role="status"><span>{battle.phase === 'countdown' ? Math.max(1, Math.ceil(battle.countdownMs / 1000)) : 'FIGHT!'}</span></div>}
     {battle.phase === 'finished' && knockout.impact && !resultReady && visible && <div className="battle-knockout" role="status">{draw ? 'DRAW!' : 'K.O.'}</div>}
     {battle.phase === 'finished' && resultReady && <section className="battle-result" role="dialog" aria-modal="true" aria-label="Battle result">
-      <p>{forfeit ? 'SERIES WON BY FORFEIT' : series?.winner !== null && series?.winner !== undefined ? 'SERIES COMPLETE' : draw ? 'DOUBLE KNOCKOUT' : 'KNOCKOUT'}</p><h1>{draw ? 'DRAW!' : battle.winner === 0 ? 'VICTORY!' : 'DEFEAT!'}</h1>
-      {forfeit && <p>Friend quit. You win. Their excuses are still calculating.</p>}
-      {series && <p className="battle-series-score">{series.score[0]}–{series.score[1]} · {seriesLabel(series.bestOf)}</p>}
+      <p>{opponentLeft ? 'CHALLENGER CLOCKED OUT' : draw ? 'DOUBLE KNOCKOUT' : 'KNOCKOUT'}</p><h1>{draw ? 'DRAW!' : battle.winner === 0 ? 'VICTORY!' : 'DEFEAT!'}</h1>
+      {opponentLeft && <p>Your challenger left the spreadsheet. Their excuses are still calculating.</p>}
+      {tally && <p className="battle-tally-score">{tally.score[0]}–{tally.score[1]}</p>}
       <div className={`battle-result-cast${draw ? ' draw' : ''}`}>
         {(draw ? ids : [ids[battle.winner ?? 0]]).map((id, index) => <ArcadeAvatar key={index} characterId={id} award={0} streak={0} paused={!visible} />)}
       </div>
       <div className="battle-result-stats"><span>{local.completions} COMPLETED</span><span>{local.errors} MISSES</span><span>{local.timeouts} TIMED OUT</span><span>LONGEST STREAK {local.bestStreak}</span></div>
-      <p className="battle-session-record">VS {channel ? 'FRIEND' : 'COMPUTER'} · {record.wins} WINS / {record.losses} LOSSES</p>
-      <p className="battle-replay">{forfeit ? 'ENTER · TITLE' : waiting ? 'READY · WAITING FOR FRIEND…' : series?.winner !== null && series?.winner !== undefined ? 'ENTER · FIGHT AGAIN　　 ESC · TITLE' : draw ? 'ENTER · REPLAY ROUND　　 ESC · TITLE' : 'ENTER · NEXT BATTLE　　 ESC · TITLE'}</p>
-      {onConfigure && <p className="battle-configure">C · CHANGE PLAYER{series?.winner !== null && series?.winner !== undefined ? ' / FORMAT' : ''}</p>}
+      <p className="battle-replay">{rematchUnavailable ? 'ENTER · TITLE　　 ESC · TITLE' : waiting ? 'READY · WAITING FOR FRIEND…' : 'ENTER · RUN IT BACK　　 ESC · TITLE'}</p>
     </section>}
   </>;
 }

@@ -13,8 +13,7 @@ that opened it. Enter never closes the board; R retries unavailable reads.
 There is no top bar. Smaller floating EXCELRELOADED branding and tagline sit
 in reserved space above subsequent screens.
 
-Battle setup currently retains Computer opponent/Friend link and best-of
-choices pending the friend-only flow ticket. Enter opens character selection,
+Battle Mode opens friend-link setup directly. Solo Enter opens character selection,
 then a fresh Enter starts3,2,1,GO before the full90seconds. All eight cosmetic
 characters are available immediately: Max Cells, Officer K1:D6, RoboCopy,
 Luke Cellwalker, Zero Cell, Nia Array, Sheet Racer and0.07. Selection uses an
@@ -183,18 +182,14 @@ publication offers Enter/Esc return. Replay is blocked only during bounded
 submission/qualification, never gameplay.
 
 Battle Mode
-Choose a local computer opponent or share a private two-seat friend link.
-Choose single battle, best-of-three or best-of-five; defaultthree. Characters
-are cosmetic. Each battle begins with full1000health and a shared3second
-countdown. Players independently follow the same versioned ordered challenge
-schedule, including prepared scenarios/sheets. No overall battle timer;
-normal prompt deadlines, recovery and success hold remain. The computer uses
-one varied timing/error profile without health advantage or difficulty menu.
-Quick/ordered/formula completions deal15/25/40damage, plus5clean and40for each
-five-clean group, bounded by combat rules. Misses/timeouts clear clean progress
-without direct health loss. Incoming damage never interrupts input.
-Solo/computer gameplay is independent of room service and never submits battle
-scores to solo rankings/history. Human/computer win/loss counts last this visit.
+Share a private two-seat friend link. Characters are cosmetic. Each battle
+begins with full1000health and a shared3second countdown. Players independently
+follow the same versioned ordered challenge schedule, including prepared
+scenarios/sheets. No overall battle timer; normal prompt deadlines, recovery
+and success hold remain. Quick/ordered/formula completions deal15/25/40damage,
+plus5clean and40for each five-clean group, bounded by combat rules.
+Misses/timeouts clear clean progress without direct health loss. Incoming
+damage never interrupts input. Battle never submits solo rankings/history.
 
 The top arena preserves each avatar on its own side, with own character left.
 The solo-proportioned sheet/input workbench sits below beside six shared
@@ -207,15 +202,13 @@ Equal-time lethal attacks draw: both collide at centre and bounce. Draws
 leave score/visit counts unchanged and replay the undecided slot. Incorrect
 battle keys briefly show an X over the inputs. No themed rings are scheduled.
 
-Temporary series score sits between health bars, own score left. Every next
-battle resets health/clean progress and supplies a fresh shared deck. Only
-completed battles count; series completion adds no separate record. CPU Enter
-continues/Fight again with current characters/format. C changes player;
-Escape from character selection returns to format choice.
-Friends both press Enter when ready, including between battles/rematches.
-Fight again keeps the same seats, connection, characters and format. C changes
-player; host F may change format after a series, clearing both readiness flags.
-Character changes clear own readiness. No saved battle history or accounts.
+A temporary running tally starts0–0 between health bars, own score left.
+Each completed win counts once; draws leave it unchanged. There is no series
+target, computer option, format menu or lifetime win/loss record. Both players
+press fresh Enter at results to RUN IT BACK on the same connection with the
+same seats/characters, a fresh deck/countdown and reset health/clean progress.
+No character changes between rematches. Escape does nothing during battle;
+Escape at results intentionally leaves. Health labels read YOU and OPPONENT.
 
 Public friend authority
 SQLite-backed Durable Objects own room health, schedule, deadlines and results.
@@ -227,7 +220,12 @@ Ten seconds of reconnect grace follows detected loss; authority also detects
 silent transports with a12second heartbeat lease. Same open-page capability
 restores the seat and clears held/pending keys. Closing/reloading loses it.
 Confirmed departure freezes only that rival; the remaining player finishes
-the existing battle then wins the series by forfeit. Between battles no new
-battle is invented; both gone purges without winner. Escape quits immediately.
+the existing battle and earns that completed win once. Between battles no new
+battle or result is invented; both gone purges without winner.
 Service failure records no unfinished result; completed results are retained.
 Owner approved this round. Future visual uplift requires a separate ticket set.
+
+Friend wire/persistence version friend-2 rejects obsolete best-of messages and
+rooms instead of interpreting them as new actions. Existing old invitations
+must be recreated after the update; no resource bindings or D1 data change.
+Invitation/selection presentation remains pending its next refinement tickets.

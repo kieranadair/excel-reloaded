@@ -7,7 +7,8 @@ entrance now fades the selected card, moves the avatar to screen centre for
 a signature/line, then starts the full countdown. Sidebar flight is rejected.
 Ticket03 implements optional keyboard naming and atomic named publication.
 Ticket04 adds streamlined results, always-open benchmarks and gated keyboard
-scroll/explore/history/replay/home controls. Friend-only flow remains pending.
+scroll/explore/history/replay/home controls. Ticket05 implements friend-only battles and the connection-scoped tally;
+invitation/selection/dialogue refinements remain pending.
 
 Context
 The approved visual game is strong; click-oriented secondary flows, repeated
@@ -62,3 +63,11 @@ it. Only the latest results-round benchmark promise is retained client-side,
 including errors; explicit retry replaces it and a new round replaces the
 cache. This avoids repeated reads during category/history navigation or Hall
 of Fame return while keeping future rounds fresh. No backend/schema changes.
+
+Friend protocol implementation: friend-2 embeds the schedule version and stores
+it with room state. Incompatible old rooms are rejected rather than migrated;
+old clients/format fields cannot silently trigger current actions. Current
+seat capabilities survive compatible restarts. Rematches keep characters and
+seats, rotate the seed, advance generation and retain the settled-win tally.
+Departure flags replace series-forfeit outcomes; service failures preserve
+completed combat/tally without creating winners. No binding/schema changes.

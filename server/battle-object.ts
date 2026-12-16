@@ -1,4 +1,3 @@
-import { seriesFormats, type SeriesFormat } from '../src/game/battle-series';
 import type { DurableObjectState, WebSocketRequestResponsePair as WorkerAutoPair, WebSocket as WorkerSocket, WebSocketPair as WorkerPair } from '@cloudflare/workers-types';
 declare const WebSocketPair: typeof WorkerPair;
 declare const WebSocketRequestResponsePair: typeof WorkerAutoPair;
@@ -17,6 +16,10 @@ export class BattleRoom {
     if (typeof WebSocketRequestResponsePair !== 'undefined') ctx.setWebSocketAutoResponse(new WebSocketRequestResponsePair('ping', 'pong'));
     const stored = this.read<FriendRoom>('room');
     this.room = stored ? restoreFriendRoom(stored) : null;
+    if (stored && !this.room) {
+      this.ctx.storage.sql.exec("DELETE FROM battle_state WHERE key = 'room'");
+      for (const socket of this.ctx.getWebSockets()) socket.close(1008, 'Battle updated. Return to title for a new invitation.');
+    }
   }
   private read<T>(key: string): T | null {
     const row = this.ctx.storage.sql.exec<{ value: string }>('SELECT value FROM battle_state WHERE key = ?', key).toArray()[0];
@@ -62,7 +65,7 @@ export class BattleRoom {
   }
   private async abort() {
     if (!this.room || this.room.abandoned) return;
-    this.room = { ...this.room, abandoned: true, forfeit: null, ready: [false, false], revision: this.room.revision + 1 };
+    this.room = { ...this.room, abandoned: true, ready: [false, false], revision: this.room.revision + 1 };
     await this.save(); this.broadcast();
     for (const socket of this.ctx.getWebSockets()) socket.close(1011, 'Battle unavailable');
   }
@@ -105,10 +108,8 @@ export class BattleRoom {
     const action = new URL(request.url).pathname;
     if (action === '/internal/admit' || action === '/internal/access') return this.admit(request);
     if (action === '/internal/create' && !this.room) {
-      const bestOf = Number(new URL(request.url).searchParams.get('bestOf') ?? 3);
-      if (!seriesFormats.includes(bestOf as SeriesFormat)) return friendResponse('BATTLE_REQUEST', 400);
       const capability = token();
-      this.room = createFriendRoom(Date.now(), crypto.getRandomValues(new Uint32Array(1))[0], capability, bestOf as SeriesFormat);
+      this.room = createFriendRoom(Date.now(), crypto.getRandomValues(new Uint32Array(1))[0], capability);
       await this.save();
       return Response.json({ capability }, { headers: { 'Cache-Control': 'no-store' } });
     }

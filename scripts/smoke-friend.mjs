@@ -34,7 +34,7 @@ export async function smokeFriend(origin) {
       send(type, extra = {}) {
         check(snapshot && socket.readyState === 1);
         const sent = ++sequence;
-        socket.send(JSON.stringify({ type, sequence: sent, version: snapshot.version, battleId: snapshot.series.battleId, ...extra }));
+        socket.send(JSON.stringify({ type, sequence: sent, version: snapshot.version, battleId: snapshot.tally.battleId, ...extra }));
         return sent;
       },
       close() { clearInterval(ping); if (socket.readyState === 1) socket.close(1000); },
@@ -52,7 +52,7 @@ export async function smokeFriend(origin) {
     clients.push(client); return client;
   }
   try {
-    const response = await post('/api/battle/rooms?bestOf=1'); check(response.status === 200);
+    const response = await post('/api/battle/rooms'); check(response.status === 200);
     const hostSeat = await response.json();
     stage = 'join room';
     const joined = await post(`/api/battle/rooms/${hostSeat.id}/join`); check(joined.status === 200);
@@ -64,9 +64,9 @@ export async function smokeFriend(origin) {
     check(host.state.side === 0 && guest.state.side === 1);
     check(JSON.stringify(host.state.prompts) === JSON.stringify(guest.state.prompts));
     stage = 'mutual ready/countdown';
-    host.send('ready', { characterId: 'max-cells', bestOf: 1 });
+    host.send('ready', { characterId: 'max-cells' });
     await until(() => host.state.acknowledged === 1); check(host.state.phase === 'waiting');
-    guest.send('ready', { characterId: 'robocopy', bestOf: 1 });
+    guest.send('ready', { characterId: 'robocopy' });
     await until(() => host.state.phase === 'playing' && guest.state.phase === 'playing');
     stage = 'completion acknowledgement and authoritative damage';
     await wait(220);
