@@ -13,9 +13,9 @@ export function CharacterEntrance({ origin, elapsedMs, characterId, signatureInd
   position?: 'centre' | 'left' | 'right';
   origin: CharacterOrigin | null; elapsedMs: number; characterId: CharacterId; signatureIndex: number; paused: boolean;
 }) {
-  const width = Math.min(300, window.innerWidth * .3, window.innerHeight * .34);
+  const width = position === 'centre' ? Math.min(300, window.innerWidth * .3, window.innerHeight * .34) : Math.min(180, window.innerHeight * .18);
   const height = width * 250 / 180;
-  const target = { left: position === 'centre' ? (window.innerWidth - width) / 2 : window.innerWidth * (position === 'left' ? .25 : .75) - width / 2, top: position === 'centre' ? (window.innerHeight - height) / 2 + 35 : 160, width, height };
+  const target = { left: position === 'centre' ? (window.innerWidth - width) / 2 : window.innerWidth * (position === 'left' ? .25 : .75) - width / 2, top: position === 'centre' ? (window.innerHeight - height) / 2 + 35 : 140, width, height };
   const source = origin?.actor ?? target;
   const progress = Math.max(0, Math.min(1, (elapsedMs - CARD_FADE_MS) / (ARRIVAL_MS - CARD_FADE_MS)));
   const blend = 1 - (1 - progress) ** 3;
