@@ -225,7 +225,7 @@ battle or result is invented; both gone purges without winner.
 Service failure records no unfinished result; completed results are retained.
 Owner approved this round. Future visual uplift requires a separate ticket set.
 
-Friend wire/persistence version friend-2 rejects obsolete best-of messages and
+Friend wire/persistence version friend-4 rejects obsolete best-of messages and
 rooms instead of interpreting them as new actions. Existing old invitations
 must be recreated after the update; no resource bindings or D1 data change.
 The host sees AWAITING CHALLENGER, its link, a server-derived3:00 countdown
@@ -233,7 +233,7 @@ and C to copy. Blocked clipboard access selects the link for native Ctrl+C.
 Authoritative expiry shows CHALLENGER NO-SHOW: Enter creates a new invitation,
 Esc returns home. Old links remain retired; errors/caps offer return home.
 Both seats see PLAYER 2 HAS JOINED before character selection. No polling
-service or clickable copy button. Shared selection refinements remain pending.
+service or clickable copy button. Shared selection uses the locked roster described below.
 
 Friend selection shows live yellow own/cyan rival highlights, including both
 on a shared character. Host defaults Max Cells, guest Officer K1:D6. Enter
@@ -241,3 +241,11 @@ locks once; each fighter enters their local-left/rival-right position and
 speaks the fixed line. The locked grid stays visible with live rival highlights while CHALLENGER
 SELECTING… waits; ENTER TO LOCK IN guides the unready player. A shared full
 three-second countdown begins after entrances. No Escape during selection.
+
+Battle five-clean impacts use attacker-specific gameplay phrases, identical
+on both screens and without immediate repeats; entrance taglines stay separate.
+After KO/draw choreography, results restore local/rival fighters at left/right
+with ROUNDS SCORE between them. Winner performs an existing celebration,
+loser sobs with pixel tears, and a draw leaves both puzzled. Each seat shows
+READY! or its pending action; Enter RUN IT BACK confirms once. Confirmed
+opponent departure retains the completed score and leaves Esc BACK TO TITLE.

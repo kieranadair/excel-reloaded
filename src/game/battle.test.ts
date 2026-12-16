@@ -34,7 +34,7 @@ it('rewards every five clean challenges, resets on miss, and locks all damage at
     if (index < 4) battle = battleReducer(battle, { type: 'tick', elapsedMs: 1100 });
   }
   expect(battle.health[1]).toBe(860);
-  expect(battle.attacks.at(-1)?.special).toBe(true);
+  expect(battle.attacks.at(-1)).toMatchObject({ special: true, specialOrdinal: 1 });
   battle = battleReducer(battle, { type: 'tick', elapsedMs: 1100 });
   battle = battleReducer(battle, { type: 'keyDown', code: 'Unidentified' });
   battle = battleReducer(battle, { type: 'keyUp', code: 'Unidentified' });

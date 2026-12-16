@@ -4,20 +4,20 @@
 
 **Blocked by:** 05: Friend-only battles and running tally.
 
-Status: ready-for-agent
+Status: ready-for-human
 Type: feature
-Completion: Not started
-User acceptance: Breakdown approved; implementation not yet reviewed
+Completion: Implemented; checks/review/publication in progress
+User acceptance: Breakdown approved; owner visual check pending
 
 ## Acceptance criteria
 
-- [ ] Every five-clean special uses attacker-specific gameplay catchphrases instead of generic battle callouts; avoid immediate repeats and preserve cosmetic/gameplay random independence. Fixed tagline remains entrance dialogue.
-- [ ] Attack line is stable for both clients and duplicate snapshots, displayed over opponent at contact without changing signature/projectile pairing, damage timing or solo phrase cadence/callouts.
-- [ ] After existing KO choreography, show both avatars restored to results positions (local left, rival right) with winner celebrating and loser comically crying. No fake3D inversions or incoming-hit recoil.
-- [ ] Show prominent ROUNDS SCORE between characters with correct local/rival tally. Draw keeps approved collision/bounce then puzzled/subdued reactions, DRAW — RUN IT BACK and no increment.
-- [ ] ENTER · RUN IT BACK for both; confirmation displays READY! and opponent AWAITING CHALLENGER… until ready, visually matching selection readiness. Both confirmations reuse ticket05 rematch flow; held Enter never auto-readies the next battle.
-- [ ] Esc exits to title. Remaining rival sees CHALLENGER CLOCKED OUT, keeps completed score, cannot rematch and gets ESC · BACK TO TITLE. No extra series result or format controls.
-- [ ] Reuse existing celebrations and add only the small crying/subdued presentation if required. Preserve core KO clock and combat authority while strengthening results presentation.
+- [x] Every five-clean special uses attacker-specific gameplay catchphrases instead of generic battle callouts; avoid immediate repeats and preserve cosmetic/gameplay random independence. Fixed tagline remains entrance dialogue.
+- [x] Attack line is stable for both clients and duplicate snapshots, displayed over opponent at contact without changing signature/projectile pairing, damage timing or solo phrase cadence/callouts.
+- [x] After existing KO choreography, show both avatars restored to results positions (local left, rival right) with winner celebrating and loser comically crying. No fake3D inversions or incoming-hit recoil.
+- [x] Show prominent ROUNDS SCORE between characters with correct local/rival tally. Draw keeps approved collision/bounce then puzzled/subdued reactions, DRAW — RUN IT BACK and no increment.
+- [x] ENTER · RUN IT BACK for both; confirmation displays READY! and opponent AWAITING CHALLENGER… until ready, visually matching selection readiness. Both confirmations reuse ticket05 rematch flow; held Enter never auto-readies the next battle.
+- [x] Esc exits to title. Remaining rival sees CHALLENGER CLOCKED OUT, keeps completed score, cannot rematch and gets ESC · BACK TO TITLE. No extra series result or format controls.
+- [x] Reuse existing celebrations and add only the small crying/subdued presentation if required. Preserve core KO clock and combat authority while strengthening results presentation.
 
 ## Verification
 
@@ -26,3 +26,14 @@ Extend battle-presentation/event-clock tests for stable themed phrase/contact as
 ## Scope and traceability
 
 Implements parent spec user stories 38, 39, 40, 42, 44. Parent spec and ADR0019 govern exact copy and behavior. No prototype gate. Existing full-screen, cheap-check, owner-browser and Free-only constraints apply.
+
+## Implementation
+
+Stable special ordinal and stateless cosmetic choices keep mirrored clients,
+duplicate snapshots and restored presentation history consistent. Alternating
+choice subsets avoid immediate repeats without replaying missed effects.
+Protocol friend-4 rejects old rooms; bindings and migrations unchanged.
+BattleResults restores both characters and exposes each ready state. Existing
+KO clock, fresh-key gate, rematch authority and solo dialogue remain intact.
+No agent browser checks. Owner check: themed contact line on both screens;
+winner celebration/loser tears (draw puzzled); both ready states and Esc exit.

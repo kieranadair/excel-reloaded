@@ -242,6 +242,7 @@ function FriendRoomSession({ invitation, onRenew, ...props }: Props & { onRenew(
       opponentLeft={snapshot!.departed[1 - side]}
       rematchUnavailable={Boolean(failed) || snapshot!.departed.some(Boolean)}
       waiting={readySent}
+      opponentReady={snapshot!.ready[1 - side]}
       onExit={again => again && !failed && !snapshot!.departed.some(Boolean) ? configure('ready') : quit()} />;
   }
   const waiting = !invitation && !snapshot?.joined;

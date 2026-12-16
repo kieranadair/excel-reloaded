@@ -1,3 +1,5 @@
+import type { BattleAttack } from '../game/battle';
+import { characterCatchphrases } from './character-catchphrases';
 import { characters, type CharacterId } from './character';
 export interface BattleEffect {
   id: number; side: 0 | 1; damage: number; start: number;
@@ -15,24 +17,19 @@ export const extensions: Record<CharacterId, {shape:Shape;launch:number}[]> = {
  '0-08':[{shape:'pulse',launch:720},{shape:'beam',launch:800},{shape:'cards',launch:680},{shape:'diamonds',launch:1240},{shape:'shield',launch:760},{shape:'chart',launch:640}],
 };
 
-export const battleCallouts = ['CELLSTRIKE', 'GRIDBREAKER', 'RANGE RUPTURE', 'DIRECT HIT', 'CRITICAL CELL', 'FULL SHEET FORCE', 'ABSOLUTE IMPACT', 'REFERENCE WRECKER', 'PIVOT PUNCH', 'ARRAY ASSAULT', 'COLUMN CRUSHER', 'ROW REAPER', 'SHEET SHATTER', 'HARD RECALC', 'WORKBOOK WALLOP'];
-export function createBattleCallouts(random: () => number) {
-  const previous: [number, number] = [-1, -1];
-  return (side: 0 | 1) => {
-    const choices = battleCallouts.filter((_, index) => index !== previous[side]);
-    const line = choices[Math.min(choices.length - 1, Math.floor(random() * choices.length))];
-    previous[side] = battleCallouts.indexOf(line);
-    return line;
-  };
+function attackChoice(attack: BattleAttack, character: CharacterId, count: number, salt: string) {
+  let hash = 2166136261;
+  for (const letter of `${character}:${attack.id}:${attack.atMs}:${salt}`) hash = Math.imul(hash ^ letter.charCodeAt(0), 16777619);
+  const parity = attack.specialOrdinal % 2;
+  const choices = Array.from({ length: count }, (_, index) => index).filter(index => index % 2 === parity);
+  return choices[(hash >>> 0) % choices.length];
 }
-export function createBattleCelebrations(random: () => number) {
-  const callout = createBattleCallouts(random);
-  const previous: [number, number] = [-1, -1];
-  return (side: 0 | 1, character: CharacterId) => {
-    const choices = characters[character].signatures.map((_, index) => index).filter(index => index !== previous[side]);
-    const signatureIndex = choices[Math.min(choices.length - 1, Math.floor(random() * choices.length))];
-    previous[side] = signatureIndex;
-    return { signatureIndex, callout: callout(side) };
+
+export function battleCelebration(attack: BattleAttack, character: CharacterId) {
+  const phrases = characterCatchphrases[character].filter(line => line.toUpperCase() !== characters[character].tagline.toUpperCase());
+  return {
+    signatureIndex: attackChoice(attack, character, characters[character].signatures.length, 'move'),
+    callout: phrases[attackChoice(attack, character, phrases.length, 'line')],
   };
 }
 export function attackContactMs(launch = 0) { return launch + (launch ? 800 : 450); }

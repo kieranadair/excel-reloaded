@@ -1,12 +1,10 @@
 import type { BattleState } from '../game/battle';
 import type { CharacterId } from './character';
 import { createCharacterReactions, type CharacterReaction } from './character-reactions';
-import { attackContactMs, createBattleCelebrations, extensions, knockoutFrame, type BattleEffect } from './battle-effects';
-import { createCosmeticRandom } from './cosmetic-random';
+import { attackContactMs, battleCelebration, extensions, knockoutFrame, type BattleEffect } from './battle-effects';
 
 export function createBattlePresentation(initial: BattleState, characters: [CharacterId, CharacterId], random?: () => number) {
   const performers = [createCharacterReactions(random), createCharacterReactions(random)];
-  const chooseCelebration = createBattleCelebrations(random ?? createCosmeticRandom());
   let previous = initial;
   let visualTime = 0;
   let resultElapsedMs = 0;
@@ -24,7 +22,7 @@ export function createBattlePresentation(initial: BattleState, characters: [Char
         const observed = performers.map((performer, side) => performer.observe(previous.players[side], next.players[side], characters[side]));
         const additions = next.attacks.filter(attack => attack.id > previous.attackSequence).map(attack => {
           const characterId = characters[attack.side];
-          const celebration = attack.special ? chooseCelebration(attack.side, characterId) : undefined;
+          const celebration = attack.special ? battleCelebration(attack, characterId) : undefined;
           if (celebration) observed[attack.side] = { ...observed[attack.side], ...celebration, id: ++signatureReactionId, action: 'milestone' };
           return { ...attack, start: visualTime, characterId, ...celebration };
         });

@@ -8,7 +8,7 @@ export const battleRules = {
   cpuMinimumFraction: 0.38, cpuFractionRange: 0.44, cpuErrorChance: 0.16,
 };
 export type BattleSide = 0 | 1;
-export interface BattleAttack { id: number; side: BattleSide; damage: number; special: boolean; atMs: number }
+export interface BattleAttack { id: number; side: BattleSide; damage: number; special: boolean; specialOrdinal: number; atMs: number }
 export interface BattleState {
   phase: 'countdown' | 'playing' | 'finished';
   countdownMs: number;
@@ -71,7 +71,7 @@ function updatePlayer(state: BattleState, side: BattleSide, event: RoundEvent): 
     const health: BattleState['health'] = [...next.health];
     health[target] = Math.max(0, health[target] - damage);
     const attackSequence = next.attackSequence + 1;
-    const attack = { id: attackSequence, side, damage, special, atMs: state.elapsedMs };
+    const attack = { id: attackSequence, side, damage, special, specialOrdinal: round.awards.filter(award => award.kind === 'streak').length, atMs: state.elapsedMs };
     next = { ...next, health, attackSequence, attacks: [...next.attacks, attack].slice(-12) };
   }
   if (side === 1 && (round.phase !== previous.phase || battlePosition(round) !== battlePosition(previous))) {

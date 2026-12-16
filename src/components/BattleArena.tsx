@@ -9,6 +9,7 @@ import { ArcadeBackdrop } from './ArcadeBackdrop';
 import { CommandPanel } from './CommandPanel';
 import { ScriptedSheet } from './ScriptedSheet';
 import { BattleSpecial } from './BattleSpecial';
+import { BattleResults } from './BattleResults';
 import { createBattlePresentation } from '../presentation/battle-presentation';
 import type { FriendBattleChannel } from '../shared/friend-battle';
 import './battle.css';
@@ -17,6 +18,7 @@ interface Props {
   channel: FriendBattleChannel;
   tally: BattleTally;
   waiting?: boolean;
+  opponentReady?: boolean;
   notice?: string;
   opponentLeft?: boolean;
   rematchUnavailable?: boolean;
@@ -26,7 +28,7 @@ interface Props {
   onExit(selection: boolean, heldCodes?: string[]): void;
 }
 
-export function BattleArena({ channel, tally, waiting, notice, opponentLeft, rematchUnavailable, audioRef: audio, characterId, heldCodes, onExit }: Props) {
+export function BattleArena({ channel, tally, waiting, opponentReady, notice, opponentLeft, rematchUnavailable, audioRef: audio, characterId, heldCodes, onExit }: Props) {
   const [battle, setBattle] = useState(() => {
     const initial = channel.initial;
     initial.players[0] = { ...initial.players[0], heldCodes: [...heldCodes], blockedCodes: [...heldCodes] };
@@ -101,7 +103,7 @@ export function BattleArena({ channel, tally, waiting, notice, opponentLeft, rem
       if (event.code === 'Escape' && current.current.phase !== 'finished') return;
       sync({ type: 'keyDown', code: event.code, key: event.key, repeat: event.repeat });
       if (current.current.phase === 'finished') {
-        if (!presentation.snapshot().knockout.ready) return;
+        if (!presentation.snapshot().knockout.ready || event.code === 'Enter' && rematchUnavailable) return;
         if (event.code === 'Enter' || event.code === 'Escape') callbacks.current.onExit(event.code === 'Enter', [...menuHeld.current]);
         return;
       }
@@ -135,7 +137,7 @@ export function BattleArena({ channel, tally, waiting, notice, opponentLeft, rem
       window.removeEventListener('blur', blur); window.removeEventListener('focus', focus);
       document.removeEventListener('visibilitychange', visibility);
     };
-  }, [dispatch, sync, presentation]);
+  }, [dispatch, sync, presentation, rematchUnavailable]);
 
   useEffect(() => {
     audio.current?.setPlayback({ running: visible && battle.phase !== 'finished', ending: battle.phase === 'finished' });
@@ -222,15 +224,8 @@ export function BattleArena({ channel, tally, waiting, notice, opponentLeft, rem
     </main>
     {(battle.phase === 'countdown' || battle.phase === 'playing' && battle.elapsedMs < 350) && <div className="arcade-countdown" role="status"><span>{battle.phase === 'countdown' ? Math.max(1, Math.ceil(battle.countdownMs / 1000)) : 'FIGHT!'}</span></div>}
     {battle.phase === 'finished' && knockout.impact && !resultReady && visible && <div className="battle-knockout" role="status">{draw ? 'DRAW!' : 'K.O.'}</div>}
-    {battle.phase === 'finished' && resultReady && <section className="battle-result" role="dialog" aria-modal="true" aria-label="Battle result">
-      <p>{opponentLeft ? 'CHALLENGER CLOCKED OUT' : draw ? 'DOUBLE KNOCKOUT' : 'KNOCKOUT'}</p><h1>{draw ? 'DRAW!' : battle.winner === 0 ? 'VICTORY!' : 'DEFEAT!'}</h1>
-      {opponentLeft && <p>Your challenger left the spreadsheet. Their excuses are still calculating.</p>}
-      <p className="battle-tally-score">{tally.score[0]}–{tally.score[1]}</p>
-      <div className={`battle-result-cast${draw ? ' draw' : ''}`}>
-        {(draw ? ids : [ids[battle.winner ?? 0]]).map((id, index) => <ArcadeAvatar key={index} characterId={id} award={0} streak={0} paused={!visible} />)}
-      </div>
-      <div className="battle-result-stats"><span>{local.completions} COMPLETED</span><span>{local.errors} MISSES</span><span>{local.timeouts} TIMED OUT</span><span>LONGEST STREAK {local.bestStreak}</span></div>
-      <p className="battle-replay">{rematchUnavailable ? 'ENTER · TITLE　　 ESC · TITLE' : waiting ? 'READY · WAITING FOR FRIEND…' : 'ENTER · RUN IT BACK　　 ESC · TITLE'}</p>
-    </section>}
+    {battle.phase === 'finished' && resultReady && <BattleResults characters={ids} score={tally.score} winner={battle.winner}
+      ready={[Boolean(waiting), Boolean(opponentReady)]} paused={!visible} opponentLeft={opponentLeft}
+      rematchUnavailable={rematchUnavailable} stats={local} />}
   </>;
 }

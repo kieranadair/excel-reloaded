@@ -13,7 +13,7 @@ function completion(state: BattleState, side: BattleSide, special = false): Batt
     phase: 'success', lastStreakAward: special ? 50_000 : 0 };
   const id = state.attackSequence + 1;
   return { ...state, players, attackSequence: id,
-    attacks: [...state.attacks, { id, side, damage: special ? 60 : 20, special, atMs: state.elapsedMs }] };
+    attacks: [...state.attacks, { id, side, damage: special ? 60 : 20, special, specialOrdinal: state.attacks.filter(attack => attack.side === side && attack.special).length + Number(special), atMs: state.elapsedMs }] };
 }
 
 it('keeps overlapping attacks from both seats and pairs each special with its avatar move', () => {
@@ -28,10 +28,10 @@ it('keeps overlapping attacks from both seats and pairs each special with its av
   const frame = presentation.snapshot();
   expect(frame.effects).toHaveLength(2);
   expect(frame.effects[0]).toMatchObject({ side: 0, start: 0, characterId: 'max-cells' });
-  expect(frame.effects[1]).toMatchObject({ side: 1, start: 200, characterId: 'robocopy', signatureIndex: 0 });
+  expect(frame.effects[1]).toMatchObject({ side: 1, start: 200, characterId: 'robocopy' });
   expect(frame.reactions[1]).toMatchObject({ action: 'milestone', signatureIndex: frame.effects[1].signatureIndex });
   expect(attackFrame(frame.visualTime - frame.effects[0].start).flying).toBe(true);
-  expect(attackFrame(frame.visualTime - frame.effects[1].start, extensions.robocopy[0].launch).contact).toBe(false);
+  expect(attackFrame(frame.visualTime - frame.effects[1].start, extensions.robocopy[frame.effects[1].signatureIndex!].launch).contact).toBe(false);
   expect(incoming.health).toEqual([1000, 1000]);
 });
 
@@ -43,8 +43,9 @@ it('waits for the last overlapping contact before KO and finishes its settle bef
   presentation.advance(200, true);
   const final = { ...completion(special, 1), phase: 'finished' as const, outcome: 'knockout' as const, winner: 1 as const };
   presentation.observe(final, true);
-  presentation.advance(1050, true);
-  expect(attackFrame(presentation.snapshot().visualTime, 450).contact).toBe(true);
+  const contact = extensions['max-cells'][presentation.snapshot().effects[0].signatureIndex!].launch + 800;
+  presentation.advance(contact - 200, true);
+  expect(attackFrame(presentation.snapshot().visualTime, extensions['max-cells'][presentation.snapshot().effects[0].signatureIndex!].launch).contact).toBe(true);
   expect(presentation.snapshot().knockout).toMatchObject({ charge: 0, impact: false, ready: false });
   presentation.advance(120, true);
   expect(presentation.snapshot().knockout.charge).toBe(0);
@@ -127,4 +128,33 @@ it('uses supplied cosmetic randomness for ordinary avatar moves as well as speci
   presentation.observe(completion(initial, 0), true);
   expect(random).toHaveBeenCalled();
   expect(presentation.snapshot().reactions[0]).toMatchObject({ action: 'success', basicIndex: 2 });
+});
+
+it('keeps themed specials identical across mirrored clients, duplicate snapshots and missed presentation history', () => {
+  const initial = activeBattle();
+  const left = createBattlePresentation(initial, ['max-cells', 'robocopy'], () => 0);
+  const mirror = (state: BattleState): BattleState => ({ ...state,
+    players: [state.players[1], state.players[0]],
+    attacks: state.attacks.map(attack => ({ ...attack, side: attack.side === 0 ? 1 : 0 })),
+  });
+  const right = createBattlePresentation(mirror(initial), ['robocopy', 'max-cells'], () => .99);
+  let state = initial;
+  let previousLine: string | undefined;
+  let previousMove: number | undefined;
+  for (let index = 0; index < 8; index++) {
+    state = completion(state, 1, true);
+    left.observe(state, true);
+    right.observe(mirror(state), true);
+    right.observe(mirror(state), true);
+    const attack = left.snapshot().effects.at(-1)!;
+    const received = right.snapshot().effects.at(-1)!;
+    expect(received).toMatchObject({ callout: attack.callout, signatureIndex: attack.signatureIndex, side: 0 });
+    expect(attack.callout).toMatch(/COPY|DIRECTIVE|COOPERATION|DOLLAR|COMPLIANCE|PROTECT/);
+    expect(attack.callout).not.toBe(previousLine);
+    expect(attack.signatureIndex).not.toBe(previousMove);
+    previousLine = attack.callout; previousMove = attack.signatureIndex;
+  }
+  const late = createBattlePresentation(initial, ['max-cells', 'robocopy']);
+  late.observe(state, true);
+  expect(late.snapshot().effects.at(-1)).toMatchObject({ callout: previousLine, signatureIndex: previousMove });
 });
