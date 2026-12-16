@@ -5,6 +5,12 @@ professionals. Solo 90-second rounds teach speed and muscle memory with
 visible keys, an animated fighter, huge scores and an illustrative sheet.
 Music creates energy; input timing is independent of the beat.
 
+Phones and tablets receive the animated backdrop, logo and a branded notice
+to return on a PC or laptop with a full keyboard, instead of game menus.
+The game is not mounted on these devices, including visits through battle
+links. Device identification, not viewport width, keeps touchscreen laptops
+and smaller desktop windows supported.
+
 Keyboard arcade flow: home offers Single Player, Battle Mode (2 players),
 and Hall of Fame. Up/Down chooses and fresh Enter opens; home selection is
 retained when returning. The full-page Hall of Fame presents the top10 large

@@ -264,6 +264,14 @@ button:disabled { opacity: .35; cursor: default; }
 .arcade-title { margin: 0; font: 1000 italic clamp(64px, 9vw, 150px)/.95 Arial, sans-serif; letter-spacing: -.065em; transform: rotate(-3deg); text-shadow: 5px 6px #302260, -2px -2px #4ce5d5; }
 .arcade-title span, .selection-title span { color: var(--acid); }
 .menu-question { font-size: 12px; letter-spacing: 4px; color: var(--cyan); }
+.mobile-notice { min-height: 100svh; padding: 40px 24px; gap: 16px; }
+.mobile-notice .menu-kicker { font-size: 10px; letter-spacing: 3px; margin: 0; }
+.mobile-notice .arcade-title { font-size: clamp(30px, 9vw, 76px); }
+.mobile-notice-message { width: min(540px, 100%); margin-top: 28px; padding: 28px 18px; background: #080b19df; border: 1px solid var(--cyan); box-shadow: 5px 5px #ef45ae66; }
+.mobile-notice-message h2 { margin: 0 0 24px; font: 1000 italic clamp(26px, 7vw, 40px)/1.1 Arial, sans-serif; }
+.mobile-notice-message h2 span { color: var(--acid); }
+.mobile-notice-message p { font: 14px/1.7 'Courier New', monospace; }
+.mobile-notice-message p:last-child { margin-bottom: 0; color: var(--cyan); }
 .mode-options { display: grid; gap: 12px; margin: 12px 0 30px; width: min(540px, 100%); }
 .menu-option { border: 1px solid #66738d; background: #0b1026e6; padding: 18px 24px; font: 900 italic 27px Arial, sans-serif; text-align: left; }
 .menu-option > span { display: inline-block; width: 35px; opacity: 0; color: var(--acid); }
