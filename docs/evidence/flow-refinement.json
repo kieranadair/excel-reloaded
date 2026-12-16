@@ -6,9 +6,11 @@
     "03",
     "04",
     "05",
-    "06"
+    "06",
+    "07",
+    "08"
   ],
-  "latestTicket": "06",
+  "latestTicket": "08",
   "tickets": {
     "01": {
       "sourceCommit": "5e496c589679dbbc07b9a7dab7fbbdf53704ec60",
@@ -339,6 +341,38 @@
         "quote": "Approved checkpoint and I\u2019ll compact you",
         "scope": "Ticket07 shared selection and roster/spacing correction",
         "method": "Owner-reported approval; no agent browser checks"
+      }
+    },
+    "08": {
+      "status": "Implemented, independently reviewed and published; owner visual check pending",
+      "sourceCommit": "a4a236b3a304595a045c73d889bf7e3d0048a401",
+      "automated": {
+        "gameTests": 280,
+        "gameTestFiles": 31,
+        "fullCheck": "passed",
+        "typecheck": "passed",
+        "assetsToolsAndRootPrefixAudits": "passed",
+        "redGreen": "Mirrored payload consistency and special ordinal failed before implementation; themed/entrance separation failed before filtering. All passed after fixes."
+      },
+      "reviews": {
+        "fixedPoint": "85572d5fa3bb2582ad352f72fa5ee86e93e1ec3b",
+        "specFindings": 0,
+        "standardsFindings": 0
+      },
+      "browserVerification": "Owner pending; no agent browser or live service checks",
+      "ownerCheck": [
+        "Both screens show the attacker-specific line at special impact",
+        "Both avatars return after KO; winner celebrates, loser cries; draw stays puzzled",
+        "Per-seat READY/AWAITING feedback, rematch and Esc departure"
+      ],
+      "compatibility": "friend-4 rejects older rooms missing specialOrdinal; reload clients and recreate invitations. No provider, binding, schema, migration, plan or solo scoring changes.",
+      "publishedWorkflow": {
+        "id": "49723244353",
+        "url": "https://github.com/kieranadair/excel-reloaded/actions/runs/49723244353",
+        "check": "success",
+        "deploy": "success",
+        "publishStep": "success",
+        "method": "GitHub plugin workflow/job API"
       }
     }
   },

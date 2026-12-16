@@ -6,7 +6,7 @@
 
 Status: ready-for-human
 Type: feature
-Completion: Implemented; checks/review/publication in progress
+Completion: Implemented, independently reviewed and published
 User acceptance: Breakdown approved; owner visual check pending
 
 ## Acceptance criteria
@@ -37,3 +37,7 @@ BattleResults restores both characters and exposes each ready state. Existing
 KO clock, fresh-key gate, rematch authority and solo dialogue remain intact.
 No agent browser checks. Owner check: themed contact line on both screens;
 winner celebration/loser tears (draw puzzled); both ready states and Esc exit.
+
+Verification:280 tests/31 files; full offline check and typecheck passed.
+Spec/standards reviews:0 findings each. Published source a4a236b3a304595a045c73d889bf7e3d0048a401
+via workflow 49723244353 (check/deploy/publish step success). Owner visual check pending.
