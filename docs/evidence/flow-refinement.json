@@ -4,9 +4,10 @@
     "01",
     "02",
     "03",
-    "04"
+    "04",
+    "05"
   ],
-  "latestTicket": "04",
+  "latestTicket": "05",
   "tickets": {
     "01": {
       "sourceCommit": "5e496c589679dbbc07b9a7dab7fbbdf53704ec60",
@@ -48,7 +49,7 @@
         "Floating branding/fullscreen layout",
         "Music and sounds from countdown, including previously muted browser"
       ],
-      "scopeNote": "Ticket01 only. Entrances, naming/publication separation, results, friend-only flow and browser shortcut changes remain in tickets02–09. No service configuration or data migration."
+      "scopeNote": "Ticket01 only. Entrances, naming/publication separation, results, friend-only flow and browser shortcut changes remain in tickets02\u201309. No service configuration or data migration."
     },
     "02": {
       "sourceCommit": "5e2a4544d8f49600b697068b6a5686dbcf2e5b51",
@@ -80,11 +81,11 @@
         "fixConfirmation": "5e2a454",
         "remainingFindings": 0
       },
-      "browserVerification": "Owner approved corrected centre-stage entrance: “Approved.” No agent browser checks.",
+      "browserVerification": "Owner approved corrected centre-stage entrance: \u201cApproved.\u201d No agent browser checks.",
       "ownerCheck": [
         "Other characters disappear; selected card fades",
         "Avatar moves to viewport centre, performs a signature and speaks its fixed line",
-        "Only afterward full3–2–1/music starts, then full90seconds; gameplay avatar retains original layout"
+        "Only afterward full3\u20132\u20131/music starts, then full90seconds; gameplay avatar retains original layout"
       ],
       "scopeNote": "Owner-corrected ticket02. Standalone3400ms entrance before countdown; original gameplay avatar restored. Art/internal IDs unchanged; no service settings or data migration.",
       "supersededEntrance": {
@@ -125,7 +126,7 @@
         "specFindings": 0,
         "standardsFindings": 0
       },
-      "browserVerification": "Owner approved: “This looks great. Approved.” No agent browser checks.",
+      "browserVerification": "Owner approved: \u201cThis looks great. Approved.\u201d No agent browser checks.",
       "ownerCheck": [
         "Three initials advance to country; Au shows Australia/Austria; arrows/Enter select without publishing",
         "Unique country auto-selects; Backspace/Left/Right permit correction; fresh Enter on CONTINUE publishes",
@@ -174,6 +175,35 @@
         "Open benchmarks; B category/retry focus, Esc/Tab back; Enter replay and Esc home"
       ],
       "scopeNote": "Ticket04 implemented. Requested solo dialogue/ring guidance is queued in10; no runtime10 changes. No backend, schema, service or plan changes."
+    },
+    "05": {
+      "status": "Implemented and independently reviewed; publication pending",
+      "automated": {
+        "gameTests": 268,
+        "gameTestFiles": 29,
+        "typecheck": "passed",
+        "assets": "passed",
+        "publishingTools": "passed",
+        "repositoryHygiene": "passed",
+        "rootAndPrefixBuilds": "passed after review cleanup",
+        "offlineAssetAudits": "passed after review cleanup",
+        "postReviewFocusedBattleTests": 24
+      },
+      "reviews": {
+        "fixedPoint": "c2c9602513f43be20d27433058572f182764cf47",
+        "reviewedImplementation": "9236425",
+        "specFindings": 0,
+        "standardsRuleBreaches": 0,
+        "standardsHeuristicFindings": 1,
+        "resolution": "Renamed BattleArena, required channel/tally and removed unused CPU presentation/callback branches. Reviewer confirmed addressed; stale optional-channel doc corrected."
+      },
+      "browserVerification": "Owner check pending; no agent browser or live service checks.",
+      "ownerCheck": [
+        "Battle Mode opens friend setup directly, with no computer/format menus",
+        "Both Enter rematch with same characters and running tally; draws do not increment",
+        "Active Escape ignored; results Escape exits; completed score retained if rival leaves"
+      ],
+      "compatibility": "friend-2 protocol rejects incompatible old rooms/format claims; reload clients and recreate invitations. Same-version restores retain capabilities/tally. No provider, binding, schema or budget changes."
     }
   },
   "queuedFollowUps": [

@@ -1,7 +1,7 @@
 import type { BattleTally } from '../game/battle-tally';
 import { useCallback, useEffect, useRef, useState, type RefObject } from 'react';
-import { battlePosition, battleReducer, battleRules, createBattle, type BattleEvent, type BattleInput, type BattleResult, type BattleSide } from '../game/battle';
-import { characterIds, type CharacterId } from '../presentation/character';
+import { battlePosition, battleRules, type BattleEvent, type BattleInput, type BattleSide } from '../game/battle';
+import type { CharacterId } from '../presentation/character';
 import type { createArcadeAudio } from '../presentation/audio';
 import { advanceBackground, backgroundRenderLimits, type BackgroundReaction, type BackgroundSelection } from '../presentation/backgrounds';
 import { ArcadeAvatar } from './ArcadeAvatar';
@@ -14,28 +14,26 @@ import type { FriendBattleChannel } from '../shared/friend-battle';
 import './battle.css';
 
 interface Props {
-  channel?: FriendBattleChannel;
-  tally?: BattleTally;
+  channel: FriendBattleChannel;
+  tally: BattleTally;
   waiting?: boolean;
   notice?: string;
   opponentLeft?: boolean;
   rematchUnavailable?: boolean;
-  opponentId?: CharacterId;
   audioRef: RefObject<ReturnType<typeof createArcadeAudio> | null>;
   characterId: CharacterId;
   heldCodes: string[];
-  onComplete(result: BattleResult): void;
   onExit(selection: boolean, heldCodes?: string[]): void;
 }
 
-export function ComputerBattle({ channel, tally, waiting, notice, opponentLeft, rematchUnavailable, opponentId, audioRef: audio, characterId, heldCodes, onComplete, onExit }: Props) {
+export function BattleArena({ channel, tally, waiting, notice, opponentLeft, rematchUnavailable, audioRef: audio, characterId, heldCodes, onExit }: Props) {
   const [battle, setBattle] = useState(() => {
-    const initial = channel?.initial ?? createBattle();
+    const initial = channel.initial;
     initial.players[0] = { ...initial.players[0], heldCodes: [...heldCodes], blockedCodes: [...heldCodes] };
     return initial;
   });
   const current = useRef(battle);
-  const [rivalId] = useState(() => channel?.rivalId ?? opponentId ?? characterIds[Math.floor(Math.random() * characterIds.length)]);
+  const [rivalId] = useState(channel.rivalId);
   const [presentation] = useState(() => createBattlePresentation(battle, [characterId, rivalId]));
   const [frame, setFrame] = useState(presentation.snapshot);
   const lastTime = useRef(performance.now());
@@ -45,15 +43,12 @@ export function ComputerBattle({ channel, tally, waiting, notice, opponentLeft, 
   const rotation = useRef(0);
   const [backgroundReaction, setBackgroundReaction] = useState<BackgroundReaction | null>(null);
   const menuHeld = useRef(new Set(heldCodes));
-  const callbacks = useRef({ onComplete, onExit });
-  callbacks.current = { onComplete, onExit };
+  const callbacks = useRef({ onExit });
+  callbacks.current = { onExit };
 
   const applyState = useCallback((next: typeof battle) => {
     const previous = current.current;
     if (next === previous) return;
-    if (previous.phase !== 'finished' && next.phase === 'finished') {
-      callbacks.current.onComplete(next.outcome === 'draw' ? 'draw' : next.winner === 0 ? 'win' : 'loss');
-    }
     if (presenting.current && !document.hidden && document.hasFocus()) {
       if (next.attackSequence !== previous.attackSequence) {
         setBackgroundReaction({ id: next.attackSequence, kind: next.attacks.at(-1)?.special ? 'streak' : 'complete' });
@@ -74,9 +69,9 @@ export function ComputerBattle({ channel, tally, waiting, notice, opponentLeft, 
   }, [presentation]);
 
   const dispatch = useCallback((event: BattleEvent) => {
-    applyState(channel ? channel.reduce(current.current, event) : battleReducer(current.current, event));
+    applyState(channel.reduce(current.current, event));
   }, [channel, applyState]);
-  useEffect(() => channel?.subscribe(applyState), [channel, applyState]);
+  useEffect(() => channel.subscribe(applyState), [channel, applyState]);
 
   const sync = useCallback((input?: BattleInput) => {
     const now = performance.now();
@@ -175,16 +170,16 @@ export function ComputerBattle({ channel, tally, waiting, notice, opponentLeft, 
     <ArcadeBackdrop presetId={background.presetId} paletteIndex={background.paletteIndex} reaction={backgroundReaction} paused={!visible || battle.phase !== 'playing'} />
     <main className="battle-play-area" data-battle-phase={battle.phase}>
       {notice && <p className="battle-connection" role="status">{notice}</p>}
-      <section className="battle-stage" aria-label={channel ? 'Friend battle arena' : 'Computer battle arena'}>
+      <section className="battle-stage" aria-label="Battle arena">
         <div className="battle-health-row">
           {ids.map((id, index) => <div className={`battle-health side-${index}`} key={index}>
             <div className="battle-health-label"><strong>{index === 0 ? 'YOU' : 'OPPONENT'}</strong><span>{battle.health[index]}</span></div>
-            <div className="battle-health-meter" role="progressbar" aria-label={`${index === 0 ? 'Your' : channel ? 'Friend' : 'Computer'} health`} aria-valuemin={0} aria-valuemax={battleRules.health} aria-valuenow={battle.health[index]}><i style={{ transform: `scaleX(${battle.health[index] / battleRules.health})` }} /></div>
-            <div className="battle-clean" role="progressbar" aria-label={`${index === 0 ? 'Your' : channel ? 'Friend' : 'Computer'} clean challenges toward special`} aria-valuemin={0} aria-valuemax={5} aria-valuenow={progress(index as BattleSide)}>
+            <div className="battle-health-meter" role="progressbar" aria-label={`${index === 0 ? 'Your' : 'Opponent'} health`} aria-valuemin={0} aria-valuemax={battleRules.health} aria-valuenow={battle.health[index]}><i style={{ transform: `scaleX(${battle.health[index] / battleRules.health})` }} /></div>
+            <div className="battle-clean" role="progressbar" aria-label={`${index === 0 ? 'Your' : 'Opponent'} clean challenges toward special`} aria-valuemin={0} aria-valuemax={5} aria-valuenow={progress(index as BattleSide)}>
               <span>{progress(index as BattleSide)} / 5</span><div>{[0, 1, 2, 3, 4].map(segment => <i className={segment < progress(index as BattleSide) ? 'filled' : ''} key={segment} />)}</div>
             </div>
           </div>)}
-          <span className="battle-versus" aria-label="Rounds score">{tally ? <>{tally.score[0]}–{tally.score[1]}</> : 'VS'}</span>
+          <span className="battle-versus" aria-label="Rounds score">{tally.score[0]}–{tally.score[1]}</span>
         </div>
         <div className="battle-arena-floor" aria-hidden="true" />
         <div className="battle-fighters">
@@ -203,7 +198,7 @@ export function ComputerBattle({ channel, tally, waiting, notice, opponentLeft, 
         <section className="battle-tracker" aria-label="Shared challenge progress">
           <h2>PATTERNS</h2>
           <p className="battle-tracker-key">✓ MATCHED　▶ PLAYING　· NEXT　× TIMED OUT</p>
-          <div className="battle-tracker-head"><span>PATTERN</span><b>YOU</b><b>{channel ? 'FRIEND' : 'CPU'}</b></div>
+          <div className="battle-tracker-head"><span>PATTERN</span><b>YOU</b><b>OPPONENT</b></div>
           <div className="battle-checklist">
             {Array.from({ length: 6 }, (_, offset) => {
               const index = first + offset;
@@ -230,7 +225,7 @@ export function ComputerBattle({ channel, tally, waiting, notice, opponentLeft, 
     {battle.phase === 'finished' && resultReady && <section className="battle-result" role="dialog" aria-modal="true" aria-label="Battle result">
       <p>{opponentLeft ? 'CHALLENGER CLOCKED OUT' : draw ? 'DOUBLE KNOCKOUT' : 'KNOCKOUT'}</p><h1>{draw ? 'DRAW!' : battle.winner === 0 ? 'VICTORY!' : 'DEFEAT!'}</h1>
       {opponentLeft && <p>Your challenger left the spreadsheet. Their excuses are still calculating.</p>}
-      {tally && <p className="battle-tally-score">{tally.score[0]}–{tally.score[1]}</p>}
+      <p className="battle-tally-score">{tally.score[0]}–{tally.score[1]}</p>
       <div className={`battle-result-cast${draw ? ' draw' : ''}`}>
         {(draw ? ids : [ids[battle.winner ?? 0]]).map((id, index) => <ArcadeAvatar key={index} characterId={id} award={0} streak={0} paused={!visible} />)}
       </div>

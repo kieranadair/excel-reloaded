@@ -1,13 +1,13 @@
 import { useEffect, useRef, useState, type ComponentProps } from 'react';
 import { ArcadeBackdrop } from './ArcadeBackdrop';
-import { ComputerBattle } from './ComputerBattle';
+import { BattleArena } from './BattleArena';
 import { ArcadeAvatar } from './ArcadeAvatar';
 import { characters, characterIds, type CharacterId } from '../presentation/character';
 import { createFriendChannel, createFriendSetup } from '../presentation/friend-battle';
 import { createFriendConnection } from '../presentation/friend-connection';
 import type { FriendSnapshot } from '../shared/friend-battle';
 
-type Props = Omit<ComponentProps<typeof ComputerBattle>, 'channel' | 'tally' | 'onComplete'> & { invitation: string | null };
+type Props = Omit<ComponentProps<typeof BattleArena>, 'channel' | 'tally'> & { invitation: string | null };
 export function FriendBattle({ invitation, ...props }: Props) {
   const heldKeys = useRef(new Set(props.heldCodes));
   const launchHeld = useRef(props.heldCodes);
@@ -147,10 +147,9 @@ export function FriendBattle({ invitation, ...props }: Props) {
   if (channel) {
     const side = snapshot!.side;
     const tally = snapshot!.tally;
-    return <ComputerBattle {...props} key={`${tally.battleId}:${connectionEpoch}`} characterId={chosen.current} channel={channel}
+    return <BattleArena {...props} key={`${tally.battleId}:${connectionEpoch}`} characterId={chosen.current} channel={channel}
       heldCodes={launchHeld.current}
       tally={{ ...tally, score: [tally.score[side], tally.score[1 - side]] }}
-      onComplete={() => {}}
       notice={failed || (snapshot!.departed[1 - side] ? snapshot!.phase === 'finished' ? 'CHALLENGER CLOCKED OUT · COMPLETED RESULT KEPT' : 'FRIEND LEFT · FINISH THE BATTLE' : snapshot!.disconnectedAt[1 - side] !== null ? 'FRIEND RECONNECTING · BATTLE CONTINUES' : '')}
       opponentLeft={snapshot!.departed[1 - side]}
       rematchUnavailable={Boolean(failed) || snapshot!.departed.some(Boolean)}

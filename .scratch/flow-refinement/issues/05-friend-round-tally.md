@@ -4,9 +4,9 @@
 
 **Blocked by:** 01: Home, branding and Hall of Fame page.
 
-Status: ready-for-agent
+Status: ready-for-human
 Type: feature
-Completion: Implemented; independent review and publication pending
+Completion: Implemented and independently reviewed; publication pending
 User acceptance: Breakdown approved; owner browser check pending
 
 ## Acceptance criteria
@@ -45,3 +45,9 @@ until06/07. Browser checks belong to owner.
 
 Automated:268 game tests, TypeScript, assets/tools and root/prefix builds with
 offline asset audits passed. Review/publication evidence follows.
+
+Independent reviews againstc2c9602: spec0 findings; standards0 rule breaches
+and1 low-priority naming/unused-CPU-presentation finding. Fixed by renaming
+the shared renderer BattleArena, requiring its channel and removing unused
+fallback/callback branches. Reviewer confirmed correction;24 focused battle
+checks and TypeScript passed after cleanup. Browser/service checks not run.

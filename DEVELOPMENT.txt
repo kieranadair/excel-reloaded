@@ -134,7 +134,7 @@ src/game/battle.ts owns event/deadline simulation, damage, first-KO finality
 and bounded recent history. battle-schedule.ts supplies explicit versioned
 32-prompt chunks with at most3 cached chunks; prepared fixtures are shared.
 Both players reuse round.ts with promptAt/untimed options; solo defaults stay
-unchanged. ComputerBattle.tsx owns local presentation/clock/input and uses the
+unchanged. BattleArena.tsx owns local presentation/clock/input and uses the
 shared App audio instance. ScriptedSheet/CommandPanel render both modes.
 Battle state never enters solo history or shared-result submission hooks.
 The CPU simulation remains internal to combat regression tests; there is no
@@ -145,8 +145,8 @@ BattleSpecial.tsx renders the approved signature payloads; battle-effects.ts
 owns move/launch mappings, contact frames, per-seat callout choices and KO
 presentation timing. battle-presentation.ts owns the effect queue, paired avatar
 moves, visible clock, transient miss feedback and terminal result gate. Its
-observe/advance/clearTransient/snapshot interface is shared by computer/friend
-rendering through ComputerBattle. Combat stays authoritative immediately while
+observe/advance/clearTransient/snapshot interface is used by friend
+rendering through BattleArena. Combat stays authoritative immediately while
 results wait for contact and terminal charge/ejection. Normal attacks never
 displace fighters. Focus policy is unchanged; no hidden-effect backlog.
 
@@ -163,8 +163,8 @@ battle-object.ts persists SQLite room state and hibernating sockets. Separate
 admission object caps room creation. server/friend-battle.ts gates same-origin
 HTTP/socket requests. src/shared/friend-battle.ts owns wire contracts/limits.
 FriendBattle.tsx owns invite/ready setup; presentation/friend-battle.ts reconciles
-local input with server snapshots, remapping own seat left. ComputerBattle's
-optional channel reuses approved visual effects without local health authority.
+local input with server snapshots, remapping own seat left. BattleArena's
+channel reuses approved visual effects without local health authority.
 Local-only config: wrangler.friend.jsonc. Owner guide08-FRIEND-BATTLE-PREPARATION.
 No production binding/plan changes, accounts or solo-result writes.
 
@@ -173,7 +173,7 @@ game/battle-tally.ts owns connection-scoped scores, settled-result identity
 and rematch generations. FriendRoom persists only temporary tally/room state.
 Both ready messages retain seats/characters, advance battleId and start a
 fresh schedule/countdown. Continuous sequences and battleId reject prior
-battle claims. No format or series target. ComputerBattle remains the shared
+battle claims. No format or series target. BattleArena remains the shared
 arena renderer; the CPU-only wrapper and session entry path are removed.
 FRIEND_PROTOCOL_VERSION includes the unchanged schedule version. Persisted
 rooms without the matching protocol are rejected and their sockets closed;
