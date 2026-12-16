@@ -4,16 +4,16 @@
 
 **Blocked by:** None. Follow-up to implemented04.
 
-Status: ready-for-agent
+Status: ready-for-human
 Type: bug
-Completion: Not started
+Completion: Implemented; checks/reviews/publication in progress
 User acceptance: Requested directly in results feedback
 
 ## Acceptance criteria
 
-- [ ] The results avatar still performs its existing one-off celebration and then idles; scrolling or Hall of Fame return never restarts it.
-- [ ] No move-name/catchphrase text appears beside or underneath the results avatar during the dance. Investigate both normal captions and text embedded in the signature/effect artwork; hiding the existing caption alone has not resolved the reported case.
-- [ ] Retain the character geometry, movement and nonverbal effects. Scope this suppression to end-of-round results so other intended character dialogue is preserved.
+- [x] The results avatar still performs its existing one-off celebration and then idles; scrolling or Hall of Fame return never restarts it.
+- [x] No move-name/catchphrase text appears beside or underneath the results avatar during the dance. Investigate both normal captions and text embedded in the signature/effect artwork; hiding the existing caption alone has not resolved the reported case.
+- [x] Retain the character geometry, movement and nonverbal effects. Scope this suppression to end-of-round results so other intended character dialogue is preserved.
 
 ## Verification
 
@@ -22,3 +22,7 @@ Existing character/playback and results event checks only if timing changes; Typ
 ## Source
 
 Owner: “When it enters the character is doing a move (as desired) but text like ‘cell shock’ is showing up next to them.”
+
+## Implementation
+
+Results explicitly disable avatar dialogue rendering; removed the now-redundant caption CSS concealment. Inspected all generated SVG text: only formula symbols/glyphs, no move names or catchphrases. Kept those nonverbal effects, geometry and playback unchanged. No timing changes or new cosmetic mirror tests. Owner appearance check pending; no agent browser checks.

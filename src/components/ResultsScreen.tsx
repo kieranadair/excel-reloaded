@@ -25,7 +25,7 @@ export function ResultsScreen({ state, characterId, elapsedMs, paused, history, 
     </div> : <>
       <div className="results-layout">
         <aside className="results-player" aria-label="Your character">
-          <ArcadeAvatar characterId={characterId} reaction={reaction} award={0} streak={0} paused={paused} />
+          <ArcadeAvatar characterId={characterId} reaction={reaction} award={0} streak={0} paused={paused} showDialogue={false} />
         </aside>
         <div className="results-content">
           <header className="results-heading">

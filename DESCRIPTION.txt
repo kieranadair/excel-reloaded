@@ -118,7 +118,8 @@ on2026-12-14; guide05 records setup.
 Round end freezes scoring, shows a one-second explosion and two-second score
 count-up. The avatar appears beside the score, performs one existing signature
 during count-up, then idles; its separate sticky column follows page scrolling
-without covering results. It has no displayed name/tagline on this page.
+without covering results. It renders no character dialogue or move-name caption on this page;
+nonverbal signature effects and formula glyphs remain.
 Score is followed by compact Completed/Best Streak/Misses/Timed Out, compact
 accomplishment names and bonus amounts, always-open performance benchmarks,
 then personal best/recent history in the former accomplishments-box style.

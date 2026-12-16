@@ -21,6 +21,7 @@ type ArcadeAvatarProps = {
   run?: ThemedRun | null;
   runBonus?: number;
   speechBubble?: boolean;
+  showDialogue?: boolean;
 };
 
 function PixelFighter() {
@@ -53,7 +54,7 @@ function PixelFighter() {
   );
 }
 
-export function ArcadeAvatar({ characterId = 'max-cells', actorRef, reaction = idleReaction, award, streak, paused, run, runBonus = 0, speechBubble = false }: ArcadeAvatarProps) {
+export function ArcadeAvatar({ characterId = 'max-cells', actorRef, reaction = idleReaction, award, streak, paused, run, runBonus = 0, speechBubble = false, showDialogue = true }: ArcadeAvatarProps) {
   const { action, id: actionId } = reaction;
   const articulated = characterId !== 'max-cells';
   const playback = useCharacterPlayback(reaction, paused, characterId);
@@ -61,7 +62,7 @@ export function ArcadeAvatar({ characterId = 'max-cells', actorRef, reaction = i
   const character = characters[characterId];
   const signature = playback.reaction.signatureIndex !== undefined ? character.signatures[playback.reaction.signatureIndex] : undefined;
   const style = { '--avatar-energy': energy, '--character-accent': character.accent } as CSSProperties;
-  const dialogue = signature?.name ?? reaction.catchphrase;
+  const dialogue = showDialogue ? signature?.name ?? reaction.catchphrase : undefined;
   const gainsPoints = (action === 'success' || action === 'milestone') && award > 0;
 
   return (

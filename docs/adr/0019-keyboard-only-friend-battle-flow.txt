@@ -121,3 +121,8 @@ letting the bubble cover run/score information; shared avatar defaults remain
 unchanged for entrances, battle and results. GET ALL5 stays under the run name
 while active and yields to existing awarded/broken feedback. No changes to
 reaction cadence, phrase pools, recognition, scoring or run lifecycle.
+
+Results dialogue suppression: results opt out of avatar dialogue rendering,
+rather than relying on CSS to conceal captions. Authored signature effects
+contain formula glyphs, not verbal labels; retain those effects and all motion.
+Other avatar contexts keep their existing dialogue behavior.
