@@ -1,7 +1,7 @@
 # Flow refinement implementation queue
 
 Status: ready-for-agent
-Completion:01–03 published,02/03 owner-approved;04 checked/reviewed, publication pending
+Completion:01–04 implemented, reviewed and published;02/03 owner-approved
 User acceptance: Original nine-ticket breakdown approved; ticket10 is an owner-requested follow-up. No prototype phase.
 
 Parent: [Production spec](spec.md). Work only tickets whose blockers have recorded completion.
@@ -19,7 +19,7 @@ Parent: [Production spec](spec.md). Work only tickets whose blockers have record
 | [09 — Browser-conflicting shortcuts](issues/09-browser-shortcuts.md) | None |
 | [10 — Solo speech bubbles and persistent five-move guidance](issues/10-solo-dialogue-and-ring-guidance.md) | None; queued follow-up |
 
-Tickets01–03 implemented, independently reviewed and published.
+Tickets01–04 implemented, independently reviewed and published.
 Owner approved02 correction and03 keyboard form. Ticket10 is noted for later.
 Next frontier: **05, 09** (10 queued). Recommended next ticket: **05**.
 

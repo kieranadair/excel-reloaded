@@ -1,9 +1,9 @@
 # EXCELRELOADED resume
 
 Keyboard-only flow refinement: original9 approved tickets plus queued10.
-01–03 published; owner approved corrected02 and03.04 implemented locally;
-checks/reviews passed; publication pending.10 records requested solo
-speech bubbles and persistent GET ALL5 guidance; do not fold into04.
+01–04 implemented, checked, independently reviewed and published. Owner
+approved corrected02 and03;04 fullscreen/results feedback remains pending.
+10 records requested solo speech bubbles and persistent GET ALL5 guidance.
 Next /implement frontier05/09 (10 queued); recommend05 (friend-only/tally).
 07 still waits for06. No prototype phase. Existing battle setup stays until05.
 

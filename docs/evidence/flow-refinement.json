@@ -3,9 +3,10 @@
   "completedTickets": [
     "01",
     "02",
-    "03"
+    "03",
+    "04"
   ],
-  "latestTicket": "03",
+  "latestTicket": "04",
   "tickets": {
     "01": {
       "sourceCommit": "5e496c589679dbbc07b9a7dab7fbbdf53704ec60",
@@ -137,6 +138,45 @@
         "scope": "Keyboard naming and score publication",
         "method": "Owner-reported approval"
       }
+    },
+    "04": {
+      "sourceCommit": "fd00f06a78395e22f75c77ced4208124c108ba30",
+      "publishedWorkflow": {
+        "id": "49697099065",
+        "url": "https://github.com/kieranadair/excel-reloaded/actions/runs/49697099065",
+        "check": "success",
+        "deploy": "success",
+        "publishStep": "success",
+        "method": "GitHub plugin workflow/job API"
+      },
+      "automated": {
+        "focusedSessionClientHistoryTests": 31,
+        "gameTests": 270,
+        "gameTestFiles": 29,
+        "typecheck": "passed",
+        "assets": "passed",
+        "publishingTools": "passed",
+        "repositoryHygiene": "passed",
+        "rootAndPrefixBuilds": "passed",
+        "offlineAssetAudits": "passed"
+      },
+      "reviews": {
+        "fixedPoint": "b807d593a161dbdae0366f502aa475ce96e11b5d",
+        "reviewedImplementation": "006bc2c",
+        "specFindings": 0,
+        "standardsFindings": 0,
+        "statusNote": "Minor stale completed-check notes corrected before publication."
+      },
+      "browserVerification": "Not performed by agents; owner fullscreen/results feedback pending",
+      "ownerCheck": [
+        "Score reveal and one-off celebration; sticky avatar beside scrolling content",
+        "Three recent rounds initially; R expands older rows",
+        "Open benchmarks; B category/retry focus, Esc/Tab back; Enter replay and Esc home"
+      ],
+      "scopeNote": "Ticket04 implemented. Requested solo dialogue/ring guidance is queued in10; no runtime10 changes. No backend, schema, service or plan changes."
     }
-  }
+  },
+  "queuedFollowUps": [
+    "10"
+  ]
 }

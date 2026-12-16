@@ -4,17 +4,17 @@
   "audience": "public",
   "status": "published",
   "published_at": "2026-12-16",
-  "game_source_commit": "a3426984f4fb5d0a09ad878466d5965b3869d2da",
+  "game_source_commit": "fd00f06a78395e22f75c77ced4208124c108ba30",
   "github_repository": "https://github.com/kieranadair/excel-reloaded",
-  "checked_workflow_run_id": "49685751654",
-  "checked_workflow_run_url": "https://github.com/kieranadair/excel-reloaded/actions/runs/49685751654",
+  "checked_workflow_run_id": "49697099065",
+  "checked_workflow_run_url": "https://github.com/kieranadair/excel-reloaded/actions/runs/49697099065",
   "workflow_verification": {
     "conclusion": "success",
     "deploy_job": "success",
     "publish_step": "success",
     "method": "GitHub plugin workflow/job API"
   },
-  "currentVersionAcceptance": "Ticket03 keyboard naming and atomic named publication implemented, independently reviewed and published.268 tests, assets/tools and both builds pass. Owner keyboard form appearance/feel pending; no agent browser checks. Owner approved corrected02 entrance separately.04–09 remain unimplemented.",
+  "currentVersionAcceptance": "Ticket04 streamlined solo results implemented, independently reviewed and published.270 tests/assets/tools and both builds pass. Owner fullscreen/results acceptance pending; no agent browser checks. Owner approved03 and corrected02 separately.05–09 and queued follow-up10 remain unimplemented.",
   "acceptance": {
     "date": "2026-12-14",
     "quote": "All checks pass",

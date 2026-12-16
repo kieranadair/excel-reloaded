@@ -70,7 +70,6 @@
       "04"
     ],
     "pending": [
-      "ticket04 publication",
       "owner results feedback"
     ],
     "recommendedNextTicket": "05",
@@ -78,7 +77,7 @@
       "02",
       "03"
     ],
-    "publishedWorkflow": "49685751654"
+    "publishedWorkflow": "49697099065"
   },
   "followUpTickets": [
     "10"
