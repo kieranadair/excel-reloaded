@@ -4,17 +4,17 @@
   "audience": "public",
   "status": "published",
   "published_at": "2026-12-16",
-  "game_source_commit": "ba1383a188ea24404b51f2bac29dbe6423d4b328",
+  "game_source_commit": "14bd44e4806e97a4a6849a520edb1cb34b19fd0c",
   "github_repository": "https://github.com/kieranadair/excel-reloaded",
-  "checked_workflow_run_id": "49730226329",
-  "checked_workflow_run_url": "https://github.com/kieranadair/excel-reloaded/actions/runs/49730226329",
+  "checked_workflow_run_id": "49731199495",
+  "checked_workflow_run_url": "https://github.com/kieranadair/excel-reloaded/actions/runs/49731199495",
   "workflow_verification": {
     "conclusion": "success",
     "deploy_job": "success",
     "publish_step": "success",
     "method": "GitHub plugin workflow/job API"
   },
-  "currentVersionAcceptance": "Ticket12 progressive solo groups and+50k reward increments published; owner appearance check pending. 283tests/full checks, both reviews and CI check/deploy/publish passed. No agent browser/native/live checks.10/11 visual checks pending.",
+  "currentVersionAcceptance": "Ticket13 results spacing published; all13 flow tickets implemented. Latest10\u201313 owner visual feedback pending. 283tests/full checks, both reviews and CI check/deploy/publish passed. No agent browser/native/live checks.",
   "acceptance": {
     "date": "2026-12-14",
     "quote": "All checks pass",

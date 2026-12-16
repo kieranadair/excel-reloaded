@@ -6,7 +6,7 @@
 
 Status: ready-for-human
 Type: polish
-Completion: Implemented; checks/reviews/publication in progress
+Completion: Implemented, independently reviewed and published
 User acceptance: Requested directly in results feedback
 
 ## Acceptance criteria
@@ -26,3 +26,5 @@ Owner: “Add a bit of white space between the score, key instructions, and init
 ## Implementation
 
 Increased score-to-key-instructions margin16→32px and instructions-to-summary margin28→44px. Content/order, awards, sticky avatar and all behavior unchanged. No CSS mirror tests or agent browser checks; owner fullscreen appearance check pending.
+
+Verification:283tests/31files and full check passed (type/assets/tools/root+prefix audits). Spec/standards reviews:0 findings each. Source 14bd44e4806e97a4a6849a520edb1cb34b19fd0c; workflow 49731199495:check/deploy/publish success. No agent browser checks; owner fullscreen appearance check pending.

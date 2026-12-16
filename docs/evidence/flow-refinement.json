@@ -12,9 +12,10 @@
     "09",
     "10",
     "11",
-    "12"
+    "12",
+    "13"
   ],
-  "latestTicket": "12",
+  "latestTicket": "13",
   "tickets": {
     "01": {
       "sourceCommit": "5e496c589679dbbc07b9a7dab7fbbdf53704ec60",
@@ -512,12 +513,44 @@
         "publishStep": "success",
         "method": "GitHub plugin workflow/job API"
       }
+    },
+    "13": {
+      "status": "Implemented, independently reviewed and published; owner fullscreen check pending",
+      "sourceCommit": "14bd44e4806e97a4a6849a520edb1cb34b19fd0c",
+      "automated": {
+        "gameTests": 283,
+        "gameTestFiles": 31,
+        "newTests": "None: CSS spacing only; no cosmetic mirror tests.",
+        "fullCheck": "passed",
+        "typecheck": "passed",
+        "assetsToolsAndRootPrefixAudits": "passed"
+      },
+      "resolution": "Score-to-key-instructions margin16\u219232px; instructions-to-summary margin28\u219244px. Content order, compact awards, sticky avatar and behavior unchanged.",
+      "browserVerification": "No agent browser/native/live checks; owner fullscreen appearance feedback pending",
+      "ownerCheck": [
+        "Opening score, keyboard hints and first stats row have comfortable whitespace."
+      ],
+      "reviews": {
+        "fixedPoint": "aa4e2a5bc178b17e6cebab06600274b102c284f6",
+        "specFindings": 0,
+        "standardsFindings": 0
+      },
+      "publishedWorkflow": {
+        "id": "49731199495",
+        "url": "https://github.com/kieranadair/excel-reloaded/actions/runs/49731199495",
+        "check": "success",
+        "deploy": "success",
+        "publishStep": "success",
+        "method": "GitHub plugin workflow/job API"
+      }
     }
   },
-  "queuedFollowUps": [
-    "10",
-    "11",
-    "12",
-    "13"
+  "queuedFollowUps": [],
+  "ownerPendingChecks": [
+    "06 historical hotfix",
+    "10 solo speech/ring guidance",
+    "11 results dialogue",
+    "12 progressive solo rewards",
+    "13 results spacing"
   ]
 }

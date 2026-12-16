@@ -42,7 +42,7 @@
   "pending": [
     "Verification split reply (existing cheap seams and owner browser feedback proposed)"
   ],
-  "phase": "implementation",
+  "phase": "owner-review",
   "spec": "spec.md",
   "triage": "ready-for-agent",
   "final_overrides": [
@@ -61,7 +61,7 @@
     2,
     9
   ],
-  "nextRecommendedTicket": 13,
+  "nextRecommendedTicket": null,
   "implementation": {
     "completedTickets": [
       "01",
@@ -75,14 +75,15 @@
       "09",
       "10",
       "11",
-      "12"
+      "12",
+      "13"
     ],
     "pending": [
-      "owner10/11/12 visual checks",
-      "implementation13",
-      "owner06 historical hotfix recheck"
+      "owner10/11/12/13 visual checks",
+      "owner06 historical hotfix recheck",
+      "capture/purge completed feature after acceptance"
     ],
-    "recommendedNextTicket": "13",
+    "recommendedNextTicket": null,
     "ownerApprovedTickets": [
       "02",
       "03",
@@ -91,7 +92,7 @@
       "08",
       "09"
     ],
-    "publishedWorkflow": "49730226329"
+    "publishedWorkflow": "49731199495"
   },
   "followUpTickets": [
     "10",
