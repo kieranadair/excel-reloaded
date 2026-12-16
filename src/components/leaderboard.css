@@ -14,7 +14,6 @@
 .board-top-ten li { flex-wrap: wrap; padding: 10px; background: #17213bb3; border: 1px solid #68748d; font-size: 17px; }
 .board-top-ten li b { flex-basis: 100%; font: 1000 italic 25px Arial, sans-serif; text-align: right; }
 .board-rank, .board-country { color: #91a6c5; font-size: 10px; }
-.shared-results-note { margin: 10px 0; color: var(--cyan); font-size: 11px; }
 .naming-form { display: flex; flex-wrap: wrap; align-items: end; gap: 8px 12px; margin: 12px 0; padding: 12px; border: 1px solid var(--cyan); background: #10192ce0; }
 .naming-form > p { width: 100%; margin: 0; font-size: 11px; }
 .naming-form label { display: grid; gap: 5px; font-size: 10px; }

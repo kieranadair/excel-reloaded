@@ -4,21 +4,21 @@
 
 **Blocked by:** 01: Home, branding and Hall of Fame page.
 
-Status: ready-for-agent
+Status: ready-for-human
 Type: feature
-Completion: Not started
-User acceptance: Breakdown approved; implementation not yet reviewed
+Completion: Implemented; independent review pending
+User acceptance: Breakdown approved; owner fullscreen/results feedback pending
 
 ## Acceptance criteria
 
-- [ ] Keep score explosion/count-up. Order is score, compact Completed/Best Streak/Misses/Timed Out, accomplishments, permanently open benchmarks, personal best/recent history.
-- [ ] Avatar appears beside score without name/tagline, celebrates once using an existing move then idles, and stays visible beside scrolling content without covering it.
-- [ ] Accomplishments use the existing Shared score accepted text scale/style; preserve each earned name, amount, repeated award and final score without double credit. Remove redundant metadata/explanations.
-- [ ] Remove Shared score accepted, Back to character selection, recent count and browser-storage caveats. Reuse the old accomplishments-box treatment for personal best/history.
-- [ ] Show three latest eligible local rounds by default, preserving current row style and cohort/history bounds. R expands/collapses only older rounds underneath without duplicates; concise key hint is visible.
-- [ ] Benchmarks load once, are always expanded and cannot collapse. Retain distributions, meaningful metric/units/placement and honest low-sample/no-exposure/failure states; strip technical/caveat/cohort/repeated submitted-round copy.
-- [ ] Category exploration and retry remain keyboard-operable with a clear focus/exit route. Up/Down scrolls page outside active controls; prevent conflicts with selector navigation. No polling or new aggregation work.
-- [ ] Enter PLAY AGAIN returns selection; Esc BACK TO TITLE returns home. Preserve unskippable reveal/qualification gates and fresh-key protection; all keyboard changes coexist with either current or new naming flow.
+- [x] Keep score explosion/count-up. Order is score, compact Completed/Best Streak/Misses/Timed Out, accomplishments, permanently open benchmarks, personal best/recent history.
+- [x] Avatar appears beside score without name/tagline, celebrates once using an existing move then idles, and stays visible beside scrolling content without covering it.
+- [x] Accomplishments use the existing Shared score accepted text scale/style; preserve each earned name, amount, repeated award and final score without double credit. Remove redundant metadata/explanations.
+- [x] Remove Shared score accepted, Back to character selection, recent count and browser-storage caveats. Reuse the old accomplishments-box treatment for personal best/history.
+- [x] Show three latest eligible local rounds by default, preserving current row style and cohort/history bounds. R expands/collapses only older rounds underneath without duplicates; concise key hint is visible.
+- [x] Benchmarks load once, are always expanded and cannot collapse. Retain distributions, meaningful metric/units/placement and honest low-sample/no-exposure/failure states; strip technical/caveat/cohort/repeated submitted-round copy.
+- [x] Category exploration and retry remain keyboard-operable with a clear focus/exit route. Up/Down scrolls page outside active controls; prevent conflicts with selector navigation. No polling or new aggregation work.
+- [x] Enter PLAY AGAIN returns selection; Esc BACK TO TITLE returns home. Preserve unskippable reveal/qualification gates and fresh-key protection; all keyboard changes coexist with either current or new naming flow.
 
 ## Verification
 
@@ -27,3 +27,20 @@ Use existing results/history/session tests for replay/home gating and eligible r
 ## Scope and traceability
 
 Implements parent spec user stories 23, 24, 25, 26, 27. Parent spec and ADR0019 govern exact copy and behavior. No prototype gate. Existing full-screen, cheap-check, owner-browser and Free-only constraints apply.
+
+## Implementation evidence
+
+Results order/typography follows the spec. A separate sticky avatar column
+celebrates during count-up then idles; returning from Hall of Fame does not
+replay the move. Three cohort-filtered recent rounds show immediately; R
+expands older rows. Enter/Esc/R use existing session fresh-key/reveal gates.
+
+Benchmarks are always open and use one bounded latest-round client promise
+across remounts. Explicit retry creates the next request. B focuses the native
+selector/retry; Esc/Tab returns to page navigation; control keys do not replay.
+
+31 focused session/client/history tests and TypeScript passed. Integrated
+checks passed:270 game tests, assets/tools, root/prefix builds and offline
+audits. Independent review pending. No agent browser checks. Owner check: score reveal,
+sticky avatar while scrolling, R history, B category/retry, Esc/Tab back, and
+Enter replay/Esc title. No service configuration changes.

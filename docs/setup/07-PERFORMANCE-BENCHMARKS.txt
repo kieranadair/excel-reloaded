@@ -47,8 +47,8 @@ population still yields a valid snapshot of zero real samples, so the charts
 show BENCHMARK BUILDING rather than fabricated rankings.
 
 4. Short checks after the first refresh
-Finish a normal round and open PERFORMANCE BENCHMARKS on its score page.
-- Overall/formulas/shortcuts show real sample counts or Benchmark building.
+Finish a normal round; PERFORMANCE BENCHMARKS is already open on its score page.
+- Overall/formulas/shortcuts show a distribution or Benchmark building with sample progress.
 - Category selection includes categories worked in this round. Categories with
   no active time are not counted as zero-performance population samples.
 - With100 samples, the chart uses the observed distribution, five shaded

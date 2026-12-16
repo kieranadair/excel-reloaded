@@ -106,19 +106,25 @@ fade out over one second. Music and sounds are always enabled; obsolete saved
 mute settings are ignored. There are no in-game audio controls.
 Personal best and the last20 completed solo results stay in this browser,
 separated by scoring/content rules and round duration. Results show personal
-best and expandable recent scores. Clearing site data loses history; storage
+best and three recent eligible rounds, with R showing older rounds. Clearing site data loses history; storage
 failure keeps a session-only history and never blocks play. There are no
-player accounts or live friend sessions yet. Shared solo results run on Cloudflare D1 and were accepted by the owner
+player accounts. Shared solo results run on Cloudflare D1 and were accepted by the owner
 on2026-12-14; guide05 records setup.
 
-Round end freezes scoring, shows a one-second explosion and a two-second
-count-up from zero to the final score. Statistics and named awards then
-appear with Play Again. Completed challenges, best streak, Misses and
-Timed Out are shown; no grade or Skip. The accomplishments section lists each
-earned name and its bonus in massive text, including repeated occurrences.
-All amounts are already in the final score. Award history lasts one round.
-The reveal cannot be skipped; fresh Enter afterwards returns to character
-selection, and another fresh Enter starts the next countdown.
+Round end freezes scoring, shows a one-second explosion and two-second score
+count-up. The avatar appears beside the score, performs one existing signature
+during count-up, then idles; its separate sticky column follows page scrolling
+without covering results. It has no displayed name/tagline on this page.
+Score is followed by compact Completed/Best Streak/Misses/Timed Out, compact
+accomplishment names and bonus amounts, always-open performance benchmarks,
+then personal best/recent history in the former accomplishments-box style.
+Repeated awards and all amounts remain in the final score, never added twice.
+There are no shared-score/storage explanations or recent-round count.
+
+The latest three compatible local rounds are visible; R toggles older rows.
+Up/Down scrolls the page, Enter returns to selection and Esc returns home.
+The reveal and qualification gates remain unskippable; actions require fresh
+keys. A fresh selection Enter begins the character entrance before countdown.
 
 
 Implementation navigation and commands: DEVELOPMENT.txt.
@@ -164,7 +170,10 @@ Unavailable services preserve local play and keyboard recovery.
 Basic checks do not prove human play. Performance benchmark charts are live. The results panel compares
 overall score, formulas, shortcuts and categories played that round. Charts
 use observed fixed-bin distributions, five shaded quintiles and a player
-marker, with estimated percentile/sample/window labels. Each comparison needs
+marker, with metric units and estimated percentile. The panel is always open
+and loads once per results round, including returns from Hall of Fame; retries
+are explicit. B focuses categories (or retry after failure); Esc/Tab returns
+to page navigation. Only played categories are available. Each comparison needs
 100 eligible submitted rounds; otherwise Benchmark building. Snapshot reads
 do not scan history; scheduled aggregation refreshes twice daily.
 

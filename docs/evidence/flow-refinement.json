@@ -124,14 +124,19 @@
         "specFindings": 0,
         "standardsFindings": 0
       },
-      "browserVerification": "Not performed by agents; owner keyboard form appearance/feel pending",
+      "browserVerification": "Owner approved: “This looks great. Approved.” No agent browser checks.",
       "ownerCheck": [
         "Three initials advance to country; Au shows Australia/Austria; arrows/Enter select without publishing",
         "Unique country auto-selects; Backspace/Left/Right permit correction; fresh Enter on CONTINUE publishes",
         "Esc skips naming to individual results; saved Hall of Fame entry highlights and Esc returns"
       ],
       "publicationBoundary": "Existing accepted tokens hold candidates; anonymous summaries are independent. Publication atomically checks rank/expiry/cohort/moderation, inserts/prunes and snapshots named rows. First published identity retained; matching retries idempotent, conflicts reported. Legacy unnamed rows filtered and bounded cleanup removed.",
-      "databaseMigration": "None; no new binding, schema, account or service configuration."
+      "databaseMigration": "None; no new binding, schema, account or service configuration.",
+      "ownerApproval": {
+        "quote": "This looks great. Approved.",
+        "scope": "Keyboard naming and score publication",
+        "method": "Owner-reported approval"
+      }
     }
   }
 }

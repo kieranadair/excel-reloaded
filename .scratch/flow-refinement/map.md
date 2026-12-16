@@ -1,8 +1,8 @@
 # Flow refinement implementation queue
 
 Status: ready-for-agent
-Completion:01–03 implemented, reviewed and published;02 owner-approved
-User acceptance: Nine-ticket breakdown approved. No prototype phase.
+Completion:01–03 published,02/03 owner-approved;04 implemented, checks/review pending
+User acceptance: Original nine-ticket breakdown approved; ticket10 is an owner-requested follow-up. No prototype phase.
 
 Parent: [Production spec](spec.md). Work only tickets whose blockers have recorded completion.
 
@@ -17,10 +17,11 @@ Parent: [Production spec](spec.md). Work only tickets whose blockers have record
 | [07 — Shared character selection](issues/07-shared-selection.md) | 02, 06 |
 | [08 — Battle dialogue and expressive results](issues/08-battle-dialogue-results.md) | 05 |
 | [09 — Browser-conflicting shortcuts](issues/09-browser-shortcuts.md) | None |
+| [10 — Solo speech bubbles and persistent five-move guidance](issues/10-solo-dialogue-and-ring-guidance.md) | None; queued follow-up |
 
 Tickets01–03 implemented, independently reviewed and published.
-Owner approved02 correction;03 keyboard form feedback remains pending.
-Next frontier: **04, 05, 09**. Recommended next ticket: **04**.
+Owner approved02 correction and03 keyboard form. Ticket10 is noted for later.
+Next frontier: **05, 09** (10 queued). Recommended next ticket: **05**.
 
 Each ticket includes its own focused verification. After all tickets land, run the established integrated release checks and obtain concise owner feedback. Browser checks remain owner-owned. Do not claim new acceptance or publication from ticket completion alone.
 

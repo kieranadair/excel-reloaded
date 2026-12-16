@@ -22,6 +22,7 @@ export interface ArcadeSession {
   characterId: CharacterId;
   heldCodes: string[];
   resultsElapsedMs: number;
+  resultsHistoryExpanded: boolean;
   visible: boolean;
   round: RoundState;
   roundId: string;
@@ -31,7 +32,7 @@ export interface ArcadeSession {
 let localRoundSequence = 0;
 
 export function createSession(options: RoundOptions = {}, history: SoloHistory = emptySoloHistory()): ArcadeSession {
-  return { screen: 'title', entranceElapsedMs: 0, hallOfFameOrigin: 'title', homeOption: 'single', friendAvailable: false, bestOf: 3, opponent: 'computer', mode: 'single', roundId: '', history, characterId: 'max-cells', resultsElapsedMs: 0, visible: true, heldCodes: [], round: createRound(options) };
+  return { screen: 'title', entranceElapsedMs: 0, hallOfFameOrigin: 'title', homeOption: 'single', friendAvailable: false, bestOf: 3, opponent: 'computer', mode: 'single', roundId: '', history, characterId: 'max-cells', resultsElapsedMs: 0, resultsHistoryExpanded: false, visible: true, heldCodes: [], round: createRound(options) };
 }
 
 export function sessionReducer(session: ArcadeSession, event: SessionEvent): ArcadeSession {
@@ -83,7 +84,10 @@ export function sessionReducer(session: ArcadeSession, event: SessionEvent): Arc
       return { ...session, heldCodes, screen: 'entrance', entranceElapsedMs: 0 };
     }
     if (session.round.phase === 'results') {
-      return { ...session, heldCodes, screen: event.code === 'Enter' && session.visible && session.resultsElapsedMs >= RESULTS_REVEAL_MS ? 'selection' : 'round' };
+      if (session.resultsElapsedMs < RESULTS_REVEAL_MS) return { ...session, heldCodes };
+      if (event.code === 'Escape') return { ...session, heldCodes, screen: 'title', mode: 'single', homeOption: 'single' };
+      if (event.code === 'KeyR') return { ...session, heldCodes, resultsHistoryExpanded: !session.resultsHistoryExpanded };
+      return { ...session, heldCodes, screen: ['Enter', 'NumpadEnter'].includes(event.code) ? 'selection' : 'round' };
     }
     if (event.code === 'Escape') return { ...session, heldCodes };
     return { ...session, heldCodes, round: roundReducer(session.round, event) };
@@ -94,7 +98,7 @@ export function sessionReducer(session: ArcadeSession, event: SessionEvent): Arc
     if (entranceElapsedMs < CHARACTER_ENTRANCE_MS) return { ...session, entranceElapsedMs };
     const round = roundReducer(session.round, { type: 'start', countdown: true });
     return { ...session, entranceElapsedMs, roundId: globalThis.crypto?.randomUUID?.() ?? `local-${Date.now()}-${++localRoundSequence}`,
-      screen: 'round', resultsElapsedMs: 0, round: { ...round, heldCodes: session.heldCodes, blockedCodes: session.heldCodes } };
+      screen: 'round', resultsElapsedMs: 0, resultsHistoryExpanded: false, round: { ...round, heldCodes: session.heldCodes, blockedCodes: session.heldCodes } };
   }
   if (session.screen !== 'round') return session;
   if (event.type === 'tick') {

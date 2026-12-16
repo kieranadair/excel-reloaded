@@ -7,7 +7,7 @@
 Status: ready-for-human
 Type: feature
 Completion: Implemented and independently reviewed
-User acceptance: Breakdown approved; keyboard form appearance/feel pending
+User acceptance: Owner approved: “This looks great. Approved.”
 
 ## Acceptance criteria
 

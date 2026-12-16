@@ -412,3 +412,28 @@ it.each(['skip', 'publish'])('carries held keys through qualification %s without
   session = sessionReducer(session, press('Enter'));
   expect(session.screen).toBe('selection');
 });
+
+it('gates results home/history keys through reveal and held-key boundaries', () => {
+  let session = sessionReducer(choosePlayer(), release('Enter'));
+  session = sessionReducer(session, { type: 'tick', elapsedMs: 93000 });
+  session = sessionReducer(session, press('Escape'));
+  session = sessionReducer(session, press('KeyR'));
+  expect(session.screen).toBe('round');
+  session = sessionReducer(session, { type: 'tick', elapsedMs: 3000 });
+  session = sessionReducer(session, press('KeyR'));
+  expect(session.resultsHistoryExpanded).toBe(false);
+  session = sessionReducer(session, release('KeyR'));
+  session = sessionReducer(session, press('KeyR'));
+  expect(session.resultsHistoryExpanded).toBe(true);
+  session = sessionReducer(session, press('KeyR'));
+  expect(session.resultsHistoryExpanded).toBe(true);
+  session = sessionReducer(session, release('KeyR'));
+  session = sessionReducer(session, press('KeyR'));
+  expect(session.resultsHistoryExpanded).toBe(false);
+  session = sessionReducer(session, press('Escape'));
+  expect(session.screen).toBe('round');
+  session = sessionReducer(session, release('Escape'));
+  session = sessionReducer(session, press('Escape'));
+  expect(session.screen).toBe('title');
+  expect(session.homeOption).toBe('single');
+});

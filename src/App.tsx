@@ -1,7 +1,7 @@
 import { PerformanceBenchmarks } from './components/PerformanceBenchmarks';
 import { Top100Qualification } from './components/Top100Qualification';
 import { RESULTS_REVEAL_MS } from './game/results';
-import { Leaderboard, SharedResult } from './components/Leaderboard';
+import { Leaderboard } from './components/Leaderboard';
 import { useSharedResults } from './presentation/use-shared-results';
 import { ScriptedSheet } from './components/ScriptedSheet';
 import { recordBattleResult, type BattleResult } from './game/battle';
@@ -48,7 +48,6 @@ export default function App() {
   const resultsBlockedRef = useRef(false);
   resultsBlockedRef.current = qualifying || shared.pending;
   const [publishedBoard, setPublishedBoard] = useState<{ snapshot: LeaderboardSnapshot; highlightId: string }>();
-  const [historySaved, setHistorySaved] = useState(true);
   const [battleRecord, setBattleRecord] = useState({ wins: 0, losses: 0 });
   const battleFinished = useCallback((result: BattleResult) => setBattleRecord(record => recordBattleResult(record, result)), []);
   const [friendRecord, setFriendRecord] = useState({ wins: 0, losses: 0 });
@@ -179,7 +178,7 @@ export default function App() {
       const activeGameplay = current.screen === 'round' && ['playing', 'success', 'countdown'].includes(current.round.phase);
       const showingResults = current.screen === 'round' && current.round.phase === 'results';
       const menuKey = ['Enter', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Escape'].includes(event.code);
-      if (activeGameplay || (!showingResults && current.screen !== 'hall-of-fame' && menuKey) || event.code === 'Enter' || event.code === 'Escape') event.preventDefault();
+      if (activeGameplay || (!showingResults && current.screen !== 'hall-of-fame' && menuKey) || ['Enter', 'NumpadEnter', 'Escape'].includes(event.code)) event.preventDefault();
       syncTime();
       dispatch({ type: 'keyDown', code: event.code, key: event.key, repeat: event.repeat, isComposing: event.isComposing });
     };
@@ -239,7 +238,7 @@ export default function App() {
   }, [session.screen, session.visible, state.phase]);
 
   useEffect(() => {
-    setHistorySaved(saveSoloHistory(session.history));
+    saveSoloHistory(session.history);
   }, [session.history]);
 
   useEffect(() => {
@@ -283,7 +282,7 @@ export default function App() {
           </div>
         </div>
       </main>}
-      {session.screen === 'round' && state.phase === 'results' && <ResultsScreen state={state} history={session.history} historySaved={historySaved} replayReady={!qualifying && !shared.pending} benchmarks={<PerformanceBenchmarks key={session.roundId} client={shared.client} round={state} accepted={shared.status === 'accepted'} />} sharedResult={<SharedResult key={session.roundId} receipt={shared.receipt} status={shared.status} />} characterId={session.characterId} elapsedMs={session.resultsElapsedMs} paused={!session.visible} />}
+      {session.screen === 'round' && state.phase === 'results' && <ResultsScreen state={state} history={session.history} historyExpanded={session.resultsHistoryExpanded} replayReady={!qualifying && !shared.pending} benchmarks={<PerformanceBenchmarks key={session.roundId} client={shared.client} round={state} roundId={session.roundId} blocked={qualifying || shared.pending} />} characterId={session.characterId} elapsedMs={session.resultsElapsedMs} paused={!session.visible} />}
       {session.screen === 'round' && (state.phase === 'countdown' || (state.phase === 'playing' && state.roundRemainingMs > (state.options.durationMs ?? 90_000) - GO_DISPLAY_MS)) && <div className="arcade-countdown" role="status" aria-live="assertive">
         <span>{state.phase === 'countdown' ? Math.max(1, Math.ceil(state.countdownRemainingMs / 1000)) : 'GO!'}</span>
       </div>}

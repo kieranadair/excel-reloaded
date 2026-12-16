@@ -44,3 +44,18 @@ it('rejects a legacy cached board containing unnamed rows', async () => {
   const transport = vi.fn<typeof fetch>().mockResolvedValue(Response.json({ entries: [{ id: 'legacy', score: 9999, acceptedAt: 1, initials: null, country: null }], updatedAt: 2 }));
   await expect(createResultsClient(transport).board()).rejects.toThrow('Leaderboard unavailable');
 });
+
+it('loads benchmarks once per results round, shares in-flight work and retries only explicitly', async () => {
+  const transport = vi.fn<typeof fetch>().mockImplementation(async () => Response.json({ error: 'Updating' }, { status: 503 }));
+  const client = createResultsClient(transport);
+  await Promise.all([client.benchmarks('round-one').catch(() => {}), client.benchmarks('round-one').catch(() => {})]);
+  expect(transport).toHaveBeenCalledTimes(1);
+  await client.benchmarks('round-one').catch(() => {});
+  expect(transport).toHaveBeenCalledTimes(1);
+  await client.benchmarks('round-one', true).catch(() => {});
+  expect(transport).toHaveBeenCalledTimes(2);
+  await client.benchmarks('round-one').catch(() => {});
+  expect(transport).toHaveBeenCalledTimes(2);
+  await client.benchmarks('round-two').catch(() => {});
+  expect(transport).toHaveBeenCalledTimes(3);
+});

@@ -62,7 +62,9 @@ yields to misses and freezes with hidden presentation. Original Max remains in A
 For character art edits, previews or compact inspection: docs/CHARACTERS.txt
 and npm run characters -- --help. Current authoring source is maintained
 in scripts/character_art; retired art remains in the provenance archive.
-ResultsScreen.tsx/results.css own the results presentation.
+ResultsScreen.tsx/results.css own the results presentation and sticky avatar.
+session.ts owns gated replay/home/history expansion. The count-up phase
+triggers the one-off result signature; returning from Hall of Fame stays idle.
 Solo history is recorded at the session completion transition; solo-history.ts
 owns bounded records/cohorts and solo-history-storage.ts handles browser storage.
 Character art changes start with the full-cast preflight in docs/WORKFLOW.txt.
@@ -121,7 +123,10 @@ local exposure, histogram placement and snapshot validation. server/benchmarks.t
 aggregates bounded30day current-cohort summaries twice daily into one cached
 snapshot; GET reads only that row. Migration0002 installs snapshot/revision
 tables and invalidates aggregates on protected removal. PerformanceBenchmarks
-is the collapsible results panel; opening it fetches once, never polls. Setup
+is always open. createResultsClient retains one latest-round benchmark
+promise across results remounts; only a new round or explicit retry fetches.
+B focuses native category/retry controls, Esc/Tab returns to the results page;
+control keys never bubble into replay/home handlers. No polling. Setup
 and exact owner migration instructions: docs/setup/07-PERFORMANCE-BENCHMARKS.txt.
 
 LOCAL COMPUTER BATTLE

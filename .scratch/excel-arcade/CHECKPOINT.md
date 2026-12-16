@@ -1,9 +1,10 @@
 # EXCELRELOADED resume
 
-Keyboard-only flow refinement:9 approved tickets.01–03 implemented, checked,
-independently reviewed and published. Owner approved corrected02 entrance;
-03 keyboard form appearance/feel feedback remains pending.
-Next /implement frontier04/05/09; recommend04 (streamlined solo results).
+Keyboard-only flow refinement: original9 approved tickets plus queued10.
+01–03 published; owner approved corrected02 and03.04 implemented locally;
+checks passed; independent reviews and publication pending.10 records requested solo
+speech bubbles and persistent GET ALL5 guidance; do not fold into04.
+Next /implement frontier05/09 (10 queued); recommend05 (friend-only/tally).
 07 still waits for06. No prototype phase. Existing battle setup stays until05.
 
 Read .scratch/flow-refinement/map.md, spec.md and the selected issue.
@@ -13,5 +14,4 @@ Follow WORKING_RULES.txt, DEVELOPMENT.txt, DESCRIPTION.txt, GLOSSARY.md and
 ADR0019. Cheap automated checks only; browser checks belong to owner.
 
 Public release/acceptance/recovery: docs/evidence/release.json.
-No new Cloudflare settings or database migration for03. Workers FREE; keep
-battle-v1 SQLite bindings on rollback and never roll D1 data back.
+Workers FREE; keep battle-v1 SQLite bindings on rollback and never roll D1 back.

@@ -6,7 +6,8 @@ Esc return. Ticket02 adds fixed-tagline entrances and Officer K1:D6. Owner corre
 entrance now fades the selected card, moves the avatar to screen centre for
 a signature/line, then starts the full countdown. Sidebar flight is rejected.
 Ticket03 implements optional keyboard naming and atomic named publication.
-Friend-only flow remains pending.
+Ticket04 adds streamlined results, always-open benchmarks and gated keyboard
+scroll/explore/history/replay/home controls. Friend-only flow remains pending.
 
 Context
 The approved visual game is strong; click-oriented secondary flows, repeated
@@ -54,3 +55,10 @@ rank, token expiry/cohort/moderation and atomically inserts, prunes and reads
 the named board. First published identity is immutable; matching retries are
 idempotent, conflicting retries explain the conflict. Legacy unnamed rows
 are filtered and removed by bounded cleanup. No migration or new table.
+
+Results implementation: a separate sticky avatar column preserves readable
+content; celebration uses count-up once, so return from ranking never replays
+it. Only the latest results-round benchmark promise is retained client-side,
+including errors; explicit retry replaces it and a new round replaces the
+cache. This avoids repeated reads during category/history navigation or Hall
+of Fame return while keeping future rounds fresh. No backend/schema changes.

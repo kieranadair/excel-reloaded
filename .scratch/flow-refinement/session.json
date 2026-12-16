@@ -66,15 +66,21 @@
     "completedTickets": [
       "01",
       "02",
-      "03"
+      "03",
+      "04"
     ],
     "pending": [
-      "owner keyboard form feedback"
+      "ticket04 checks/reviews/publication",
+      "owner results feedback"
     ],
-    "recommendedNextTicket": "04",
+    "recommendedNextTicket": "05",
     "ownerApprovedTickets": [
-      "02"
+      "02",
+      "03"
     ],
     "publishedWorkflow": "49685751654"
-  }
+  },
+  "followUpTickets": [
+    "10"
+  ]
 }

@@ -16,6 +16,7 @@ function validBoard(result: LeaderboardSnapshot): result is LeaderboardSnapshot 
 }
 
 export function createResultsClient(transport: Transport = fetch) {
+  let roundBenchmarks: { roundId: string; promise: Promise<BenchmarkSnapshot> } | null = null;
   async function call(path: string, body?: unknown) {
     const controller = new AbortController();
     const timeout = setTimeout(() => controller.abort(), 2500);
@@ -46,10 +47,14 @@ export function createResultsClient(transport: Transport = fetch) {
       if (!validBoard(result) || !result.entries.some(entry => entry.id === id && entry.initials === initials.toUpperCase() && entry.country === country)) throw new Error('Could not confirm your leaderboard entry. Try again.');
       return result;
     },
-    async benchmarks(): Promise<BenchmarkSnapshot> {
-      const result = await call('benchmarks');
-      if (!validBenchmarkSnapshot(result)) throw new Error('Benchmarks unavailable');
-      return result;
+    benchmarks(roundId: string, refresh = false): Promise<BenchmarkSnapshot> {
+      if (roundBenchmarks?.roundId === roundId && !refresh) return roundBenchmarks.promise;
+      const promise = call('benchmarks').then(result => {
+        if (!validBenchmarkSnapshot(result)) throw new Error('Benchmarks unavailable');
+        return result;
+      });
+      roundBenchmarks = { roundId, promise };
+      return promise;
     },
     async board(): Promise<LeaderboardSnapshot> {
       const result = await call('leaderboard');

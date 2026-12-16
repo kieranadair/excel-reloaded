@@ -60,10 +60,12 @@
   },
   "flowRefinementAcceptance": {
     "tickets": [
-      "02"
+      "02",
+      "03"
     ],
-    "quote": "Approved. /implement next ticket",
-    "scope": "Corrected centre-stage entrance",
+    "latestTicket": "03",
+    "quote": "This looks great. Approved.",
+    "scope": "Keyboard naming and public score publication",
     "method": "Owner-reported approval; no agent browser checks"
   }
 }

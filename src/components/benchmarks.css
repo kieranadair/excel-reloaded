@@ -1,9 +1,9 @@
 .performance-benchmarks { margin: 14px 0; border: 1px solid #496578; background: #0c1525eb; }
-.performance-benchmarks > summary { padding: 14px; cursor: pointer; color: var(--cyan); font: 1000 italic 17px Arial, sans-serif; }
-.performance-benchmarks > summary span { color: #98adc6; font: 9px monospace; margin-left: 10px; }
+.benchmark-heading { padding: 14px; }
+.benchmark-heading h2 { margin: 0; color: var(--cyan); font: 1000 italic 17px Arial, sans-serif; }
+.benchmark-heading p { margin: 7px 0 0; color: #a9bdd6; font: 11px monospace; }
 .benchmark-panel { padding: 0 14px 14px; }
 .benchmark-panel p { font-size: 11px; line-height: 1.5; color: #b8c6d8; }
-.benchmark-window { color: #819ab6; font-size: 9px !important; overflow-wrap: anywhere; }
 .benchmark-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
 .benchmark-card { min-width: 0; padding: 14px; border: 1px solid #334d62; background: #101a2ee0; }
 .benchmark-card h3 { margin: 0 0 9px; color: white; font: 1000 italic 18px Arial, sans-serif; text-transform: uppercase; }
@@ -18,5 +18,4 @@
 .benchmark-detail label { display: grid; gap: 5px; color: var(--cyan); font: 10px monospace; }
 .benchmark-detail select { max-width: 100%; padding: 7px; margin-bottom: 7px; color: white; background: #142136; border: 1px solid #496578; text-transform: uppercase; }
 .benchmark-detail .benchmark-card { border-color: #4ce5d577; }
-.benchmark-method { margin-bottom: 0; font-size: 9px !important; }
 .benchmark-panel button { color: white; background: #182b45; border: 1px solid var(--cyan); padding: 6px 10px; cursor: pointer; }
