@@ -122,3 +122,31 @@ it('keeps heartbeat cadence despite frequent rival snapshots and fails stalled c
     expect(failed).toHaveBeenCalledOnce();
   } finally { connection.close(); vi.useRealTimers(); }
 });
+
+it('routes invitation copy and renewal keys while preserving native clipboard chords', async () => {
+  const { invitationKeyAction } = await import('./friend-battle');
+  expect(invitationKeyAction({ code: 'KeyC' }, 'waiting')).toBe('copy');
+  expect(invitationKeyAction({ code: 'KeyC', ctrlKey: true }, 'waiting')).toBe('native');
+  expect(invitationKeyAction({ code: 'KeyC', metaKey: true }, 'waiting')).toBe('native');
+  expect(invitationKeyAction({ code: 'Enter' }, 'waiting')).toBe('none');
+  expect(invitationKeyAction({ code: 'Escape' }, 'waiting')).toBe('none');
+  expect(invitationKeyAction({ code: 'Enter' }, 'expired')).toBe('renew');
+  expect(invitationKeyAction({ code: 'Escape' }, 'expired')).toBe('exit');
+});
+
+it('handles authoritative unused-invitation expiry separately from service failure and stops reconnecting', async () => {
+  const { vi } = await import('vitest');
+  const { createFriendConnection } = await import('./friend-connection');
+  vi.useFakeTimers();
+  const socket = { readyState: 1, onmessage: null as ((event: { data: string }) => void) | null, onclose: null, onerror: null, close: vi.fn(), send: vi.fn() };
+  const expired = vi.fn(); const failed = vi.fn(); const open = vi.fn(() => socket as unknown as WebSocket);
+  const connection = createFriendConnection(open, { snapshot: () => {}, lost: () => {}, failed, expired });
+  try {
+    socket.onmessage!({ data: JSON.stringify(roomSnapshot(createFriendRoom(1000, 81, 'host'), 0, 181000)) });
+    expect(expired).toHaveBeenCalledOnce();
+    expect(failed).not.toHaveBeenCalled();
+    vi.advanceTimersByTime(20000);
+    expect(open).toHaveBeenCalledOnce();
+    expect(connection.send({ type: 'quit', sequence: 1, version: FRIEND_PROTOCOL_VERSION, battleId: 0 })).toBe(false);
+  } finally { connection.close(); vi.useRealTimers(); }
+});

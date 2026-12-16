@@ -74,7 +74,8 @@ binding and flag above, then reload the game. Secrets entered in the dashboard
 are unrelated to this flag; RESULTS_SECRET remains unchanged.
 
 5. Short owner check in two browsers/devices
-Select BATTLE MODE and share the generated link.
+Select BATTLE MODE. On AWAITING CHALLENGER, press C to copy the link.
+If blocked, use native Ctrl+C on the automatically selected link.
 Both choose characters and press Enter. Each sees itself on the left; health,
 running tally and same ordered patterns agree. Enter after a battle requires
 both ready; RUN IT BACK keeps the existing connection and characters.
@@ -110,7 +111,7 @@ referee for each heartbeat. Authority checks a12second silence lease on its
 next bounded alarm, then starts the10second reconnect grace. Authenticated
 reconnect replaces a stale socket; late close callbacks cannot disconnect
 the replacement. Server-side room failure ends both seats without inventing a win. Gameplay changes persist before broadcast.
-Unused links expire30min; inactive started rooms5min; all rooms4h maximum.
+Unused links expire3min; inactive joined rooms5min; all rooms4h maximum.
 A departed seat cannot return; a room with both gone is purged without winner.
 Daily admission digests purge at UTC midnight. No accounts, raw key logs,
 matchmaking, bot takeover or saved match history. Shared leaderboards stay solo.

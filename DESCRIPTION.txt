@@ -214,7 +214,7 @@ Public friend authority
 SQLite-backed Durable Objects own room health, schedule, deadlines and results.
 Keys light locally; browsers send sequenced miss/completion claims, not raw key
 logs or client-owned health. No lobby, bot takeover, chat or spectators.
-Invitations expire30min; idle started rooms5min; all rooms4h. Request/message/
+Unused invitations expire3min; joined idle rooms5min; all rooms4h. Request/message/
 room caps and the Workers Free quota fail closed; guide09 covers operations.
 Ten seconds of reconnect grace follows detected loss; authority also detects
 silent transports with a12second heartbeat lease. Same open-page capability
@@ -228,4 +228,9 @@ Owner approved this round. Future visual uplift requires a separate ticket set.
 Friend wire/persistence version friend-2 rejects obsolete best-of messages and
 rooms instead of interpreting them as new actions. Existing old invitations
 must be recreated after the update; no resource bindings or D1 data change.
-Invitation/selection presentation remains pending its next refinement tickets.
+The host sees AWAITING CHALLENGER, its link, a server-derived3:00 countdown
+and C to copy. Blocked clipboard access selects the link for native Ctrl+C.
+Authoritative expiry shows CHALLENGER NO-SHOW: Enter creates a new invitation,
+Esc returns home. Old links remain retired; errors/caps offer return home.
+Both seats see PLAYER 2 HAS JOINED before character selection. No polling
+service or clickable copy button. Shared selection refinements remain pending.

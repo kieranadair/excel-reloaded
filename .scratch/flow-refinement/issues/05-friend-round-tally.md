@@ -7,7 +7,7 @@
 Status: ready-for-human
 Type: feature
 Completion: Implemented, independently reviewed and published
-User acceptance: Breakdown approved; owner browser check pending
+User acceptance: Owner approved — “Changes approved.”
 
 ## Acceptance criteria
 
@@ -53,6 +53,6 @@ fallback/callback branches. Reviewer confirmed correction;24 focused battle
 checks and TypeScript passed after cleanup. Browser/service checks not run.
 
 Publication: source1ab36e5, workflow49710032420 check/deploy/publish succeeded.
-Evidence: docs/evidence/flow-refinement.json ticket05. Owner acceptance pending.
+Evidence: docs/evidence/flow-refinement.json ticket05. Owner approved: “Changes approved.”
 Next recommended ticket06. Reload both clients/create a fresh link after this
 protocol update; no configuration action required.

@@ -14,7 +14,7 @@ export interface FriendSnapshot {
   tally: BattleTally;
   disconnectedAt: [number | null, number | null]; departed: [boolean, boolean];
   abandoned: boolean;
-  type: 'snapshot'; revision: number; serverAt: number; startAt: number | null;
+  type: 'snapshot'; revision: number; serverAt: number; invitationExpiresAt: number; startAt: number | null;
   phase: 'waiting' | 'countdown' | 'playing' | 'finished' | 'expired';
   side: BattleSide; acknowledged: number;
   characters: [CharacterId | null, CharacterId | null];
@@ -23,7 +23,7 @@ export interface FriendSnapshot {
   battle: Omit<BattleState, 'promptAt'> | null;
 }
 export const friendLimits = {
-  invitationMs: 30 * 60_000, idleMs: 5 * 60_000, maxLifetimeMs: 4 * 60 * 60_000,
+  invitationMs: 3 * 60_000, idleMs: 5 * 60_000, maxLifetimeMs: 4 * 60 * 60_000,
   messageBytes: 1024, maxSequence: 100_000, messagesPerSecond: 12,
   minimumCompletionMs: 100, reconnectMs: 10_000, silenceMs: 12_000, socketAttemptsPerMinute: 6, socketAttemptsPerRoom: 60,
 };

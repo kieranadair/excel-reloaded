@@ -17,7 +17,7 @@ it('gives exactly two private seats the same explicit schedule and starts only a
   expect(left.prompts).toHaveLength(32);
   expect(left.startAt).toBe(5200);
   expect(JSON.stringify(left)).not.toContain('capability');
-  expect(joinFriendRoom(createFriendRoom(0, 1, 'host'), 30 * 60_000, 'late')).toBeNull();
+  expect(joinFriendRoom(createFriendRoom(0, 1, 'host'), 180_000, 'late')).toBeNull();
 });
 
 it('accepts sequenced progress once, rejects impossible claims, and repairs clocks after serialization', async () => {
@@ -111,6 +111,7 @@ it('creates capped invitations through real SQLite-backed request adapters and r
     },
   };
   const env = { FRIEND_BATTLES_ENABLED: 'true', BATTLE_ROOMS: namespace };
+  const clock = vi.spyOn(Date, 'now').mockReturnValue(1000);
   const post = (path: string) => new Request('https://game.example' + path, { method: 'POST', body: new Uint8Array(0), headers: { Origin: 'https://game.example', 'CF-Connecting-IP': '192.0.2.1' } });
   try {
     const response = await handleFriendRequest(post('/api/battle/rooms'), env);
@@ -123,9 +124,21 @@ it('creates capped invitations through real SQLite-backed request adapters and r
     expect((await joined.json()).capability).not.toBe(host.capability);
     instances.delete(host.id);
     expect((await handleFriendRequest(post(`/api/battle/rooms/${host.id}/join`), env)).status).toBe(409);
-    for (let index = 0; index < 3; index++) expect((await handleFriendRequest(post('/api/battle/rooms'), env)).status).toBe(200);
+    const unused = [];
+    for (let index = 0; index < 3; index++) {
+      const response = await handleFriendRequest(post('/api/battle/rooms'), env);
+      expect(response.status).toBe(200); unused.push((await response.json()).id);
+    }
     expect((await handleFriendRequest(post('/api/battle/rooms'), env)).status).toBe(429);
-  } finally { for (const db of databases.values()) db.close(); }
+    clock.mockReturnValue(181000);
+    expect((await handleFriendRequest(post(`/api/battle/rooms/${unused[0]}/join`), env)).status).toBe(410);
+    const retry = await handleFriendRequest(post('/api/battle/rooms'), env);
+    expect(retry.status).toBe(200);
+    const fresh = await retry.json();
+    expect(fresh.id).not.toBe(unused[0]);
+    expect((await handleFriendRequest(post(`/api/battle/rooms/${unused[0]}/join`), env)).status).toBe(410);
+    expect((await handleFriendRequest(post(`/api/battle/rooms/${fresh.id}/join`), env)).status).toBe(200);
+  } finally { clock.mockRestore(); for (const db of databases.values()) db.close(); }
 });
 
 
@@ -278,5 +291,55 @@ it('detects a silent seat without a close event, then abandons authority errors 
     expect(JSON.parse(send.mock.calls.at(-1)![0])).toMatchObject({ departed: [false, true], tally: { score: [0, 0] } });
     await new BattleRoom(context).webSocketError(host as never);
     expect(JSON.parse(send.mock.calls.at(-1)![0])).toMatchObject({ abandoned: true, tally: { score: [0, 0] } });
+  } finally { db.close(); vi.useRealTimers(); }
+});
+
+it('expires invitations exactly at three minutes without shortening a joined room lifetime', async () => {
+  const { roomExpired, roomSnapshot } = await import('./battle-room');
+  const waiting = createFriendRoom(1000, 81, 'host');
+  expect(roomSnapshot(waiting, 0, 1000)).toMatchObject({ serverAt: 1000, invitationExpiresAt: 181000 });
+  expect(joinFriendRoom(waiting, 180999, 'guest')).not.toBeNull();
+  expect(joinFriendRoom(waiting, 181000, 'late')).toBeNull();
+  expect(joinFriendRoom(waiting, 181001, 'late')).toBeNull();
+  expect(roomExpired(waiting, 181000)).toBe(true);
+  const joined = joinFriendRoom(waiting, 180999, 'guest')!;
+  expect(roomExpired(joined, 181000)).toBe(false);
+  expect(roomExpired(joined, 480998)).toBe(false);
+  expect(roomExpired(joined, 480999)).toBe(true);
+  expect(joinFriendRoom(waiting, 181001, 'retry-old-link')).toBeNull();
+  expect(roomSnapshot(createFriendRoom(181001, 82, 'new-host'), 0, 181001).invitationExpiresAt).toBe(361001);
+});
+
+it('retires an invitation when its only seat leaves, including an elapsed reconnect grace', async () => {
+  const { quitFriendRoom, roomConnection } = await import('./battle-room');
+  const room = createFriendRoom(1000, 81, 'host');
+  expect(joinFriendRoom(quitFriendRoom(room, 0, 2000), 2001, 'guest')).toBeNull();
+  const lost = roomConnection(room, 0, false, 2000)!;
+  expect(joinFriendRoom(lost, 11999, 'guest')).not.toBeNull();
+  expect(joinFriendRoom(lost, 12000, 'guest')).toBeNull();
+});
+
+it('alarms at the invitation boundary, announces expiry and refuses the retired link', async () => {
+  const { DatabaseSync } = await import('node:sqlite');
+  const { BattleRoom } = await import('./battle-object');
+  vi.useFakeTimers(); vi.setSystemTime(1000);
+  const db = new DatabaseSync(':memory:');
+  db.exec('CREATE TABLE battle_state(key TEXT PRIMARY KEY,value TEXT NOT NULL)');
+  db.prepare('INSERT INTO battle_state VALUES(?,?)').run('room', JSON.stringify(createFriendRoom(1000, 81, 'host')));
+  const send = vi.fn(); const close = vi.fn(); const setAlarm = vi.fn();
+  const host = { readyState: 1, send, close, deserializeAttachment: () => ({ side: 0, seenAt: 1000 }) };
+  const context = { storage: {
+    sql: { exec: (sql: string, ...values: import('node:sqlite').SQLInputValue[]) => ({ toArray: () => db.prepare(sql).all(...values) }) },
+    setAlarm, deleteAll: async () => {},
+  }, getWebSockets: () => [host], getWebSocketAutoResponseTimestamp: () => new Date(Date.now()) } as unknown as ConstructorParameters<typeof BattleRoom>[0];
+  try {
+    const object = new BattleRoom(context);
+    vi.setSystemTime(180999); await object.alarm();
+    expect(setAlarm).toHaveBeenLastCalledWith(181000);
+    expect(JSON.parse(send.mock.calls.at(-1)![0]).phase).toBe('waiting');
+    vi.setSystemTime(181000); await object.alarm();
+    expect(JSON.parse(send.mock.calls.at(-1)![0])).toMatchObject({ phase: 'expired', invitationExpiresAt: 181000 });
+    expect(close).toHaveBeenCalledWith(1001, 'Battle expired');
+    expect((await object.fetch(new Request('https://game.example/internal/join', { method: 'POST' }))).status).toBe(410);
   } finally { db.close(); vi.useRealTimers(); }
 });

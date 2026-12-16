@@ -14,12 +14,12 @@ Optional local check, after installing Node22 and running npm ci
    npx wrangler dev --config wrangler.friend.jsonc --local --port 8787
    Keep the terminal open. Local mode uses local SQLite state, not your D1 or
    Cloudflare account. Do not add --remote. No Cloudflare login is required.
-3. Open http://localhost:8787 in your browser. Select BATTLE MODE, FRIEND LINK,
-   Enter. Choose SINGLE BATTLE / BEST OF3 / BEST OF5 with arrows (default3),
-   then Enter. Copy the invitation link on the character screen.
-4. Open the copied link in a separate browser window/private window. This is
-   the other seat; it should show the same character options. A third visitor
-   cannot join. Invitations expire after30min.
+3. Open http://localhost:8787 in your browser. Select BATTLE MODE.
+   AWAITING CHALLENGER shows the link and three-minute countdown. Press C to
+   copy; if blocked, the link selects and PRESS CTRL+C TO COPY appears.
+4. Open the copied link on the other player's device/browser. Both see
+   PLAYER 2 HAS JOINED before selection. A third visitor cannot join.
+   A no-show expires after3min: Enter creates a new link; Esc returns home.
 5. Choose characters with arrows; both press Enter. One shared3,2,1 countdown
    leads to the existing battle arena. Each window sees itself on the left.
    Complete a pattern in one window: only its opponent loses health. Both

@@ -177,7 +177,7 @@
       "scopeNote": "Ticket04 implemented. Requested solo dialogue/ring guidance is queued in10; no runtime10 changes. No backend, schema, service or plan changes."
     },
     "05": {
-      "status": "Implemented, independently reviewed and published; owner check pending",
+      "status": "Implemented, independently reviewed, published and owner-approved",
       "automated": {
         "gameTests": 268,
         "gameTestFiles": 29,
@@ -198,7 +198,7 @@
         "resolution": "Renamed BattleArena, required channel/tally and removed unused CPU presentation/callback branches. Reviewer confirmed addressed; stale optional-channel doc corrected.",
         "reviewedCorrection": "1ab36e54ff80ffba967e088b6f9632cd1c813dd3"
       },
-      "browserVerification": "Owner check pending; no agent browser or live service checks.",
+      "browserVerification": "Owner approved: \u201cChanges approved.\u201d No agent browser or live service checks.",
       "ownerCheck": [
         "Battle Mode opens friend setup directly, with no computer/format menus",
         "Both Enter rematch with same characters and running tally; draws do not increment",
@@ -213,6 +213,11 @@
         "deploy": "success",
         "publishStep": "success",
         "method": "GitHub plugin workflow/job API"
+      },
+      "ownerApproval": {
+        "quote": "Changes approved.",
+        "scope": "Ticket05 friend-only battle/tally",
+        "method": "Owner-reported approval"
       }
     }
   },

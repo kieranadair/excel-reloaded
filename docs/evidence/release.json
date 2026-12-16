@@ -14,7 +14,7 @@
     "publish_step": "success",
     "method": "GitHub plugin workflow/job API"
   },
-  "currentVersionAcceptance": "Flow05 friend-only battle/tally implemented, independently reviewed and published.268 tests, assets/tools, TypeScript and both builds pass. Owner browser/service check pending; no agent browser/live service checks. Corrected02/03 owner-approved;04 feedback queued11/13.06\u201313 remain unimplemented.",
+  "currentVersionAcceptance": "Flow05 friend-only battles/tally published and owner-approved: \u201cChanges approved.\u201d273 tests in current ticket06 work;06 awaiting publication. Corrected02/03 owner-approved;04 feedback queued11/13. No agent browser checks.",
   "acceptance": {
     "date": "2026-12-14",
     "quote": "All checks pass",
@@ -61,11 +61,18 @@
   "flowRefinementAcceptance": {
     "tickets": [
       "02",
-      "03"
+      "03",
+      "05"
     ],
-    "latestTicket": "03",
-    "quote": "This looks great. Approved.",
-    "scope": "Keyboard naming and public score publication",
-    "method": "Owner-reported approval; no agent browser checks"
+    "latestTicket": "05",
+    "quote": "Changes approved.",
+    "scope": "Friend-only battle and running tally",
+    "method": "Owner-reported approval; no agent browser checks",
+    "previousApproval": {
+      "latestTicket": "03",
+      "quote": "This looks great. Approved.",
+      "scope": "Keyboard naming and public score publication",
+      "method": "Owner-reported approval; no agent browser checks"
+    }
   }
 }

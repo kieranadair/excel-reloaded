@@ -3,12 +3,17 @@ import { ArcadeBackdrop } from './ArcadeBackdrop';
 import { BattleArena } from './BattleArena';
 import { ArcadeAvatar } from './ArcadeAvatar';
 import { characters, characterIds, type CharacterId } from '../presentation/character';
-import { createFriendChannel, createFriendSetup } from '../presentation/friend-battle';
+import { createFriendChannel, createFriendSetup, invitationKeyAction } from '../presentation/friend-battle';
 import { createFriendConnection } from '../presentation/friend-connection';
 import type { FriendSnapshot } from '../shared/friend-battle';
 
 type Props = Omit<ComponentProps<typeof BattleArena>, 'channel' | 'tally'> & { invitation: string | null };
-export function FriendBattle({ invitation, ...props }: Props) {
+export function FriendBattle(props: Props) {
+  const [attempt, setAttempt] = useState(0);
+  return <FriendRoomSession {...props} key={attempt} onRenew={() => setAttempt(value => value + 1)} />;
+}
+
+function FriendRoomSession({ invitation, onRenew, ...props }: Props & { onRenew(): void }) {
   const heldKeys = useRef(new Set(props.heldCodes));
   const launchHeld = useRef(props.heldCodes);
   const [setup] = useState(() => createFriendSetup());
@@ -17,7 +22,40 @@ export function FriendBattle({ invitation, ...props }: Props) {
   const [snapshot, setSnapshot] = useState<FriendSnapshot | null>(null);
   const [link, setLink] = useState('');
   const [failed, setFailed] = useState('');
-  const [copied, setCopied] = useState(false);
+  const linkInput = useRef<HTMLInputElement>(null);
+  const copyAttempt = useRef(0);
+  const [copyStatus, setCopyStatus] = useState<'idle' | 'copied' | 'manual'>('idle');
+  const [expired, setExpired] = useState(false);
+  const [invitationDeadline, setInvitationDeadline] = useState<number | null>(null);
+  const [joinedAt, setJoinedAt] = useState<number | null>(null);
+  const joinedUntil = useRef(0);
+  const [now, setNow] = useState(performance.now);
+
+  useEffect(() => {
+    if (expired || snapshot?.joined && joinedAt !== null && performance.now() >= joinedAt + 1200) return;
+    const timer = setInterval(() => {
+      const time = performance.now(); setNow(time);
+      if (snapshot?.joined && joinedAt !== null && time >= joinedAt + 1200) clearInterval(timer);
+    }, 100);
+    return () => clearInterval(timer);
+  }, [snapshot?.joined, joinedAt, expired]);
+  useEffect(() => () => { copyAttempt.current++; }, []);
+  useEffect(() => {
+    if (copyStatus !== 'copied') return;
+    const timer = setTimeout(() => setCopyStatus('idle'), 2000);
+    return () => clearTimeout(timer);
+  }, [copyStatus]);
+  const copyInvitation = async () => {
+    const attempt = ++copyAttempt.current;
+    try {
+      await navigator.clipboard.writeText(link);
+      if (copyAttempt.current === attempt) setCopyStatus('copied');
+    } catch {
+      if (copyAttempt.current !== attempt || !linkInput.current) return;
+      linkInput.current.focus(); linkInput.current.select();
+      setCopyStatus('manual');
+    }
+  };
   const [readySent, setReadySent] = useState(false);
   const [channel, setChannel] = useState<ReturnType<typeof createFriendChannel> | null>(null);
   const active = useRef<ReturnType<typeof createFriendChannel> | null>(null);
@@ -52,7 +90,7 @@ export function FriendBattle({ invitation, ...props }: Props) {
       try {
         admission.current ??= fetch(invitation ? `/api/battle/rooms/${invitation}/join` : `/api/battle/rooms`, { method: 'POST', signal: AbortSignal.timeout(10_000) })
           .then(async response => {
-            if (!response.ok) throw new Error(response.status === 409 ? 'ROOM FULL — BOTH SEATS ARE TAKEN. Enter returns to title.' : response.status === 410 ? 'INVITATION EXPIRED. Enter returns to title.' : '');
+            if (!response.ok) throw new Error(response.status === 409 ? 'ROOM FULL — BOTH SEATS ARE TAKEN. Enter returns to title.' : response.status === 410 ? 'INVITATION EXPIRED. Enter returns to title.' : response.status === 429 ? 'BATTLE CAPACITY — TRY LATER. Enter returns to title.' : 'BATTLE UNAVAILABLE. Enter returns to title.');
             return await response.json() as { id?: string; capability: string };
           });
         const body = await admission.current;
@@ -64,10 +102,21 @@ export function FriendBattle({ invitation, ...props }: Props) {
         url.protocol = location.protocol === 'https:' ? 'wss:' : 'ws:';
         connection = createFriendConnection(() => new WebSocket(url, ['excel-reloaded', `seat.${body.capability}`]), {
           failed: fail,
+          expired() {
+            if (cancelled) return;
+            setReconnecting(false);
+            if (invitation) fail('INVITATION EXPIRED. Enter returns to title.');
+            else setExpired(true);
+          },
           lost() { setReconnecting(true); heldKeys.current.clear(); },
           snapshot(next, restored) {
             if (cancelled) return;
             latest.current = next;
+            if (!next.joined) setInvitationDeadline(performance.now() + Math.max(0, next.invitationExpiresAt - next.serverAt));
+            else if (joinedUntil.current === 0) {
+              const joined = performance.now(); joinedUntil.current = joined + 1200;
+              setJoinedAt(joined);
+            }
             if (restored) {
               setup.reset(next); heldKeys.current.clear(); launchHeld.current = [];
               setConnectionEpoch(epoch => epoch + 1);
@@ -92,7 +141,7 @@ export function FriendBattle({ invitation, ...props }: Props) {
           },
         });
         transport.current = connection;
-      } catch (error) { fail(error instanceof Error && /^(ROOM FULL|INVITATION EXPIRED)/.test(error.message) ? error.message : undefined); }
+      } catch (error) { fail(error instanceof Error && /^(ROOM FULL|INVITATION EXPIRED|BATTLE CAPACITY|BATTLE UNAVAILABLE)/.test(error.message) ? error.message : undefined); }
     };
     void open();
     return () => { cancelled = true; connection?.close(); transport.current = null; };
@@ -114,14 +163,23 @@ export function FriendBattle({ invitation, ...props }: Props) {
     if (channel && !failed && !reconnecting) return;
     const held = new Set(heldKeys.current);
     const down = (event: KeyboardEvent) => {
-      if (event.code === 'Tab' || event.target instanceof HTMLElement && event.target.closest('.friend-invitation')) return;
+      const waiting = !invitation && !latest.current?.joined && !failure.current;
+      if (waiting && invitationKeyAction(event, expired ? 'expired' : 'waiting') === 'native') return;
+      if (event.code === 'Tab' && !waiting) return;
       if (document.hidden || !document.hasFocus() || event.isComposing || event.repeat || held.has(event.code)) return;
       held.add(event.code); event.preventDefault();
+      if (waiting) {
+        const action = invitationKeyAction(event, expired ? 'expired' : 'waiting');
+        if (action === 'copy' && link && !reconnecting && (invitationDeadline === null || performance.now() < invitationDeadline)) void copyInvitation();
+        if (action === 'renew') onRenew();
+        if (action === 'exit') quit();
+        return;
+      }
       const state = latest.current;
       const finished = state?.phase === 'finished';
       const unavailable = failure.current || Boolean(state?.departed.some(Boolean) && !state.battle);
       if (event.code === 'Escape' && (!state?.battle || finished || failure.current) || unavailable && event.code === 'Enter') { quit(); return; }
-      if (channel || unavailable) return;
+      if (channel || unavailable || performance.now() < joinedUntil.current) return;
       const direction = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -4, ArrowDown: 4 }[event.code];
       if (direction !== undefined) {
         const id = characterIds[(characterIds.indexOf(chosen.current) + direction + characterIds.length) % characterIds.length];
@@ -135,7 +193,7 @@ export function FriendBattle({ invitation, ...props }: Props) {
     const up = (event: KeyboardEvent) => { held.delete(event.code); };
     window.addEventListener('keydown', down); window.addEventListener('keyup', up);
     return () => { window.removeEventListener('keydown', down); window.removeEventListener('keyup', up); };
-  }, [channel, failed, reconnecting]);
+  }, [channel, failed, reconnecting, expired, link, invitationDeadline]);
 
   useEffect(() => {
     if (failed) props.audioRef.current?.setPlayback({ running: false, ending: true });
@@ -156,14 +214,28 @@ export function FriendBattle({ invitation, ...props }: Props) {
       waiting={readySent}
       onExit={again => again && !failed && !snapshot!.departed.some(Boolean) ? configure('ready') : quit()} />;
   }
-  return <><ArcadeBackdrop presetId="fractal-overdose" paletteIndex={0} reaction={null} paused={false} /><main className="arcade-menu menu-selection">
-    <p className="menu-kicker">FRIEND BATTLE</p>
-    <h1 className="selection-title">CHOOSE YOUR <span>PLAYER</span></h1>
-    {link && !snapshot?.joined && <div className="friend-invitation"><label>Share with your friend<input aria-label="Friend invitation link" value={link} readOnly onFocus={event => event.target.select()} /></label><button onClick={() => navigator.clipboard.writeText(link).then(() => setCopied(true)).catch(() => setCopied(false))}>{copied ? 'Copied!' : 'Copy link'}</button></div>}
-    <div className="character-options" style={{ gridTemplateColumns: 'repeat(4, minmax(0, 1fr))' }} role="listbox" aria-label="Character">
-      {characterIds.map((id: CharacterId) => <div key={id} role="option" aria-selected={id === character} className={`character-option${id === character ? ' selected' : ''}`}><ArcadeAvatar characterId={id} award={0} streak={0} paused={id !== character} /><h2>{characters[id].name}</h2></div>)}
-    </div>
-    <p role="status">{!snapshot ? 'Connecting…' : !snapshot.joined ? 'Waiting for your friend. Link expires in 30 minutes.' : snapshot.disconnectedAt[1 - snapshot.side] !== null ? 'Friend reconnecting…' : readySent ? 'READY! Waiting for your friend…' : 'Arrows to choose. Enter when ready.'}</p>
-    <p>ESC · TITLE</p>
-  </main></>;
+  const waiting = !invitation && !snapshot?.joined;
+  const seconds = invitationDeadline === null ? 180 : Math.max(0, Math.ceil((invitationDeadline - now) / 1000));
+  const joinedAnnouncement = joinedAt !== null && now < joinedAt + 1200;
+  return <><ArcadeBackdrop presetId="fractal-overdose" paletteIndex={0} reaction={null} paused={false} />
+    {waiting ? <main className="arcade-menu friend-waiting">
+      <p className="menu-kicker">BATTLE MODE · 2 PLAYERS</p>
+      <h1 className="selection-title">{expired ? <>CHALLENGER <span>NO-SHOW</span></> : <>AWAITING <span>CHALLENGER</span></>}</h1>
+      {expired ? <><p>Their spreadsheet needed another minute. Yours didn’t.</p><p className="menu-keyboard-hint"><kbd>Enter</kbd> NEW INVITATION　 <kbd>Esc</kbd> BACK TO TITLE</p></> : <>
+        <p>Share this link with your opponent</p>
+        <div className="friend-invitation"><input ref={linkInput} aria-label="Friend invitation link" value={link} readOnly tabIndex={-1} onFocus={event => event.target.select()} /></div>
+        <strong className="friend-invitation-clock" aria-label="Invitation time remaining">{Math.floor(seconds / 60)}:{String(seconds % 60).padStart(2, '0')}</strong>
+        <p className="menu-keyboard-hint"><kbd>C</kbd> COPY LINK</p>
+        <p className="friend-copy-status" role="status">{seconds === 0 ? 'Closing invitation…' : copyStatus === 'manual' ? 'PRESS CTRL+C TO COPY' : copyStatus === 'copied' ? 'COPIED!' : link ? '' : 'Creating invitation…'}</p>
+      </>}
+    </main> : joinedAnnouncement ? <main className="arcade-menu"><p className="menu-kicker">CHALLENGER CONNECTED</p><h1 className="selection-title">PLAYER 2 <span>HAS JOINED</span></h1></main> : !snapshot ? <main className="arcade-menu"><h1>JOINING BATTLE…</h1></main> : <main className="arcade-menu menu-selection">
+      <p className="menu-kicker">FRIEND BATTLE</p>
+      <h1 className="selection-title">CHOOSE YOUR <span>PLAYER</span></h1>
+      <div className="character-options" style={{ gridTemplateColumns: 'repeat(4, minmax(0, 1fr))' }} role="listbox" aria-label="Character">
+        {characterIds.map((id: CharacterId) => <div key={id} role="option" aria-selected={id === character} className={`character-option${id === character ? ' selected' : ''}`}><ArcadeAvatar characterId={id} award={0} streak={0} paused={id !== character} /><h2>{characters[id].name}</h2></div>)}
+      </div>
+      <p role="status">{snapshot.disconnectedAt[1 - snapshot.side] !== null ? 'Friend reconnecting…' : readySent ? 'READY! Waiting for your friend…' : 'Arrows to choose. Enter when ready.'}</p>
+      <p>ESC · TITLE</p>
+    </main>}
+  </>;
 }

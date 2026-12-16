@@ -8,7 +8,8 @@ a signature/line, then starts the full countdown. Sidebar flight is rejected.
 Ticket03 implements optional keyboard naming and atomic named publication.
 Ticket04 adds streamlined results, always-open benchmarks and gated keyboard
 scroll/explore/history/replay/home controls. Ticket05 implements friend-only battles and the connection-scoped tally;
-invitation/selection/dialogue refinements remain pending.
+Ticket06 adds three-minute keyboard invitation waiting; selection/dialogue
+refinements remain pending.
 
 Context
 The approved visual game is strong; click-oriented secondary flows, repeated
@@ -71,3 +72,11 @@ seat capabilities survive compatible restarts. Rematches keep characters and
 seats, rotate the seed, advance generation and retain the settled-win tally.
 Departure flags replace series-forfeit outcomes; service failures preserve
 completed combat/tally without creating winners. No binding/schema changes.
+
+Invitation implementation: join, cleanup alarm and snapshot timing share one
+server deadline. Joined rooms use the existing idle/absolute bounds, not the
+unused-invitation deadline. An expiry snapshot retires the connection before
+retry; local countdown zero alone never authorizes replacement. A new link
+uses normal capped admission. Clipboard failure selects a read-only link and
+preserves native Ctrl+C. No new protocol version/schema/binding is needed;
+older compatible rooms also observe the shorter unused deadline.

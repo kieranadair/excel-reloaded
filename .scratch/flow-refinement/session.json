@@ -72,13 +72,13 @@
     ],
     "pending": [
       "implementation06\u201313",
-      "owner05 check",
       "owner results follow-ups11/13"
     ],
     "recommendedNextTicket": "06",
     "ownerApprovedTickets": [
       "02",
-      "03"
+      "03",
+      "05"
     ],
     "publishedWorkflow": "49710032420"
   },

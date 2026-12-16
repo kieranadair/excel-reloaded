@@ -21,12 +21,16 @@ export function createFriendRoom(now: number, seed: number, host: string): Frien
     seats: [host, null], sequences: [0, 0], characters: [null, null], ready: [false, false], battle: null,
     traffic: [{ second: 0, count: 0 }, { second: 0, count: 0 }] };
 }
+export function roomExpiresAt(room: FriendRoom) {
+  return Math.min(room.createdAt + friendLimits.maxLifetimeMs,
+    room.seats[1] ? room.updatedAt + friendLimits.idleMs : room.createdAt + friendLimits.invitationMs);
+}
 export function roomExpired(room: FriendRoom, now: number) {
-  return room.abandoned || now - room.createdAt >= friendLimits.maxLifetimeMs || (room.startAt === null
-    ? now - room.createdAt >= friendLimits.invitationMs : now - room.updatedAt >= friendLimits.idleMs);
+  return room.abandoned || now >= roomExpiresAt(room);
 }
 export function joinFriendRoom(room: FriendRoom, now: number, guest: string): FriendRoom | null {
-  if (room.seats[1] || roomExpired(room, now)) return null;
+  room = advanceFriendRoom(room, now);
+  if (room.departed[0] || room.seats[1] || roomExpired(room, now)) return null;
   return { ...room, seats: [room.seats[0], guest], updatedAt: now, revision: room.revision + 1 };
 }
 export function restoreFriendRoom(room: FriendRoom): FriendRoom | null {
@@ -47,7 +51,7 @@ function advanceCombat(room: FriendRoom, now: number): FriendRoom {
 function commitDeparture(room: FriendRoom, side: BattleSide): FriendRoom {
   const departed: FriendRoom['departed'] = [...room.departed];
   departed[side] = true;
-  const abandoned = departed.every(Boolean);
+  const abandoned = departed.every(Boolean) || !room.seats[1] && departed[0];
   return { ...room, departed, abandoned,
     ready: [false, false], revision: room.revision + 1,
     battle: room.battle ? { ...room.battle, frozen: [...departed] } : null };
@@ -130,7 +134,7 @@ export function roomSnapshot(room: FriendRoom, side: BattleSide, now = room.cloc
   const firstPrompt = Math.max(0, (room.battle ? battlePosition(room.battle.players[side]) : 0) - 3);
   const schedule = createBattleSchedule(room.seed);
   const { promptAt: _promptAt, ...battle } = room.battle ?? createBattle({ seed: room.seed, computer: false });
-  return { disconnectedAt: room.disconnectedAt, departed: room.departed, abandoned: room.abandoned, tally: room.tally, type: 'snapshot', revision: room.revision, serverAt: now, startAt: room.startAt,
+  return { disconnectedAt: room.disconnectedAt, departed: room.departed, abandoned: room.abandoned, tally: room.tally, type: 'snapshot', revision: room.revision, serverAt: now, invitationExpiresAt: room.createdAt + friendLimits.invitationMs, startAt: room.startAt,
     phase: roomExpired(room, now) ? 'expired' : room.battle?.phase ?? 'waiting', side,
     acknowledged: room.sequences[side], characters: room.characters, ready: room.ready, joined: Boolean(room.seats[1]),
     version: FRIEND_PROTOCOL_VERSION, firstPrompt,

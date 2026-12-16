@@ -1,7 +1,7 @@
 import type { DurableObjectState, WebSocketRequestResponsePair as WorkerAutoPair, WebSocket as WorkerSocket, WebSocketPair as WorkerPair } from '@cloudflare/workers-types';
 declare const WebSocketPair: typeof WorkerPair;
 declare const WebSocketRequestResponsePair: typeof WorkerAutoPair;
-import { advanceFriendRoom, createFriendRoom, joinFriendRoom, restoreFriendRoom, roomExpired, roomMessage, roomSnapshot, roomConnection, type FriendRoom } from './battle-room';
+import { advanceFriendRoom, createFriendRoom, joinFriendRoom, restoreFriendRoom, roomExpired, roomExpiresAt, roomMessage, roomSnapshot, roomConnection, type FriendRoom } from './battle-room';
 import { friendResponse } from './friend-battle';
 import { friendLimits } from '../src/shared/friend-battle';
 import type { BattleSide } from '../src/game/battle';
@@ -33,7 +33,7 @@ export class BattleRoom {
     this.write('room', this.room);
     const now = Date.now();
     const battle = this.room.battle;
-    const boundary = battle?.phase === 'playing' && battle.health.some(health => health === 0) ? now + 1 : !battle ? this.room.createdAt + friendLimits.invitationMs
+    const boundary = battle?.phase === 'playing' && battle.health.some(health => health === 0) ? now + 1 : !battle ? roomExpiresAt(this.room)
       : battle.phase === 'countdown' ? now + battle.countdownMs
       : battle.phase === 'playing' ? now + Math.min(...battle.players.map((round, side) => battle.frozen[side] ? Infinity : round.phase === 'success' ? round.successRemainingMs : round.promptRemainingMs))
       : this.room.updatedAt + friendLimits.idleMs;
@@ -44,7 +44,7 @@ export class BattleRoom {
       if (seat.retired || this.room!.departed[seat.side] || this.room!.disconnectedAt[seat.side] !== null) return Infinity;
       return Math.max(seat.seenAt ?? now, this.ctx.getWebSocketAutoResponseTimestamp?.(workerSocket)?.getTime() ?? 0) + friendLimits.silenceMs;
     }));
-    const expiry = Math.min(this.room.createdAt + friendLimits.maxLifetimeMs, battle ? this.room.updatedAt + friendLimits.idleMs : Infinity);
+    const expiry = roomExpiresAt(this.room);
     await this.ctx.storage.setAlarm(Math.max(now + 1, Math.min(this.room.abandoned ? now : Infinity, reconnectDeadline, silenceDeadline, boundary, expiry)));
   }
   private checkLiveness(now: number) {
@@ -181,6 +181,7 @@ export class BattleRoom {
   async alarm() {
     this.checkLiveness(Date.now());
     if (!this.room || roomExpired(this.room, Date.now())) {
+      this.broadcast();
       for (const socket of this.ctx.getWebSockets()) socket.close(1001, 'Battle expired');
       this.room = null; this.ctx.storage.sql.exec('DELETE FROM battle_state'); await this.ctx.storage.deleteAll(); return;
     }

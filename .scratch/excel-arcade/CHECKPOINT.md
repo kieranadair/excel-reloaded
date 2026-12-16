@@ -1,10 +1,9 @@
 # EXCELRELOADED resume
 
-Flow01–05 implemented, independently reviewed and published. Owner approved
-corrected02 entrance and03 naming.05 owner check pending: direct friend entry,
-running tally/rematch, active Esc ignored/results Esc exits. Reload clients
-and recreate battle links: friend-2 rejects old rooms. No provider config,
-binding or D1 change.268 tests/full checks and final builds/audits pass.
+Flow01–05 published; owner approved02/03/05.06 invitation waiting is
+implemented;273 tests/full checks and builds pass. Independent review and
+publication pending this turn. Three-minute server expiry, C copy/native
+fallback, confirmed no-show retry and join announcement; no provider change.
 
 Next /implement:06 invitation waiting.08/09 also unblocked;07 needs06.
 10–13 queued.10: solo speech bubbles/persistent GET ALL5.11: remove results

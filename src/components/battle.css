@@ -116,10 +116,12 @@
 .battle-result-cast.draw .avatar-zone { width: 220px; }
 
 .friend-invitation { display: flex; gap: 12px; align-items: end; width: min(760px, 90vw); }
-.friend-invitation label { flex: 1; color: var(--yellow, #f4ff00); }
 .friend-invitation input { display: block; width: 100%; padding: 12px; background: #071321dc; color: white; border: 1px solid #54fafa; font: inherit; }
-.friend-invitation button { padding: 12px; background: #f4ff00; color: #071321; border: 0; font: inherit; }
 
 .battle-versus small { display: block; margin-top: 5px; color: #6fffea; font: bold 10px monospace; white-space: nowrap; text-shadow: none; text-align: center; }
 .battle-tally-score { margin: 4px 0 10px; color: #70fff2; font: bold 22px monospace; }
 .battle-configure { font: bold 12px monospace; color: #70fff2; }
+
+.friend-waiting { gap: 20px; }
+.friend-invitation-clock { color: #f4ff00; font: 1000 clamp(56px, 6vw, 92px)/1 monospace; text-shadow: 0 0 24px #f4ff0066; }
+.friend-copy-status { min-height: 1.4em; color: #70fff2; }

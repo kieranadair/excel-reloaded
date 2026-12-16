@@ -201,3 +201,14 @@ npm run smoke:friend -- --url https://excel-reloaded.kieran-adair.workers.dev --
 It checks create/join, authenticated shared deck, ready/countdown, damage and
 same-seat reconnect; finally sends Quit/closes both seats. Full KO/rematch/
 forfeit live evidence remains in friend-battle-release.json. No browser use.
+
+INVITATION WAITING (FLOW06)
+roomExpiresAt is the shared authoritative deadline for join, snapshots and
+Durable Object alarms: unjoined3min, joined idle5min, absolute4h. Expiry is
+broadcast before socket retirement/purge. FriendSnapshot carries serverAt and
+invitationExpiresAt; the UI uses monotonic elapsed time, not the user's wall
+clock. createFriendConnection separates verified unused-link expiry from
+service failure. Only that confirmed expiry enables a new-invitation remount;
+request/cap failures exit without automatic creation loops. Copy runs directly
+in the C gesture; read-only selection preserves native Ctrl+C on failure.
+The local clock renders invitation time/join announcement only; no polling.
