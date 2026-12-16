@@ -18,4 +18,6 @@ docs/evidence/flow-refinement.json. WORKING_RULES/DEVELOPMENT/DESCRIPTION,
 GLOSSARY and ADR0019/0020 govern. Owner browser checks only; cheap automation.
 Full-screen laptop/monitor. Supporting docs TXT/JSON; tracker Markdown.
 Workers FREE; retain battle-v1 SQLite bindings on rollback; never roll D1 back.
-No command or implementation remains in progress after release capture.
+Session checkpoint saved for compaction. No commands or implementation remain
+in progress. Resume07 after owner feedback on the06 hotfix; do not assume
+that the fix has been owner-approved.
