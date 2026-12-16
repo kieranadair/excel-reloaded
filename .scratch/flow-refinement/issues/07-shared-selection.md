@@ -6,7 +6,7 @@
 
 Status: ready-for-human
 Type: feature
-Completion: Implemented; publication pending
+Completion: Implemented, reviewed and published
 User acceptance: Breakdown approved; owner visual check pending
 
 ## Acceptance criteria
@@ -35,3 +35,6 @@ without binding/schema changes. Focused tests26; full suite276/30files, assets,
 tooling, typecheck and root/prefix offline builds pass. Independent spec review:
 no remaining findings. Standards: one channel-activation duplication removed.
 Owner visual/audio check pending; no agent browser or live service checks.
+
+Published source befec79708ec46120c9447006b451f3c0fb5599e via checked workflow 49717429400.
+Owner acceptance remains pending. Reload both clients/create a new invitation.

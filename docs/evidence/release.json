@@ -4,17 +4,17 @@
   "audience": "public",
   "status": "published",
   "published_at": "2026-12-16",
-  "game_source_commit": "0d5ddfe5ec487a3b8dddcd3f388f7132ac577d04",
+  "game_source_commit": "befec79708ec46120c9447006b451f3c0fb5599e",
   "github_repository": "https://github.com/kieranadair/excel-reloaded",
-  "checked_workflow_run_id": "49715402143",
-  "checked_workflow_run_url": "https://github.com/kieranadair/excel-reloaded/actions/runs/49715402143",
+  "checked_workflow_run_id": "49717429400",
+  "checked_workflow_run_url": "https://github.com/kieranadair/excel-reloaded/actions/runs/49717429400",
   "workflow_verification": {
     "conclusion": "success",
     "deploy_job": "success",
     "publish_step": "success",
     "method": "GitHub plugin workflow/job API"
   },
-  "currentVersionAcceptance": "Ticket06 entry-crash hotfix published and reviewed. Actual-component regression reproduced the unbound clock exception and passes after fix;274 tests/assets/tools/TypeScript and both builds pass. Owner recheck pending; no agent browser checks.02/03/05 approved;07\u201313 pending.",
+  "currentVersionAcceptance": "Ticket07 shared selection published and independently reviewed;276 tests and full checks pass. Owner visual/audio check pending.06 entry-fix owner recheck remains pending;02/03/05 approved. No agent browser/live service checks.",
   "acceptance": {
     "date": "2026-12-14",
     "quote": "All checks pass",

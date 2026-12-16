@@ -298,13 +298,14 @@
       }
     },
     "07": {
-      "status": "Implemented and independently reviewed; publication and owner check pending",
+      "status": "Implemented, independently reviewed and published; owner check pending",
       "automated": {
         "focusedTests": 26,
         "gameTests": 276,
         "gameTestFiles": 30,
         "fullCheck": "passed",
-        "followUpTypecheckAndFocusedTests": "passed"
+        "followUpTypecheckAndFocusedTests": "passed",
+        "finalRevisionCI": "full check and deploy passed"
       },
       "reviews": {
         "fixedPoint": "82361a03154d8b17f8ff07a3397e7ce0a41c9525",
@@ -317,7 +318,16 @@
         "Both live highlights and duplicate costume",
         "Enter locks, fighter speaks at left/right, full shared 3-2-1 and music",
         "Reconnect preserves readiness without entrance replay"
-      ]
+      ],
+      "sourceCommit": "befec79708ec46120c9447006b451f3c0fb5599e",
+      "publishedWorkflow": {
+        "id": "49717429400",
+        "url": "https://github.com/kieranadair/excel-reloaded/actions/runs/49717429400",
+        "check": "success",
+        "deploy": "success",
+        "publishStep": "success",
+        "method": "GitHub plugin workflow/job API"
+      }
     }
   },
   "queuedFollowUps": [
