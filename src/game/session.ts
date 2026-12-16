@@ -6,7 +6,7 @@ import { RESULTS_REVEAL_MS } from './results';
 import { createRound, roundReducer } from './round';
 import type { RoundEvent, RoundOptions, RoundState } from './types';
 
-export type SessionEvent = RoundEvent | { type: 'publishedScore' } | { type: 'focus' } | { type: 'leaveBattle'; selection: boolean } | { type: 'friendAvailable'; enabled: boolean; invitation?: boolean };
+export type SessionEvent = RoundEvent | { type: 'publishedScore'; heldCodes?: string[] } | { type: 'qualificationSkipped'; heldCodes: string[] } | { type: 'focus' } | { type: 'leaveBattle'; selection: boolean } | { type: 'friendAvailable'; enabled: boolean; invitation?: boolean };
 
 export const homeOptions = ['single', 'multiplayer', 'hall-of-fame'] as const;
 
@@ -36,7 +36,9 @@ export function createSession(options: RoundOptions = {}, history: SoloHistory =
 
 export function sessionReducer(session: ArcadeSession, event: SessionEvent): ArcadeSession {
   if (event.type === 'publishedScore') return session.screen === 'round' && session.round.phase === 'results'
-    ? { ...session, screen: 'hall-of-fame', hallOfFameOrigin: 'round' } : session;
+    ? { ...session, screen: 'hall-of-fame', hallOfFameOrigin: 'round', heldCodes: [...new Set([...session.heldCodes, ...(event.heldCodes ?? [])])] } : session;
+  if (event.type === 'qualificationSkipped') return session.screen === 'round' && session.round.phase === 'results'
+    ? { ...session, heldCodes: [...new Set([...session.heldCodes, ...event.heldCodes])] } : session;
   if (event.type === 'friendAvailable') return { ...session, friendAvailable: event.enabled, ...(event.invitation && event.enabled ? { screen: 'friend-battle' as const, mode: 'multiplayer' as const, opponent: 'friend' as const } : {}) };
   if (event.type === 'leaveBattle') return { ...session, screen: event.selection ? 'selection' : 'title', heldCodes: [] };
   if (event.type === 'focus') return session.visible ? session : { ...session, visible: true };

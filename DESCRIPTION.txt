@@ -143,27 +143,35 @@ Source implements the next solo revision; live release/owner acceptance remains
 recorded separately in deployment evidence until publication and user checks.
 
 Shared results accept current90second solo submissions using
-server-issued tokens and catalogue/elapsed/award plausibility checks. Top100
-shows10large entries and90compact entries. Qualifiers get a dedicated full-screen celebration, then must enter three
-permitted ASCII initials and an allowlisted country. A fresh leaderboard
-animates/highlights their named entry; Enter returns to the score page, and
-a fresh Enter follows the normal replay path. L
-opens the board from menus/results; no requests delay gameplay or replay.
-Unavailable service leaves local results playable. Anonymous summaries last
-30days for future benchmarks; top100 display rows persist until displaced or
-removed. Basic checks do not prove human play. Performance benchmark charts are live. The results panel compares
+server-issued tokens and catalogue/elapsed/award plausibility checks. Hall of
+Fame shows10large named scores and90compact scores. Qualifiers see a full-screen
+celebration, then three active initials cells and typed country search. Three
+permitted letters advance to country; at most five prefix matches appear,
+Up/Down chooses and Enter confirms. A unique match advances automatically.
+Left/Right revisits fields; Backspace reopens country editing. Only a fresh
+Enter on CONTINUE publishes. Esc skips naming and the board to individual
+results. The celebration cannot be skipped. Publication animates/highlights
+the named row; Esc returns to results before normal replay.
+
+Anonymous summaries and local history are independent of public naming.
+Unpublished candidates use existing short-lived token records and cannot
+occupy or evict named places. Publication atomically rechecks rank, expiry,
+cohort and moderation. Ties use score descending, acceptance time then ID.
+The first published identity is retained; matching retries are idempotent and
+conflicting names recover honestly. Anonymous summaries last30days; named
+board rows persist until displaced or removed. No requests delay gameplay.
+Unavailable services preserve local play and keyboard recovery.
+Basic checks do not prove human play. Performance benchmark charts are live. The results panel compares
 overall score, formulas, shortcuts and categories played that round. Charts
 use observed fixed-bin distributions, five shaded quintiles and a player
 marker, with estimated percentile/sample/window labels. Each comparison needs
 100 eligible submitted rounds; otherwise Benchmark building. Snapshot reads
 do not scan history; scheduled aggregation refreshes twice daily.
 
-Qualification failure recovery2026-12-14: server validation errors keep the
-required naming form open for correction. Service/network failure offers retry
-and an explicit return to local results; healthy naming has no skip. Expired,
-revoked or exhausted naming access explains the failure before returning.
-Replay is blocked only during the bounded pending submission/qualification
-flow, never during gameplay.
+Qualification errors preserve editable fields for correction or Enter retry;
+Esc skips naming to local results. Expired/revoked/displaced/conflicting
+publication offers Enter/Esc return. Replay is blocked only during bounded
+submission/qualification, never gameplay.
 
 Battle Mode
 Choose a local computer opponent or share a private two-seat friend link.

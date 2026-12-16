@@ -24,8 +24,8 @@ export interface BoardEntry {
   id: string;
   score: number;
   acceptedAt: number;
-  initials: string | null;
-  country: string | null;
+  initials: string;
+  country: string;
 }
 
 export interface AcceptedResult {

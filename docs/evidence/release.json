@@ -57,5 +57,13 @@
     "quote": "That’s ok. We’ll close this round for now, and handle additional visual uplift in a separate set of tickets. All approved.",
     "scope": "Entire online-delivery implementation round",
     "verification": "Owner approval; two scripted live service clients and automated checks recorded separately; no agent visual/keyboard/audio verification"
+  },
+  "flowRefinementAcceptance": {
+    "tickets": [
+      "02"
+    ],
+    "quote": "Approved. /implement next ticket",
+    "scope": "Corrected centre-stage entrance",
+    "method": "Owner-reported approval; no agent browser checks"
   }
 }

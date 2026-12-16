@@ -47,10 +47,6 @@ export default function App() {
   const qualifying = Boolean(session.screen === 'round' && session.round.phase === 'results' && shared.receipt?.qualified && shared.receipt.editCapability && qualificationDone !== shared.receipt.id);
   const resultsBlockedRef = useRef(false);
   resultsBlockedRef.current = qualifying || shared.pending;
-  const completeQualification = useCallback(() => {
-    setQualificationDone(shared.receipt?.id ?? null);
-    (document.activeElement as HTMLElement | null)?.blur();
-  }, [shared.receipt?.id]);
   const [publishedBoard, setPublishedBoard] = useState<{ snapshot: LeaderboardSnapshot; highlightId: string }>();
   const [historySaved, setHistorySaved] = useState(true);
   const [battleRecord, setBattleRecord] = useState({ wins: 0, losses: 0 });
@@ -127,11 +123,17 @@ export default function App() {
     setSession(nextSession);
   }, [announcer, characterReactions, entranceRandom]);
 
-  const showPublishedBoard = useCallback((snapshot: LeaderboardSnapshot) => {
+  const completeQualification = useCallback((heldCodes: string[]) => {
+    dispatch({ type: 'qualificationSkipped', heldCodes });
+    setQualificationDone(shared.receipt?.id ?? null);
+    (document.activeElement as HTMLElement | null)?.blur();
+  }, [dispatch, shared.receipt?.id]);
+
+  const showPublishedBoard = useCallback((snapshot: LeaderboardSnapshot, heldCodes: string[]) => {
     if (!shared.receipt || sessionRef.current.screen !== 'round' || sessionRef.current.round.phase !== 'results') return;
     setPublishedBoard({ snapshot, highlightId: shared.receipt.id });
     setQualificationDone(shared.receipt.id);
-    dispatch({ type: 'publishedScore' });
+    dispatch({ type: 'publishedScore', heldCodes });
   }, [dispatch, shared.receipt]);
 
   const leaveBattle = useCallback((selection: boolean) => {

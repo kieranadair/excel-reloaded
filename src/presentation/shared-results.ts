@@ -12,7 +12,7 @@ export class ResultsServiceError extends Error {
 function validBoard(result: LeaderboardSnapshot): result is LeaderboardSnapshot {
   return result && Number.isFinite(result.updatedAt) && Array.isArray(result.entries) && result.entries.length <= 100 && result.entries.every(entry =>
     entry && typeof entry.id === 'string' && Number.isSafeInteger(entry.score) && entry.score >= 0 && Number.isFinite(entry.acceptedAt) &&
-    (entry.initials === null || /^[A-Z]{3}$/.test(entry.initials)) && (entry.country === null || isCountryCode(entry.country)));
+    typeof entry.initials === 'string' && /^[A-Z]{3}$/.test(entry.initials) && isCountryCode(entry.country));
 }
 
 export function createResultsClient(transport: Transport = fetch) {

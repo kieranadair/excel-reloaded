@@ -110,9 +110,13 @@ submitted rounds, repeated players allowed, basic plausibility checks.
 Ticket07 adds scheduled benchmark snapshots (guide07); its migration makes
 removal invalidate those snapshots atomically as well. Battle remains pending.
 
-Qualification failure recovery2026-12-14: server validation errors keep the
-required naming form open for correction. Service/network failure offers retry
-and an explicit return to local results; healthy naming has no skip. Expired,
-revoked or exhausted naming access explains the failure before returning.
-Replay is blocked only during the bounded pending submission/qualification
-flow, never during gameplay.
+Qualification flow update (ADR0019/ticket03): after celebration, initials and
+country use a keyboard-guided form. Healthy naming can be skipped with Esc;
+this returns to individual results without displaying or occupying the board.
+Anonymous summary retention is independent. Candidates reuse existing bounded
+token records; only successful naming inserts/prunes the public board in one
+transaction. No database migration or new configuration is required.
+Validation/network errors retain fields; Enter retries, Esc returns to results.
+Expired, revoked, displaced or conflicting publication explains the failure
+and offers Enter/Esc return. Matching retries retain the first published name.
+The published board closes with Esc. No unnamed public fallback is retained.

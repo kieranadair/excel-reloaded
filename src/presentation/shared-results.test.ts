@@ -38,3 +38,9 @@ it('returns the just-named board snapshot and rejects a stale anonymous acknowle
   expect(transport.mock.calls[0][0]).toBe(`/api/results/${id}/name`);
   await expect(client.name(id, 'a'.repeat(64), 'KAD', 'AU')).rejects.toThrow('Could not confirm your leaderboard entry');
 });
+
+
+it('rejects a legacy cached board containing unnamed rows', async () => {
+  const transport = vi.fn<typeof fetch>().mockResolvedValue(Response.json({ entries: [{ id: 'legacy', score: 9999, acceptedAt: 1, initials: null, country: null }], updatedAt: 2 }));
+  await expect(createResultsClient(transport).board()).rejects.toThrow('Leaderboard unavailable');
+});

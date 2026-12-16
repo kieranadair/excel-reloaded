@@ -399,3 +399,16 @@ it('keeps the entrance visible on focus return and never spends countdown time o
   expect(session.round.countdownRemainingMs).toBe(3000);
   expect(session.round.roundRemainingMs).toBe(90000);
 });
+
+it.each(['skip', 'publish'])('carries held keys through qualification %s without accidental replay', action => {
+  let session = sessionReducer(choosePlayer(), release('Enter'));
+  session = sessionReducer(session, { type: 'tick', elapsedMs: 96000 });
+  session = sessionReducer(session, action === 'skip' ? { type: 'qualificationSkipped', heldCodes: ['Escape', 'Enter'] } : { type: 'publishedScore', heldCodes: ['Enter'] });
+  if (action === 'publish') session = sessionReducer(session, press('Escape'));
+  expect(session.screen).toBe('round');
+  session = sessionReducer(session, press('Enter'));
+  expect(session.screen).toBe('round');
+  session = sessionReducer(session, release('Enter'));
+  session = sessionReducer(session, press('Enter'));
+  expect(session.screen).toBe('selection');
+});

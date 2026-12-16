@@ -95,5 +95,5 @@ Guide07 provides manual compatible migration; no agent provisioning implied.
 
 Hall of Fame page/return update (ADR0019, flow-refinement01): the ranking is
 a full page, reached from home or after naming. Esc alone returns to its
-origin; Enter never closes. Optional naming/publication separation is still
-pending ticket03; the existing mandatory naming policy remains until then.
+origin; Enter never closes. Optional naming/publication separation is implemented by ticket03/ADR0019;
+Esc may skip naming and only successful naming takes a public board place.

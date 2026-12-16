@@ -54,7 +54,7 @@ Finish a normal round and open PERFORMANCE BENCHMARKS on its score page.
 - With100 samples, the chart uses the observed distribution, five shaded
   quintiles and a magenta player marker. Percentiles are explicitly estimates.
 - The date window, snapshot update time and compatible cohort are visible.
-- Replay, mandatory top100 naming and leaderboard flow continue normally.
+- Replay, optional keyboard naming and Hall of Fame flow continue normally.
 You do not need to manufacture100 rounds or stress-test the service. The small
 fixture tests verify the populated case; visual feedback can wait for real
 population growth. Local rounds can compare against the snapshot without

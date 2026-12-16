@@ -7,7 +7,7 @@
 Status: ready-for-human
 Type: feature
 Completion: Owner-requested entrance revision implemented and reviewed
-User acceptance: Initial entrance rejected: avatar travelled off bottom-right. Owner supplied replacement sequence; revised browser feedback pending.
+User acceptance: Corrected centre-stage entrance approved by owner: “Approved.” Initial sidebar flight remains superseded.
 
 ## Acceptance criteria
 

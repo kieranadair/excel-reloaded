@@ -78,7 +78,7 @@
         "fixConfirmation": "5e2a454",
         "remainingFindings": 0
       },
-      "browserVerification": "Not performed by agents; owner appearance/movement feedback pending",
+      "browserVerification": "Owner approved corrected centre-stage entrance: “Approved.” No agent browser checks.",
       "ownerCheck": [
         "Other characters disappear; selected card fades",
         "Avatar moves to viewport centre, performs a signature and speaks its fixed line",
@@ -89,6 +89,11 @@
         "sourceCommit": "e7c86bbb8be14cb2803a593d802a4905f1147b9f",
         "workflow": "49654626605",
         "ownerFeedback": "Avatar disappears off bottom-right then reappears in game. Owner replaced sidebar flight with centre-stage move/line before countdown."
+      },
+      "ownerApproval": {
+        "quote": "Approved. /implement next ticket",
+        "scope": "Corrected centre-stage entrance before countdown",
+        "method": "Owner-reported approval"
       }
     }
   }

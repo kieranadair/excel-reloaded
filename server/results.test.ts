@@ -1,6 +1,7 @@
 import { expect, it, vi } from 'vitest';
 import { createRound, roundReducer } from '../src/game/round';
 import { CONTENT_VERSION, SCORING_VERSION } from '../src/game/round-config';
+import type { AcceptedResult } from '../src/shared/results-contract';
 import { roundSubmission } from '../src/shared/results-contract';
 import { cleanupResults, handleResultsRequest } from './results';
 import { sqliteTestBinding } from './sqlite-test-binding';
@@ -30,7 +31,8 @@ it('enforces daily capacity, rolls failed acceptance back, and retains the board
     expect((await handleResultsRequest(request('/api/results', body), env)).status).toBe(503);
     expect(db.sqlite.prepare('SELECT accepted_at FROM result_tokens').get()!.accepted_at).toBe(null);
     db.sqlite.exec('DROP TRIGGER reject_summary');
-    expect((await handleResultsRequest(request('/api/results', body), env)).status).toBe(200);
+    const accepted = await (await handleResultsRequest(request('/api/results', body), env)).json();
+    expect((await handleResultsRequest(request(`/api/results/${accepted.id}/name`, { initials: 'ABC', country: 'AU', capability: accepted.editCapability }), env)).status).toBe(200);
     expect((await handleResultsRequest(request('/api/results', { ...body, extra: true }), env)).status).toBe(409);
     now += 30 * 86_400_000 + 1;
     db.sqlite.prepare('INSERT INTO leaderboard(id,cohort,accepted_at,score) VALUES(?,?,?,?)').run('obsolete', 'old-scoring-version', now, 999);
@@ -41,7 +43,7 @@ it('enforces daily capacity, rolls failed acceptance back, and retains the board
   } finally { clock.mockRestore(); db.sqlite.close(); }
 });
 
-it('issues eligibility, validates a completed round once and exposes only its anonymous board entry', async () => {
+it('issues eligibility, validates a completed round once and keeps an unnamed candidate out of the public board', async () => {
   let now = 1000000;
   const clock = vi.spyOn(Date, 'now').mockImplementation(() => now);
   const db = sqliteTestBinding();
@@ -61,7 +63,7 @@ it('issues eligibility, validates a completed round once and exposes only its an
     expect(result.editCapability).toHaveLength(64);
     expect(await (await handleResultsRequest(request('/api/results', body), env)).json()).toEqual(result);
     const board = await (await handleResultsRequest(new Request(origin + '/api/leaderboard'), env)).json();
-    expect(board.entries).toEqual([{ id: result.id, score: 0, acceptedAt: now, initials: null, country: null }]);
+    expect(board.entries).toEqual([]);
   } finally { clock.mockRestore(); db.sqlite.close(); }
 });
 
@@ -145,7 +147,7 @@ it('bounds the board to100 with stable ties and keeps solo assets independent of
   const clock = vi.spyOn(Date, 'now').mockImplementation(() => now);
   try {
     const { RESULTS_COHORT } = await import('../src/shared/results-contract');
-    const seed = db.sqlite.prepare('INSERT INTO leaderboard(id,cohort,accepted_at,score) VALUES(?,?,?,?)');
+    const seed = db.sqlite.prepare("INSERT INTO leaderboard(id,cohort,accepted_at,score,initials,country) VALUES(?,?,?,?,'ABC','AU')");
     for (let i = 0; i < 100; i++) seed.run(`seed-${i.toString().padStart(3, '0')}`, RESULTS_COHORT, now + i, 0);
     const { token } = await (await handleResultsRequest(request('/api/rounds', start), env)).json();
     now += 93000;
@@ -220,4 +222,73 @@ it('identifies the failed runtime gate without disclosing configuration values o
   }
   expect(database.prepare).not.toHaveBeenCalled();
   expect(database.batch).not.toHaveBeenCalled();
+});
+
+function scoredRound() {
+  let round = roundReducer(createRound({ random: () => 0, themedRunChance: 0 }), { type: 'start' });
+  for (const key of round.prompt.keys) {
+    for (const code of key.chord ?? [key.code]) round = roundReducer(round, { type: 'keyDown', code: ({ Control: 'ControlLeft', Shift: 'ShiftLeft', Alt: 'AltLeft' })[code] ?? code, key: key.character });
+  }
+  round = roundReducer(round, { type: 'tick', elapsedMs: 90000 });
+  expect(round.score).toBe(20000);
+  return roundSubmission(round);
+}
+
+it('retains every named place until publication and ignores legacy unnamed candidates', async () => {
+  const db = sqliteTestBinding();
+  const env = { ASSETS: { fetch: async () => new Response('game') }, RESULTS_DB: db, RESULTS_ENABLED: 'true', RESULTS_SECRET: 'test-secret-not-used-outside-tests-123456' };
+  let now = 1000000;
+  const clock = vi.spyOn(Date, 'now').mockImplementation(() => now);
+  try {
+    const { RESULTS_COHORT } = await import('../src/shared/results-contract');
+    const seed = db.sqlite.prepare("INSERT INTO leaderboard(id,cohort,accepted_at,score,initials,country) VALUES(?,?,?,0,'ABC','AU')");
+    for (let i = 0; i < 100; i++) seed.run(`seed-${String(i).padStart(3, '0')}`, RESULTS_COHORT, now + i);
+    const { token } = await (await handleResultsRequest(request('/api/rounds', start), env)).json();
+    db.sqlite.prepare('INSERT INTO leaderboard(id,cohort,accepted_at,score) VALUES(?,?,?,999999)').run('legacy', RESULTS_COHORT, now);
+    now += 93000;
+    const accepted = await (await handleResultsRequest(request('/api/results', { token, round: scoredRound() }), env)).json();
+    expect(accepted.qualified).toBe(true);
+    const board = async () => (await (await handleResultsRequest(new Request(origin + '/api/leaderboard'), env)).json()).entries;
+    expect((await board()).map((row: { id: string }) => row.id)).toEqual(Array.from({ length: 100 }, (_, i) => `seed-${String(i).padStart(3, '0')}`));
+    db.sqlite.exec("CREATE TRIGGER reject_publication BEFORE INSERT ON leaderboard BEGIN SELECT RAISE(ABORT,'test failure'); END;");
+    expect((await handleResultsRequest(request(`/api/results/${accepted.id}/name`, { initials: 'NEW', country: 'AU', capability: accepted.editCapability }), env)).status).toBe(503);
+    expect((await board()).map((row: { id: string }) => row.id)).toEqual(Array.from({ length: 100 }, (_, i) => `seed-${String(i).padStart(3, '0')}`));
+    db.sqlite.exec('DROP TRIGGER reject_publication');
+    const published = await handleResultsRequest(request(`/api/results/${accepted.id}/name`, { initials: 'NEW', country: 'AU', capability: accepted.editCapability }), env);
+    expect(published.status).toBe(200);
+    expect((await board())[0]).toMatchObject({ id: accepted.id, initials: 'NEW' });
+    expect((await board()).at(-1).id).toBe('seed-098');
+    expect((await handleResultsRequest(request(`/api/results/${accepted.id}/name`, { initials: 'OLD', country: 'GB', capability: accepted.editCapability }), env)).status).toBe(409);
+    expect((await board())[0]).toMatchObject({ id: accepted.id, initials: 'NEW', country: 'AU' });
+    expect(db.sqlite.prepare('SELECT COUNT(*) AS n FROM round_summaries').get()!.n).toBe(1);
+  } finally { clock.mockRestore(); db.sqlite.close(); }
+});
+
+it('serializes competing publications with stable ties and preserves both anonymous summaries', async () => {
+  const db = sqliteTestBinding();
+  const env = { ASSETS: { fetch: async () => new Response('game') }, RESULTS_DB: db, RESULTS_ENABLED: 'true', RESULTS_SECRET: 'test-secret-not-used-outside-tests-123456' };
+  let now = 1000000;
+  const clock = vi.spyOn(Date, 'now').mockImplementation(() => now);
+  try {
+    const { RESULTS_COHORT } = await import('../src/shared/results-contract');
+    const seed = db.sqlite.prepare("INSERT INTO leaderboard(id,cohort,accepted_at,score,initials,country) VALUES(?,?,?,?,'ABC','AU')");
+    for (let i = 0; i < 100; i++) seed.run(`seed-${i}`, RESULTS_COHORT, now, i < 99 ? 20000 : 0);
+    const tokens = [];
+    for (let i = 0; i < 2; i++) tokens.push((await (await handleResultsRequest(request('/api/rounds', start), env)).json()).token);
+    now += 93000;
+    const candidates: AcceptedResult[] = [];
+    for (const token of tokens) candidates.push(await (await handleResultsRequest(request('/api/results', { token, round: scoredRound() }), env)).json());
+    expect(candidates.every(candidate => candidate.qualified)).toBe(true);
+    candidates.sort((a, b) => a.id.localeCompare(b.id));
+    const name = (candidate: typeof candidates[number]) => handleResultsRequest(request(`/api/results/${candidate.id}/name`, { initials: 'NEW', country: 'AU', capability: candidate.editCapability }), env);
+    const responses = await Promise.all(candidates.map(name));
+    expect(responses.every(response => [200, 410].includes(response.status))).toBe(true);
+    const board = (await (await handleResultsRequest(new Request(origin + '/api/leaderboard'), env)).json()).entries;
+    expect(board).toHaveLength(100);
+    expect(board.some((entry: { id: string }) => entry.id === candidates[0].id)).toBe(true);
+    expect(board.some((entry: { id: string }) => entry.id === candidates[1].id)).toBe(false);
+    expect((await name(candidates[0])).status).toBe(200);
+    expect((await name(candidates[1])).status).toBe(410);
+    expect(db.sqlite.prepare('SELECT COUNT(*) AS n FROM round_summaries').get()!.n).toBe(2);
+  } finally { clock.mockRestore(); db.sqlite.close(); }
 });

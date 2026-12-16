@@ -65,12 +65,16 @@
   "implementation": {
     "completedTickets": [
       "01",
-      "02"
+      "02",
+      "03"
     ],
     "pending": [
-      "owner browser feedback on corrected entrance"
+      "ticket03 checks/review/publication",
+      "owner keyboard form feedback"
     ],
-    "recommendedNextTicket": "03",
-    "publishedWorkflow": "49678028182"
+    "recommendedNextTicket": "04",
+    "ownerApprovedTickets": [
+      "02"
+    ]
   }
 }

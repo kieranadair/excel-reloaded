@@ -102,8 +102,10 @@ use-shared-results.ts keep optional network work outside gameplay timing.
 Leaderboard.tsx renders the full-page Hall of Fame, keyboard retry and row
 highlight. session.ts owns home selection and origin-aware Esc return.
 Top100Qualification.tsx owns the celebration/naming handoff to that page;
-game/top100-flow.ts gates the celebration. Mandatory naming remains until the
-keyboard publication ticket. audio.ts has no preference or persistence layer. SQLite request tests use the
+game/top100-flow.ts owns celebration, field navigation/country matching,
+fresh-key gates and request-generation recovery. Initials moderation is shared
+in src/shared/initials.ts. Accepted token records hold unpublished candidates;
+publication/rank/prune/snapshot execute in one D1 batch. No new migration. audio.ts has no preference or persistence layer. SQLite request tests use the
 production SQL without a remote database. No raw keys enter the submission.
 Default RESULTS_ENABLED false: guide05 creates/binds the actual database and
 secret before activation. Never invent resource IDs or enable paid fallback.

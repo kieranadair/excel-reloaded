@@ -38,7 +38,7 @@ export function Leaderboard({ client, snapshot, highlightId }: { client: Client;
 }
 
 function Entry({ entry, rank, highlighted }: { entry: BoardEntry; rank: number; highlighted: boolean }) {
-  return <li className={highlighted ? 'board-new-entry' : undefined} aria-current={highlighted ? 'true' : undefined}><span className="board-rank">{rank}</span><strong>{entry.initials ?? '---'}</strong><span className="board-country" title={entry.country ? countries.of(entry.country) : 'Anonymous'}>{entry.country ?? '—'}</span><b>{entry.score.toLocaleString('en-US')}</b></li>;
+  return <li className={highlighted ? 'board-new-entry' : undefined} aria-current={highlighted ? 'true' : undefined}><span className="board-rank">{rank}</span><strong>{entry.initials}</strong><span className="board-country" title={countries.of(entry.country)}>{entry.country}</span><b>{entry.score.toLocaleString('en-US')}</b></li>;
 }
 
 export function SharedResult({ receipt, status }: { receipt: AcceptedResult | null; status: string }) {

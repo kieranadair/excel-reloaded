@@ -5,7 +5,8 @@ Ticket01 implements home, branding, always-on audio and Hall of Fame page/
 Esc return. Ticket02 adds fixed-tagline entrances and Officer K1:D6. Owner correction:
 entrance now fades the selected card, moves the avatar to screen centre for
 a signature/line, then starts the full countdown. Sidebar flight is rejected.
-Naming/publication and friend-only flow remain pending.
+Ticket03 implements optional keyboard naming and atomic named publication.
+Friend-only flow remains pending.
 
 Context
 The approved visual game is strong; click-oriented secondary flows, repeated
@@ -46,3 +47,10 @@ anonymous acceptance; hiding blank rows only in UI is insufficient. Room
 protocol/persisted-state compatibility needs deliberate handling. Temporary
 rematch tally preserves rivalry without extra setup or database history.
 No new service provisioning, paid fallback or data rollback is authorized.
+
+Publication implementation: accepted token rows hold bounded candidates;
+anonymous summaries are written at acceptance. Name publication rechecks
+rank, token expiry/cohort/moderation and atomically inserts, prunes and reads
+the named board. First published identity is immutable; matching retries are
+idempotent, conflicting retries explain the conflict. Legacy unnamed rows
+are filtered and removed by bounded cleanup. No migration or new table.

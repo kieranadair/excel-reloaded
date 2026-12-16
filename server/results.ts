@@ -4,7 +4,7 @@ import { CONTENT_VERSION, SCORING_VERSION } from '../src/game/round-config';
 import { RESULTS_BODY_LIMIT, RESULTS_COHORT, RESULTS_DURATION_MS, type AcceptedResult, type BoardEntry } from '../src/shared/results-contract';
 import { isCountryCode } from '../src/shared/countries';
 import { digest, randomToken, signature, validSignature } from './crypto';
-import { normalizeInitials } from './initials';
+import { normalizeInitials } from '../src/shared/initials';
 import { resultsLimits, type ResultsEnv } from './env';
 import { validateRound } from './validate-round';
 
@@ -17,6 +17,9 @@ interface TokenRow {
 class HttpError extends Error {
   constructor(readonly status: number, message: string) { super(message); }
 }
+const higherRankedNames = `SELECT COUNT(*) FROM leaderboard b WHERE b.cohort=? AND b.initials IS NOT NULL AND b.country IS NOT NULL
+  AND (b.score>candidate.score OR (b.score=candidate.score AND (b.accepted_at<candidate.accepted_at
+  OR (b.accepted_at=candidate.accepted_at AND b.id<candidate.result_id))))`;
 const dayMs = 86_400_000;
 const json = (body: unknown, status = 200, cache = 'no-store') => Response.json(body, { status, headers: { 'Cache-Control': cache, 'X-Content-Type-Options': 'nosniff' } });
 
@@ -53,7 +56,7 @@ function reserve(db: Database, key: string, limit: number, expiresAt: number, no
 
 function cleanupStatements(db: Database, now: number) {
   return [
-    db.prepare('DELETE FROM leaderboard WHERE id IN(SELECT id FROM leaderboard WHERE cohort<>? LIMIT ?)').bind(RESULTS_COHORT, resultsLimits.cleanupBatch),
+    db.prepare('DELETE FROM leaderboard WHERE id IN(SELECT id FROM leaderboard WHERE cohort<>? OR initials IS NULL OR country IS NULL LIMIT ?)').bind(RESULTS_COHORT, resultsLimits.cleanupBatch),
     db.prepare('DELETE FROM result_tokens WHERE token_hash IN(SELECT token_hash FROM result_tokens WHERE expires_at<? LIMIT ?)').bind(now, resultsLimits.cleanupBatch),
     db.prepare('DELETE FROM removed_results WHERE id IN(SELECT id FROM removed_results WHERE removed_at<? LIMIT ?)').bind(now - resultsLimits.replayLifetimeMs, resultsLimits.cleanupBatch),
     db.prepare('DELETE FROM rate_windows WHERE key IN(SELECT key FROM rate_windows WHERE expires_at<? LIMIT ?)').bind(now, resultsLimits.cleanupBatch),
@@ -114,12 +117,8 @@ async function submitRound(db: Database, secret: string, value: Record<string, u
     db.prepare(`INSERT INTO round_summaries(id,cohort,accepted_at,score,completions,clean_completions,errors,timeouts,best_streak,categories)
       SELECT ?,?,?,?,?,?,?,?,?,? WHERE ${owns}`)
       .bind(token.result_id, RESULTS_COHORT, now, summary.score, summary.completions, summary.cleanCompletions, summary.errors, summary.timeouts, summary.bestStreak, JSON.stringify(summary.categories), tokenHash, nonce),
-    db.prepare(`INSERT INTO leaderboard(id,cohort,accepted_at,score) SELECT ?,?,?,? WHERE ${owns}`)
-      .bind(token.result_id, RESULTS_COHORT, now, summary.score, tokenHash, nonce),
-    db.prepare(`DELETE FROM leaderboard WHERE id IN(SELECT id FROM leaderboard WHERE cohort=? ORDER BY score DESC,accepted_at,id LIMIT -1 OFFSET 100)`)
-      .bind(RESULTS_COHORT),
-    db.prepare(`UPDATE result_tokens SET qualified=EXISTS(SELECT 1 FROM leaderboard WHERE id=?) WHERE token_hash=? AND submission_nonce=?`)
-      .bind(token.result_id, tokenHash, nonce),
+    db.prepare(`UPDATE result_tokens AS candidate SET qualified=((${higherRankedNames})<100) WHERE token_hash=? AND submission_nonce=?`)
+      .bind(RESULTS_COHORT, tokenHash, nonce),
   ]);
   const accepted = await db.prepare('SELECT * FROM result_tokens WHERE token_hash=?').bind(tokenHash).first<TokenRow>();
   if (!accepted || accepted.accepted_at === null) throw new HttpError(503, 'Shared capacity reached. Your result remains local.');
@@ -127,8 +126,12 @@ async function submitRound(db: Database, secret: string, value: Record<string, u
   return json(await acceptedResponse(accepted, secret));
 }
 
+function leaderboardQuery(db: Database) {
+  return db.prepare('SELECT id,score,accepted_at AS acceptedAt,initials,country FROM leaderboard WHERE cohort=? AND initials IS NOT NULL AND country IS NOT NULL ORDER BY score DESC,accepted_at,id LIMIT 100').bind(RESULTS_COHORT);
+}
+
 async function readLeaderboard(db: Database, now: number) {
-  const rows = await db.prepare('SELECT id,score,accepted_at AS acceptedAt,initials,country FROM leaderboard WHERE cohort=? ORDER BY score DESC,accepted_at,id LIMIT 100').bind(RESULTS_COHORT).all<BoardEntry>();
+  const rows = await leaderboardQuery(db).all<BoardEntry>();
   return { entries: rows.results, cohort: RESULTS_COHORT, updatedAt: now };
 }
 
@@ -140,10 +143,22 @@ async function nameResult(db: Database, secret: string, id: string, value: Recor
   if (!attempt.meta.changes) throw new HttpError(429, 'Naming limit reached');
   const initials = normalizeInitials(value.initials);
   if (!initials || !isCountryCode(value.country)) throw new HttpError(400, 'Choose three permitted letters and a country from the list');
-  const updated = await db.prepare('UPDATE leaderboard SET initials=?,country=? WHERE id=?').bind(initials, value.country, id).run();
-  if (!updated.meta.changes) throw new HttpError(410, 'Entry is no longer in the top 100');
-  const board = await readLeaderboard(db, now);
-  if (!board.entries.some(entry => entry.id === id)) throw new HttpError(410, 'Entry is no longer in the top 100');
+  const publication = await db.batch<BoardEntry>([
+    db.prepare('DELETE FROM leaderboard WHERE id IN(SELECT id FROM leaderboard WHERE initials IS NULL OR country IS NULL LIMIT ?)').bind(resultsLimits.cleanupBatch),
+    db.prepare(`INSERT INTO leaderboard(id,cohort,accepted_at,score,initials,country)
+      SELECT candidate.result_id,summary.cohort,candidate.accepted_at,candidate.score,?,?
+      FROM result_tokens candidate JOIN round_summaries summary ON summary.id=candidate.result_id
+      WHERE candidate.result_id=? AND candidate.removed=0 AND candidate.qualified=1
+      AND candidate.accepted_at>=? AND candidate.expires_at>=? AND summary.cohort=? AND (${higherRankedNames})<100
+      ON CONFLICT(id) DO NOTHING`)
+      .bind(initials, value.country, id, now - resultsLimits.nameLifetimeMs, now, RESULTS_COHORT, RESULTS_COHORT),
+    db.prepare(`DELETE FROM leaderboard WHERE id IN(SELECT id FROM leaderboard WHERE cohort=? AND initials IS NOT NULL AND country IS NOT NULL ORDER BY score DESC,accepted_at,id LIMIT -1 OFFSET 100)`).bind(RESULTS_COHORT),
+    leaderboardQuery(db),
+  ]);
+  const board = { entries: publication[3].results, cohort: RESULTS_COHORT, updatedAt: now };
+  const entry = board.entries.find(entry => entry.id === id);
+  if (!entry) throw new HttpError(410, 'Entry is no longer in the top 100');
+  if (entry.initials !== initials || entry.country !== value.country) throw new HttpError(409, 'This score is already published with another name. Return to results.');
   return json({ id, initials, country: value.country, ...board });
 }
 
