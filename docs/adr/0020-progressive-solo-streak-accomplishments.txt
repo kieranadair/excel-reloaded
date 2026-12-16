@@ -1,6 +1,6 @@
 Progressive solo streak accomplishments
 
-Status: Implemented in flow-refinement12; owner verification pending.
+Status: Implemented, published and owner-approved.
 
 Context
 The owner finds repeatable five-clean solo bonuses too easy. Rewards should

@@ -1,0 +1,37 @@
+{
+  "scope": "Completed keyboard flow and solo reward round",
+  "ownerApproval": "All approved do a /retro",
+  "worked": [
+    "Focused reducer/request tests caught changed reward expectations and client/server disagreement.",
+    "Shared reward progression preserves server agreement while battle opts into fixed groups.",
+    "Results polish stayed local to existing components/styles; no browser automation or cosmetic mirror tests."
+  ],
+  "candidates": [
+    {
+      "priority": 1,
+      "category": "Communication",
+      "evidence": "Cumulative completion totals confused the discussion of visible group targets; latest clarification also replaced doubling with50k increments.",
+      "proposal": "Describe rule changes using the exact visible counter transitions and a miss example. State group requirements and reward amounts separately.",
+      "status": "Recommendation; existing confirmed rules already captured in ADR0020."
+    },
+    {
+      "priority": 2,
+      "category": "Tool economy",
+      "evidence": "The owner disliked async question popups; full local release checks plus full CI were repeated even for two CSS margins.",
+      "proposal": "Use conversational pauses for clarification (already saved). Consider focused local checks plus the mandatory CI full check for presentation-only changes.",
+      "status": "Chat preference recorded; verification-policy change not implemented."
+    },
+    {
+      "priority": 3,
+      "category": "Navigation",
+      "evidence": "Completion/approval were duplicated across checkpoint, tracker, release and ticket evidence; older pending/queued notes drifted.",
+      "proposal": "Keep checkpoint as a short pointer, acceptance canonical in release/evidence, and purge completed trackers after capture.",
+      "status": "Applied existing closeout workflow; no new guardrail or automation needed."
+    }
+  ],
+  "checksReviewed": {
+    "guardrails": "Existing pre-commit hygiene and CI npm run check are wired and passing.",
+    "newAutomation": "None recommended for arithmetic intent, cosmetic spacing or conversation preference; existing behavioral tests cover implemented rules."
+  },
+  "verification": "Documentation-only retrospective; no new runtime/browser/live service checks."
+}

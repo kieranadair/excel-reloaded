@@ -1,6 +1,6 @@
 Keyboard-only arcade flow and friend-only battle sessions
 
-Status: Accepted; implementation staged through flow-refinement tickets.
+Status: Implemented, published and owner-approved.
 Ticket01 implements home, branding, always-on audio and Hall of Fame page/
 Esc return. Ticket02 adds fixed-tagline entrances and Officer K1:D6. Owner correction:
 entrance now fades the selected card, moves the avatar to screen centre for
@@ -41,7 +41,7 @@ battle, not an invented series. Reconnect grace and service-failure honesty stay
 Supersedes audio-preference/control portions of ADR0001/0004, healthy mandatory
 naming/Enter board close in ADR0010, and CPU/best-of/series-forfeit/30minute
 unused invitation policies in ADR0014/0018. Other authority, retention, Free
-limits, combat and spectacle decisions remain. Spec .scratch/flow-refinement.
+limits, combat and spectacle decisions remain. Archived spec: Git a462f33:.scratch/flow-refinement/spec.md.
 
 Consequences
 Keyboard stage focus/readiness must be explicit. Publication is separate from
