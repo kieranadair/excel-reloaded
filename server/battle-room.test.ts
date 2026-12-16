@@ -15,7 +15,7 @@ it('gives exactly two private seats the same explicit schedule and starts only a
   expect(left.phase).toBe('countdown');
   expect(left.prompts).toEqual(right.prompts);
   expect(left.prompts).toHaveLength(32);
-  expect(left.startAt).toBe(5200);
+  expect(left.startAt).toBe(8600);
   expect(JSON.stringify(left)).not.toContain('capability');
   expect(joinFriendRoom(createFriendRoom(0, 1, 'host'), 180_000, 'late')).toBeNull();
 });
@@ -27,18 +27,18 @@ it('accepts sequenced progress once, rejects impossible claims, and repairs cloc
   room = roomMessage(room, 0, ready(1), 2).room;
   room = roomMessage(room, 1, ready(1), 3).room;
   const claim = { type: 'complete', sequence: 2, version: FRIEND_PROTOCOL_VERSION, battleId: 0, index: 0, promptId: room.battle!.players[0].prompt.id };
-  expect(roomMessage(room, 0, claim, 3004).accepted).toBe(false);
-  const accepted = roomMessage(room, 0, claim, 3203);
+  expect(roomMessage(room, 0, claim, 6404).accepted).toBe(false);
+  const accepted = roomMessage(room, 0, claim, 6603);
   expect(accepted.accepted).toBe(true);
   room = accepted.room;
   expect(room.battle!.health).toEqual([1000, 980]);
   expect(room.battle!.players[1].completions).toBe(0);
-  expect(roomMessage(room, 0, claim, 3204).accepted).toBe(false);
-  expect(roomMessage(room, 0, { ...claim, sequence: 4 }, 3204).accepted).toBe(false);
-  expect(roomMessage(room, 1, { ...claim, version: 'obsolete' }, 3204).accepted).toBe(false);
-  expect(roomMessage(room, 1, { ...claim, damage: 1000 }, 3204).accepted).toBe(false);
+  expect(roomMessage(room, 0, claim, 6604).accepted).toBe(false);
+  expect(roomMessage(room, 0, { ...claim, sequence: 4 }, 6604).accepted).toBe(false);
+  expect(roomMessage(room, 1, { ...claim, version: 'obsolete' }, 6604).accepted).toBe(false);
+  expect(roomMessage(room, 1, { ...claim, damage: 1000 }, 6604).accepted).toBe(false);
   const restored = restoreFriendRoom(JSON.parse(JSON.stringify(room)));
-  const advanced = advanceFriendRoom(restored!, 4403);
+  const advanced = advanceFriendRoom(restored!, 7803);
   expect(advanced.battle!.health).toEqual([1000, 980]);
   expect(advanced.battle!.players[0].prompt.id).not.toBe(claim.promptId);
   expect(roomSnapshot(advanced, 0).acknowledged).toBe(2);
@@ -64,21 +64,21 @@ it('resolves equal server-time lethal claims as a draw and a later timestamp as 
   const setup = () => {
     let room = joinFriendRoom(createFriendRoom(0, 81, 'host'), 1, 'guest')!;
     for (const side of [0, 1] as const) room = roomMessage(room, side, { type: 'ready', sequence: 1, version: FRIEND_PROTOCOL_VERSION, battleId: 0, characterId: 'max-cells' }, 2).room;
-    room = advanceFriendRoom(room, 3202);
+    room = advanceFriendRoom(room, 6602);
     room.battle!.health = [20, 20];
     return room;
   };
   const complete = (room: ReturnType<typeof setup>, side: 0 | 1, at: number) => roomMessage(room, side, { type: 'complete', sequence: 2, version: FRIEND_PROTOCOL_VERSION, battleId: 0, index: 0, promptId: room.battle!.players[side].prompt.id }, at);
   for (const order of [[0, 1], [1, 0]] as const) {
     let room = setup();
-    room = complete(room, order[0], 3302).room;
-    room = complete(room, order[1], 3302).room;
-    const draw = advanceFriendRoom(room, 3303);
+    room = complete(room, order[0], 6702).room;
+    room = complete(room, order[1], 6702).room;
+    const draw = advanceFriendRoom(room, 6703);
     expect(draw.battle!.outcome).toBe('draw');
     expect(draw.tally.score).toEqual([0, 0]);
   }
-  let room = complete(setup(), 0, 3302).room;
-  const late = complete(room, 1, 3303);
+  let room = complete(setup(), 0, 6702).room;
+  const late = complete(room, 1, 6703);
   expect(late.accepted).toBe(false);
   expect(late.room.battle!.winner).toBe(0);
 });
@@ -162,7 +162,7 @@ it('requires both players between battles and keeps the same seats, characters a
     expect(result.accepted).toBe(true);
     room = result.room;
   };
-  const start = () => { send(0, 'ready'); send(1, 'ready'); at += 3200; room = advanceFriendRoom(room, at); };
+  const start = () => { send(0, 'ready'); send(1, 'ready'); at += 6600; room = advanceFriendRoom(room, at); };
   const win = () => { room.battle!.health[1] = 20; send(0, 'complete'); room = advanceFriendRoom(room, ++at); };
   start(); win();
   expect(room.tally.score).toEqual([1, 0]);
@@ -192,12 +192,12 @@ it('rejects old protocols, best-of claims, format messages and character changes
   expect(restoreFriendRoom({ ...room, protocol: 'legacy' })).toBeNull();
   expect(restoreFriendRoom(JSON.parse(JSON.stringify(room)))?.seats).toEqual(['host', 'guest']);
   for (const side of [0, 1] as const) room = roomMessage(room, side, ready, 2).room;
-  room = advanceFriendRoom(room, 3202);
+  room = advanceFriendRoom(room, 6602);
   room.battle!.health[1] = 20;
-  room = roomMessage(room, 0, { type: 'complete', sequence: 2, version: FRIEND_PROTOCOL_VERSION, battleId: 0, index: 0, promptId: room.battle!.players[0].prompt.id }, 3203).room;
-  room = advanceFriendRoom(room, 3204);
-  expect(roomMessage(room, 0, { ...ready, sequence: 3, characterId: 'robocopy' }, 3205).accepted).toBe(false);
-  expect(roomMessage(room, 0, { ...ready, sequence: 3, type: 'configure' }, 3205).accepted).toBe(false);
+  room = roomMessage(room, 0, { type: 'complete', sequence: 2, version: FRIEND_PROTOCOL_VERSION, battleId: 0, index: 0, promptId: room.battle!.players[0].prompt.id }, 6603).room;
+  room = advanceFriendRoom(room, 6604);
+  expect(roomMessage(room, 0, { ...ready, sequence: 3, characterId: 'robocopy' }, 6605).accepted).toBe(false);
+  expect(roomMessage(room, 0, { ...ready, sequence: 3, type: 'configure' }, 6605).accepted).toBe(false);
   expect(room.tally.score).toEqual([1, 0]);
 });
 
@@ -205,7 +205,7 @@ it('restores the same seat within ten seconds, then freezes a departed friend un
   const { roomConnection, quitFriendRoom } = await import('./battle-room');
   let room = joinFriendRoom(createFriendRoom(0, 81, 'host'), 1, 'guest')!;
   for (const side of [0, 1] as const) room = roomMessage(room, side, { type: 'ready', sequence: 1, version: FRIEND_PROTOCOL_VERSION, battleId: 0, characterId: 'max-cells' }, 2).room;
-  room = roomConnection(room, 1, false, 3202)!;
+  room = roomConnection(room, 1, false, 6602)!;
   room = roomConnection(room, 1, true, 13201)!;
   expect(room.departed).toEqual([false, false]);
   expect(room.seats[1]).toBe('guest');
@@ -342,4 +342,23 @@ it('alarms at the invitation boundary, announces expiry and refuses the retired 
     expect(close).toHaveBeenCalledWith(1001, 'Battle expired');
     expect((await object.fetch(new Request('https://game.example/internal/join', { method: 'POST' }))).status).toBe(410);
   } finally { db.close(); vi.useRealTimers(); }
+});
+
+it('shares default highlights, locks each seat once and reserves entrances before the full countdown', () => {
+  let room = joinFriendRoom(createFriendRoom(0, 81, 'host'), 1, 'guest')!;
+  expect(roomSnapshot(room, 0).characters).toEqual(['max-cells', 'rhea-decksheet']);
+  const message = (type: 'configure' | 'ready', sequence: number, characterId = 'robocopy') => ({ type, sequence, characterId, version: FRIEND_PROTOCOL_VERSION, battleId: 0 });
+  room = roomMessage(room, 1, message('configure', 1), 100).room;
+  expect(roomSnapshot(room, 0).characters).toEqual(['max-cells', 'robocopy']);
+  expect(roomMessage(room, 1, message('configure', 1, 'nia-array'), 110).accepted).toBe(false);
+  room = roomMessage(room, 0, message('ready', 1), 200).room;
+  expect(roomMessage(room, 0, message('configure', 2, 'nia-array'), 210).accepted).toBe(false);
+  expect(roomMessage(room, 0, message('ready', 2), 220).accepted).toBe(false);
+  room = roomMessage(room, 1, message('ready', 2), 1000).room;
+  expect(roomSnapshot(room, 1).characters).toEqual(['robocopy', 'robocopy']);
+  expect(roomSnapshot(room, 1).lockedAt).toEqual([200, 1000]);
+  expect(room.startAt).toBe(7400);
+  expect(advanceFriendRoom(room, 4400).battle!.countdownMs).toBe(3000);
+  expect(advanceFriendRoom(room, 7399).battle!.phase).toBe('countdown');
+  expect(advanceFriendRoom(room, 7400).battle!.phase).toBe('playing');
 });

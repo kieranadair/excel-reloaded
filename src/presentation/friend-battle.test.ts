@@ -7,7 +7,7 @@ import type { FriendMessage } from '../shared/friend-battle';
 it('lights inputs locally, applies only authoritative damage and preserves each seats left-hand perspective', () => {
   let room = joinFriendRoom(createFriendRoom(0, 81, 'host'), 1, 'guest')!;
   for (const side of [0, 1] as const) room = roomMessage(room, side, { type: 'ready', sequence: 1, version: FRIEND_PROTOCOL_VERSION, battleId: 0, characterId: side === 0 ? 'max-cells' : 'robocopy' }, 2).room;
-  room = advanceFriendRoom(room, 3202);
+  room = advanceFriendRoom(room, 6602);
   const sent: FriendMessage[] = [];
   const guest = createFriendChannel(roomSnapshot(room, 1), message => sent.push(message));
   let state = guest.initial;
@@ -19,7 +19,7 @@ it('lights inputs locally, applies only authoritative damage and preserves each 
   expect(state.players[0].completions).toBe(1);
   expect(state.health).toEqual([1000, 1000]);
   expect(sent).toHaveLength(1);
-  room = roomMessage(room, 1, sent[0], 3202).room;
+  room = roomMessage(room, 1, sent[0], 6602).room;
   let received = state;
   guest.subscribe(next => { received = next; });
   guest.receive(roomSnapshot(room, 1));
@@ -34,7 +34,7 @@ it('lights inputs locally, applies only authoritative damage and preserves each 
 it('waits for authoritative prompt boundaries and restores late schedule windows without exposing rival keys', () => {
   let room = joinFriendRoom(createFriendRoom(0, 81, 'host'), 1, 'guest')!;
   for (const side of [0, 1] as const) room = roomMessage(room, side, { type: 'ready', sequence: 1, version: FRIEND_PROTOCOL_VERSION, battleId: 0, characterId: 'max-cells' }, 2).room;
-  room = advanceFriendRoom(room, 3202);
+  room = advanceFriendRoom(room, 6602);
   const channel = createFriendChannel(roomSnapshot(room, 0), () => {});
   const predicted = channel.reduce(channel.initial, { type: 'tick', elapsedMs: 20000 });
   expect(predicted.players[0].timeouts).toBe(0);
@@ -52,7 +52,7 @@ it('keeps pending readiness through older acknowledgement and shares sequence wi
   const setup = createFriendSetup();
   setup.receive(snapshot);
   expect(setup.message(snapshot, 'ready', 'max-cells')).toMatchObject({ sequence: 1 });
-  expect(setup.receive(snapshot)).toEqual({ ready: null });
+  expect(setup.receive(snapshot)).toEqual({ ready: null, characterId: null });
   setup.sent(8);
   expect(setup.quit(snapshot)).toMatchObject({ sequence: 9 });
   setup.reset({ ...snapshot, acknowledged: 5 });
@@ -62,7 +62,7 @@ it('keeps pending readiness through older acknowledgement and shares sequence wi
 it('discards unacknowledged inputs and held chords when rebuilding from an authoritative reconnect snapshot', () => {
   let room = joinFriendRoom(createFriendRoom(0, 81, 'host'), 1, 'guest')!;
   for (const side of [0, 1] as const) room = roomMessage(room, side, { type: 'ready', sequence: 1, version: FRIEND_PROTOCOL_VERSION, battleId: 0, characterId: 'max-cells' }, 2).room;
-  room = advanceFriendRoom(room, 3202);
+  room = advanceFriendRoom(room, 6602);
   const old = createFriendChannel(roomSnapshot(room, 0), () => {});
   old.reduce(old.initial, { type: 'keyDown', code: 'ControlLeft' });
   const sent: FriendMessage[] = [];
@@ -149,4 +149,21 @@ it('handles authoritative unused-invitation expiry separately from service failu
     expect(open).toHaveBeenCalledOnce();
     expect(connection.send({ type: 'quit', sequence: 1, version: FRIEND_PROTOCOL_VERSION, battleId: 0 })).toBe(false);
   } finally { connection.close(); vi.useRealTimers(); }
+});
+
+it('retains pending highlights until acknowledged and restores a locked seat without resending actions', async () => {
+  const { createFriendSetup } = await import('./friend-battle');
+  let room = joinFriendRoom(createFriendRoom(0, 81, 'host'), 1, 'guest')!;
+  const setup = createFriendSetup();
+  const before = roomSnapshot(room, 1);
+  expect(setup.receive(before).characterId).toBe('rhea-decksheet');
+  const pick = setup.message(before, 'configure', 'nia-array');
+  expect(setup.receive(before).characterId).toBeNull();
+  room = roomMessage(room, 1, pick, 100).room;
+  expect(setup.receive(roomSnapshot(room, 1))).toEqual({ ready: false, characterId: 'nia-array' });
+  room = roomMessage(room, 1, setup.message(roomSnapshot(room, 1), 'ready', 'nia-array'), 300).room;
+  const restored = JSON.parse(JSON.stringify(roomSnapshot(room, 1, 4000)));
+  setup.reset(restored);
+  expect(setup.receive(restored)).toEqual({ ready: true, characterId: 'nia-array' });
+  expect(restored.lockedAt).toEqual([null, 300]);
 });

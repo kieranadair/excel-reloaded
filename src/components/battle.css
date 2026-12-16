@@ -125,3 +125,17 @@
 .friend-waiting { gap: 20px; }
 .friend-invitation-clock { color: #f4ff00; font: 1000 clamp(56px, 6vw, 92px)/1 monospace; text-shadow: 0 0 24px #f4ff0066; }
 .friend-copy-status { min-height: 1.4em; color: #70fff2; }
+
+.friend-selection { padding-top: 330px; justify-content: flex-start; }
+.friend-selection .selection-title { font-size: clamp(28px, 3vw, 44px); margin: 6px; }
+.friend-selection .character-option { padding: 6px; grid-template-rows: 100px minmax(0,1fr); }
+.friend-selection .character-option .avatar-zone { height: 100px; min-height: 0; }
+.friend-selection .character-option .avatar-actor, .friend-selection .character-option .avatar-figure { width: 72px; height: 100px; }
+.friend-selection .character-option h2 { font-size: 15px; }
+.friend-selection .character-options { max-width: 1150px; grid-auto-rows: 130px; }
+.friend-selection .character-option.rival-selected { outline: 3px solid var(--cyan); outline-offset: 5px; }
+.friend-selection .character-option.selected.rival-selected { box-shadow: inset 0 0 0 3px var(--acid), 0 0 22px #69fbff66; }
+.friend-selection-locked { visibility: hidden; }
+.friend-ready-status { min-height: 75px; color: var(--acid); font-weight: bold; text-align: center; }
+.friend-ready-status > strong { display: inline-block; padding: 12px 30px; background: var(--acid); color: #080d20; font: 1000 32px Arial,sans-serif; }
+.friend-ready-status p { color: var(--cyan); }

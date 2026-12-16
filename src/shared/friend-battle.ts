@@ -4,7 +4,7 @@ import type { BattleState, BattleSide } from '../game/battle';
 import type { GamePrompt } from '../game/types';
 import type { CharacterId } from '../presentation/character';
 
-export const FRIEND_PROTOCOL_VERSION = `friend-2:${BATTLE_SCHEDULE_VERSION}`;
+export const FRIEND_PROTOCOL_VERSION = `friend-3:${BATTLE_SCHEDULE_VERSION}`;
 
 export type FriendMessage =
   | ({ type: 'ready' } | { type: 'configure' }) & { sequence: number; version: string; battleId: number; characterId: CharacterId }
@@ -18,6 +18,7 @@ export interface FriendSnapshot {
   phase: 'waiting' | 'countdown' | 'playing' | 'finished' | 'expired';
   side: BattleSide; acknowledged: number;
   characters: [CharacterId | null, CharacterId | null];
+  lockedAt: [number | null, number | null];
   ready: [boolean, boolean]; joined: boolean;
   version: string; firstPrompt: number; prompts: GamePrompt[];
   battle: Omit<BattleState, 'promptAt'> | null;

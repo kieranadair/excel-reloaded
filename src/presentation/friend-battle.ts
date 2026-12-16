@@ -85,7 +85,7 @@ export function createFriendSetup() {
     receive(snapshot: FriendSnapshot) {
       sequence = Math.max(sequence, snapshot.acknowledged);
       const acknowledged = snapshot.acknowledged >= pending;
-      return { ready: acknowledged ? snapshot.ready[snapshot.side] : null };
+      return { ready: acknowledged ? snapshot.ready[snapshot.side] : null, characterId: acknowledged ? snapshot.characters[snapshot.side] : null };
     },
     message(snapshot: FriendSnapshot, type: 'ready' | 'configure', characterId: CharacterId): FriendMessage {
       sequence = Math.max(sequence, snapshot.acknowledged) + 1;
