@@ -1,7 +1,7 @@
 # Flow refinement implementation queue
 
 Status: ready-for-agent
-Completion:01–05 implemented, reviewed and published;02/03 owner-approved
+Completion:01–06 implemented, reviewed and published;02/03/05 owner-approved
 User acceptance: Original nine-ticket breakdown approved; tickets10–13 are owner-requested follow-ups. No prototype phase.
 
 Parent: [Production spec](spec.md). Work only tickets whose blockers have recorded completion.
@@ -22,9 +22,9 @@ Parent: [Production spec](spec.md). Work only tickets whose blockers have record
 | [12 — Progressive solo streak rewards](issues/12-progressive-solo-streak-rewards.md) | None; queued scoring change |
 | [13 — Results spacing](issues/13-results-spacing.md) | None; queued follow-up |
 
-Tickets01–05 implemented, independently reviewed and published.
-Owner approved02 correction and03 keyboard form. Tickets10–13 are noted for later;12 changes solo reward rules (ADR0020).
-Next frontier: **06, 08, 09** (10–13 queued). Recommended next ticket: **06**.
+Tickets01–06 implemented, independently reviewed and published.
+Owner approved02 correction,03 keyboard form and05 friend-only tally. Tickets10–13 are noted for later;12 changes solo reward rules (ADR0020).
+Next frontier: **07, 08, 09** (10–13 queued). Recommended next ticket: **07**.
 
 Each ticket includes its own focused verification. After all tickets land, run the established integrated release checks and obtain concise owner feedback. Browser checks remain owner-owned. Do not claim new acceptance or publication from ticket completion alone.
 

@@ -4,9 +4,9 @@
 
 **Blocked by:** 05: Friend-only battles and running tally.
 
-Status: ready-for-agent
+Status: ready-for-human
 Type: feature
-Completion: Implemented; independent review/publication pending
+Completion: Implemented, independently reviewed and published
 User acceptance: Breakdown approved; owner check pending
 
 ## Acceptance criteria
@@ -44,3 +44,8 @@ old transport callbacks are bounded by the current attempt/component lifetime.
 23 focused room/request/connection/setup tests pass; full273 tests, assets,
 tools, TypeScript, both builds and offline audits pass. No agent browser or
 live service checks. Independent review/publication follows.
+
+Independent spec/standards reviews againste9cedef througha30088b found0issues.
+Published sourcea30088b: workflow49713031699 check/deploy/publish succeeded.
+Evidence: docs/evidence/flow-refinement.json ticket06. Owner check pending.
+Next recommended ticket07. No configuration action required.

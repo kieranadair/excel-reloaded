@@ -5,9 +5,10 @@
     "02",
     "03",
     "04",
-    "05"
+    "05",
+    "06"
   ],
-  "latestTicket": "05",
+  "latestTicket": "06",
   "tickets": {
     "01": {
       "sourceCommit": "5e496c589679dbbc07b9a7dab7fbbdf53704ec60",
@@ -219,6 +220,42 @@
         "scope": "Ticket05 friend-only battle/tally",
         "method": "Owner-reported approval"
       }
+    },
+    "06": {
+      "sourceCommit": "a30088b496d7278ff9a41501ee8f5ed22e0b5426",
+      "status": "Implemented, independently reviewed and published; owner check pending",
+      "publishedWorkflow": {
+        "id": "49713031699",
+        "url": "https://github.com/kieranadair/excel-reloaded/actions/runs/49713031699",
+        "check": "success",
+        "deploy": "success",
+        "publishStep": "success",
+        "method": "GitHub plugin workflow/job API"
+      },
+      "automated": {
+        "focusedRoomRequestConnectionSetupTests": 23,
+        "gameTests": 273,
+        "gameTestFiles": 29,
+        "typecheck": "passed",
+        "assets": "passed",
+        "publishingTools": "passed",
+        "repositoryHygiene": "passed",
+        "rootAndPrefixBuilds": "passed",
+        "offlineAssetAudits": "passed"
+      },
+      "reviews": {
+        "fixedPoint": "e9cedef7270d250c5c5458dae5188b9caf4c2c89",
+        "reviewedImplementation": "a30088b496d7278ff9a41501ee8f5ed22e0b5426",
+        "specFindings": 0,
+        "standardsFindings": 0
+      },
+      "browserVerification": "Owner check pending; no agent browser/clipboard automation or live service checks.",
+      "ownerCheck": [
+        "C copies from dedicated waiting screen; denied clipboard selects the link for native Ctrl+C",
+        "Second player joins; both see PLAYER 2 HAS JOINED then selection",
+        "No-show offers new invitation or title; expired links cannot join"
+      ],
+      "authority": "Shared server deadline governs join, snapshots and alarms. Unjoined3min; joined idle5min/absolute4h. Expiry broadcast precedes socket retirement/purge; only verified expiry permits a fresh capped attempt. No service polling/binding/schema/plan changes."
     }
   },
   "queuedFollowUps": [

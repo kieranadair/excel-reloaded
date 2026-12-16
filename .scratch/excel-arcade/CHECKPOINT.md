@@ -1,11 +1,11 @@
 # EXCELRELOADED resume
 
-Flow01–05 published; owner approved02/03/05.06 invitation waiting is
-implemented;273 tests/full checks and builds pass. Independent review and
-publication pending this turn. Three-minute server expiry, C copy/native
-fallback, confirmed no-show retry and join announcement; no provider change.
+Flow01–06 implemented, independently reviewed and published. Owner approved
+02/03/05.06 owner check pending: waiting C copy/native fallback, both-seat
+join announcement, no-show recovery. Three-minute server expiry; joined idle
+5min/absolute4h.273 tests/full checks/builds pass. No provider/binding/D1 change.
 
-Next /implement:06 invitation waiting.08/09 also unblocked;07 needs06.
+Next /implement:07 shared character selection.08/09 also unblocked.
 10–13 queued.10: solo speech bubbles/persistent GET ALL5.11: remove results
 move text.13: results spacing (04 feedback).12/ADR0020: future SOLO additional
 clean groups5/10/15/20…;50k bonus then doubles; miss/timeout resets progress
@@ -18,4 +18,4 @@ docs/evidence/flow-refinement.json. WORKING_RULES/DEVELOPMENT/DESCRIPTION,
 GLOSSARY and ADR0019/0020 govern. Owner browser checks only; cheap automation.
 Full-screen laptop/monitor. Supporting docs TXT/JSON; tracker Markdown.
 Workers FREE; retain battle-v1 SQLite bindings on rollback; never roll D1 back.
-No command or implementation is in progress after this release capture.
+No command or implementation remains in progress after release capture.
