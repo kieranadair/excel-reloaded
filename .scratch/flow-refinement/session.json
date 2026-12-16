@@ -61,7 +61,7 @@
     2,
     9
   ],
-  "nextRecommendedTicket": 9,
+  "nextRecommendedTicket": 10,
   "implementation": {
     "completedTickets": [
       "01",
@@ -71,21 +71,22 @@
       "05",
       "06",
       "07",
-      "08"
+      "08",
+      "09"
     ],
     "pending": [
-      "owner08 visual check",
-      "owner06 entry hotfix recheck",
-      "implementation09\u201313"
+      "implementation10\u201313",
+      "owner06 historical hotfix recheck"
     ],
-    "recommendedNextTicket": "09",
+    "recommendedNextTicket": "10",
     "ownerApprovedTickets": [
       "02",
       "03",
       "05",
-      "07"
+      "07",
+      "08"
     ],
-    "publishedWorkflow": "49723244353"
+    "publishedWorkflow": "49726071784"
   },
   "followUpTickets": [
     "10",

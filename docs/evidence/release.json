@@ -4,17 +4,17 @@
   "audience": "public",
   "status": "published",
   "published_at": "2026-12-16",
-  "game_source_commit": "a4a236b3a304595a045c73d889bf7e3d0048a401",
+  "game_source_commit": "6c931075dce19600e81c2d4a6c3e1348498149e1",
   "github_repository": "https://github.com/kieranadair/excel-reloaded",
-  "checked_workflow_run_id": "49723244353",
-  "checked_workflow_run_url": "https://github.com/kieranadair/excel-reloaded/actions/runs/49723244353",
+  "checked_workflow_run_id": "49726071784",
+  "checked_workflow_run_url": "https://github.com/kieranadair/excel-reloaded/actions/runs/49726071784",
   "workflow_verification": {
     "conclusion": "success",
     "deploy_job": "success",
     "publish_step": "success",
     "method": "GitHub plugin workflow/job API"
   },
-  "currentVersionAcceptance": "Ticket08 battle dialogue and expressive results published; owner visual check pending. Ticket07 remains owner approved. 280 tests/full offline checks and CI check/deploy passed; no agent browser/live service checks.",
+  "currentVersionAcceptance": "Ticket09 browser-reserved worksheet navigation removed and published. Ticket08 owner approved. 280tests/full checks and both reviews passed; no agent browser/native checks. Existing score cleanup unchanged per owner; no wipe performed.",
   "acceptance": {
     "date": "2026-12-14",
     "quote": "All checks pass",
@@ -63,11 +63,12 @@
       "02",
       "03",
       "05",
-      "07"
+      "07",
+      "08"
     ],
-    "latestTicket": "07",
-    "quote": "Approved checkpoint and I\u2019ll compact you",
-    "scope": "Ticket07 shared selection and roster/spacing correction",
+    "latestTicket": "08",
+    "quote": "Approved /implement",
+    "scope": "Ticket08 battle dialogue and expressive results",
     "method": "Owner-reported approval; no agent browser checks",
     "previousApproval": {
       "latestTicket": "03",

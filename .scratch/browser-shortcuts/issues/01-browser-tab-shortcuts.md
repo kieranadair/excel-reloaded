@@ -2,7 +2,7 @@
 
 Status: ready-for-human
 Type: bug
-Completion: implemented by flow-refinement09; full checks/review/publication pending
+Completion: implemented, reviewed and published through flow-refinement09
 Blockers: none; included in .scratch/flow-refinement/spec.md
 
 ## Report
@@ -28,7 +28,7 @@ Keep scoring/content compatibility in mind if changing the catalogue.
 
 Originally parked during the completed battle-effect cleanup. Owner has now
 reactivated it in the keyboard-only flow refinement specification. That earlier
-cleanup remains complete; no challenge runtime changes have yet been made.
+cleanup remains complete; the separate challenge fix is resolved below.
 
 ## Resolution
 

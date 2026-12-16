@@ -6,7 +6,7 @@
 
 Status: ready-for-human
 Type: bug
-Completion: Implemented; full checks/review/publication pending
+Completion: Implemented, independently reviewed and published
 User acceptance: Breakdown approved; implementation review pending
 
 ## Acceptance criteria
@@ -41,3 +41,7 @@ retain existing version separation and population-building behavior.
 
 Focused100 tests and typecheck passed. Catalogue absence/count assertions
 failed before removal and passed after. No agent browser/native checks.
+
+Full check:280tests/31files, assets/tools/typecheck/root+prefix audits passed.
+Spec/standards reviews:0 findings each. Source 6c931075dce19600e81c2d4a6c3e1348498149e1
+published via workflow 49726071784; check/deploy/publish step success.

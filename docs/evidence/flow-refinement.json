@@ -8,9 +8,10 @@
     "05",
     "06",
     "07",
-    "08"
+    "08",
+    "09"
   ],
-  "latestTicket": "08",
+  "latestTicket": "09",
   "tickets": {
     "01": {
       "sourceCommit": "5e496c589679dbbc07b9a7dab7fbbdf53704ec60",
@@ -378,6 +379,35 @@
         "quote": "Approved /implement",
         "scope": "Ticket08 battle dialogue/results",
         "method": "Owner-reported approval; no agent browser checks"
+      }
+    },
+    "09": {
+      "status": "Implemented, independently reviewed and published",
+      "sourceCommit": "6c931075dce19600e81c2d4a6c3e1348498149e1",
+      "automated": {
+        "focusedTests": 100,
+        "battleFixtureChecks": 25,
+        "gameTests": 280,
+        "gameTestFiles": 31,
+        "fullCheck": "passed",
+        "typecheck": "passed",
+        "redGreen": "Catalogue count/absence assertions failed before removal and passed afterward. Two seed81 battle fixture expectations updated for ordered prompt30damage; authority unchanged."
+      },
+      "reviews": {
+        "fixedPoint": "8cdfe1a4660c94d9abb28b9cee99e9d68f963e62",
+        "specFindings": 0,
+        "standardsFindings": 0
+      },
+      "resolution": "Removed worksheet-navigation entry, next/previous scenarios and authored sheets, run mapping and headline. Catalogue54entries/39shortcuts/27shortcut families. finance-54-v1 propagates result cohorts/validation and battle schedule/wire compatibility. Scoring/input/authority unchanged. Parked report absorbed.",
+      "ownerOverride": "Older shared scores are test data to wipe later. Existing cleanup unchanged; no preservation/migration machinery and no database wipe.",
+      "browserVerification": "No agent browser/native checks. Removal uses owner-reported Chrome/Edge conflict; no interception reliability claim.",
+      "publishedWorkflow": {
+        "id": "49726071784",
+        "url": "https://github.com/kieranadair/excel-reloaded/actions/runs/49726071784",
+        "check": "success",
+        "deploy": "success",
+        "publishStep": "success",
+        "method": "GitHub plugin workflow/job API"
       }
     }
   },
