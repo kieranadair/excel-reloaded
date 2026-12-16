@@ -1,8 +1,9 @@
 # EXCELRELOADED resume
 
 Flow01–06 implemented, independently reviewed and published. Owner approved
-02/03/05.06 owner check pending: waiting C copy/native fallback, both-seat
-join announcement, no-show recovery. Three-minute server expiry; joined idle
+02/03/05.06 owner reported black screen on battle entry. Reproduced with component
+static render: unbound performance.now initializer. Arrow-call fix/regression
+test pass; hotfix full checks, review and publication in progress. Three-minute server expiry; joined idle
 5min/absolute4h.273 tests/full checks/builds pass. No provider/binding/D1 change.
 
 Next /implement:07 shared character selection.08/09 also unblocked.

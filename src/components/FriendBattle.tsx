@@ -29,7 +29,7 @@ function FriendRoomSession({ invitation, onRenew, ...props }: Props & { onRenew(
   const [invitationDeadline, setInvitationDeadline] = useState<number | null>(null);
   const [joinedAt, setJoinedAt] = useState<number | null>(null);
   const joinedUntil = useRef(0);
-  const [now, setNow] = useState(performance.now);
+  const [now, setNow] = useState(() => performance.now());
 
   useEffect(() => {
     if (expired || snapshot?.joined && joinedAt !== null && performance.now() >= joinedAt + 1200) return;

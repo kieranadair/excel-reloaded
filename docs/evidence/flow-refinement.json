@@ -249,13 +249,20 @@
         "specFindings": 0,
         "standardsFindings": 0
       },
-      "browserVerification": "Owner check pending; no agent browser/clipboard automation or live service checks.",
+      "browserVerification": "Owner reports black screen entering Battle Mode; hotfix in progress. No agent browser checks.",
       "ownerCheck": [
         "C copies from dedicated waiting screen; denied clipboard selects the link for native Ctrl+C",
         "Second player joins; both see PLAYER 2 HAS JOINED then selection",
         "No-show offers new invitation or title; expired links cannot join"
       ],
-      "authority": "Shared server deadline governs join, snapshots and alarms. Unjoined3min; joined idle5min/absolute4h. Expiry broadcast precedes socket retirement/purge; only verified expiry permits a fresh capped attempt. No service polling/binding/schema/plan changes."
+      "authority": "Shared server deadline governs join, snapshots and alarms. Unjoined3min; joined idle5min/absolute4h. Expiry broadcast precedes socket retirement/purge; only verified expiry permits a fresh capped attempt. No service polling/binding/schema/plan changes.",
+      "entryCrash": {
+        "ownerReport": "When I open the 2 player mode it sends me to a black screen.",
+        "cause": "Unbound performance.now passed as React lazy initializer throws on first render.",
+        "fix": "Receiver-preserving arrow initializer.",
+        "regression": "Actual FriendBattle static render before effects: red TypeError, green after fix; no DOM/network/browser.",
+        "status": "Fixed locally; full checks/review/publication pending"
+      }
     }
   },
   "queuedFollowUps": [

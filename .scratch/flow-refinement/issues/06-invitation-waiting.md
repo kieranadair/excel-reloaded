@@ -49,3 +49,13 @@ Independent spec/standards reviews againste9cedef througha30088b found0issues.
 Published sourcea30088b: workflow49713031699 check/deploy/publish succeeded.
 Evidence: docs/evidence/flow-refinement.json ticket06. Owner check pending.
 Next recommended ticket07. No configuration action required.
+
+## Owner-reported entry crash
+
+Owner: “When I open the 2 player mode it sends me to a black screen.”
+Reproduced with a cheap actual-component static render, before connection
+side effects: useState(performance.now) throws TypeError because React calls
+that browser method without its Performance receiver. Fixed initializer to
+() => performance.now(). New FriendBattle.test.ts renders the actual waiting
+page without DOM/network effects; red before fix, green after. No browser.
+Hotfix full checks/review/publication in progress;06 is not owner-approved.
