@@ -178,8 +178,9 @@ Basic checks do not prove human play. Performance benchmark charts are live. The
 overall score, formulas, shortcuts and categories played that round. Charts
 use observed fixed-bin distributions, five shaded quintiles and a player
 marker, with metric units and estimated percentile. The panel is always open
-and loads once per results round, including returns from Hall of Fame; retries
-are explicit. B focuses categories (or retry after failure); Esc/Tab returns
+and loads once per results round, including returns from Hall of Fame. Missing
+or unavailable snapshots show a passive Benchmark building message with no
+retry control; the next round fetches again. B focuses available categories; Esc/Tab returns
 to page navigation. Only played categories are available. Each comparison needs
 100 eligible submitted rounds; otherwise Benchmark building. Snapshot reads
 do not scan history; scheduled aggregation refreshes twice daily.

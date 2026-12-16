@@ -11,11 +11,8 @@ const formatValue = (value: number, unit: BenchmarkMetric['unit']) => unit === '
 export function PerformanceBenchmarks({ client, round, roundId, blocked }: { client: Client; round: RoundState; roundId: string; blocked: boolean }) {
   const panel = useRef<HTMLElement>(null);
   const category = useRef<HTMLSelectElement>(null);
-  const retry = useRef<HTMLButtonElement>(null);
-  const loadedAttempt = useRef(-1);
   const [snapshot, setSnapshot] = useState<BenchmarkSnapshot | null>(null);
   const [error, setError] = useState(false);
-  const [attempt, setAttempt] = useState(0);
   const exposures = useMemo(() => benchmarkExposures(round.promptSummaries), [round.promptSummaries]);
   const choices = benchmarkDefinitions.filter(definition => !['score', 'formula', 'shortcut'].includes(definition.id) && exposures[definition.id]?.workMs > 0);
   const [selected, setSelected] = useState('');
@@ -24,17 +21,15 @@ export function PerformanceBenchmarks({ client, round, roundId, blocked }: { cli
     let current = true;
     setError(false);
     setSnapshot(null);
-    const refresh = attempt > 0 && loadedAttempt.current !== attempt;
-    loadedAttempt.current = attempt;
-    void client.benchmarks(roundId, refresh).then(value => { if (current) setSnapshot(value); }).catch(() => { if (current) setError(true); });
+    void client.benchmarks(roundId).then(value => { if (current) setSnapshot(value); }).catch(() => { if (current) setError(true); });
     return () => { current = false; };
-  }, [client, roundId, attempt]);
+  }, [client, roundId]);
   useEffect(() => {
     let held = false;
     const down = (event: KeyboardEvent) => {
       if (event.code !== 'KeyB' || blocked || event.ctrlKey || event.altKey || event.metaKey || event.repeat || event.isComposing || held || document.hidden || !document.hasFocus()) return;
       held = true;
-      const control = error ? retry.current : category.current;
+      const control = category.current;
       if (control) { event.preventDefault(); control.focus(); }
     };
     const up = (event: KeyboardEvent) => { if (event.code === 'KeyB') held = false; };
@@ -54,10 +49,10 @@ export function PerformanceBenchmarks({ client, round, roundId, blocked }: { cli
   const playerValue = (id: string) => id === 'score' ? round.score : exposures[id]?.workMs > 0 ? exposures[id].clean * 60000 / exposures[id].workMs : undefined;
   return <section ref={panel} className="performance-benchmarks" aria-labelledby="benchmarks-title">
     <header className="benchmark-heading"><h2 id="benchmarks-title">PERFORMANCE BENCHMARKS</h2>
-      {(!blocked && (error || (snapshot && choices.length > 0))) && <p>{error ? 'B · Retry options' : 'B · Categories'} · Esc / Tab · Back</p>}
+      {(!blocked && snapshot && choices.length > 0) && <p>B · Categories · Esc / Tab · Back</p>}
     </header>
     <div className="benchmark-panel">
-      {error ? <p role="status">Benchmarks unavailable or updating. <button ref={retry} onKeyDown={controlKey} onClick={() => setAttempt(value => value + 1)} disabled={blocked}>Retry <kbd>Enter</kbd></button></p>
+      {error ? <p role="status"><strong className="benchmark-building">BENCHMARK BUILDING</strong><br />Still compiling results. Comparisons will appear when enough rounds are available.</p>
         : !snapshot ? <p role="status">Loading benchmarks…</p> : <div className="benchmark-grid">
           {['score', 'formula', 'shortcut'].filter(id => id === 'score' || exposures[id]?.workMs > 0).map(id => <Distribution key={id} metric={snapshot.metrics.find(metric => metric.id === id)!} value={playerValue(id)} />)}
           <section className="benchmark-detail">

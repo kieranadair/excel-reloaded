@@ -18,4 +18,3 @@
 .benchmark-detail label { display: grid; gap: 5px; color: var(--cyan); font: 10px monospace; }
 .benchmark-detail select { max-width: 100%; padding: 7px; margin-bottom: 7px; color: white; background: #142136; border: 1px solid #496578; text-transform: uppercase; }
 .benchmark-detail .benchmark-card { border-color: #4ce5d577; }
-.benchmark-panel button { color: white; background: #182b45; border: 1px solid var(--cyan); padding: 6px 10px; cursor: pointer; }

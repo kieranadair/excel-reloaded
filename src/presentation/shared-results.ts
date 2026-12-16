@@ -47,8 +47,8 @@ export function createResultsClient(transport: Transport = fetch) {
       if (!validBoard(result) || !result.entries.some(entry => entry.id === id && entry.initials === initials.toUpperCase() && entry.country === country)) throw new Error('Could not confirm your leaderboard entry. Try again.');
       return result;
     },
-    benchmarks(roundId: string, refresh = false): Promise<BenchmarkSnapshot> {
-      if (roundBenchmarks?.roundId === roundId && !refresh) return roundBenchmarks.promise;
+    benchmarks(roundId: string): Promise<BenchmarkSnapshot> {
+      if (roundBenchmarks?.roundId === roundId) return roundBenchmarks.promise;
       const promise = call('benchmarks').then(result => {
         if (!validBenchmarkSnapshot(result)) throw new Error('Benchmarks unavailable');
         return result;

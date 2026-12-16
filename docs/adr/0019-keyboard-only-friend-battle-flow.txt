@@ -60,7 +60,7 @@ are filtered and removed by bounded cleanup. No migration or new table.
 Results implementation: a separate sticky avatar column preserves readable
 content; celebration uses count-up once, so return from ranking never replays
 it. Only the latest results-round benchmark promise is retained client-side,
-including errors; explicit retry replaces it and a new round replaces the
+including errors; a new round replaces the
 cache. This avoids repeated reads during category/history navigation or Hall
 of Fame return while keeping future rounds fresh. No backend/schema changes.
 
