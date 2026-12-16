@@ -32,7 +32,9 @@
     "variable": "CF_ACCEPTED_RUN_ID",
     "location": "GitHub repository variable",
     "saved": "Owner confirmed replacement after earlier archive was pruned; successful activation preservation step verified",
-    "priorOwnerConfirmation": "Earlier missing archive issue resolved"
+    "priorOwnerConfirmation": "Earlier missing archive issue resolved",
+    "recommended_run_id": "49737930898",
+    "recommendation_status": "Recommended in chat after latest successful deployment; owner confirmation and actual repository variable value not inspected."
   },
   "custom_domain": "excel-reloaded.com; owner configured domain and Wrangler and reported All looking good; domain deployment49735284930 succeeded.",
   "direct_http_verification": {
