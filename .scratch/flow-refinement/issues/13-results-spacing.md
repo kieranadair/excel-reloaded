@@ -4,16 +4,16 @@
 
 **Blocked by:** None. Follow-up to implemented04.
 
-Status: ready-for-agent
+Status: ready-for-human
 Type: polish
-Completion: Not started
+Completion: Implemented; checks/reviews/publication in progress
 User acceptance: Requested directly in results feedback
 
 ## Acceptance criteria
 
-- [ ] Increase visual separation between TOTAL SCORE, the Play Again/back/scroll keyboard instructions, and the first summary-number row (the initial “BANs”: Completed/Best Streak/Misses/Timed Out).
-- [ ] Preserve the current content order, compact awards, keyboard-only navigation and sticky avatar column. Keep full-screen laptop/monitor readability and the established rave styling.
-- [ ] Create whitespace through layout gaps/margins rather than adding labels, boxes or explanatory copy.
+- [x] Increase visual separation between TOTAL SCORE, the Play Again/back/scroll keyboard instructions, and the first summary-number row (the initial “BANs”: Completed/Best Streak/Misses/Timed Out).
+- [x] Preserve the current content order, compact awards, keyboard-only navigation and sticky avatar column. Keep full-screen laptop/monitor readability and the established rave styling.
+- [x] Create whitespace through layout gaps/margins rather than adding labels, boxes or explanatory copy.
 
 ## Verification
 
@@ -22,3 +22,7 @@ TypeScript/build checks only if code changes require them; no tests mirroring CS
 ## Source
 
 Owner: “Add a bit of white space between the score, key instructions, and initial BANs.”
+
+## Implementation
+
+Increased score-to-key-instructions margin16→32px and instructions-to-summary margin28→44px. Content/order, awards, sticky avatar and all behavior unchanged. No CSS mirror tests or agent browser checks; owner fullscreen appearance check pending.

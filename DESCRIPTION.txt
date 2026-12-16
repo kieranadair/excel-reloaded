@@ -122,6 +122,7 @@ count-up. The avatar appears beside the score, performs one existing signature
 during count-up, then idles; its separate sticky column follows page scrolling
 without covering results. It renders no character dialogue or move-name caption on this page;
 nonverbal signature effects and formula glyphs remain.
+Whitespace separates the total score, keyboard instructions and opening stats.
 Score is followed by compact Completed/Best Streak/Misses/Timed Out, compact
 accomplishment names and bonus amounts, always-open performance benchmarks,
 then personal best/recent history in the former accomplishments-box style.
