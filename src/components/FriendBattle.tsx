@@ -256,7 +256,7 @@ function FriendRoomSession({ invitation, onRenew, ...props }: Props & { onRenew(
         <p>Share this link with your opponent</p>
         <div className="friend-invitation"><input ref={linkInput} aria-label="Friend invitation link" value={link} readOnly tabIndex={-1} onFocus={event => event.target.select()} /></div>
         <strong className="friend-invitation-clock" aria-label="Invitation time remaining">{Math.floor(seconds / 60)}:{String(seconds % 60).padStart(2, '0')}</strong>
-        <p className="menu-keyboard-hint"><kbd>C</kbd> COPY LINK</p>
+        <p className="menu-keyboard-hint"><kbd>C</kbd> COPY LINK　 <kbd>Esc</kbd> CANCEL INVITATION</p>
         <p className="friend-copy-status" role="status">{seconds === 0 ? 'Closing invitation…' : copyStatus === 'manual' ? 'PRESS CTRL+C TO COPY' : copyStatus === 'copied' ? 'COPIED!' : link ? '' : 'Creating invitation…'}</p>
       </>}
     </main> : joinedAnnouncement ? <main className="arcade-menu"><p className="menu-kicker">CHALLENGER CONNECTED</p><h1 className="selection-title">PLAYER 2 <span>HAS JOINED</span></h1></main> : !snapshot ? <main className="arcade-menu"><h1>JOINING BATTLE…</h1></main> : <main className="arcade-menu menu-selection friend-selection">

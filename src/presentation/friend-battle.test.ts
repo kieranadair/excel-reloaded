@@ -130,7 +130,7 @@ it('routes invitation copy and renewal keys while preserving native clipboard ch
   expect(invitationKeyAction({ code: 'KeyC', ctrlKey: true }, 'waiting')).toBe('native');
   expect(invitationKeyAction({ code: 'KeyC', metaKey: true }, 'waiting')).toBe('native');
   expect(invitationKeyAction({ code: 'Enter' }, 'waiting')).toBe('none');
-  expect(invitationKeyAction({ code: 'Escape' }, 'waiting')).toBe('none');
+  expect(invitationKeyAction({ code: 'Escape' }, 'waiting')).toBe('exit');
   expect(invitationKeyAction({ code: 'Enter' }, 'expired')).toBe('renew');
   expect(invitationKeyAction({ code: 'Escape' }, 'expired')).toBe('exit');
 });

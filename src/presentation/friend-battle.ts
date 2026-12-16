@@ -97,6 +97,7 @@ export function createFriendSetup() {
 
 export function invitationKeyAction(event: { code: string; ctrlKey?: boolean; metaKey?: boolean; altKey?: boolean; shiftKey?: boolean }, phase: 'waiting' | 'expired') {
   if (event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return 'native';
+  if (event.code === 'Escape') return 'exit';
   if (phase === 'waiting') return event.code === 'KeyC' ? 'copy' : 'none';
-  return event.code === 'Enter' ? 'renew' : event.code === 'Escape' ? 'exit' : 'none';
+  return event.code === 'Enter' ? 'renew' : 'none';
 }

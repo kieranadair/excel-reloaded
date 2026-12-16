@@ -238,7 +238,8 @@ Friend wire/persistence version friend-5 rejects incompatible messages and
 rooms instead of interpreting them as new actions. Existing old invitations
 must be recreated after the update; no resource bindings or D1 data change.
 The host sees AWAITING CHALLENGER, its link, a server-derived3:00 countdown
-and C to copy. Blocked clipboard access selects the link for native Ctrl+C.
+and C to copy. Esc cancels the invitation and returns home; the authenticated
+host quit immediately retires the link. Blocked clipboard access selects the link for native Ctrl+C.
 Authoritative expiry shows CHALLENGER NO-SHOW: Enter creates a new invitation,
 Esc returns home. Old links remain retired; errors/caps offer return home.
 Both seats see PLAYER 2 HAS JOINED before character selection. No polling

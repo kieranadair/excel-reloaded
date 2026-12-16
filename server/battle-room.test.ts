@@ -320,6 +320,19 @@ it('retires an invitation when its only seat leaves, including an elapsed reconn
   expect(joinFriendRoom(lost, 12000, 'guest')).toBeNull();
 });
 
+it('retires a waiting link through the host quit message and keeps it retired after restoration', async () => {
+  const { createFriendSetup } = await import('../src/presentation/friend-battle');
+  const { restoreFriendRoom } = await import('./battle-room');
+  const room = createFriendRoom(1000, 81, 'host');
+  const message = createFriendSetup().quit(roomSnapshot(room, 0, 1000));
+  const cancelled = roomMessage(room, 0, message, 2000);
+  expect(cancelled.accepted).toBe(true);
+  expect(cancelled.room).toMatchObject({ abandoned: true, departed: [true, false], battle: null });
+  expect(joinFriendRoom(cancelled.room, 2001, 'guest')).toBeNull();
+  expect(joinFriendRoom(restoreFriendRoom(JSON.parse(JSON.stringify(cancelled.room)))!, 2002, 'guest')).toBeNull();
+  expect(cancelled.room.tally.score).toEqual([0, 0]);
+});
+
 it('alarms at the invitation boundary, announces expiry and refuses the retired link', async () => {
   const { DatabaseSync } = await import('node:sqlite');
   const { BattleRoom } = await import('./battle-object');
