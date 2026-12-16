@@ -61,7 +61,7 @@
     2,
     9
   ],
-  "nextRecommendedTicket": 1,
+  "nextRecommendedTicket": 5,
   "implementation": {
     "completedTickets": [
       "01",
@@ -70,8 +70,8 @@
       "04"
     ],
     "pending": [
-      "queued results follow-ups11/13",
-      "future implementation05–13"
+      "implementation05–13",
+      "owner results follow-ups11/13"
     ],
     "recommendedNextTicket": "05",
     "ownerApprovedTickets": [
