@@ -6,7 +6,7 @@
 
 Status: ready-for-human
 Type: feature
-Completion: Implemented; independent review pending
+Completion: Implemented and independently reviewed
 User acceptance: Breakdown approved; keyboard form appearance/feel pending
 
 ## Acceptance criteria
@@ -44,6 +44,7 @@ back to session navigation. Shared initials moderation is unchanged.
 
 46 focused event/request/client/benchmark tests passed; TypeScript passed.
 Integrated checks passed:268 game tests across29files, assets/tools, root
-and prefix builds and offline audits. Independent review pending. No agent browser checks.
+and prefix builds and offline audits. Standards/spec reviews against5e1b30e
+throughfd1abd8 each returned0 findings. Publication pending. No agent browser checks.
 Owner check: initials → Au → arrows/Enter → CONTINUE; automatic Australia
 selection/correction with Backspace; Esc skip; save → highlighted board → Esc.

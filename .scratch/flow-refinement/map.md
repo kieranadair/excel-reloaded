@@ -1,7 +1,7 @@
 # Flow refinement implementation queue
 
 Status: ready-for-agent
-Completion:01/02 published (02 owner-approved);03 implemented, checks/review pending
+Completion:01/02 published (02 owner-approved);03 implemented/reviewed, publication pending
 User acceptance: Nine-ticket breakdown approved. No prototype phase.
 
 Parent: [Production spec](spec.md). Work only tickets whose blockers have recorded completion.
