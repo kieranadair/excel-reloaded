@@ -10,9 +10,10 @@
     "07",
     "08",
     "09",
-    "10"
+    "10",
+    "11"
   ],
-  "latestTicket": "10",
+  "latestTicket": "11",
   "tickets": {
     "01": {
       "sourceCommit": "5e496c589679dbbc07b9a7dab7fbbdf53704ec60",
@@ -441,6 +442,36 @@
       "publishedWorkflow": {
         "id": "49727102492",
         "url": "https://github.com/kieranadair/excel-reloaded/actions/runs/49727102492",
+        "check": "success",
+        "deploy": "success",
+        "publishStep": "success",
+        "method": "GitHub plugin workflow/job API"
+      }
+    },
+    "11": {
+      "status": "Implemented, independently reviewed and published; owner visual check pending",
+      "sourceCommit": "63aff6c90489fcfae592b852e2efb408bd2321d3",
+      "automated": {
+        "gameTests": 280,
+        "gameTestFiles": 31,
+        "fullCheck": "passed",
+        "typecheck": "passed",
+        "assetsToolsAndRootPrefixAudits": "passed",
+        "newTests": "None: dialogue rendering only; playback/timing unchanged, no cosmetic mirror tests."
+      },
+      "resolution": "Results opt out of avatar dialogue rendering instead of CSS hiding. Inspected embedded SVG text: formula glyphs only, no verbal labels. Geometry, nonverbal effects, playback and other dialogue contexts unchanged.",
+      "browserVerification": "No agent browser/native/live service checks; owner pending",
+      "ownerCheck": [
+        "Results celebration has no move-name/catchphrase text; dance/effects remain and then idle."
+      ],
+      "reviews": {
+        "fixedPoint": "1849f6efda0d7f59249d4e2a571d0ce648ca1fc4",
+        "specFindings": 0,
+        "standardsFindings": 0
+      },
+      "publishedWorkflow": {
+        "id": "49728406241",
+        "url": "https://github.com/kieranadair/excel-reloaded/actions/runs/49728406241",
         "check": "success",
         "deploy": "success",
         "publishStep": "success",

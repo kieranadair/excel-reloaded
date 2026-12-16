@@ -4,17 +4,17 @@
   "audience": "public",
   "status": "published",
   "published_at": "2026-12-16",
-  "game_source_commit": "5fdf13afe80b988b37ce6f880730b39eb223ad06",
+  "game_source_commit": "63aff6c90489fcfae592b852e2efb408bd2321d3",
   "github_repository": "https://github.com/kieranadair/excel-reloaded",
-  "checked_workflow_run_id": "49727102492",
-  "checked_workflow_run_url": "https://github.com/kieranadair/excel-reloaded/actions/runs/49727102492",
+  "checked_workflow_run_id": "49728406241",
+  "checked_workflow_run_url": "https://github.com/kieranadair/excel-reloaded/actions/runs/49728406241",
   "workflow_verification": {
     "conclusion": "success",
     "deploy_job": "success",
     "publish_step": "success",
     "method": "GitHub plugin workflow/job API"
   },
-  "currentVersionAcceptance": "Ticket10 solo speech bubbles and persistent run objective published; owner visual check pending. Ticket09 owner approved. 280tests/full checks, spec/standards reviews and CI check/deploy passed. No agent browser/native checks.",
+  "currentVersionAcceptance": "Ticket11 results dialogue suppression published; owner appearance check pending. Ticket10 visual check pending. 280tests/full checks and both reviews passed; CI check/deploy/publish success. No agent browser/native checks.",
   "acceptance": {
     "date": "2026-12-14",
     "quote": "All checks pass",

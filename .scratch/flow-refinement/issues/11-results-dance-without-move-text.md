@@ -6,7 +6,7 @@
 
 Status: ready-for-human
 Type: bug
-Completion: Implemented; checks/reviews/publication in progress
+Completion: Implemented, independently reviewed and published
 User acceptance: Requested directly in results feedback
 
 ## Acceptance criteria
@@ -26,3 +26,5 @@ Owner: “When it enters the character is doing a move (as desired) but text lik
 ## Implementation
 
 Results explicitly disable avatar dialogue rendering; removed the now-redundant caption CSS concealment. Inspected all generated SVG text: only formula symbols/glyphs, no move names or catchphrases. Kept those nonverbal effects, geometry and playback unchanged. No timing changes or new cosmetic mirror tests. Owner appearance check pending; no agent browser checks.
+
+Verification:280tests/31files and full check passed (type/assets/tools/root+prefix audits). Spec/standards reviews:0 findings each. Source 63aff6c90489fcfae592b852e2efb408bd2321d3 published via workflow 49728406241; check/deploy/publish success. Owner appearance check pending.
