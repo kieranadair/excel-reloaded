@@ -9,9 +9,10 @@
     "06",
     "07",
     "08",
-    "09"
+    "09",
+    "10"
   ],
-  "latestTicket": "09",
+  "latestTicket": "10",
   "tickets": {
     "01": {
       "sourceCommit": "5e496c589679dbbc07b9a7dab7fbbdf53704ec60",
@@ -413,6 +414,37 @@
         "quote": "Approved /implement",
         "scope": "Ticket09 browser-conflicting shortcuts",
         "method": "Owner-reported approval; no agent browser checks"
+      }
+    },
+    "10": {
+      "status": "Implemented, independently reviewed and published; owner visual check pending",
+      "sourceCommit": "5fdf13afe80b988b37ce6f880730b39eb223ad06",
+      "automated": {
+        "gameTests": 280,
+        "gameTestFiles": 31,
+        "fullCheck": "passed",
+        "typecheck": "passed",
+        "assetsToolsAndRootPrefixAudits": "passed",
+        "newTests": "None: ticket explicitly excludes cosmetic mirror tests; event/cadence/lifecycle behavior unchanged."
+      },
+      "reviews": {
+        "fixedPoint": "54262ff73ac7232f9b7a6d990078fa80c8f6ee1e",
+        "specFindings": 0,
+        "standardsFindings": 0
+      },
+      "resolution": "Solo opt-in speech bubble above actor with reserved sidebar headroom. GET ALL5 beneath run name while active, yielding to existing awarded/broken feedback. Dialogue pools/cadence/moves, scoring and run lifecycle unchanged; shared avatar defaults unchanged.",
+      "browserVerification": "No agent browser/native checks; owner pending",
+      "ownerCheck": [
+        "Bubble remains readable above the avatar without covering score/run information",
+        "GET ALL5 persists under the active run name after introduction; success/broken ring retain feedback"
+      ],
+      "publishedWorkflow": {
+        "id": "49727102492",
+        "url": "https://github.com/kieranadair/excel-reloaded/actions/runs/49727102492",
+        "check": "success",
+        "deploy": "success",
+        "publishStep": "success",
+        "method": "GitHub plugin workflow/job API"
       }
     }
   },

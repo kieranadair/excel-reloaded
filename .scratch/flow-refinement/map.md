@@ -26,8 +26,9 @@ Tickets01–06 implemented, independently reviewed and published.
 Owner approved02 correction,03 keyboard form and05 friend-only tally. Tickets10–13 are noted for later;12 changes solo reward rules (ADR0020).
 Ticket07 implemented/reviewed/published; owner approved including visual correction.
 Ticket08 implemented/reviewed/published and owner approved.
-Ticket09 implemented/reviewed/published.
-Next ticket: **10**, then11–13.
+Ticket09 implemented/reviewed/published and owner approved.
+Ticket10 implemented/reviewed/published; owner visual check pending.
+Next ticket: **11**, then12–13.
 
 Each ticket includes its own focused verification. After all tickets land, run the established integrated release checks and obtain concise owner feedback. Browser checks remain owner-owned. Do not claim new acceptance or publication from ticket completion alone.
 

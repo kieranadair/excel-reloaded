@@ -4,17 +4,17 @@
   "audience": "public",
   "status": "published",
   "published_at": "2026-12-16",
-  "game_source_commit": "6c931075dce19600e81c2d4a6c3e1348498149e1",
+  "game_source_commit": "5fdf13afe80b988b37ce6f880730b39eb223ad06",
   "github_repository": "https://github.com/kieranadair/excel-reloaded",
-  "checked_workflow_run_id": "49726071784",
-  "checked_workflow_run_url": "https://github.com/kieranadair/excel-reloaded/actions/runs/49726071784",
+  "checked_workflow_run_id": "49727102492",
+  "checked_workflow_run_url": "https://github.com/kieranadair/excel-reloaded/actions/runs/49727102492",
   "workflow_verification": {
     "conclusion": "success",
     "deploy_job": "success",
     "publish_step": "success",
     "method": "GitHub plugin workflow/job API"
   },
-  "currentVersionAcceptance": "Ticket09 browser-reserved worksheet navigation removed and published. Ticket08 owner approved. 280tests/full checks and both reviews passed; no agent browser/native checks. Existing score cleanup unchanged per owner; no wipe performed.",
+  "currentVersionAcceptance": "Ticket10 solo speech bubbles and persistent run objective published; owner visual check pending. Ticket09 owner approved. 280tests/full checks, spec/standards reviews and CI check/deploy passed. No agent browser/native checks.",
   "acceptance": {
     "date": "2026-12-14",
     "quote": "All checks pass",
@@ -64,11 +64,12 @@
       "03",
       "05",
       "07",
-      "08"
+      "08",
+      "09"
     ],
-    "latestTicket": "08",
+    "latestTicket": "09",
     "quote": "Approved /implement",
-    "scope": "Ticket08 battle dialogue and expressive results",
+    "scope": "Ticket09 browser-conflicting shortcuts",
     "method": "Owner-reported approval; no agent browser checks",
     "previousApproval": {
       "latestTicket": "03",
