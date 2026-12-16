@@ -1,7 +1,7 @@
 # Flow refinement implementation queue
 
 Status: ready-for-agent
-Completion:01/02 published (02 owner-approved);03 implemented/reviewed, publication pending
+Completion:01–03 implemented, reviewed and published;02 owner-approved
 User acceptance: Nine-ticket breakdown approved. No prototype phase.
 
 Parent: [Production spec](spec.md). Work only tickets whose blockers have recorded completion.
@@ -18,7 +18,7 @@ Parent: [Production spec](spec.md). Work only tickets whose blockers have record
 | [08 — Battle dialogue and expressive results](issues/08-battle-dialogue-results.md) | 05 |
 | [09 — Browser-conflicting shortcuts](issues/09-browser-shortcuts.md) | None |
 
-Tickets01/02 implemented, independently reviewed and published.
+Tickets01–03 implemented, independently reviewed and published.
 Owner approved02 correction;03 keyboard form feedback remains pending.
 Next frontier: **04, 05, 09**. Recommended next ticket: **04**.
 

@@ -3,18 +3,18 @@
   "url": "https://excel-reloaded.kieran-adair.workers.dev/",
   "audience": "public",
   "status": "published",
-  "published_at": "2026-12-15",
-  "game_source_commit": "5e2a4544d8f49600b697068b6a5686dbcf2e5b51",
+  "published_at": "2026-12-16",
+  "game_source_commit": "a3426984f4fb5d0a09ad878466d5965b3869d2da",
   "github_repository": "https://github.com/kieranadair/excel-reloaded",
-  "checked_workflow_run_id": "49678028182",
-  "checked_workflow_run_url": "https://github.com/kieranadair/excel-reloaded/actions/runs/49678028182",
+  "checked_workflow_run_id": "49685751654",
+  "checked_workflow_run_url": "https://github.com/kieranadair/excel-reloaded/actions/runs/49685751654",
   "workflow_verification": {
     "conclusion": "success",
     "deploy_job": "success",
     "publish_step": "success",
     "method": "GitHub plugin workflow/job API"
   },
-  "currentVersionAcceptance": "Ticket02 entrance corrected following owner rejection of sidebar flight. Other avatars disappear; selected card fades; avatar moves to viewport centre, performs an existing signature and speaks its fixed line, then full countdown/music begins.257 tests, both builds and independent reviews pass. Published; revised owner visual acceptance pending. Tickets03–09 remain unimplemented.",
+  "currentVersionAcceptance": "Ticket03 keyboard naming and atomic named publication implemented, independently reviewed and published.268 tests, assets/tools and both builds pass. Owner keyboard form appearance/feel pending; no agent browser checks. Owner approved corrected02 entrance separately.04–09 remain unimplemented.",
   "acceptance": {
     "date": "2026-12-14",
     "quote": "All checks pass",

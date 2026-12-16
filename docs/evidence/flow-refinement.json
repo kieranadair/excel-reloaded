@@ -2,9 +2,10 @@
   "feature": "Keyboard-only flow refinement",
   "completedTickets": [
     "01",
-    "02"
+    "02",
+    "03"
   ],
-  "latestTicket": "02",
+  "latestTicket": "03",
   "tickets": {
     "01": {
       "sourceCommit": "5e496c589679dbbc07b9a7dab7fbbdf53704ec60",
@@ -95,6 +96,42 @@
         "scope": "Corrected centre-stage entrance before countdown",
         "method": "Owner-reported approval"
       }
+    },
+    "03": {
+      "sourceCommit": "a3426984f4fb5d0a09ad878466d5965b3869d2da",
+      "publishedWorkflow": {
+        "id": "49685751654",
+        "url": "https://github.com/kieranadair/excel-reloaded/actions/runs/49685751654",
+        "check": "success",
+        "deploy": "success",
+        "publishStep": "success",
+        "method": "GitHub plugin workflow/job API"
+      },
+      "automated": {
+        "focusedEventRequestClientBenchmarkTests": 46,
+        "gameTests": 268,
+        "gameTestFiles": 29,
+        "typecheck": "passed",
+        "assets": "passed",
+        "publishingTools": "passed",
+        "repositoryHygiene": "passed",
+        "rootAndPrefixBuilds": "passed",
+        "offlineAssetAudits": "passed"
+      },
+      "reviews": {
+        "fixedPoint": "5e1b30e284a2f1b5b67e0adba89a843c7c429528",
+        "reviewedImplementation": "fd1abd8",
+        "specFindings": 0,
+        "standardsFindings": 0
+      },
+      "browserVerification": "Not performed by agents; owner keyboard form appearance/feel pending",
+      "ownerCheck": [
+        "Three initials advance to country; Au shows Australia/Austria; arrows/Enter select without publishing",
+        "Unique country auto-selects; Backspace/Left/Right permit correction; fresh Enter on CONTINUE publishes",
+        "Esc skips naming to individual results; saved Hall of Fame entry highlights and Esc returns"
+      ],
+      "publicationBoundary": "Existing accepted tokens hold candidates; anonymous summaries are independent. Publication atomically checks rank/expiry/cohort/moderation, inserts/prunes and snapshots named rows. First published identity retained; matching retries idempotent, conflicts reported. Legacy unnamed rows filtered and bounded cleanup removed.",
+      "databaseMigration": "None; no new binding, schema, account or service configuration."
     }
   }
 }

@@ -1,7 +1,8 @@
 # EXCELRELOADED resume
 
-Keyboard-only flow refinement:9 approved tickets.01/02 published; owner
-approved corrected02.03 implemented and checked; independent reviews clear, publication pending. Owner keyboard form appearance/feel check remains.
+Keyboard-only flow refinement:9 approved tickets.01–03 implemented, checked,
+independently reviewed and published. Owner approved corrected02 entrance;
+03 keyboard form appearance/feel feedback remains pending.
 Next /implement frontier04/05/09; recommend04 (streamlined solo results).
 07 still waits for06. No prototype phase. Existing battle setup stays until05.
 

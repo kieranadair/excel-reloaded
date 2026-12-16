@@ -1,7 +1,7 @@
 # Keyboard-only arcade flow refinement
 
 Status: ready-for-agent
-Completion:01/02 published;03 implemented, checks/review pending;04–09 pending. Owner approved corrected02.
+Completion:01–03 published;04–09 pending. Owner approved corrected02;03 keyboard form feedback pending.
 User acceptance: Detailed flow agreed through Q43; specification requested. No prototype phase. Verification split proposed using existing cheap checks and owner browser feedback.
 
 ## Problem Statement

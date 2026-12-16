@@ -69,12 +69,12 @@
       "03"
     ],
     "pending": [
-      "ticket03 publication",
       "owner keyboard form feedback"
     ],
     "recommendedNextTicket": "04",
     "ownerApprovedTickets": [
       "02"
-    ]
+    ],
+    "publishedWorkflow": "49685751654"
   }
 }
