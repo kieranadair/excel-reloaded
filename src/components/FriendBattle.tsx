@@ -36,7 +36,10 @@ function FriendRoomSession({ invitation, onRenew, ...props }: Props & { onRenew(
   const selectionGrid = useRef<HTMLDivElement>(null);
   const serverClock = useRef({ at: 0, local: 0 });
   const musicBattle = useRef(-1);
+  const restoredEntrances = useRef([false, false]);
   const [now, setNow] = useState(() => performance.now());
+  const serverNow = serverClock.current.at + Math.max(0, now - serverClock.current.local);
+  const entrancePending = snapshot?.startAt != null && serverNow < snapshot.startAt - 3000;
 
   useEffect(() => () => { copyAttempt.current++; }, []);
   useEffect(() => {
@@ -58,10 +61,10 @@ function FriendRoomSession({ invitation, onRenew, ...props }: Props & { onRenew(
   const [readySent, setReadySent] = useState(false);
   const [channel, setChannel] = useState<ReturnType<typeof createFriendChannel> | null>(null);
   useEffect(() => {
-    if (expired || channel && now >= serverClock.current.local + ((snapshot?.startAt ?? 0) - serverClock.current.at) - 3000) return;
+    if (expired || failed || channel && !entrancePending) return;
     const timer = setInterval(() => setNow(performance.now()), 33);
     return () => clearInterval(timer);
-  }, [expired, channel, snapshot?.startAt, now >= serverClock.current.local + ((snapshot?.startAt ?? 0) - serverClock.current.at) - 3000]);
+  }, [expired, failed, channel, entrancePending]);
   const active = useRef<ReturnType<typeof createFriendChannel> | null>(null);
   const transport = useRef<ReturnType<typeof createFriendConnection> | null>(null);
   const [reconnecting, setReconnecting] = useState(false);
@@ -72,6 +75,18 @@ function FriendRoomSession({ invitation, onRenew, ...props }: Props & { onRenew(
   const latest = useRef(snapshot); latest.current = snapshot;
   const failure = useRef(false);
   const admission = useRef<Promise<{ id?: string; capability: string }> | null>(null);
+
+  function activateChannel(state: FriendSnapshot, restored = false) {
+    const battle = state.battle!;
+    const estimatedServerNow = serverClock.current.at + Math.max(0, performance.now() - serverClock.current.local);
+    const remaining = Math.max(0, (state.startAt ?? estimatedServerNow) - estimatedServerNow);
+    const created = createFriendChannel({ ...state, battle: battle.phase === 'countdown' ? { ...battle, countdownMs: remaining } : battle }, message => {
+      setup.sent(message.sequence); transport.current?.send(message);
+    });
+    generation.current = state.tally.battleId;
+    launchHeld.current = restored ? [] : [...heldKeys.current];
+    active.current = created; setChannel(created);
+  }
 
   useEffect(() => {
     const down = (event: KeyboardEvent) => { heldKeys.current.add(event.code); };
@@ -124,6 +139,8 @@ function FriendRoomSession({ invitation, onRenew, ...props }: Props & { onRenew(
               setJoinedAt(joined);
             }
             if (restored) {
+              restoredEntrances.current = [...next.ready];
+              origin.current = null;
               setup.reset(next); heldKeys.current.clear(); launchHeld.current = [];
               setConnectionEpoch(epoch => epoch + 1);
             }
@@ -134,14 +151,7 @@ function FriendRoomSession({ invitation, onRenew, ...props }: Props & { onRenew(
             setSnapshot(next);
             if (next.battle && next.characters.every(Boolean) && (next.battle.countdownMs <= 3000 || active.current)) {
               if (!restored && active.current && generation.current === next.tally.battleId) active.current.receive(next);
-              else {
-                const created = createFriendChannel(next, message => {
-                  setup.sent(message.sequence); connection?.send(message);
-                });
-                generation.current = next.tally.battleId;
-                launchHeld.current = restored ? [] : [...heldKeys.current];
-                active.current = created; setChannel(created);
-              }
+              else activateChannel(next, restored);
             }
           },
         });
@@ -209,18 +219,9 @@ function FriendRoomSession({ invitation, onRenew, ...props }: Props & { onRenew(
     if (failed) props.audioRef.current?.setPlayback({ running: false, ending: true });
   }, [failed]);
 
-  const serverNow = serverClock.current.at + Math.max(0, now - serverClock.current.local);
-  const entrancePending = snapshot?.startAt !== null && snapshot?.startAt !== undefined && serverNow < snapshot.startAt - 3000;
   useEffect(() => {
     if (!snapshot?.battle || entrancePending || active.current || reconnecting || failed) return;
-    const battle = snapshot.battle;
-    const remaining = Math.max(0, (snapshot.startAt ?? serverNow) - serverNow);
-    const created = createFriendChannel({ ...snapshot, battle: battle.phase === 'countdown' ? { ...battle, countdownMs: remaining } : battle }, message => {
-      setup.sent(message.sequence); transport.current?.send(message);
-    });
-    generation.current = snapshot.tally.battleId;
-    launchHeld.current = [...heldKeys.current];
-    active.current = created; setChannel(created);
+    activateChannel(snapshot);
   }, [snapshot, entrancePending, reconnecting, failed]);
   useEffect(() => {
     if (!channel || entrancePending || !snapshot || musicBattle.current === snapshot.tally.battleId) return;
@@ -270,7 +271,7 @@ function FriendRoomSession({ invitation, onRenew, ...props }: Props & { onRenew(
       const id = snapshot.characters[seat];
       if (locked === null || !id || !snapshot.ready[seat]) return null;
       return <div key={seat} className={index === 1 && id === character ? 'battle-alternate' : undefined}>
-        <CharacterEntrance origin={index === 0 ? origin.current : null} elapsedMs={Math.min(CHARACTER_ENTRANCE_MS, Math.max(0, serverNow - locked))} characterId={id} signatureIndex={0} paused={false} position={index === 0 ? 'left' : 'right'} />
+        <CharacterEntrance origin={index === 0 ? origin.current : null} elapsedMs={restoredEntrances.current[seat] ? CHARACTER_ENTRANCE_MS : Math.min(CHARACTER_ENTRANCE_MS, Math.max(0, serverNow - locked))} characterId={id} signatureIndex={0} paused={false} position={index === 0 ? 'left' : 'right'} />
       </div>;
     })}
   </>;

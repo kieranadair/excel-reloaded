@@ -212,3 +212,10 @@ service failure. Only that confirmed expiry enables a new-invitation remount;
 request/cap failures exit without automatic creation loops. Copy runs directly
 in the C gesture; read-only selection preserves native Ctrl+C on failure.
 The local clock renders invitation time/join announcement only; no polling.
+
+SHARED SELECTION (FLOW07)
+Room lockedAt timestamps reserve initial entrances before countdown; protocol
+friend-3 retires incompatible older rooms without changing bindings.
+CharacterEntrance supports centre (solo) and left/right (battle) positions.
+FriendBattle uses server-relative monotonic time for presentation only,
+starts audio at the countdown and restores locked fighters without replay.

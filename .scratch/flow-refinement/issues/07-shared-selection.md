@@ -4,19 +4,19 @@
 
 **Blocked by:** 02: Character entrances and Officer K; 06: Invitation waiting screen.
 
-Status: ready-for-agent
+Status: ready-for-human
 Type: feature
-Completion: Not started
-User acceptance: Breakdown approved; implementation not yet reviewed
+Completion: Implemented; publication pending
+User acceptance: Breakdown approved; owner visual check pending
 
 ## Acceptance criteria
 
-- [ ] Host defaults Max Cells, guest Officer K1:D6. Grid shows own yellow highlight and rival cyan highlight live; shared choice shows both clearly. Duplicate choices legal; preserve alternate battle costume.
-- [ ] Send bounded sequenced selection updates through current friend setup channel; each seat controls only itself. No exclusive locks, key streams or frame broadcasts.
-- [ ] Fresh Enter locks selection and presents its fixed tagline during entrance. Local avatar moves top-left toward fight location; rival appears right when rival locks. Reuse ticket02 entrance machinery without leaking a solo round.
-- [ ] Prominent READY! block, CHALLENGER SELECTING… for the waiting player and CHOOSE YOUR FIGHTER · ENTER TO LOCK IN for the unready player. No extra Start confirmation or change/unready action after lock.
-- [ ] Both entrances precede shared authoritative countdown; animation callbacks cannot decide combat time or start one player early. Music preserves countdown semantics and gesture unlocking.
-- [ ] No Esc action in shared selection. After confirmed departure/grace show CHALLENGER CLOCKED OUT with Enter BACK TO TITLE. Reconnect restores selections/readiness, blocks stale keys and avoids replaying ready/entrance/gameplay actions.
+- [x] Host defaults Max Cells, guest Officer K1:D6. Grid shows own yellow highlight and rival cyan highlight live; shared choice shows both clearly. Duplicate choices legal; preserve alternate battle costume.
+- [x] Send bounded sequenced selection updates through current friend setup channel; each seat controls only itself. No exclusive locks, key streams or frame broadcasts.
+- [x] Fresh Enter locks selection and presents its fixed tagline during entrance. Local avatar moves top-left toward fight location; rival appears right when rival locks. Reuse ticket02 entrance machinery without leaking a solo round.
+- [x] Prominent READY! block, CHALLENGER SELECTING… for the waiting player and CHOOSE YOUR FIGHTER · ENTER TO LOCK IN for the unready player. No extra Start confirmation or change/unready action after lock.
+- [x] Both entrances precede shared authoritative countdown; animation callbacks cannot decide combat time or start one player early. Music preserves countdown semantics and gesture unlocking.
+- [x] No Esc action in shared selection. After confirmed departure/grace show CHALLENGER CLOCKED OUT with Enter BACK TO TITLE. Reconnect restores selections/readiness, blocks stale keys and avoids replaying ready/entrance/gameplay actions.
 
 ## Verification
 
@@ -25,3 +25,13 @@ Extend friend selection/room event-clock tests for defaults, mirrored views, dup
 ## Scope and traceability
 
 Implements parent spec user stories 32, 33, 34, 35, 36. Parent spec and ADR0019 govern exact copy and behavior. No prototype gate. Existing full-screen, cheap-check, owner-browser and Free-only constraints apply.
+
+## Implementation evidence
+
+Live bounded choices, immutable lock-in and server-timed entrances precede
+the full countdown. Shared CharacterEntrance supports local left/rival right;
+reconnect restores lock-in without replay. friend-3 retires incompatible rooms
+without binding/schema changes. Focused tests26; full suite276/30files, assets,
+tooling, typecheck and root/prefix offline builds pass. Independent spec review:
+no remaining findings. Standards: one channel-activation duplication removed.
+Owner visual/audio check pending; no agent browser or live service checks.

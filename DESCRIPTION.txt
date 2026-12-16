@@ -234,3 +234,9 @@ Authoritative expiry shows CHALLENGER NO-SHOW: Enter creates a new invitation,
 Esc returns home. Old links remain retired; errors/caps offer return home.
 Both seats see PLAYER 2 HAS JOINED before character selection. No polling
 service or clickable copy button. Shared selection refinements remain pending.
+
+Friend selection shows live yellow own/cyan rival highlights, including both
+on a shared character. Host defaults Max Cells, guest Officer K1:D6. Enter
+locks once; each fighter enters their local-left/rival-right position and
+speaks the fixed line. READY! waits for the challenger, then a shared full
+three-second countdown begins after entrances. No Escape during selection.

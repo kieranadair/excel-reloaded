@@ -296,6 +296,28 @@
           "method": "GitHub plugin workflow/job API"
         }
       }
+    },
+    "07": {
+      "status": "Implemented and independently reviewed; publication and owner check pending",
+      "automated": {
+        "focusedTests": 26,
+        "gameTests": 276,
+        "gameTestFiles": 30,
+        "fullCheck": "passed",
+        "followUpTypecheckAndFocusedTests": "passed"
+      },
+      "reviews": {
+        "fixedPoint": "82361a03154d8b17f8ff07a3397e7ce0a41c9525",
+        "specFindings": 0,
+        "standardsBlockingFindings": 0,
+        "standardsObservation": "Duplicate activation consolidated."
+      },
+      "browserVerification": "Owner pending; no agent browser/live checks",
+      "ownerCheck": [
+        "Both live highlights and duplicate costume",
+        "Enter locks, fighter speaks at left/right, full shared 3-2-1 and music",
+        "Reconnect preserves readiness without entrance replay"
+      ]
     }
   },
   "queuedFollowUps": [

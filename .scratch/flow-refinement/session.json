@@ -61,7 +61,7 @@
     2,
     9
   ],
-  "nextRecommendedTicket": 7,
+  "nextRecommendedTicket": 8,
   "implementation": {
     "completedTickets": [
       "01",
@@ -76,7 +76,7 @@
       "owner06 check",
       "owner results follow-ups11/13"
     ],
-    "recommendedNextTicket": "07",
+    "recommendedNextTicket": "08",
     "ownerApprovedTickets": [
       "02",
       "03",
