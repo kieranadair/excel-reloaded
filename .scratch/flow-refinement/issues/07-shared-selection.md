@@ -14,7 +14,7 @@ User acceptance: Breakdown approved; owner visual check pending
 - [x] Host defaults Max Cells, guest Officer K1:D6. Grid shows own yellow highlight and rival cyan highlight live; shared choice shows both clearly. Duplicate choices legal; preserve alternate battle costume.
 - [x] Send bounded sequenced selection updates through current friend setup channel; each seat controls only itself. No exclusive locks, key streams or frame broadcasts.
 - [x] Fresh Enter locks selection and presents its fixed tagline during entrance. Local avatar moves top-left toward fight location; rival appears right when rival locks. Reuse ticket02 entrance machinery without leaking a solo round.
-- [x] Prominent READY! block, CHALLENGER SELECTING… for the waiting player and CHOOSE YOUR FIGHTER · ENTER TO LOCK IN for the unready player. No extra Start confirmation or change/unready action after lock.
+- [x] Grid remains visible after lock-in with the local box locked and live rival highlight. Bottom text is CHALLENGER SELECTING… for the waiting player and ENTER TO LOCK IN for the unready player. No extra Start confirmation or change/unready action after lock.
 - [x] Both entrances precede shared authoritative countdown; animation callbacks cannot decide combat time or start one player early. Music preserves countdown semantics and gesture unlocking.
 - [x] No Esc action in shared selection. After confirmed departure/grace show CHALLENGER CLOCKED OUT with Enter BACK TO TITLE. Reconnect restores selections/readiness, blocks stale keys and avoids replaying ready/entrance/gameplay actions.
 
@@ -38,3 +38,10 @@ Owner visual/audio check pending; no agent browser or live service checks.
 
 Published source befec79708ec46120c9447006b451f3c0fb5599e via checked workflow 49717429400.
 Owner acceptance remains pending. Reload both clients/create a new invitation.
+
+## Owner visual correction
+
+Keep the full roster visible after lock-in so the ready player sees the
+challenger moving their selection. Keep the selected fighter above and its
+box locked. Add white space between title, roster and bottom prompt. Remove
+the READY block and redundant bottom CHOOSE YOUR FIGHTER copy.

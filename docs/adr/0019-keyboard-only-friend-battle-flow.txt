@@ -87,3 +87,7 @@ three seconds. Client presentation cannot authorize combat. Rematches retain
 characters and use the usual countdown. Protocol3 retires incompatible rooms;
 resource bindings and SQLite migration stay unchanged. Reconnect restores
 locked fighters without repeating entrance moves or sending ready again.
+
+Selection visual correction: lock-in keeps the full roster visible, including
+live rival highlight and the local locked box, while the fighter remains
+above. Bottom copy is ENTER TO LOCK IN / CHALLENGER SELECTING…; no READY block.

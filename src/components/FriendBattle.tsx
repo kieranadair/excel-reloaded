@@ -261,10 +261,10 @@ function FriendRoomSession({ invitation, onRenew, ...props }: Props & { onRenew(
     </main> : joinedAnnouncement ? <main className="arcade-menu"><p className="menu-kicker">CHALLENGER CONNECTED</p><h1 className="selection-title">PLAYER 2 <span>HAS JOINED</span></h1></main> : !snapshot ? <main className="arcade-menu"><h1>JOINING BATTLE…</h1></main> : <main className="arcade-menu menu-selection friend-selection">
       <p className="menu-kicker">FRIEND BATTLE</p>
       <h1 className="selection-title">CHOOSE YOUR <span>FIGHTER</span></h1>
-      <div ref={selectionGrid} className={`character-options${readySent ? ' friend-selection-locked' : ''}`} style={{ gridTemplateColumns: 'repeat(4, minmax(0, 1fr))' }} role="listbox" aria-label="Character">
-        {characterIds.map((id: CharacterId) => <div key={id} role="option" aria-selected={id === character} className={`character-option${id === character ? ' selected' : ''}${id === snapshot.characters[1 - snapshot.side] ? ' rival-selected' : ''}`}><ArcadeAvatar characterId={id} award={0} streak={0} paused={id !== character} /><h2>{characters[id].name}</h2></div>)}
+      <div ref={selectionGrid} className="character-options" data-locked={readySent || undefined} style={{ gridTemplateColumns: 'repeat(4, minmax(0, 1fr))' }} role="listbox" aria-label="Character">
+        {characterIds.map((id: CharacterId) => <div key={id} role="option" aria-selected={id === character} className={`character-option${id === character ? ' selected' : ''}${id === snapshot.characters[1 - snapshot.side] ? ' rival-selected' : ''}`}><ArcadeAvatar characterId={id} award={0} streak={0} paused={readySent || id !== character} /><h2>{characters[id].name}</h2></div>)}
       </div>
-      <div className="friend-ready-status" role="status">{readySent ? <><strong>READY!</strong><p>{snapshot.ready[1 - snapshot.side] ? 'FIGHT INCOMING…' : 'CHALLENGER SELECTING…'}</p></> : 'CHOOSE YOUR FIGHTER · ENTER TO LOCK IN'}</div>
+      <div className="friend-ready-status" role="status">{readySent ? 'CHALLENGER SELECTING…' : 'ENTER TO LOCK IN'}</div>
     </main>}
     {snapshot && [snapshot.side, 1 - snapshot.side].map((seat, index) => {
       const locked = snapshot.lockedAt[seat];
