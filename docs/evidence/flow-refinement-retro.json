@@ -12,26 +12,33 @@
       "category": "Communication",
       "evidence": "Cumulative completion totals confused the discussion of visible group targets; latest clarification also replaced doubling with50k increments.",
       "proposal": "Describe rule changes using the exact visible counter transitions and a miss example. State group requirements and reward amounts separately.",
-      "status": "Recommendation; existing confirmed rules already captured in ADR0020."
+      "status": "Adopted in WORKING_RULES.txt; confirmed product rules in ADR0020."
     },
     {
       "priority": 2,
       "category": "Tool economy",
       "evidence": "The owner disliked async question popups; full local release checks plus full CI were repeated even for two CSS margins.",
       "proposal": "Use conversational pauses for clarification (already saved). Consider focused local checks plus the mandatory CI full check for presentation-only changes.",
-      "status": "Chat preference recorded; verification-policy change not implemented."
+      "status": "Adopted: conversational clarification and focused local presentation checks; mandatory full CI publication gate retained."
     },
     {
       "priority": 3,
       "category": "Navigation",
       "evidence": "Completion/approval were duplicated across checkpoint, tracker, release and ticket evidence; older pending/queued notes drifted.",
       "proposal": "Keep checkpoint as a short pointer, acceptance canonical in release/evidence, and purge completed trackers after capture.",
-      "status": "Applied existing closeout workflow; no new guardrail or automation needed."
+      "status": "Adopted in docs/WORKFLOW.txt; completed trackers purged after durable capture."
     }
   ],
   "checksReviewed": {
     "guardrails": "Existing pre-commit hygiene and CI npm run check are wired and passing.",
     "newAutomation": "None recommended for arithmetic intent, cosmetic spacing or conversation preference; existing behavioral tests cover implemented rules."
   },
-  "verification": "Documentation-only retrospective; no new runtime/browser/live service checks."
+  "verification": "Documentation-only retrospective; no new runtime/browser/live service checks.",
+  "ownerCloseout": "Save all of these then do some repo cleanup and consider this session over",
+  "cleanup": {
+    "trackedScratch": "Only permanent resume checkpoint remains. Completed tickets/specs archived in Git a462f33.",
+    "localGenerated": "Removed obsolete .tmp battle/leaderboard experiments, logs and reproducible dist/dist-subdir builds.",
+    "preserved": "Runtime source, bundled media/license records, adopted references, dependencies and service configuration.",
+    "runtimeChange": "None; no database wipe or deployment."
+  }
 }

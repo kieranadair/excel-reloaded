@@ -102,3 +102,7 @@ Closed keyboard flow refinement: Git a462f33 retains .scratch/flow-refinement/
 and .scratch/browser-shortcuts/. All13tickets and follow-up fixes are owner
 approved. DESCRIPTION/GLOSSARY/ADR0019/0020 hold behavior and decisions;
 docs/evidence/flow-refinement.json holds verification/acceptance.
+
+Status ownership: release.json holds current release/overall acceptance;
+feature evidence holds per-ticket checks. Checkpoint only points to current
+state and next action. Completed trackers are archived after durable capture.

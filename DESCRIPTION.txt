@@ -153,8 +153,7 @@ suspend while elapsed time advances, including timeouts and round end. The
 results reveal waits while unfocused so the reward remains visible. Closing
 the page does not promise continued local execution or a recoverable round.
 
-Source implements the next solo revision; live release/owner acceptance remains
-recorded separately in deployment evidence until publication and user checks.
+Current publication and owner acceptance are recorded in docs/evidence/release.json.
 
 Shared results accept current90second solo submissions using
 server-issued tokens and catalogue/elapsed/award plausibility checks. Hall of

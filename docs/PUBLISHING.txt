@@ -28,7 +28,10 @@ Offer/open previews only on request. Do not use the denied Cloud portal URL.
 
 PREPARE, PACKAGE AND PUSH
 Commit canonical source first. During implementation run focused checks;
-run the integrated npm run check once at completion. Do not rebuild or
+run the integrated npm run check once at completion for behavior/build/
+dependency/infrastructure changes. For presentation-only CSS/copy, use focused
+local checks and repo hygiene; the required full CI check remains the publication
+gate. Do not rebuild or
 publish for documentation/evidence/cleanup-only changes.
 
 From the clean, separate Site checkout run:

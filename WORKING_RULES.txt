@@ -27,3 +27,7 @@ and its artifacts. Learning is a separate optional authoritative 1–2 hour
 YouTube lecture, not an embedded tutorial project; docs/ONLINE_DELIVERY.txt.
 
 11. For clarification, pause conversationally and leave room for a chat reply. Avoid question popups.
+
+12. Explain progression using the visible counter transitions and a miss example. State reward amounts separately from group requirements.
+
+13. For presentation-only CSS/copy changes, use focused local checks and repo hygiene; rely on the required full CI check before publication. Behavior, build, dependency and infrastructure changes retain the full local release check.

@@ -24,7 +24,10 @@ npm run check:tools       local publishing-helper regression tests
 npm run typecheck         TypeScript only
 npm run check:release     build and audit both deployment bases
 npm run scratch:report    current tracked scratch inventory
-CI runs npm ci and npm run check on pushes and pull requests.
+Runtime CI runs npm ci and npm run check; documentation-only pushes run hygiene.
+Presentation-only CSS/copy: focused local checks and repo hygiene are sufficient;
+CI still runs the full release check before publication. Behavior/build/dependency/
+infrastructure changes require the full local check.
 Browser/native keyboard/audio/visual checks belong to the user; ask concise
 questions for changed behaviour. No agent browser scripts are maintained.
 Offline audits resolve generated asset URLs; they do not execute the game.
