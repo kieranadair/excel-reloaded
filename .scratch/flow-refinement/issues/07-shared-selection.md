@@ -7,7 +7,7 @@
 Status: ready-for-human
 Type: feature
 Completion: Implemented, reviewed and published
-User acceptance: Breakdown approved; owner visual check pending
+User acceptance: Owner approved shared selection and roster/spacing correction
 
 ## Acceptance criteria
 
@@ -48,3 +48,8 @@ the READY block and redundant bottom CHOOSE YOUR FIGHTER copy.
 
 Visual correction published: ee5bd650828cc706b233ffea5ba45c798549d0a9 / workflow 49720273557.
 TypeScript,10 focused tests and full CI check pass. Owner check pending.
+
+## Owner approval
+
+“Approved checkpoint and I’ll compact you” — ticket07 and its visual correction
+approved. Next implementation remains08. No new browser checks by agent.

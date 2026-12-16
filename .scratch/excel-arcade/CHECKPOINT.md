@@ -1,9 +1,9 @@
 # EXCELRELOADED resume
 
 Flow01–06 published; owner approved02/03/05.06 entry hotfix recheck pending.
-07 shared selection and owner roster/spacing correction published; owner check pending.
+07 shared selection and roster/spacing correction published; owner approved.
 276 tests/full checks pass, follow-up typecheck/focused26 pass.
-Details and owner checks: ticket07/docs/evidence/flow-refinement.json.
+Approval/check details: ticket07/docs/evidence/flow-refinement.json.
 No provider/binding/D1 changes; friend-3 retires old incompatible invitations.
 
 Next /implement:08 battle dialogue/results;09 also unblocked.10–13 queued.
@@ -15,3 +15,5 @@ Release/acceptance/recovery: docs/evidence/release.json. WORKING_RULES.txt,
 DEVELOPMENT.txt, DESCRIPTION.txt, GLOSSARY.md and ADR0019/0020 govern.
 Owner browser checks only; cheap automated checks. Full-screen laptop/monitor.
 Workers FREE; retain battle-v1 bindings on rollback; never roll D1 back.
+
+Checkpoint saved for compaction. No implementation/commands remain in progress.

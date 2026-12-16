@@ -14,7 +14,7 @@
     "publish_step": "success",
     "method": "GitHub plugin workflow/job API"
   },
-  "currentVersionAcceptance": "Ticket07 owner visual correction published: roster remains visible after lock-in, locked local box/live rival highlight, spaced title/grid/prompts and minimal status copy. Focused tests/typecheck and full CI check passed; owner visual check pending. No agent browser checks.",
+  "currentVersionAcceptance": "Ticket07 shared selection and roster/spacing correction published and owner approved. Typecheck/focused checks and full CI passed. No agent browser checks. Next ticket08.",
   "acceptance": {
     "date": "2026-12-14",
     "quote": "All checks pass",
@@ -62,11 +62,12 @@
     "tickets": [
       "02",
       "03",
-      "05"
+      "05",
+      "07"
     ],
-    "latestTicket": "05",
-    "quote": "Changes approved.",
-    "scope": "Friend-only battle and running tally",
+    "latestTicket": "07",
+    "quote": "Approved checkpoint and I\u2019ll compact you",
+    "scope": "Ticket07 shared selection and roster/spacing correction",
     "method": "Owner-reported approval; no agent browser checks",
     "previousApproval": {
       "latestTicket": "03",

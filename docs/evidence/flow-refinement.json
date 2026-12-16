@@ -298,7 +298,7 @@
       }
     },
     "07": {
-      "status": "Implemented, independently reviewed and published; owner check pending",
+      "status": "Implemented, independently reviewed, published and owner approved",
       "automated": {
         "focusedTests": 26,
         "gameTests": 276,
@@ -330,10 +330,15 @@
       },
       "ownerVisualCorrection": {
         "request": "Keep roster visible after lock-in; space title/grid/bottom prompt; only ENTER TO LOCK IN / CHALLENGER SELECTING\u2026",
-        "status": "Published; owner visual check pending",
+        "status": "Published and owner approved",
         "automated": "typecheck,10 focused tests and full CI check passed",
         "sourceCommit": "ee5bd650828cc706b233ffea5ba45c798549d0a9",
         "workflow": "49720273557"
+      },
+      "ownerApproval": {
+        "quote": "Approved checkpoint and I\u2019ll compact you",
+        "scope": "Ticket07 shared selection and roster/spacing correction",
+        "method": "Owner-reported approval; no agent browser checks"
       }
     }
   },
