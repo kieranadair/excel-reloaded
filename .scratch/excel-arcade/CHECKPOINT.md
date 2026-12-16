@@ -1,9 +1,9 @@
 # EXCELRELOADED resume
 
 Flow01–06 published; owner approved02/03/05.06 entry-crash hotfix is
-implemented and independently reviewed;274 tests/full checks/builds pass.
-Publication in progress. Details: ticket06 and flow-refinement.json entryCrash.
-Owner recheck pending. No provider/binding/D1 changes.
+published and independently reviewed;274 tests/full checks/builds pass.
+Owner recheck pending. Details: ticket06 and flow-refinement.json entryCrash.
+No provider/binding/D1 changes.
 
 Next /implement:07 shared character selection.08/09 also unblocked.
 10–13 queued.10: solo speech bubbles/persistent GET ALL5.11: remove results

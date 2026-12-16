@@ -58,4 +58,6 @@ side effects: useState(performance.now) throws TypeError because React calls
 that browser method without its Performance receiver. Fixed initializer to
 () => performance.now(). New FriendBattle.test.ts renders the actual waiting
 page without DOM/network effects; red before fix, green after. No browser.
-Hotfix full checks/review/publication in progress;06 is not owner-approved.
+Hotfix274 tests/full checks and builds pass; reviewed and published by
+workflow49715402143, source0d5ddfe. Owner recheck pending;06 is not yet
+owner-approved. No provider, binding, expiry-rule or D1 changes.

@@ -222,11 +222,11 @@
       }
     },
     "06": {
-      "sourceCommit": "a30088b496d7278ff9a41501ee8f5ed22e0b5426",
+      "sourceCommit": "0d5ddfe5ec487a3b8dddcd3f388f7132ac577d04",
       "status": "Implemented, independently reviewed and published; owner check pending",
       "publishedWorkflow": {
-        "id": "49713031699",
-        "url": "https://github.com/kieranadair/excel-reloaded/actions/runs/49713031699",
+        "id": "49715402143",
+        "url": "https://github.com/kieranadair/excel-reloaded/actions/runs/49715402143",
         "check": "success",
         "deploy": "success",
         "publishStep": "success",
@@ -234,8 +234,8 @@
       },
       "automated": {
         "focusedRoomRequestConnectionSetupTests": 23,
-        "gameTests": 273,
-        "gameTestFiles": 29,
+        "gameTests": 274,
+        "gameTestFiles": 30,
         "typecheck": "passed",
         "assets": "passed",
         "publishingTools": "passed",
@@ -249,7 +249,7 @@
         "specFindings": 0,
         "standardsFindings": 0
       },
-      "browserVerification": "Owner reports black screen entering Battle Mode; hotfix in progress. No agent browser checks.",
+      "browserVerification": "Owner reported black screen on battle entry. Hotfix reproduced via actual-component static render, fixed and published; owner recheck pending. No agent browser/live service checks.",
       "ownerCheck": [
         "C copies from dedicated waiting screen; denied clipboard selects the link for native Ctrl+C",
         "Second player joins; both see PLAYER 2 HAS JOINED then selection",
@@ -261,7 +261,7 @@
         "cause": "Unbound performance.now passed as React lazy initializer throws on first render.",
         "fix": "Receiver-preserving arrow initializer.",
         "regression": "Actual FriendBattle static render before effects: red TypeError, green after fix; no DOM/network/browser.",
-        "status": "Implemented and independently reviewed; publication pending",
+        "status": "Fixed, independently reviewed and published; owner recheck pending",
         "automated": {
           "gameTests": 274,
           "gameTestFiles": 30,
@@ -274,6 +274,26 @@
           "specFindings": 0,
           "standardsBlockingFindings": 0,
           "standardsDocumentationFinding": "Checkpoint implementation narrative shortened; mechanism retained only in ticket/evidence."
+        },
+        "sourceCommit": "0d5ddfe5ec487a3b8dddcd3f388f7132ac577d04",
+        "publishedWorkflow": {
+          "id": "49715402143",
+          "url": "https://github.com/kieranadair/excel-reloaded/actions/runs/49715402143",
+          "check": "success",
+          "deploy": "success",
+          "publishStep": "success",
+          "method": "GitHub plugin workflow/job API"
+        }
+      },
+      "initialPublication": {
+        "sourceCommit": "a30088b496d7278ff9a41501ee8f5ed22e0b5426",
+        "workflow": {
+          "id": "49713031699",
+          "url": "https://github.com/kieranadair/excel-reloaded/actions/runs/49713031699",
+          "check": "success",
+          "deploy": "success",
+          "publishStep": "success",
+          "method": "GitHub plugin workflow/job API"
         }
       }
     }
