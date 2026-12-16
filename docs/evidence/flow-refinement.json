@@ -261,7 +261,20 @@
         "cause": "Unbound performance.now passed as React lazy initializer throws on first render.",
         "fix": "Receiver-preserving arrow initializer.",
         "regression": "Actual FriendBattle static render before effects: red TypeError, green after fix; no DOM/network/browser.",
-        "status": "Fixed locally; full checks/review/publication pending"
+        "status": "Implemented and independently reviewed; publication pending",
+        "automated": {
+          "gameTests": 274,
+          "gameTestFiles": 30,
+          "fullCheck": "passed",
+          "regression": "actual-component static render failed before fix and passed afterward"
+        },
+        "reviews": {
+          "fixedPoint": "fd38f1826a9106b28dca9ebea433938ebd6238bb",
+          "reviewedImplementation": "7487d17",
+          "specFindings": 0,
+          "standardsBlockingFindings": 0,
+          "standardsDocumentationFinding": "Checkpoint implementation narrative shortened; mechanism retained only in ticket/evidence."
+        }
       }
     }
   },
