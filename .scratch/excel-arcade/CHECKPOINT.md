@@ -3,10 +3,11 @@
 Implementation session closed. Next:learning mode; no coding/deployment work
 unless requested. Public game:https://excel-reloaded.com/; workers.dev fallback.
 Current source, successful workflow and acceptance:docs/evidence/release.json.
-284tests/full checks and publication passed. Latest benchmark/Esc browser
-acceptance remains unreported; no agent browser checks.
+286tests/full checks and publication passed. Latest benchmark/Esc browser
+acceptance remains unreported; mobile notice also awaits owner visual feedback.
 
-Published:approved browser title/description; passive Benchmark building with
+Published:mobile keyboard-required notice replaces menus on phones/tablets,
+including battle links; desktop/touch laptops retain game. Approved title/description; passive Benchmark building with
 no retry control; Esc on waiting invitation sends host quit and retires link.
 Recovery:recommended CF_ACCEPTED_RUN_ID=49737930898; actual variable value not
 inspected and owner has not confirmed this latest pin.

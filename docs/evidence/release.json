@@ -4,17 +4,17 @@
   "audience": "public",
   "status": "published",
   "published_at": "2026-12-16",
-  "game_source_commit": "f4a230d50ac65b8049201cf1e322a14ad4a7afcd",
+  "game_source_commit": "c65aec3d55d786be1a88faa8321664ea3ee5fae6",
   "github_repository": "https://github.com/kieranadair/excel-reloaded",
-  "checked_workflow_run_id": "49737930898",
-  "checked_workflow_run_url": "https://github.com/kieranadair/excel-reloaded/actions/runs/49737930898",
+  "checked_workflow_run_id": "49747504067",
+  "checked_workflow_run_url": "https://github.com/kieranadair/excel-reloaded/actions/runs/49747504067",
   "workflow_verification": {
     "conclusion": "success",
     "deploy_job": "success",
     "publish_step": "success",
     "method": "GitHub plugin workflow/job API"
   },
-  "currentVersionAcceptance": "Benchmark retry removed and waiting-screen Esc cancellation published.284tests/full local checks and CI publication passed. Owner browser acceptance pending for these two fixes; no agent browser checks.",
+  "currentVersionAcceptance": "Mobile device notice published;286tests/full local release checks and CI publication passed. Owner mobile browser acceptance pending. Previous benchmark/Esc fixes remain published with browser acceptance unreported. No agent browser checks for these changes.",
   "acceptance": {
     "date": "2026-12-14",
     "quote": "All checks pass",
@@ -86,6 +86,7 @@
     "meta_description": "Excel at full throttle. Chase high scores, unleash combos and battle your friends. Keyboard required. Mercy optional.",
     "benchmark_fallback": "Passive Benchmark building; one request per round, no retry control.",
     "waiting_invitation": "Esc returns home and sends existing authenticated host quit, retiring the link.",
-    "verification": "284tests, repository/assets/tools checks and root/prefix build audits passed; no browser checks."
+    "verification": "286tests, repository/assets/tools checks and root/prefix build audits passed; no browser checks for the mobile notice.",
+    "mobile_notice": "Phones/tablets show logo, animated backdrop and keyboard-required PC/laptop notice; no game menus or mounted game, including battle links. Touchscreen laptops remain supported."
   }
 }
