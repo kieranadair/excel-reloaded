@@ -1,20 +1,20 @@
 {
   "hosting_provider": "Cloudflare Workers Assets + D1 results API",
-  "url": "https://excel-reloaded.kieran-adair.workers.dev/",
+  "url": "https://excel-reloaded.com/",
   "audience": "public",
   "status": "published",
   "published_at": "2026-12-16",
-  "game_source_commit": "14bd44e4806e97a4a6849a520edb1cb34b19fd0c",
+  "game_source_commit": "f4a230d50ac65b8049201cf1e322a14ad4a7afcd",
   "github_repository": "https://github.com/kieranadair/excel-reloaded",
-  "checked_workflow_run_id": "49731199495",
-  "checked_workflow_run_url": "https://github.com/kieranadair/excel-reloaded/actions/runs/49731199495",
+  "checked_workflow_run_id": "49737930898",
+  "checked_workflow_run_url": "https://github.com/kieranadair/excel-reloaded/actions/runs/49737930898",
   "workflow_verification": {
     "conclusion": "success",
     "deploy_job": "success",
     "publish_step": "success",
     "method": "GitHub plugin workflow/job API"
   },
-  "currentVersionAcceptance": "Owner approved the entire flow-refinement round: All approved do a /retro. All13tickets implemented/reviewed/published;283tests/full checks and CI publication passed. No agent browser/native checks.",
+  "currentVersionAcceptance": "Benchmark retry removed and waiting-screen Esc cancellation published.284tests/full local checks and CI publication passed. Owner browser acceptance pending for these two fixes; no agent browser checks.",
   "acceptance": {
     "date": "2026-12-14",
     "quote": "All checks pass",
@@ -34,7 +34,7 @@
     "saved": "Owner confirmed replacement after earlier archive was pruned; successful activation preservation step verified",
     "priorOwnerConfirmation": "Earlier missing archive issue resolved"
   },
-  "custom_domain": "Deferred by owner until remaining tickets are complete; workers.dev accepted for now",
+  "custom_domain": "excel-reloaded.com; owner configured domain and Wrangler and reported All looking good; domain deployment49735284930 succeeded.",
   "direct_http_verification": {
     "result": "Leaderboard and benchmarks HTTP200 after correcting secret name",
     "scope": "Live public read endpoints only; no new round submission or browser verification",
@@ -77,5 +77,13 @@
     "quote": "All approved do a /retro",
     "scope": "Entire flow-refinement round including latest fixes and tickets10\u201313",
     "method": "Owner-reported acceptance; no agent browser/native checks"
+  },
+  "workers_dev_fallback": "https://excel-reloaded.kieran-adair.workers.dev/",
+  "latest_changes": {
+    "browser_title": "EXCEL RELOADED",
+    "meta_description": "Excel at full throttle. Chase high scores, unleash combos and battle your friends. Keyboard required. Mercy optional.",
+    "benchmark_fallback": "Passive Benchmark building; one request per round, no retry control.",
+    "waiting_invitation": "Esc returns home and sends existing authenticated host quit, retiring the link.",
+    "verification": "284tests, repository/assets/tools checks and root/prefix build audits passed; no browser checks."
   }
 }
