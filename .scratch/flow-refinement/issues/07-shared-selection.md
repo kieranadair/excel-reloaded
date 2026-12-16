@@ -45,3 +45,6 @@ Keep the full roster visible after lock-in so the ready player sees the
 challenger moving their selection. Keep the selected fighter above and its
 box locked. Add white space between title, roster and bottom prompt. Remove
 the READY block and redundant bottom CHOOSE YOUR FIGHTER copy.
+
+Visual correction published: ee5bd650828cc706b233ffea5ba45c798549d0a9 / workflow 49720273557.
+TypeScript,10 focused tests and full CI check pass. Owner check pending.

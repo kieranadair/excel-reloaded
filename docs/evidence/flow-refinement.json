@@ -319,14 +319,21 @@
         "Enter locks, fighter speaks at left/right, full shared 3-2-1 and music",
         "Reconnect preserves readiness without entrance replay"
       ],
-      "sourceCommit": "befec79708ec46120c9447006b451f3c0fb5599e",
+      "sourceCommit": "ee5bd650828cc706b233ffea5ba45c798549d0a9",
       "publishedWorkflow": {
-        "id": "49717429400",
-        "url": "https://github.com/kieranadair/excel-reloaded/actions/runs/49717429400",
+        "id": "49720273557",
+        "url": "https://github.com/kieranadair/excel-reloaded/actions/runs/49720273557",
         "check": "success",
         "deploy": "success",
         "publishStep": "success",
         "method": "GitHub plugin workflow/job API"
+      },
+      "ownerVisualCorrection": {
+        "request": "Keep roster visible after lock-in; space title/grid/bottom prompt; only ENTER TO LOCK IN / CHALLENGER SELECTING\u2026",
+        "status": "Published; owner visual check pending",
+        "automated": "typecheck,10 focused tests and full CI check passed",
+        "sourceCommit": "ee5bd650828cc706b233ffea5ba45c798549d0a9",
+        "workflow": "49720273557"
       }
     }
   },

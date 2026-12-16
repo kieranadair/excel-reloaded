@@ -1,7 +1,7 @@
 # EXCELRELOADED resume
 
 Flow01–06 published; owner approved02/03/05.06 entry hotfix recheck pending.
-07 shared character selection implemented/reviewed/published; owner check pending.
+07 shared selection and owner roster/spacing correction published; owner check pending.
 276 tests/full checks pass, follow-up typecheck/focused26 pass.
 Details and owner checks: ticket07/docs/evidence/flow-refinement.json.
 No provider/binding/D1 changes; friend-3 retires old incompatible invitations.

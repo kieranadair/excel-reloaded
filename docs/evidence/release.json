@@ -4,17 +4,17 @@
   "audience": "public",
   "status": "published",
   "published_at": "2026-12-16",
-  "game_source_commit": "befec79708ec46120c9447006b451f3c0fb5599e",
+  "game_source_commit": "ee5bd650828cc706b233ffea5ba45c798549d0a9",
   "github_repository": "https://github.com/kieranadair/excel-reloaded",
-  "checked_workflow_run_id": "49717429400",
-  "checked_workflow_run_url": "https://github.com/kieranadair/excel-reloaded/actions/runs/49717429400",
+  "checked_workflow_run_id": "49720273557",
+  "checked_workflow_run_url": "https://github.com/kieranadair/excel-reloaded/actions/runs/49720273557",
   "workflow_verification": {
     "conclusion": "success",
     "deploy_job": "success",
     "publish_step": "success",
     "method": "GitHub plugin workflow/job API"
   },
-  "currentVersionAcceptance": "Ticket07 shared selection published and independently reviewed;276 tests and full checks pass. Owner visual/audio check pending.06 entry-fix owner recheck remains pending;02/03/05 approved. No agent browser/live service checks.",
+  "currentVersionAcceptance": "Ticket07 owner visual correction published: roster remains visible after lock-in, locked local box/live rival highlight, spaced title/grid/prompts and minimal status copy. Focused tests/typecheck and full CI check passed; owner visual check pending. No agent browser checks.",
   "acceptance": {
     "date": "2026-12-14",
     "quote": "All checks pass",
