@@ -39,17 +39,17 @@ it('opens Accounting currency selection after N and waits for Enter to apply US 
 
 const physicalCode = (code: string) => ({ Control: 'ControlLeft', Shift: 'ShiftRight', Alt: 'AltLeft' })[code] ?? code;
 
-it('covers the agreed 28 shortcut families with distinct sampling identities', () => {
+it('covers the supported 27 shortcut families with distinct sampling identities', () => {
   const shortcuts = GAME_PROMPTS.filter(prompt => prompt.kind !== 'formula');
-  expect(shortcuts.length).toBe(40);
-  expect(new Set(GAME_PROMPTS.map(prompt => prompt.id)).size).toBe(55);
+  expect(shortcuts.length).toBe(39);
+  expect(new Set(GAME_PROMPTS.map(prompt => prompt.id)).size).toBe(54);
   expect([...new Set(shortcuts.map(prompt => prompt.family))].sort()).toEqual([
     'audit-model', 'worksheet-management', 'decimal-places', 'sort-records', 'pivot-table',
     'accounting-format', 'autofilter', 'autofit', 'autosum', 'bold', 'currency-format',
     'delete-structure', 'fill-down', 'fill-right', 'freeze-panes', 'gridlines', 'group-details',
     'insert-structure', 'jump-data-edge', 'number-format', 'outline-border', 'paste-special',
     'percentage-format', 'reference-cycle', 'select-data-edge', 'select-structure',
-    'trace-references', 'worksheet-navigation',
+    'trace-references',
   ].sort());
 });
 
@@ -79,3 +79,14 @@ for (const entry of GAME_PROMPTS) {
     });
   }
 }
+
+it('never offers browser-tab navigation keys in any catalogue scenario', () => {
+  for (const entry of GAME_PROMPTS) {
+    for (const scenario of [entry, ...(entry.variants ?? [])]) {
+      for (const input of scenario.keys) {
+        expect([input.code, ...(input.chord ?? [])]).not.toEqual(expect.arrayContaining(['PageUp']));
+        expect([input.code, ...(input.chord ?? [])]).not.toEqual(expect.arrayContaining(['PageDown']));
+      }
+    }
+  }
+});

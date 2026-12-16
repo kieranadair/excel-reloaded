@@ -26,12 +26,13 @@ it('accepts sequenced progress once, rejects impossible claims, and repairs cloc
   const ready = (sequence: number) => ({ type: 'ready', sequence, version: FRIEND_PROTOCOL_VERSION, battleId: 0, characterId: 'max-cells' });
   room = roomMessage(room, 0, ready(1), 2).room;
   room = roomMessage(room, 1, ready(1), 3).room;
+  expect(room.battle!.players[0].prompt.kind).toBe('ordered');
   const claim = { type: 'complete', sequence: 2, version: FRIEND_PROTOCOL_VERSION, battleId: 0, index: 0, promptId: room.battle!.players[0].prompt.id };
   expect(roomMessage(room, 0, claim, 6404).accepted).toBe(false);
   const accepted = roomMessage(room, 0, claim, 6603);
   expect(accepted.accepted).toBe(true);
   room = accepted.room;
-  expect(room.battle!.health).toEqual([1000, 980]);
+  expect(room.battle!.health).toEqual([1000, 970]);
   expect(room.battle!.players[1].completions).toBe(0);
   expect(roomMessage(room, 0, claim, 6604).accepted).toBe(false);
   expect(roomMessage(room, 0, { ...claim, sequence: 4 }, 6604).accepted).toBe(false);
@@ -39,7 +40,7 @@ it('accepts sequenced progress once, rejects impossible claims, and repairs cloc
   expect(roomMessage(room, 1, { ...claim, damage: 1000 }, 6604).accepted).toBe(false);
   const restored = restoreFriendRoom(JSON.parse(JSON.stringify(room)));
   const advanced = advanceFriendRoom(restored!, 7803);
-  expect(advanced.battle!.health).toEqual([1000, 980]);
+  expect(advanced.battle!.health).toEqual([1000, 970]);
   expect(advanced.battle!.players[0].prompt.id).not.toBe(claim.promptId);
   expect(roomSnapshot(advanced, 0).acknowledged).toBe(2);
   expect(advanceFriendRoom(advanced, 20000).battle!.players[1].timeouts).toBeGreaterThan(0);

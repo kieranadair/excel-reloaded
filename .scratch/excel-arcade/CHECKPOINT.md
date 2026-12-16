@@ -1,15 +1,13 @@
 # EXCELRELOADED resume
 
-Flow01–08 published.07 owner approved;08 owner visual check pending.
-06 historical entry hotfix recheck pending.08:280tests/full checks, both reviews0.
-Release/source/workflow: docs/evidence/release.json; checks:flow-refinement.json.
-No provider/binding/D1 changes; friend-4 needs fresh invitations/reloaded clients.
+Flow01–08 published;08 now owner approved.06 historical hotfix recheck pending.
+09 worksheet-navigation removal implemented; full checks/review/publication pending.
+finance-54-v1 changes solo/battle compatibility; recreate old invitations.
+Owner waived special preservation of old shared test scores; no wipe performed.
 
-Next /implement:09 browser shortcuts.10–13 queued;12/ADR0020 is future solo
-additional groups5/10/15/20… and doubling bonuses. Runtime scoring unchanged.
+Finish09, then10–13.12/ADR0020 remains future progressive solo groups/bonuses.
 Read .scratch/flow-refinement/map.md, spec.md, session.json and chosen issue.
-WORKING_RULES.txt, DEVELOPMENT.txt, DESCRIPTION.txt, GLOSSARY.md and ADR0019/0020 govern.
+Release/check evidence: docs/evidence/release.json and flow-refinement.json.
+WORKING_RULES.txt, DEVELOPMENT.txt, DESCRIPTION.txt, GLOSSARY.md, ADR0019/0020 govern.
 Owner browser checks only; cheap automated checks. Full-screen laptop/monitor.
-Workers FREE; preserve battle-v1 bindings on rollback; never roll D1 back.
-
-No implementation commands remain in progress.
+Workers FREE; preserve battle-v1 bindings; no D1 rollback or provider changes.

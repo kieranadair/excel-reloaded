@@ -149,7 +149,7 @@ throwaway apps or prototype approval stage is required.
 
 - Inspect Ctrl+PageUp/PageDown worksheet-navigation prompts and all variants/run references. Keep them only if a small change can reliably prevent native Chrome/Edge tab switching in supported play. A preventDefault call alone or mocked key test is not evidence of reliable native interception; current owner report demonstrates failure.
 - Default implementation outcome is remove the affected catalogue entry/variants and run/headline/fixture references unless established evidence supports the cheap fix. Do not replace with another browser-reserved shortcut or launch a browser-interception subsystem.
-- When removing, update catalogue counts, sampling/run validity, content version and server validation compatibility together. Preserve scoring rules, history cohort separation and existing stored scores; explain any new-cohort history/benchmark population rather than mixing incompatible content. No agent browser investigation required.
+- When removing, update catalogue counts, sampling/run validity, content version and server validation compatibility together. Preserve scoring rules, history cohort separation and existing stored scores; explain any new-cohort history/benchmark population rather than mixing incompatible content. No agent browser investigation required. Owner implementation override: old shared scores are test data to wipe later; retain existing cleanup policy without adding preservation/migration machinery. Do not perform the wipe in this ticket.
 
 ## Testing Decisions
 

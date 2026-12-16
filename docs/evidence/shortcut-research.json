@@ -156,7 +156,8 @@
               "excerpt": "Move to the next sheet in a workbook. Ctrl+Page down. ... Move to the previous sheet in a workbook. Ctrl+Page up."
             }
           ],
-          "context": "Seed multiple worksheet tabs, show actual active-tab transition. Prior browser capture evidence is reused; browser interception is not newly native-certified."
+          "context": "Seed multiple worksheet tabs, show actual active-tab transition. Prior browser capture evidence is reused; browser interception is not newly native-certified.",
+          "runtimeResolution": "Removed in flow-refinement09 / finance-54-v1: owner confirmed Chrome/Edge tab switching; native Excel mapping retained here as historical source evidence, not a supported game challenge."
         }
       ],
       "semantics_confirmed_exact_keytips_not_newly_verified": [

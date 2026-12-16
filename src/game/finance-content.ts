@@ -287,13 +287,6 @@ const autosum = orderedPrompt('autosum', 'autosum', 'AUTOSUM CASH FLOWS', 'B6 is
   successMessage: 'Suggested SUM confirmed · preset total600 shown in B6.',
 });
 
-const tabs = ['ASSUMPTIONS', 'FORECAST', 'VALUATION'];
-const nextSheet = { ...model, tabs, appearance: { before: { activeTab: 'FORECAST' }, after: { activeTab: 'VALUATION' } }, heading: 'MODEL / WORKSHEET NAVIGATION', formula: 'FORECAST · Revenue', frames: [{ afterStep: 2, formula: 'VALUATION · Enterprise value', selection: [0] }], afterRows: [{ label: 'Enterprise value', before: '8,750', after: '8,750' }, { label: 'Net debt', before: '1,250', after: '1,250' }, { label: 'Equity value', before: '7,500', after: '7,500' }], selection: [0] } satisfies Sheet;
-const worksheetNavigation = withVariants(chordPrompt('worksheet-navigation', 'worksheet-navigation', 'CHANGE WORKSHEET', 'FORECAST is active. Move one tab right to VALUATION.', ['Control', 'PageDown'], nextSheet), [{
-  id: 'previous', difficulty: 1, instruction: 'FORECAST is active. Move one tab left to ASSUMPTIONS.', keys: ['Control', 'PageUp'].map(key),
-  sheet: { ...nextSheet, frames: [{ afterStep: 2, formula: 'ASSUMPTIONS · Growth rate', selection: [0] }], appearance: { before: { activeTab: 'FORECAST' }, after: { activeTab: 'ASSUMPTIONS' } }, afterRows: [{ label: 'Growth rate', before: '10%', after: '10%' }, { label: 'Tax rate', before: '25%', after: '25%' }, { label: 'Discount rate', before: '12%', after: '12%' }] },
-}]);
-
 function ribbonCues(prompt: GamePrompt, tool: string, labels: string[]): GamePrompt {
   return {
     ...prompt,
@@ -313,5 +306,5 @@ export const FINANCE_PROMPTS: GamePrompt[] = [
   ribbonCues(tracePrecedents, 'Trace precedents', ['KEYTIPS · M: Formulas', 'FORMULAS · P: Trace Precedents', 'PRECEDENT ARROWS DRAWN']),
   ribbonCues(traceDependents, 'Trace dependents', ['KEYTIPS · M: Formulas', 'FORMULAS · D: Trace Dependents', 'DEPENDENT ARROWS DRAWN']),
   filter,
-  insertStructure, insertManyRows, deleteStructure, referenceCycle, autosum, worksheetNavigation,
+  insertStructure, insertManyRows, deleteStructure, referenceCycle, autosum,
 ];

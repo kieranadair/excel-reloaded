@@ -27,10 +27,13 @@ return; the countdown and gameplay clocks continue normally once started. Office
 K1:D6 says Cells interlinked within cells interlinked. Existing art and moves
 are retained. The transition never consumes playable time.
 
-Current scope: 55 entries: 40 shortcut entries covering 28 families, plus
+Current scope: 54 entries: 39 shortcut entries covering 27 families, plus
 15 formulas: AVERAGE, MIN, MAX, SUMIF, COUNTIF, XLOOKUP, IF, IFERROR, SUMIFS,
 COUNTIFS, SUMPRODUCT, AGGREGATE, XNPV, XIRR and EOMONTH. AutoSum covers SUM;
 INDEX/MATCH remains omitted because XLOOKUP earns the lookup slot.
+Worksheet-tab navigation (Ctrl+PageUp/PageDown) is omitted because supported
+browsers reserve those keys. Content version finance-54-v1 separates this
+catalogue from earlier scores; scoring rules remain unchanged.
 Ordinary selection uses shuffled four-shortcut/one-formula cycles, with fair
 entry bags within each group. Variants add variety without sampling weight.
 Five-challenge rings consume those same inventories and pause the ordinary

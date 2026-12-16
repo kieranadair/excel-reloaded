@@ -103,3 +103,14 @@ metadata; no new bindings, schema or migration. Results restore both fighters
 after existing KO/draw timing, celebrate the winner and add planar sobs/tears
 or puzzled draw poses. Each seat's readiness is shown independently; confirmed
 departure removes rematch and preserves the completed tally.
+
+Browser shortcut resolution: owner reports Ctrl+PageUp/PageDown switch tabs in
+Chrome/Edge. Existing preventDefault and synthetic events do not establish
+native interception reliability. Remove the worksheet-navigation entry and
+both scenarios, fixtures, headline and run mapping. finance-54-v1 updates solo
+cohort, authoritative validation and battle schedule/protocol together. Existing
+five-distinct rings and four-shortcut/one-formula sampling remain unchanged.
+Owner clarified old shared scores are test data to wipe later; leave existing
+cleanup policy unchanged and add no preservation/migration machinery. No wipe
+is performed in this ticket. Local history retains existing cohort separation;
+new benchmark populations build independently. No browser QA or new subsystem.

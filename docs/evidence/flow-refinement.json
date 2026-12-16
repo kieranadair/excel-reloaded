@@ -344,7 +344,7 @@
       }
     },
     "08": {
-      "status": "Implemented, independently reviewed and published; owner visual check pending",
+      "status": "Implemented, independently reviewed, published and owner approved",
       "sourceCommit": "a4a236b3a304595a045c73d889bf7e3d0048a401",
       "automated": {
         "gameTests": 280,
@@ -373,6 +373,11 @@
         "deploy": "success",
         "publishStep": "success",
         "method": "GitHub plugin workflow/job API"
+      },
+      "ownerApproval": {
+        "quote": "Approved /implement",
+        "scope": "Ticket08 battle dialogue/results",
+        "method": "Owner-reported approval; no agent browser checks"
       }
     }
   },

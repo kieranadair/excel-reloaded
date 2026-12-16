@@ -47,7 +47,6 @@ export const challengeHeadlines: Record<string, string> = {
   'delete-structure': 'Cut your losses',
   'reference-cycle': 'A fixed point of view',
   autosum: 'It all adds up',
-  'worksheet-navigation': 'A change of sheet',
   'average-margin': 'Meet in the middle',
   'min-margin': 'A new low',
   'max-margin': 'Peak performance',

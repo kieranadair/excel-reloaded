@@ -12,6 +12,7 @@ it('lights inputs locally, applies only authoritative damage and preserves each 
   const guest = createFriendChannel(roomSnapshot(room, 1), message => sent.push(message));
   let state = guest.initial;
   expect(guest.rivalId).toBe('max-cells');
+  expect(state.players[0].prompt.kind).toBe('ordered');
   const keys = state.players[0].prompt.keys;
   state = guest.reduce(state, { type: 'keyDown', code: keys[0].code });
   expect(state.players[0].heldCodes).toContain(keys[0].code);
@@ -23,11 +24,11 @@ it('lights inputs locally, applies only authoritative damage and preserves each 
   let received = state;
   guest.subscribe(next => { received = next; });
   guest.receive(roomSnapshot(room, 1));
-  expect(received.health).toEqual([1000, 980]);
+  expect(received.health).toEqual([1000, 970]);
   expect(received.attacks.at(-1)?.side).toBe(0);
   expect(JSON.stringify(sent)).not.toContain('code');
   const host = createFriendChannel(roomSnapshot(room, 0), () => {});
-  expect(host.initial.health).toEqual([980, 1000]);
+  expect(host.initial.health).toEqual([970, 1000]);
   expect(host.initial.attacks.at(-1)?.side).toBe(1);
 });
 

@@ -292,3 +292,12 @@ it('serializes competing publications with stable ties and preserves both anonym
     expect(db.sqlite.prepare('SELECT COUNT(*) AS n FROM round_summaries').get()!.n).toBe(2);
   } finally { clock.mockRestore(); db.sqlite.close(); }
 });
+
+it('rejects the retired tab-navigation content version while accepting the current catalogue', async () => {
+  const db = sqliteTestBinding();
+  const env = { ASSETS: { fetch: async () => new Response('game') }, RESULTS_DB: db, RESULTS_ENABLED: 'true', RESULTS_SECRET: 'test-secret-not-used-outside-tests-123456' };
+  try {
+    expect((await handleResultsRequest(request('/api/rounds', { ...start, contentVersion: 'finance-55-v1' }), env)).status).toBe(400);
+    expect((await handleResultsRequest(request('/api/rounds', start), env)).status).toBe(200);
+  } finally { db.sqlite.close(); }
+});

@@ -74,7 +74,7 @@ active work in that category. Recovery/mistakes, timeouts and partial final
 prompts contribute work time. Countdown, success holds and results animation
 do not. Parent charts sum clean counts and work time within each round before
 dividing; they do not average child rates or count one round several times.
-Leaves keep existing finance-55-v1 catalogue keys; group charts follow existing
+Leaves follow the current catalogue keys; group charts follow existing
 navigation/formatting/structure/pasting classifications, alongside individual
 formula/family charts. Empty exposure gives no category sample.
 

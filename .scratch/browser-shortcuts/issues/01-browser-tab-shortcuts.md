@@ -1,8 +1,8 @@
 # Browser tab shortcuts interrupt worksheet challenges
 
-Status: ready-for-agent
+Status: ready-for-human
 Type: bug
-Completion: not started; reactivated by owner for flow refinement
+Completion: implemented by flow-refinement09; full checks/review/publication pending
 Blockers: none; included in .scratch/flow-refinement/spec.md
 
 ## Report
@@ -29,3 +29,10 @@ Keep scoring/content compatibility in mind if changing the catalogue.
 Originally parked during the completed battle-effect cleanup. Owner has now
 reactivated it in the keyboard-only flow refinement specification. That earlier
 cleanup remains complete; no challenge runtime changes have yet been made.
+
+## Resolution
+
+Absorbed into .scratch/flow-refinement/issues/09-browser-shortcuts.md.
+Removed both reserved worksheet-navigation scenarios and linked content;
+finance-54-v1 separates compatibility. No independent implementation remains.
+Owner waived special preservation of older shared test scores; wipe deferred.

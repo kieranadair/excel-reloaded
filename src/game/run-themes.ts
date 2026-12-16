@@ -13,7 +13,7 @@ const familyThemes: Record<string, RunTheme> = {
   'insert-structure': structure, 'delete-structure': structure, 'group-details': structure,
   'fill-down': pasting, 'fill-right': pasting, 'paste-special': pasting,
   'jump-data-edge': navigation, 'select-data-edge': navigation, 'select-structure': navigation,
-  'worksheet-navigation': navigation, 'trace-references': navigation, 'reference-cycle': navigation,
+  'trace-references': navigation, 'reference-cycle': navigation,
   'audit-model': navigation, 'worksheet-management': structure, 'decimal-places': formatting,
   'sort-records': structure, 'pivot-table': structure,
   autosum: formulas,
