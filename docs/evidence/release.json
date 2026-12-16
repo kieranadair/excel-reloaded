@@ -4,17 +4,17 @@
   "audience": "public",
   "status": "published",
   "published_at": "2026-12-16",
-  "game_source_commit": "fd00f06a78395e22f75c77ced4208124c108ba30",
+  "game_source_commit": "1ab36e54ff80ffba967e088b6f9632cd1c813dd3",
   "github_repository": "https://github.com/kieranadair/excel-reloaded",
-  "checked_workflow_run_id": "49697099065",
-  "checked_workflow_run_url": "https://github.com/kieranadair/excel-reloaded/actions/runs/49697099065",
+  "checked_workflow_run_id": "49710032420",
+  "checked_workflow_run_url": "https://github.com/kieranadair/excel-reloaded/actions/runs/49710032420",
   "workflow_verification": {
     "conclusion": "success",
     "deploy_job": "success",
     "publish_step": "success",
     "method": "GitHub plugin workflow/job API"
   },
-  "currentVersionAcceptance": "Ticket04 streamlined solo results implemented, independently reviewed and published.270 tests/assets/tools and both builds pass. Owner fullscreen/results acceptance pending; no agent browser checks. Owner approved03 and corrected02 separately.05–09 and queued follow-up10 remain unimplemented.",
+  "currentVersionAcceptance": "Flow05 friend-only battle/tally implemented, independently reviewed and published.268 tests, assets/tools, TypeScript and both builds pass. Owner browser/service check pending; no agent browser/live service checks. Corrected02/03 owner-approved;04 feedback queued11/13.06\u201313 remain unimplemented.",
   "acceptance": {
     "date": "2026-12-14",
     "quote": "All checks pass",
@@ -54,7 +54,7 @@
   },
   "checks": "docs/evidence/flow-refinement.json; prior battle/solo/results/friend evidence retained",
   "roundApproval": {
-    "quote": "That’s ok. We’ll close this round for now, and handle additional visual uplift in a separate set of tickets. All approved.",
+    "quote": "That\u2019s ok. We\u2019ll close this round for now, and handle additional visual uplift in a separate set of tickets. All approved.",
     "scope": "Entire online-delivery implementation round",
     "verification": "Owner approval; two scripted live service clients and automated checks recorded separately; no agent visual/keyboard/audio verification"
   },

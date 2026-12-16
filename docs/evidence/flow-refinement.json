@@ -177,7 +177,7 @@
       "scopeNote": "Ticket04 implemented. Requested solo dialogue/ring guidance is queued in10; no runtime10 changes. No backend, schema, service or plan changes."
     },
     "05": {
-      "status": "Implemented and independently reviewed; publication pending",
+      "status": "Implemented, independently reviewed and published; owner check pending",
       "automated": {
         "gameTests": 268,
         "gameTestFiles": 29,
@@ -195,7 +195,8 @@
         "specFindings": 0,
         "standardsRuleBreaches": 0,
         "standardsHeuristicFindings": 1,
-        "resolution": "Renamed BattleArena, required channel/tally and removed unused CPU presentation/callback branches. Reviewer confirmed addressed; stale optional-channel doc corrected."
+        "resolution": "Renamed BattleArena, required channel/tally and removed unused CPU presentation/callback branches. Reviewer confirmed addressed; stale optional-channel doc corrected.",
+        "reviewedCorrection": "1ab36e54ff80ffba967e088b6f9632cd1c813dd3"
       },
       "browserVerification": "Owner check pending; no agent browser or live service checks.",
       "ownerCheck": [
@@ -203,7 +204,16 @@
         "Both Enter rematch with same characters and running tally; draws do not increment",
         "Active Escape ignored; results Escape exits; completed score retained if rival leaves"
       ],
-      "compatibility": "friend-2 protocol rejects incompatible old rooms/format claims; reload clients and recreate invitations. Same-version restores retain capabilities/tally. No provider, binding, schema or budget changes."
+      "compatibility": "friend-2 protocol rejects incompatible old rooms/format claims; reload clients and recreate invitations. Same-version restores retain capabilities/tally. No provider, binding, schema or budget changes.",
+      "sourceCommit": "1ab36e54ff80ffba967e088b6f9632cd1c813dd3",
+      "publishedWorkflow": {
+        "id": "49710032420",
+        "url": "https://github.com/kieranadair/excel-reloaded/actions/runs/49710032420",
+        "check": "success",
+        "deploy": "success",
+        "publishStep": "success",
+        "method": "GitHub plugin workflow/job API"
+      }
     }
   },
   "queuedFollowUps": [

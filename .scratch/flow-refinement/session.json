@@ -11,7 +11,7 @@
     "Remove faint Esc Back caption; retain Escape back behaviour.",
     "No browsing tagline. Prototype unselected avatars fading and selected avatar moving into gameplay position, speaking tagline during countdown.",
     "Gameplay layout and presentation are otherwise approved unchanged.",
-    "Qualifying-score entry: replace Leave Your Mark with game-appropriate headline (candidate EXCEL-LENCE IMMORTALISED, not yet explicitly selected). Copy: Congratulations! You’re in the Top 100 Excel Reloaded players. Leave your initials and country for the ranking board.",
+    "Qualifying-score entry: replace Leave Your Mark with game-appropriate headline (candidate EXCEL-LENCE IMMORTALISED, not yet explicitly selected). Copy: Congratulations! You\u2019re in the Top 100 Excel Reloaded players. Leave your initials and country for the ranking board.",
     "Highlight active input. Three initials auto-advance to typed country search, then CONTINUE. Left/Right move stages; Right requires completed current stage. Up/Down only operate suggestions.",
     "Country prefix matches: show at most five suggestions once five or fewer remain; single match auto-selects, Backspace reopens editing. Check established autocomplete conventions before final spec.",
     "Esc from naming skips public naming/publication and leaderboard, returns straight to individual results. No unnamed leaderboard entry. Anonymous benchmark collection stays separate; owner delegates handling to agent.",
@@ -35,7 +35,7 @@
     "Esc at battle results exits connection to title. Opponent departure: CHALLENGER CLOCKED OUT, rematch unavailable, ESC BACK TO TITLE; completed score retained on screen.",
     "Draw preserves centre collision/bounce, puzzled/subdued reactions and DRAW RUN IT BACK; neither score increments.",
     "Home third option HALL OF FAME, below Single Player/Battle Mode. Up/Down selects, Enter opens. Hall of Fame is own full page, not popup. Esc returns to originating screen; home highlight retained.",
-    "Universal public-facing ranking name HALL OF FAME, subtitle Top 100 players globally. Qualifier heading YOU’RE IN THE HALL OF FAME; update naming copy consistently.",
+    "Universal public-facing ranking name HALL OF FAME, subtitle Top 100 players globally. Qualifier heading YOU\u2019RE IN THE HALL OF FAME; update naming copy consistently.",
     "Invitation three-minute expiry must be authoritative; tighten existing link lifetime/cleanup if needed. Expired screen CHALLENGER NO-SHOW, Enter creates new invitation/timer, Esc title.",
     "Confirmed departure in character selection after existing grace: CHALLENGER CLOCKED OUT, Enter title. No replacement or bot."
   ],
@@ -61,24 +61,26 @@
     2,
     9
   ],
-  "nextRecommendedTicket": 5,
+  "nextRecommendedTicket": 6,
   "implementation": {
     "completedTickets": [
       "01",
       "02",
       "03",
-      "04"
+      "04",
+      "05"
     ],
     "pending": [
-      "implementation05–13",
+      "implementation06\u201313",
+      "owner05 check",
       "owner results follow-ups11/13"
     ],
-    "recommendedNextTicket": "05",
+    "recommendedNextTicket": "06",
     "ownerApprovedTickets": [
       "02",
       "03"
     ],
-    "publishedWorkflow": "49697099065"
+    "publishedWorkflow": "49710032420"
   },
   "followUpTickets": [
     "10",
@@ -88,7 +90,7 @@
   ],
   "soloRewardDirection": {
     "ticket": "12",
-    "targets": "additional groups5,10,15,20…",
+    "targets": "additional groups5,10,15,20\u2026",
     "onMiss": "reset progress; keep unlocked tier",
     "newRound": "restart at5",
     "bonuses": "50,000 starting; double per tier",
