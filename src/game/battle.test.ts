@@ -51,6 +51,16 @@ it('rewards every five clean challenges, resets on miss, and locks all damage at
   expect(finishPlayer(battle)).toBe(battle);
 });
 
+it('retains fixed five-clean specials across successive groups', () => {
+  let battle = battleReducer(createBattle({ promptAt: () => CHORD_PROMPTS[0], computer: false }), { type: 'tick', elapsedMs: 3000 });
+  for (let completion = 1; completion <= 15; completion++) {
+    battle = finishPlayer(battle);
+    expect(battle.attacks.at(-1)?.special).toBe(completion % 5 === 0);
+    if (completion < 15) battle = battleReducer(battle, { type: 'tick', elapsedMs: 1100 });
+  }
+  expect(battle.players[0].awards.map(award => [award.target, award.bonus])).toEqual([[5, 50000], [5, 50000], [5, 50000]]);
+});
+
 it('keeps both clocks live while hidden and CPU results independent of clock tick partitioning', () => {
   const start = () => createBattle({ seed: 8 });
   let whole = battleReducer(start(), { type: 'tick', elapsedMs: 95000 });

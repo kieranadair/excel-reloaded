@@ -18,10 +18,12 @@ These instructions supersede older layout and verification guidance.
 
 8. Normal battle specials extend the original character move, rather than translating the whole avatar across the arena. Terminal KO is the approved exception: winner charges across, collides, loser spins offscreen in the image plane before results. Local avatar stays left, rival right; opposing projectiles can overlap independently. Damage/message appears at contact. No defender recoil or animation interruption from incoming hits. Vary dramatic effects by each move's identity, not one generic blast for every signature. Preserve skin colours when changing costume palettes. ADR0013 has the approved presentation.
 
-9. Current runtime uses repeatable five-clean rewards: solo fixed50,000 additive points; battle a special/message each five. New owner direction (queued12/ADR0020) replaces solo with additional groups5/10/15/20… and bonuses starting50,000 then doubling. A miss resets progress but keeps the unlocked tier; each new round restarts at5. Battle and five-move rings retain their existing rules. This supersedes ADR0012's solo direction when implemented; no score multiplier. Keep mode-appropriate callouts.
+9. Solo rewards use additional groups5/10/15/20… and bonuses starting50,000 then increasing by50,000. A miss/timeout resets current progress but keeps the unlocked tier; each new round restarts at5. Battle keeps a special/message every five, and five-move themed rings retain their rules. ADR0020 supersedes ADR0012's solo direction; no score multiplier. Keep mode-appropriate callouts.
 
 10. Deployment/configuration: provide separate detailed step-by-step TXT guides
 with exact actions, expected results and explanations for transparency. Avoid
 chat-led one-step-at-a-time setup. Keep implementation focused on deployment
 and its artifacts. Learning is a separate optional authoritative 1–2 hour
 YouTube lecture, not an embedded tutorial project; docs/ONLINE_DELIVERY.txt.
+
+11. For clarification, pause conversationally and leave room for a chat reply. Avoid question popups.

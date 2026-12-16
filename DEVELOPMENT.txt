@@ -32,8 +32,8 @@ Offline audits resolve generated asset URLs; they do not execute the game.
 NAVIGATION
 src/game/round.ts owns progression, recognition, timing and grouped awards.
 src/game/session.ts owns menus, selection, reveal clock and replay gating.
-src/game/results.ts configures score reveal phases; round-config.ts owns fixed
-five-clean reward size, bonus and scoring version. character-selection.ts owns roster IDs/grid.
+src/game/results.ts configures score reveal phases; round-config.ts owns starting reward size/bonus and scoring version;
+streak-reward.ts owns progressive solo and fixed battle group progression. character-selection.ts owns roster IDs/grid.
 src/game/content.ts integrates finance-content.ts, formula-content.ts,
 audit-content.ts, workbook-content.ts and pivot-content.ts curriculum.
 PivotPresentation.tsx shows creation and automatic field setup. Scripted sheet
@@ -215,7 +215,7 @@ The local clock renders invitation time/join announcement only; no polling.
 
 SHARED SELECTION (FLOW07)
 Room lockedAt timestamps reserve initial entrances before countdown; protocol
-friend-4 retires incompatible older rooms without changing bindings.
+friend-5 retires incompatible older rooms without changing bindings.
 CharacterEntrance supports centre (solo) and left/right (battle) positions.
 FriendBattle uses server-relative monotonic time for presentation only,
 starts audio at the countdown and restores locked fighters without replay.
@@ -223,4 +223,9 @@ starts audio at the countdown and restores locked fighters without replay.
 BattleResults.tsx composes local/rival result poses, tally and per-seat ready
 feedback after the presentation KO gate. Battle attacks include specialOrdinal;
 battle-effects.ts resolves stable move/line choices independently of local
-reaction randomness. Protocol friend-4 rejects older rooms without metadata.
+reaction randomness. Protocol friend-5 rejects older rooms without metadata.
+
+Solo reward progress/tier lives in RoundState. Client and server validation
+share streak-reward.ts; target/name/bonus are retained on earned awards.
+Battle explicitly requests fixed rewards. Protocol friend-5 retires room
+snapshots lacking reward progress; bindings/migrations remain unchanged.

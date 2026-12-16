@@ -4,7 +4,7 @@ import type { BattleState, BattleSide } from '../game/battle';
 import type { GamePrompt } from '../game/types';
 import type { CharacterId } from '../presentation/character';
 
-export const FRIEND_PROTOCOL_VERSION = `friend-4:${BATTLE_SCHEDULE_VERSION}`;
+export const FRIEND_PROTOCOL_VERSION = `friend-5:${BATTLE_SCHEDULE_VERSION}`;
 
 export type FriendMessage =
   | ({ type: 'ready' } | { type: 'configure' }) & { sequence: number; version: string; battleId: number; characterId: CharacterId }

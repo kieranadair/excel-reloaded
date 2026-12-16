@@ -1,11 +1,9 @@
-import { CLEAN_GROUP_SIZE } from '../game/round-config';
-
-export function StreakProgress({ streak, awarded }: { streak: number; awarded: boolean }) {
-  const filled = awarded ? CLEAN_GROUP_SIZE : streak % CLEAN_GROUP_SIZE;
-  return <div className="streak-progress" role="progressbar" aria-label="Clean challenges toward 50,000 bonus" aria-valuemin={0} aria-valuemax={CLEAN_GROUP_SIZE} aria-valuenow={filled} aria-valuetext={`${filled} of 5 clean challenges toward 50,000 bonus`}>
-    <div className="streak-segments" aria-hidden="true">
-      {Array.from({ length: CLEAN_GROUP_SIZE }, (_, index) => <i className={index < filled ? 'filled' : ''} key={index} />)}
+export function StreakProgress({ progress, target, bonus, awarded }: { progress: number; target: number; bonus: number; awarded: boolean }) {
+  const formattedBonus = bonus.toLocaleString('en-US');
+  return <div className="streak-progress" role="progressbar" aria-label={`Clean challenges toward ${formattedBonus} bonus`} aria-valuemin={0} aria-valuemax={target} aria-valuenow={progress} aria-valuetext={`${progress} of ${target} clean challenges toward ${formattedBonus} bonus`}>
+    <div className="streak-segments" style={{ gridTemplateColumns: `repeat(${target}, minmax(0, 1fr))` }} aria-hidden="true">
+      {Array.from({ length: target }, (_, index) => <i className={index < progress ? 'filled' : ''} key={index} />)}
     </div>
-    <div className="streak-progress-label" aria-hidden="true"><span>{awarded ? '+50,000!' : '+50,000 BONUS'}</span></div>
+    <div className="streak-progress-label" aria-hidden="true"><span>{awarded ? `+${formattedBonus}!` : `+${formattedBonus} BONUS`}</span></div>
   </div>;
 }

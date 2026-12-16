@@ -83,12 +83,12 @@ A character-specific celebration earned at a streak reward threshold. Its visual
 A challenge whose execution window expired before completion. It is distinct from an incorrect keypress; there is no player-controlled skip.
 
 **Five-clean progress**:
-Clean challenge completions toward the next **Five-clean reward**, always
+Battle clean completions toward the next **Five-clean reward**, always
 requiring five. A miss or timeout clears incomplete progress.
 
 **Round award**:
-An individual earned flawless-run or five-clean bonus in the current round.
-Its name and points appear as an accomplishment; the bonus is already in
+An individual earned flawless-run or streak bonus in the current round.
+Its name, earned group target (for streaks) and points appear as an accomplishment; the bonus is already in
 the final score. Repeated achievements remain separate earned occurrences.
 
 **Results reveal**:
@@ -110,9 +110,15 @@ One of five equally sized portions of an ordered results population. Quintile
 boundaries reflect observed results rather than an assumed bell curve.
 
 **Five-clean reward**:
-A reward earned for each consecutive group of five clean challenge completions.
+A battle reward earned for each consecutive group of five clean challenge completions.
 After earning it, the next reward requires another five; the target does not
 increase. A mistake or timeout clears progress toward the next reward.
+
+**Solo streak reward**:
+An accomplishment earned after an additional clean group:5, then10,15,20… .
+Each reward increases the additive bonus by50,000, starting50,000. A miss or timeout
+clears progress toward the current group but retains its target for the round.
+This progress is separate from the longest uninterrupted streak.
 
 **Battle**:
 A health-based contest between two friends, ending in a

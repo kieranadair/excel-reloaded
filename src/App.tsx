@@ -1,3 +1,4 @@
+import { streakRewardGoal } from './game/streak-reward';
 import { PerformanceBenchmarks } from './components/PerformanceBenchmarks';
 import { Top100Qualification } from './components/Top100Qualification';
 import { RESULTS_REVEAL_MS } from './game/results';
@@ -48,6 +49,11 @@ export default function App() {
   const [publishedBoard, setPublishedBoard] = useState<{ snapshot: LeaderboardSnapshot; highlightId: string }>();
   const [invitation, setInvitation] = useState(() => /^#battle=([a-f0-9]{32})$/.exec(location.hash)?.[1] ?? null);
   const state = session.round;
+  const earnedStreak = state.milestones.find(milestone => milestone.kind === 'streak');
+  const rewardGoal = streakRewardGoal(state.streakReward.tier);
+  const rewardTarget = earnedStreak?.target ?? rewardGoal.target;
+  const rewardProgress = earnedStreak ? rewardTarget : state.streakReward.progress;
+  const rewardBonus = earnedStreak?.bonus ?? rewardGoal.bonus;
   const audioRef = useRef<ReturnType<typeof createArcadeAudio> | null>(null);
   const [avatarFeedback, setAvatarFeedback] = useState<CharacterReaction>({ action: 'idle', id: 0 });
   const [characterReactions] = useState(createCharacterReactions);
@@ -266,7 +272,7 @@ export default function App() {
               <div className="score-label">SCORE</div>
               <AnimatedScore score={state.score} paused={!session.visible || state.phase === 'countdown'} />
               <div className="round-stats">
-                <div><span>CLEAN STREAK</span><strong>{state.lastStreakAward ? 5 : state.streak % 5} / 5</strong><StreakProgress streak={state.streak} awarded={state.lastStreakAward > 0} /></div>
+                <div><span>CLEAN STREAK</span><strong>{rewardProgress} / {rewardTarget}</strong><StreakProgress progress={rewardProgress} target={rewardTarget} bonus={rewardBonus} awarded={Boolean(earnedStreak)} /></div>
                 <div><span>ROUND</span><strong className="round-clock">{formatClock(state.roundRemainingMs)}</strong></div>
               </div>
               <div className="live-stat-row"><span>{state.completions} COMPLETED</span></div>
@@ -280,7 +286,7 @@ export default function App() {
         <span>{state.phase === 'countdown' ? Math.max(1, Math.ceil(state.countdownRemainingMs / 1000)) : 'GO!'}</span>
       </div>}
       {session.screen === 'round' && <RunIntroduction suppressed={Boolean(celebration)} run={state.themedRun} phase={state.phase} bonus={state.lastRunAward} />}
-      {session.screen === 'round' && celebration && state.phase === 'success' && <div key={celebration.completion} className="screen-celebration" data-kind={celebration.kind} aria-hidden="true">{celebration.text}{celebration.detail && <span className="announcer-detail">{celebration.detail}</span>}<small>{celebration.kind === 'run' ? 'FLAWLESS RUN' : 'FIVE CLEAN'} · +{celebration.bonus.toLocaleString('en-US')} BONUS</small></div>}
+      {session.screen === 'round' && celebration && state.phase === 'success' && <div key={celebration.completion} className="screen-celebration" data-kind={celebration.kind} aria-hidden="true">{celebration.text}{celebration.detail && <span className="announcer-detail">{celebration.detail}</span>}<small>{celebration.kind === 'run' ? 'FLAWLESS RUN' : `${earnedStreak?.target ?? rewardTarget} CLEAN`} · +{celebration.bonus.toLocaleString('en-US')} BONUS</small></div>}
       {qualifying && shared.receipt && session.resultsElapsedMs >= RESULTS_REVEAL_MS && <Top100Qualification key={shared.receipt.id} client={shared.client} receipt={shared.receipt} characterId={session.characterId} onComplete={completeQualification} onNamed={showPublishedBoard} />}
       {errorVisible && activeRound && <div key={state.errors + state.timeouts} className="mistake-flash" aria-hidden="true">✕</div>}
     </div>

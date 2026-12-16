@@ -64,7 +64,7 @@ including errors; explicit retry replaces it and a new round replaces the
 cache. This avoids repeated reads during category/history navigation or Hall
 of Fame return while keeping future rounds fresh. No backend/schema changes.
 
-Friend protocol implementation: friend-4 embeds the schedule version and stores
+Friend protocol implementation: friend-5 embeds the schedule version and stores
 it with room state. Incompatible old rooms are rejected rather than migrated;
 old clients/format fields cannot silently trigger current actions. Current
 seat capabilities survive compatible restarts. Rematches keep characters and

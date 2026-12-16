@@ -1,3 +1,5 @@
+import type { StreakRewardMode, StreakRewardProgress } from './streak-reward';
+
 export interface RunTheme {
   id: string;
   label: string;
@@ -5,6 +7,7 @@ export interface RunTheme {
 }
 
 export interface PresentationMilestone {
+  target?: number;
   id: string;
   kind: 'streak' | 'run';
   text: string;
@@ -122,6 +125,7 @@ export interface GamePrompt {
 export type RoundPhase = 'ready' | 'playing' | 'success' | 'countdown' | 'results';
 
 export interface RoundOptions {
+  streakRewards?: StreakRewardMode;
   untimed?: boolean;
   promptAt?: (index: number) => GamePrompt;
   random?: () => number;
@@ -132,6 +136,7 @@ export interface RoundOptions {
 }
 
 export interface RoundAward {
+  target?: number;
   kind: 'run' | 'streak';
   name: string;
   id: string;
@@ -177,6 +182,7 @@ export interface RoundState {
   bestStreak: number;
   scoringVersion: string;
   lastStreakAward: number;
+  streakReward: StreakRewardProgress;
   lastAward: number;
   promptHadError: boolean;
   promptErrors: number;

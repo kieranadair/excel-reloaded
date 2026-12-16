@@ -166,7 +166,7 @@ it('bounds the board to100 with stable ties and keeps solo assets independent of
   } finally { clock.mockRestore(); db.sqlite.close(); }
 });
 
-it('accepts real mixed inputs and five-clean rewards while recomputing their score', async () => {
+it('accepts real mixed inputs and progressive rewards while recomputing their score', async () => {
   const db = sqliteTestBinding();
   const env = { ASSETS: { fetch: async () => new Response('game') }, RESULTS_DB: db, RESULTS_ENABLED: 'true', RESULTS_SECRET: 'test-secret-not-used-outside-tests-123456' };
   let now = 1000000;
@@ -176,7 +176,12 @@ it('accepts real mixed inputs and five-clean rewards while recomputing their sco
     let round = roundReducer(createRound({ random: () => 0, themedRunChance: 0 }), { type: 'start' });
     const physical = (code: string) => ({ Control: 'ControlLeft', Shift: 'ShiftLeft', Alt: 'AltLeft' })[code] ?? code;
     const release = () => { for (const code of [...round.heldCodes]) round = roundReducer(round, { type: 'keyUp', code }); };
-    for (let completion = 0; completion < 5; completion++) {
+    for (let completion = 0; completion < 33; completion++) {
+      if (completion === 6) round = roundReducer(round, { type: 'tick', elapsedMs: round.promptRemainingMs });
+      if (completion === 7) {
+        round = roundReducer(round, { type: 'keyDown', code: 'Unidentified' });
+        release();
+      }
       round = roundReducer(round, { type: 'tick', elapsedMs: 173.7891 });
       const prompt = round.prompt;
       if (prompt.kind === 'chord') {
@@ -191,9 +196,12 @@ it('accepts real mixed inputs and five-clean rewards while recomputing their sco
       release();
       round = roundReducer(round, { type: 'tick', elapsedMs: 1100 });
     }
-    expect(round.awards.filter(award => award.kind === 'streak').map(award => award.bonus)).toEqual([50000]);
+    expect(round.awards.filter(award => award.kind === 'streak').map(award => award.bonus)).toEqual([50000, 100000, 150000]);
     round = roundReducer(round, { type: 'tick', elapsedMs: round.roundRemainingMs });
     now += 93000;
+    const forged = roundSubmission(round);
+    forged.prompts = forged.prompts.map((prompt, index) => index === 9 ? { ...prompt, streakBonus: 50000 } : prompt);
+    expect((await handleResultsRequest(request('/api/results', { token, round: forged }), env)).status).toBe(400);
     const result = await handleResultsRequest(request('/api/results', { token, round: roundSubmission(round) }), env);
     expect(result.status).toBe(200);
     expect((await result.json()).score).toBe(round.score);

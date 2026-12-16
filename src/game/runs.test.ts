@@ -47,18 +47,36 @@ describe('five-challenge themed rings', () => {
     }
     state = complete(state);
     expect(state.themedRun?.completed).toBe(5);
-    expect(state.score).toBe(350_000);
+    expect(state.score).toBe(300_000);
     expect(state.lastAward).toBe(20_000);
     expect(state.lastRunAward).toBe(50_000);
     expect(state.cleanRuns).toBe(1);
     expect(state.milestones).toEqual([
-      { id: '10-streak', kind: 'streak', text: 'EXELERATOR!', bonus: 50_000 },
       { id: '10-run', kind: 'run', text: theme.callout, bonus: 50_000 },
     ]);
     state = roundReducer(state, { type: 'keyDown', code: 'KeyA', repeat: true });
-    expect(state.score).toBe(350_000);
+    expect(state.score).toBe(300_000);
     expect(state.cleanRuns).toBe(1);
     expect(tick(state, 1100).themedRun).toBeNull();
+  });
+
+  it('credits a simultaneous ring and progressive reward exactly once', () => {
+    let randomValue = .99;
+    let state = start(entries(24), () => randomValue, .5);
+    state = advance(state, 9);
+    expect(state.themedRun).toBeNull();
+    randomValue = 0;
+    state = next(state);
+    expect(state.themedRun?.entryIds).toHaveLength(5);
+    state = finishRun(state);
+    expect(state.completions).toBe(15);
+    expect(state.lastStreakAward).toBe(100_000);
+    expect(state.lastRunAward).toBe(50_000);
+    expect(state.score).toBe(500_000);
+    expect(state.milestones.map(item => [item.kind, item.bonus])).toEqual([['streak', 100_000], ['run', 50_000]]);
+    state = roundReducer(state, { type: 'keyDown', code: 'KeyA', repeat: true });
+    expect(state.score).toBe(500_000);
+    expect(state.awards).toHaveLength(3);
   });
 
   it('collapses a partially filled ring on a miss while preserving accepted input, points and prompt recovery', () => {
@@ -175,14 +193,14 @@ describe('five-challenge themed rings', () => {
     expect(state.lastRunAward).toBe(50_000);
     state = tick(state, 100);
     expect(state.phase).toBe('results');
-    expect(state.score).toBe(350_000);
+    expect(state.score).toBe(300_000);
     expect(state.cleanRuns).toBe(1);
   });
 
   it('retains individual earned ring and streak awards through prompt changes and clears them on a new round', () => {
     let state = advance(start(entries(40)), 20);
     expect(state.awards.filter(award => award.kind === 'run').map(award => award.bonus)).toEqual([50_000, 50_000]);
-    expect(state.awards.filter(award => award.kind === 'streak').map(award => award.bonus)).toEqual([50_000, 50_000, 50_000, 50_000]);
+    expect(state.awards.filter(award => award.kind === 'streak').map(award => award.bonus)).toEqual([50_000, 100_000]);
     expect(new Set(state.awards.map(award => award.id)).size).toBe(state.awards.length);
     const awards = state.awards;
     const score = state.score;
@@ -194,17 +212,17 @@ describe('five-challenge themed rings', () => {
     expect(state.score).toBe(0);
   });
 
-  it('awards a fresh group after a miss without counting its recovered completion', () => {
+  it('requires the retained fifteen target after a miss without counting recovery', () => {
     let state = advance(start([prompt('single', false)], () => 0, 0), 20);
-    expect(state.score).toBe(600_000);
+    expect(state.score).toBe(550_000);
     state = roundReducer(state, { type: 'keyDown', code: 'KeyX' });
     state = roundReducer(state, { type: 'keyUp', code: 'KeyX' });
-    state = advance(state, 5);
-    expect(state.awards.filter(award => award.kind === 'streak')).toHaveLength(4);
+    state = advance(state, 15);
+    expect(state.awards.filter(award => award.kind === 'streak')).toHaveLength(2);
     state = complete(state);
-    expect(state.lastStreakAward).toBe(50_000);
-    expect(state.awards.filter(award => award.kind === 'streak')).toHaveLength(5);
-    expect(state.score).toBe(770_000);
+    expect(state.lastStreakAward).toBe(150_000);
+    expect(state.awards.filter(award => award.kind === 'streak')).toHaveLength(3);
+    expect(state.score).toBe(1_020_000);
     expect(state.bestStreak).toBe(20);
   });
 });

@@ -1,7 +1,8 @@
+import { advanceStreakReward } from './streak-reward';
 import { rewardCallout } from './reward-callouts';
 import { canonicalKey } from './key-labels';
 import { GAME_PROMPTS } from './content';
-import { DEFAULT_THEMED_RUN_CHANCE, ORDINARY_PROMPTS_BETWEEN_RUNS, CLEAN_GROUP_SIZE, CLEAN_GROUP_BONUS, SCORING_VERSION, SUCCESS_HOLD_MS, START_COUNTDOWN_MS } from './round-config';
+import { DEFAULT_THEMED_RUN_CHANCE, ORDINARY_PROMPTS_BETWEEN_RUNS, SCORING_VERSION, SUCCESS_HOLD_MS, START_COUNTDOWN_MS } from './round-config';
 import type { GamePrompt, PresentationMilestone, PromptInput, RoundEvent, RoundOptions, RoundState, RoundAward, ThemedRun } from './types';
 
 export type { GamePrompt, RoundEvent, RoundOptions, RoundState } from './types';
@@ -97,7 +98,7 @@ export function createRound(options: RoundOptions = {}): RoundState {
     prompt, acceptedKeys: [], heldCodes: [], blockedCodes: [], previousStepHeldCodes: [],
     roundRemainingMs: durationMs, promptRemainingMs: prompt.deadlineMs,
     successRemainingMs: 0, countdownRemainingMs: 0,
-    score: 0, completions: 0, cleanCompletions: 0, errors: 0, timeouts: 0, streak: 0, bestStreak: 0, scoringVersion: SCORING_VERSION, lastStreakAward: 0,
+    score: 0, completions: 0, cleanCompletions: 0, errors: 0, timeouts: 0, streak: 0, bestStreak: 0, scoringVersion: SCORING_VERSION, lastStreakAward: 0, streakReward: { tier: 0, progress: 0 },
     lastAward: 0, promptHadError: false, promptErrors: 0, promptSummaries: [], successHoldMs: 0, remainingBag, ordinaryCategories, options,
   };
 }
@@ -164,6 +165,7 @@ export function nextPrompt(state: RoundState): RoundState {
 
 function retainAwards(previous: RoundAward[], milestones: PresentationMilestone[]): RoundAward[] {
   return [...previous, ...milestones.map(milestone => ({
+    ...(milestone.target !== undefined ? { target: milestone.target } : {}),
     id: milestone.id, kind: milestone.kind, name: milestone.text, bonus: milestone.bonus,
   }))];
 }
@@ -176,21 +178,22 @@ function promptSummary(state: RoundState, status: 'clean' | 'recovered' | 'timeo
 
 function completePrompt(state: RoundState): RoundState {
   const streak = state.promptHadError ? 0 : state.streak + 1;
-  const lastStreakAward = streak > 0 && streak % CLEAN_GROUP_SIZE === 0 ? CLEAN_GROUP_BONUS : 0;
+  const reward = advanceStreakReward(state.streakReward, !state.promptHadError, state.options.streakRewards);
+  const lastStreakAward = reward.award?.bonus ?? 0;
   const remainingFraction = Math.min(1, Math.max(0, state.promptRemainingMs / state.prompt.deadlineMs));
   const lastAward = Math.round(state.prompt.basePoints * (1 + remainingFraction));
   const completions = state.completions + 1;
   const finishesRun = state.themedRun && state.themedRun.index === state.themedRun.entryIds.length - 1;
   const lastRunAward = finishesRun && state.themedRun!.flawless && !state.promptHadError ? state.themedRun!.basePoints : 0;
   const milestones: PresentationMilestone[] = [];
-  if (lastStreakAward) milestones.push({ id: `${completions}-streak`, kind: 'streak', text: rewardCallout('streak', state.awards, undefined, state.options.rewardRandom), bonus: lastStreakAward });
+  if (lastStreakAward) milestones.push({ id: `${completions}-streak`, kind: 'streak', target: reward.award!.target, text: rewardCallout('streak', state.awards, undefined, state.options.rewardRandom), bonus: lastStreakAward });
   if (lastRunAward > 0) milestones.push({ id: `${completions}-run`, kind: 'run', text: rewardCallout('run', state.awards, state.themedRun!.theme, state.options.rewardRandom), bonus: lastRunAward });
   return {
     ...state, themedRun: state.themedRun ? { ...state.themedRun, completed: state.themedRun.completed + 1 } : null, phase: 'success', successRemainingMs: SUCCESS_HOLD_MS,
     promptSummaries: [...state.promptSummaries, promptSummary(state, state.promptHadError ? 'recovered' : 'clean', lastAward, lastStreakAward, lastRunAward)],
     score: state.score + lastAward + lastRunAward + lastStreakAward, completions,
     cleanCompletions: state.cleanCompletions + (state.promptHadError ? 0 : 1),
-    streak, bestStreak: Math.max(state.bestStreak, streak), lastStreakAward, lastAward, lastRunAward, milestones, awards: retainAwards(state.awards, milestones),
+    streak, streakReward: reward.next, bestStreak: Math.max(state.bestStreak, streak), lastStreakAward, lastAward, lastRunAward, milestones, awards: retainAwards(state.awards, milestones),
     cleanRuns: state.cleanRuns + (lastRunAward > 0 ? 1 : 0),
     ordinaryPromptsSinceRun: state.themedRun ? 0 : state.ordinaryPromptsSinceRun + 1,
   };
@@ -207,7 +210,7 @@ function recogniseChord(state: RoundState): RoundState {
 
 function recordMistake(state: RoundState, heldCodes: string[]): RoundState {
   return {
-    ...state, heldCodes, errors: state.errors + 1, streak: 0, promptHadError: true, promptErrors: state.promptErrors + 1,
+    ...state, heldCodes, errors: state.errors + 1, streak: 0, streakReward: { ...state.streakReward, progress: 0 }, promptHadError: true, promptErrors: state.promptErrors + 1,
     themedRun: null, ordinaryPromptsSinceRun: state.themedRun ? 0 : state.ordinaryPromptsSinceRun,
   };
 }
@@ -312,7 +315,7 @@ function advanceTime(state: RoundState, elapsedMs: number): RoundState {
       promptSummaries: next.phase === 'playing' ? [...next.promptSummaries, promptSummary(next, 'unfinished')] : next.promptSummaries };
     if (next.phase === 'success' && next.successRemainingMs === 0) next = nextPrompt(next);
     else if (next.phase === 'playing' && next.promptRemainingMs === 0) {
-      next = nextPrompt({ ...next, promptSummaries: [...next.promptSummaries, promptSummary(next, 'timeout')], timeouts: next.timeouts + 1, streak: 0,
+      next = nextPrompt({ ...next, promptSummaries: [...next.promptSummaries, promptSummary(next, 'timeout')], timeouts: next.timeouts + 1, streak: 0, streakReward: { ...next.streakReward, progress: 0 },
         ordinaryPromptsSinceRun: next.themedRun ? 0 : next.ordinaryPromptsSinceRun + 1,
         themedRun: null });
     }

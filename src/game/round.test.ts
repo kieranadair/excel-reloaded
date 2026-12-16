@@ -104,17 +104,49 @@ describe('chord round gameplay', () => {
     expect(state.promptRemainingMs).toBe(4700);
   });
 
-  it('awards the same 50,000 bonus every five clean completions without multiplying normal points', () => {
-    let state = startRound();
-    for (let completion = 1; completion <= 15; completion++) {
+  it('earns additional groups of5,10,15,20 and25 with bonuses increasing by50,000', () => {
+    let state = startRound(300_000);
+    const earnedAt = [5, 15, 30, 50, 75];
+    const bonuses = [50_000, 100_000, 150_000, 200_000, 250_000];
+    let earned = 0;
+    for (let completion = 1; completion <= 75; completion++) {
       state = press(releaseAll(state), 'ControlLeft', 'ShiftLeft', 'Digit5');
       expect(state.lastAward).toBe(20_000);
-      expect(state.score).toBe(completion * 20_000 + Math.floor(completion / 5) * 50_000);
-      expect(state.milestones.filter(item => item.kind === 'streak').map(item => item.bonus)).toEqual(completion % 5 === 0 ? [50_000] : []);
-      if (completion < 15) state = tick(state, 1100);
+      const tier = earnedAt.indexOf(completion);
+      if (tier >= 0) earned += bonuses[tier];
+      expect(state.lastStreakAward).toBe(tier >= 0 ? bonuses[tier] : 0);
+      expect(state.score).toBe(completion * 20_000 + earned);
+      if (completion < 75) state = tick(state, 1100);
     }
-    expect(state.bestStreak).toBe(15);
-    expect(state.awards.filter(item => item.kind === 'streak')).toHaveLength(3);
+    expect(state.bestStreak).toBe(75);
+    expect(state.awards.filter(item => item.kind === 'streak').map(item => [item.target, item.bonus])).toEqual([
+      [5, 50_000], [10, 100_000], [15, 150_000], [20, 200_000], [25, 250_000],
+    ]);
+  });
+
+  it('keeps the unlocked tier on miss and timeout, excludes recovery, and resets on replay', () => {
+    const complete = (current: RoundState) => tick(press(releaseAll(current), 'ControlLeft', 'ShiftLeft', 'Digit5'), 1100);
+    let state = startRound(300_000);
+    for (let index = 0; index < 8; index++) state = complete(state);
+    expect(state.streakReward).toEqual({ tier: 1, progress: 3 });
+    state = press(state, 'KeyX');
+    expect(state.streakReward).toEqual({ tier: 1, progress: 0 });
+    state = complete(state);
+    expect(state.streakReward.progress).toBe(0);
+    for (let index = 0; index < 9; index++) state = complete(state);
+    expect(state.lastStreakAward).toBe(0);
+    state = press(releaseAll(state), 'ControlLeft', 'ShiftLeft', 'Digit5');
+    expect(state.lastStreakAward).toBe(100_000);
+    expect(state.bestStreak).toBe(10);
+    state = tick(releaseAll(state), 1100);
+    state = complete(state);
+    expect(state.streakReward).toEqual({ tier: 2, progress: 1 });
+    state = tick(state, state.promptRemainingMs);
+    expect(state.streakReward).toEqual({ tier: 2, progress: 0 });
+    expect(state.bestStreak).toBe(11);
+    state = roundReducer(state, { type: 'start' });
+    expect(state.streakReward).toEqual({ tier: 0, progress: 0 });
+    expect(state.awards).toEqual([]);
   });
 
   it('samples each entry once per shuffled bag without repeating across bags', () => {

@@ -1,15 +1,16 @@
 # EXCELRELOADED resume
 
-Flow01–11 published.09 owner approved;10/11 owner visual checks pending.
-06 historical hotfix recheck pending.11:280tests/full checks/reviews pass.
-Release/source/workflow: docs/evidence/release.json; checks:flow-refinement.json.
-11 suppresses results dialogue rendering; motion/nonverbal effects unchanged.
+Flow01–11 published;10/11 owner visual checks pending. Release:docs/evidence/release.json.
+Ticket12 in progress: groups5,10,15,20…; bonuses50k,100k,150k,200k… .
+Owner confirmed additional groups and changed doubling to+50k per tier.
+Miss/timeout resets progress but retains target; new round starts0/5.
+No question popups; pause for chat clarification. No score migration/wipe.
 
-Next /implement:12 progressive solo rewards, then13 results spacing.
-12/ADR0020 remains future groups5/10/15/20…; scoring unchanged until12.
-Read .scratch/flow-refinement/map.md, spec.md, session.json and chosen issue.
-WORKING_RULES.txt, DEVELOPMENT.txt, DESCRIPTION.txt, GLOSSARY.md, ADR0019/0020 govern.
-Owner browser checks only; cheap automated checks. Full-screen laptop/monitor.
+Next: finish12 checks/reviews/publication, then13 results spacing.
+Read .scratch/flow-refinement/issues/12-progressive-solo-streak-rewards.md/ADR0020.
+Working tree has shared streak-reward helper, solo UI/award targets, server
+validation, fixed battle rewards and protocol friend-5 (new progress fields).
+No review/commit/publication for12 yet. Commands may be running; inspect tools.
+WORKING_RULES.txt:cheap checks only; owner browser checks; fullscreen.
 Workers FREE; preserve battle-v1 bindings; no D1 rollback/provider changes.
-Owner says old shared scores are test data to wipe later; no wipe performed.
-No implementation commands remain in progress.
+Navigation:.scratch/flow-refinement/map.md/spec.md/session.json; DEVELOPMENT.txt.

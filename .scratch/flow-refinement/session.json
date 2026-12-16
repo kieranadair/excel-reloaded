@@ -103,7 +103,8 @@
     "targets": "additional groups5,10,15,20\u2026",
     "onMiss": "reset progress; keep unlocked tier",
     "newRound": "restart at5",
-    "bonuses": "50,000 starting; double per tier",
-    "status": "accepted direction; not implemented"
+    "bonuses": "50,000 starting; increase by50,000 per tier",
+    "status": "accepted direction; not implemented",
+    "clarification": "Counter resets0/5\u21920/10\u21920/15; miss resets current progress, not target. Rewards +50k per tier; replaces doubling."
   }
 }

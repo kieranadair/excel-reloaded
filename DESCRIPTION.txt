@@ -72,16 +72,18 @@ automatic 20-second active-play rotation keeps it varied.
 Favourite references: Fractal overdose, Acid xerox, Seahorse spiral,
 Psychotropic ink and Chrome eclipse in the same fluorescent palette family.
 
-A five-segment bar and counter fill once per clean full challenge. Every five
-clean completions earn 50,000 points, a random solo callout and a character
-signature, then the next group starts. No multipliers or ranked streak tiers.
-Miss/timeout resets incomplete progress; recovered mistaken prompts earn
-ordinary points without rebuilding. Longest uninterrupted streak is retained.
-Ordinary score is base points times one plus the remaining-window fraction.
-Scoring version five-clean-v1 separates this from the older multiplier game.
+Solo counters and bars fill once per clean full challenge toward additional
+groups of5,10,15,20… . Each earned group triggers a themed accomplishment,
+a signature and an additive bonus starting50,000 and increasing by50,000 each tier.
+Miss/timeout resets incomplete progress but retains the unlocked tier for
+that round; recovered prompts earn ordinary points without rebuilding.
+A new round restarts at5. Longest uninterrupted streak is separate.
+Ordinary base/speed points are unchanged; there is no score multiplier.
+Scoring version progressive-clean-v1 identifies the current rules.
+Results record each earned name, group target and bonus together.
 
 Characters share varied small reactions and have six individual signature
-moves triggered by each five-clean bonus, including rebuilding after a miss.
+moves triggered by each earned streak reward.
 Cosmetic choices avoid immediate repeats and do not affect challenge sampling.
 Character selection lasts for the current session only.
 
@@ -90,7 +92,7 @@ rising points. Eight character-specific pools supply occasional catchphrases,
 with at least three completions between lines and no immediate phrase repeat.
 Solo character dialogue sits in a speech bubble above the fighter’s head;
 space is reserved for speech and the run badge without covering the score.
-Viewport-wide callouts celebrate every five clean completions and completed
+Viewport-wide callouts celebrate each earned solo streak reward and completed
 five-challenge themed runs. Names vary without a ranked ladder and are recorded
 when earned, so popups and result accomplishments match. A simultaneous ring
 and streak award grants each bonus once; both are already in the final score.
@@ -231,7 +233,7 @@ battle or result is invented; both gone purges without winner.
 Service failure records no unfinished result; completed results are retained.
 Owner approved this round. Future visual uplift requires a separate ticket set.
 
-Friend wire/persistence version friend-4 rejects obsolete best-of messages and
+Friend wire/persistence version friend-5 rejects incompatible messages and
 rooms instead of interpreting them as new actions. Existing old invitations
 must be recreated after the update; no resource bindings or D1 data change.
 The host sees AWAITING CHALLENGER, its link, a server-derived3:00 countdown

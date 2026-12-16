@@ -1,6 +1,7 @@
 Repeatable five-clean streak rewards
 
-Status: Implemented, published and owner-approved in the closed online-delivery round.
+Status: Solo policy superseded by ADR0020; battle repeating-five policy retained.
+Previously implemented, published and owner-approved in the online-delivery round.
 
 Context
 The owner prefers frequent, understandable arcade rewards over escalating

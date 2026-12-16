@@ -44,7 +44,7 @@ function cpuPlan(round: RoundState, seed: number) {
 export function createBattle({ seed = Math.floor(Math.random() * 4294967296), promptAt, computer = true }: { seed?: number; computer?: boolean; promptAt?: (index: number) => GamePrompt } = {}): BattleState {
   const schedule = createBattleSchedule(seed);
   const at = promptAt ?? ((index: number) => schedule.at(index));
-  const makeRound = () => roundReducer(createRound({ untimed: true, promptAt: at, themedRunChance: 0 }), { type: 'start' });
+  const makeRound = () => roundReducer(createRound({ streakRewards: 'fixed', untimed: true, promptAt: at, themedRunChance: 0 }), { type: 'start' });
   const players: [RoundState, RoundState] = [makeRound(), makeRound()];
   const cpuRandomState = (seed ^ 0x7252AB19) >>> 0;
   return { phase: 'countdown', countdownMs: battleRules.countdownMs, elapsedMs: 0,

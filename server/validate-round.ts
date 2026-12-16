@@ -1,6 +1,7 @@
+import { advanceStreakReward, type StreakRewardProgress } from '../src/game/streak-reward';
 import { benchmarkLeaf } from '../src/shared/benchmarks';
 import { GAME_PROMPTS } from '../src/game/content';
-import { CLEAN_GROUP_BONUS, CLEAN_GROUP_SIZE, CONTENT_VERSION, SCORING_VERSION, SUCCESS_HOLD_MS } from '../src/game/round-config';
+import { CONTENT_VERSION, SCORING_VERSION, SUCCESS_HOLD_MS } from '../src/game/round-config';
 import { RESULTS_DURATION_MS, type RoundSubmission } from '../src/shared/results-contract';
 import type { GamePrompt } from '../src/game/types';
 
@@ -30,6 +31,7 @@ export function validateRound(value: unknown): ValidatedRound {
   requireValid(Number.isFinite(round.successHoldMs) && round.successHoldMs >= 0);
   const totals: ValidatedRound = { score: 0, completions: 0, cleanCompletions: 0, errors: 0, timeouts: 0, bestStreak: 0, categories: {} };
   let streak = 0;
+  let streakReward: StreakRewardProgress = { tier: 0, progress: 0 };
   let workMs = 0;
   let previousRunEnd = -1;
   for (const [index, item] of round.prompts.entries()) {
@@ -53,6 +55,7 @@ export function validateRound(value: unknown): ValidatedRound {
       if (item.status === 'unfinished') requireValid(index === round.prompts.length - 1);
       else { requireValid(item.workMs === prompt.deadlineMs); totals.timeouts++; }
       streak = 0;
+      streakReward = { ...streakReward, progress: 0 };
       continue;
     }
     requireValid(item.workMs < prompt.deadlineMs && ((item.status === 'clean') === (item.errors === 0)));
@@ -62,7 +65,9 @@ export function validateRound(value: unknown): ValidatedRound {
     if (item.status === 'clean') { streak++; totals.cleanCompletions++; exposure.clean++; }
     else streak = 0;
     totals.bestStreak = Math.max(totals.bestStreak, streak);
-    requireValid(item.streakBonus === (streak > 0 && streak % CLEAN_GROUP_SIZE === 0 ? CLEAN_GROUP_BONUS : 0));
+    const reward = advanceStreakReward(streakReward, item.status === 'clean');
+    requireValid(item.streakBonus === (reward.award?.bonus ?? 0));
+    streakReward = reward.next;
     if (item.runBonus) {
       const group = round.prompts.slice(index - 4, index + 1);
       requireValid(index >= 4 && index - 4 > previousRunEnd && group.length === 5 && group.every(item => item.status === 'clean'));

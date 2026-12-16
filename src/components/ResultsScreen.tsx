@@ -43,7 +43,7 @@ export function ResultsScreen({ state, characterId, elapsedMs, paused, history, 
             </dl>
             <section className="results-awards" aria-labelledby="awards-title">
               <h2 id="awards-title">ACCOMPLISHMENTS</h2>
-              {state.awards.length === 0 ? <p className="results-no-awards">NO AWARDS THIS ROUND</p> : <ul>{state.awards.map(award => <li key={award.id}><strong>{award.name}</strong><span>+{award.bonus.toLocaleString('en-US')}</span></li>)}</ul>}
+              {state.awards.length === 0 ? <p className="results-no-awards">NO AWARDS THIS ROUND</p> : <ul>{state.awards.map(award => <li key={award.id}><strong>{award.name}{award.target !== undefined && ` · ${award.target} STREAK`}</strong><span>+{award.bonus.toLocaleString('en-US')}</span></li>)}</ul>}
             </section>
             {benchmarks}
             <section className="results-history" aria-label="Your solo history">
