@@ -1,0 +1,29 @@
+Progressive solo streak accomplishments
+
+Status: Accepted direction; queued in flow-refinement12. Not implemented.
+
+Context
+The owner finds repeatable five-clean solo bonuses too easy. Rewards should
+be harder to earn after each accomplishment, with larger point bonuses and
+result rows that state the earned group target.
+
+Decision
+Solo targets are additional clean groups of5,10,15,20… increasing by5 per
+reward. They are not cumulative thresholds: the first two require15 clean
+completions if uninterrupted. A miss/timeout resets current progress, keeping
+the unlocked tier for the round. A new round restarts at5. Use the existing
+50,000-point starting bonus, doubling for each tier, as additive points.
+Record name, target and bonus together for results, e.g. SPREADSHEET SAVAGE!
+5 STREAK +50,000, then CELL-POCALYPSE10 STREAK +100,000. Actual longest streak
+remains a separate uninterrupted-completion statistic.
+
+This supersedes ADR0012's solo repeating-five/fixed-bonus direction when
+implemented. Battle five-clean specials and five-move themed rings remain
+unchanged. Ordinary speed/base points retain their current rules.
+
+Consequences
+Client recognition, counters, saved awards and server recomputation must
+agree. A new scoring/cohort version separates new rewards from old scores;
+keep prior history in its cohort and preserve data/normal retention. No
+accounts, raw-key storage, paid services or database rollback. Current runtime
+and DESCRIPTION.txt keep the existing rule until12 is implemented.

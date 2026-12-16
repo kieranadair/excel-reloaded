@@ -18,7 +18,7 @@ These instructions supersede older layout and verification guidance.
 
 8. Normal battle specials extend the original character move, rather than translating the whole avatar across the arena. Terminal KO is the approved exception: winner charges across, collides, loser spins offscreen in the image plane before results. Local avatar stays left, rival right; opposing projectiles can overlap independently. Damage/message appears at contact. No defender recoil or animation interruption from incoming hits. Vary dramatic effects by each move's identity, not one generic blast for every signature. Preserve skin colours when changing costume palettes. ADR0013 has the approved presentation.
 
-9. Next-round scoring direction: repeatable five-clean rewards, not escalating streak tiers or score multipliers. Solo uses a fixed 50,000-point additive bonus; battle uses a special/message each five clean completions. Keep modes' popup wording appropriate. ADR0012 records the implemented fixed five-clean reward.
+9. Current runtime uses repeatable five-clean rewards: solo fixed50,000 additive points; battle a special/message each five. New owner direction (queued12/ADR0020) replaces solo with additional groups5/10/15/20… and bonuses starting50,000 then doubling. A miss resets progress but keeps the unlocked tier; each new round restarts at5. Battle and five-move rings retain their existing rules. This supersedes ADR0012's solo direction when implemented; no score multiplier. Keep mode-appropriate callouts.
 
 10. Deployment/configuration: provide separate detailed step-by-step TXT guides
 with exact actions, expected results and explanations for transparency. Avoid

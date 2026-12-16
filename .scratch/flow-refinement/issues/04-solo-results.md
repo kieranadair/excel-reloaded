@@ -47,3 +47,9 @@ Published by workflow49697099065: check/deploy/publish all succeeded.
 Durable evidence: docs/evidence/flow-refinement.json, ticket04. No agent browser checks. Owner check: score reveal,
 sticky avatar while scrolling, R history, B category/retry, Esc/Tab back, and
 Enter replay/Esc title. No service configuration changes.
+
+## Owner feedback
+
+The entrance move is desired, but move text such as “cell shock” still shows;
+queued11. More spacing between score, keyboard hints and initial summary
+numbers is queued13. This is feedback, not blanket visual acceptance.

@@ -35,3 +35,7 @@ multiplier-increase signature triggers in ADR0008. Those earlier rules are super
 planning. New scoring requires a new leaderboard/benchmark rules version;
 do not compare old multiplier scores with new fixed-bonus scores directly.
 No app code or deployment changed when this decision was recorded.
+
+Planned supersession: ADR0020/flow-refinement12 replaces the solo repeating
+five/fixed50,000 direction after the owner's new request. It is not yet
+implemented; battle and themed rings are unaffected.

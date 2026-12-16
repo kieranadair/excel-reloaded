@@ -70,7 +70,8 @@
       "04"
     ],
     "pending": [
-      "owner results feedback"
+      "queued results follow-ups11/13",
+      "future implementation05–13"
     ],
     "recommendedNextTicket": "05",
     "ownerApprovedTickets": [
@@ -80,6 +81,17 @@
     "publishedWorkflow": "49697099065"
   },
   "followUpTickets": [
-    "10"
-  ]
+    "10",
+    "11",
+    "12",
+    "13"
+  ],
+  "soloRewardDirection": {
+    "ticket": "12",
+    "targets": "additional groups5,10,15,20…",
+    "onMiss": "reset progress; keep unlocked tier",
+    "newRound": "restart at5",
+    "bonuses": "50,000 starting; double per tier",
+    "status": "accepted direction; not implemented"
+  }
 }

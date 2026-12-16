@@ -167,7 +167,7 @@
         "standardsFindings": 0,
         "statusNote": "Minor stale completed-check notes corrected before publication."
       },
-      "browserVerification": "Not performed by agents; owner fullscreen/results feedback pending",
+      "browserVerification": "Owner feedback: character move is desired; move text and opening results spacing need follow-ups11/13. No blanket approval or agent browser checks.",
       "ownerCheck": [
         "Score reveal and one-off celebration; sticky avatar beside scrolling content",
         "Three recent rounds initially; R expands older rows",
@@ -177,6 +177,9 @@
     }
   },
   "queuedFollowUps": [
-    "10"
+    "10",
+    "11",
+    "12",
+    "13"
   ]
 }
