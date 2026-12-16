@@ -6,7 +6,7 @@
 
 Status: ready-for-human
 Type: feature
-Completion: Implemented; independent review pending
+Completion: Implemented and independently reviewed
 User acceptance: Breakdown approved; owner fullscreen/results feedback pending
 
 ## Acceptance criteria
@@ -41,6 +41,8 @@ selector/retry; Esc/Tab returns to page navigation; control keys do not replay.
 
 31 focused session/client/history tests and TypeScript passed. Integrated
 checks passed:270 game tests, assets/tools, root/prefix builds and offline
-audits. Independent review pending. No agent browser checks. Owner check: score reveal,
+audits. Independent spec/standards reviews againstb807d59 through006bc2c
+returned0 substantive findings; completed-check status notes corrected.
+Publication pending. No agent browser checks. Owner check: score reveal,
 sticky avatar while scrolling, R history, B category/retry, Esc/Tab back, and
 Enter replay/Esc title. No service configuration changes.

@@ -70,7 +70,7 @@
       "04"
     ],
     "pending": [
-      "ticket04 checks/reviews/publication",
+      "ticket04 publication",
       "owner results feedback"
     ],
     "recommendedNextTicket": "05",
