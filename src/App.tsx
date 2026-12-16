@@ -271,7 +271,7 @@ export default function App() {
               </div>
               <div className="live-stat-row"><span>{state.completions} COMPLETED</span></div>
             </section>
-            <ArcadeAvatar characterId={session.characterId} reaction={avatarFeedback} run={state.themedRun} runBonus={state.lastRunAward} award={state.lastAward + state.lastRunAward + state.lastStreakAward} streak={state.streak} paused={!session.visible || state.phase === 'countdown'} />
+            <ArcadeAvatar speechBubble characterId={session.characterId} reaction={avatarFeedback} run={state.themedRun} runBonus={state.lastRunAward} award={state.lastAward + state.lastRunAward + state.lastStreakAward} streak={state.streak} paused={!session.visible || state.phase === 'countdown'} />
           </div>
         </div>
       </main>}

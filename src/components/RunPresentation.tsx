@@ -42,6 +42,7 @@ export function RunProgress({ run, bonus }: { run: ThemedRun | null | undefined;
   return <div className={`run-progress${awarded ? ' run-awarded' : ''}${displayedRun.flawless ? '' : ' run-broken'}`} role="status" aria-label="Themed run" data-run-id={displayedRun.theme.id} data-run-step={displayedRun.index + 1} data-run-size={total} data-flawless={displayedRun.flawless} data-run-base={displayedRun.basePoints}>
     <div className="run-badge">
       <span>{displayedRun.theme.label}</span>
+      {displayedRun.flawless && !awarded && <span className="run-objective">GET ALL {total}</span>}
       <strong>{completed} / {total}</strong>
       <small>{awarded ? `BONUS HIT! +${bonus.toLocaleString('en-US')}` : displayedRun.flawless ? `CLEAN RUN · +${displayedRun.basePoints.toLocaleString('en-US')} BONUS` : 'RING BROKEN'}</small>
     </div>

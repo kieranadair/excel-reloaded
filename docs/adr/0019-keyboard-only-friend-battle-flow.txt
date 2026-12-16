@@ -114,3 +114,10 @@ Owner clarified old shared scores are test data to wipe later; leave existing
 cleanup policy unchanged and add no preservation/migration machinery. No wipe
 is performed in this ticket. Local history retains existing cohort separation;
 new benchmark populations build independently. No browser QA or new subsystem.
+
+Solo follow-up10: gameplay dialogue uses an actor-anchored speech bubble above
+the head. Reserve vertical space alongside an active run badge rather than
+letting the bubble cover run/score information; shared avatar defaults remain
+unchanged for entrances, battle and results. GET ALL5 stays under the run name
+while active and yields to existing awarded/broken feedback. No changes to
+reaction cadence, phrase pools, recognition, scoring or run lifecycle.

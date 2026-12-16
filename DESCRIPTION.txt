@@ -88,12 +88,14 @@ Character selection lasts for the current session only.
 Ordinary completions show sheet feedback, avatar reactions and large
 rising points. Eight character-specific pools supply occasional catchphrases,
 with at least three completions between lines and no immediate phrase repeat.
+Solo character dialogue sits in a speech bubble above the fighter’s head;
+space is reserved for speech and the run badge without covering the score.
 Viewport-wide callouts celebrate every five clean completions and completed
 five-challenge themed runs. Names vary without a ranked ladder and are recorded
 when earned, so popups and result accomplishments match. A simultaneous ring
 and streak award grants each bonus once; both are already in the final score.
 A run introduces itself full-screen, docks near the avatar and fills a
-success counter/halo across five distinct challenges of one basic theme:
+success counter/halo with persistent GET ALL5 beneath the run name across five distinct challenges of one basic theme:
 formatting, sheet structure, navigation/references, copying/pasting or formulas.
 A miss or timeout collapses the ring immediately and ends that run; the
 current challenge can still be completed for ordinary points after a miss;

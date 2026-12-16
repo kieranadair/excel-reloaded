@@ -382,7 +382,7 @@
       }
     },
     "09": {
-      "status": "Implemented, independently reviewed and published",
+      "status": "Implemented, independently reviewed, published and owner approved",
       "sourceCommit": "6c931075dce19600e81c2d4a6c3e1348498149e1",
       "automated": {
         "focusedTests": 100,
@@ -408,6 +408,11 @@
         "deploy": "success",
         "publishStep": "success",
         "method": "GitHub plugin workflow/job API"
+      },
+      "ownerApproval": {
+        "quote": "Approved /implement",
+        "scope": "Ticket09 browser-conflicting shortcuts",
+        "method": "Owner-reported approval; no agent browser checks"
       }
     }
   },

@@ -7,7 +7,7 @@
 Status: ready-for-human
 Type: bug
 Completion: Implemented, independently reviewed and published
-User acceptance: Breakdown approved; implementation review pending
+User acceptance: Owner approved (“Approved /implement”)
 
 ## Acceptance criteria
 

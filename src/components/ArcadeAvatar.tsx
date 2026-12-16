@@ -20,6 +20,7 @@ type ArcadeAvatarProps = {
   paused: boolean;
   run?: ThemedRun | null;
   runBonus?: number;
+  speechBubble?: boolean;
 };
 
 function PixelFighter() {
@@ -52,7 +53,7 @@ function PixelFighter() {
   );
 }
 
-export function ArcadeAvatar({ characterId = 'max-cells', actorRef, reaction = idleReaction, award, streak, paused, run, runBonus = 0 }: ArcadeAvatarProps) {
+export function ArcadeAvatar({ characterId = 'max-cells', actorRef, reaction = idleReaction, award, streak, paused, run, runBonus = 0, speechBubble = false }: ArcadeAvatarProps) {
   const { action, id: actionId } = reaction;
   const articulated = characterId !== 'max-cells';
   const playback = useCharacterPlayback(reaction, paused, characterId);
@@ -60,11 +61,12 @@ export function ArcadeAvatar({ characterId = 'max-cells', actorRef, reaction = i
   const character = characters[characterId];
   const signature = playback.reaction.signatureIndex !== undefined ? character.signatures[playback.reaction.signatureIndex] : undefined;
   const style = { '--avatar-energy': energy, '--character-accent': character.accent } as CSSProperties;
+  const dialogue = signature?.name ?? reaction.catchphrase;
   const gainsPoints = (action === 'success' || action === 'milestone') && award > 0;
 
   return (
     <section
-      className="avatar-zone expressive-avatar"
+      className={`avatar-zone expressive-avatar${speechBubble ? ' solo-avatar' : ''}`}
       data-character={characterId}
       data-energy={energy}
       data-paused={paused}
@@ -79,10 +81,11 @@ export function ArcadeAvatar({ characterId = 'max-cells', actorRef, reaction = i
           {characterId === 'max-cells' ? <PixelFighter /> : <CharacterFigure characterId={characterId} playback={playback} />}
           {!articulated && signature && <SignatureEffects move={signature} />}
         </div>
+        {speechBubble && dialogue && <div className="avatar-speech">{dialogue}</div>}
         {gainsPoints && <div className="score-flare" key={`points-${actionId}`}>+{award.toLocaleString('en-US')}</div>}
         {action === 'milestone' && <div className="avatar-burst" key={`burst-${actionId}`} aria-hidden="true">✦</div>}
       </div>
-      {(signature || reaction.catchphrase) && <div className="avatar-caption">{signature?.name ?? reaction.catchphrase}</div>}
+      {!speechBubble && dialogue && <div className="avatar-caption">{dialogue}</div>}
     </section>
   );
 }

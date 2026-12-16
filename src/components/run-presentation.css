@@ -5,6 +5,7 @@
 .run-progress { position: absolute; inset: 0; pointer-events: none; --run-accent: #72f8d2; }
 .run-badge { position: absolute; z-index: 4; left: 0; right: 0; top: 10px; padding: 9px 8px; background: #0b172bd9; border: 1px solid var(--run-accent); text-align: center; animation: run-badge-arrive .25s 1.1s both; }
 .run-badge > span, .run-badge > small { display: block; font: bold 12px/1.4 Arial, sans-serif; color: #d5eee6; }
+.run-badge > .run-objective { margin-top: 3px; color: var(--run-accent); font: 900 14px/1.3 Arial,sans-serif; letter-spacing: 1px; }
 .run-badge > strong { display: block; margin: 3px 0; font: 900 italic 27px/1 Arial, sans-serif; color: var(--run-accent); }
 .run-badge > small { font-size: 11px; }
 .run-halo { position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%); width: calc(100% - 8px); overflow: visible; filter: drop-shadow(0 0 6px #6afad960); }
